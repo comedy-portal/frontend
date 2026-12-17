@@ -13,7 +13,6 @@ type HeaderSignoutButtonProps = {
     onSignOut: () => void
 }
 
-// Shared by the desktop menu and the mobile menu, which only differ in markup
 export const HeaderSignoutButton = ({ children, className, onSignOut }: HeaderSignoutButtonProps) => {
     const router = useRouter()
     const toast = useToast()

@@ -13,7 +13,6 @@ export const ContentBlockDuration = ({ duration }: ContentBlockDurationProps) =>
     )
 }
 
-// 95 minutes -> "01:35"
 const formatClockDuration = (duration: number): string => {
     const hours = Math.floor(duration / 60)
     const minutes = duration % 60

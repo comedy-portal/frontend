@@ -10,7 +10,6 @@ export type HeaderMobileMenuLinkItem = {
     label: string
     IconComponent?: ComponentType<{ size?: number }>
     isHighlighted?: boolean
-    // `false` keeps the scroll position, as for the profile link opened from the profile
     shouldScroll?: boolean
 }
 

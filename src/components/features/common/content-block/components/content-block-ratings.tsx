@@ -8,7 +8,6 @@ type ContentBlockRatingsProps = {
     isOverlay?: boolean
 }
 
-// `isOverlay` draws white backing so the ratings can sit on top of the cover image
 export const ContentBlockRatings = ({ avgRating, myRating, isOverlay }: ContentBlockRatingsProps) => {
     const badgeClassName = isOverlay ? 'rounded-bl-lg bg-white pb-1 pl-1' : null
 

@@ -37,7 +37,6 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
                 await clearLoginAttemptInfo()
                 dispatch(api.util.resetApiState())
 
-                // A new user is asked to pick a name right away
                 if (response.createdNewRecipeUser) {
                     dialog.open(<ChangeUsername />)
                 } else {
@@ -81,7 +80,6 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
     )
 }
 
-// SuperTokens rejects with a fetch Response or with a plain object, depending on the error
 const parseSupertokensError = async (error: unknown): Promise<{ statusCode?: number; message?: string }> => {
     try {
         if (error instanceof Response) {

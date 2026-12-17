@@ -5,11 +5,9 @@ import { IContent } from '@/utils/types/content'
 
 import { apiFetch } from '../api-fetch'
 
-// Anonymous top lists change slowly; signed-in users get their own data from the client query
 const TOP_CONTENT_REVALIDATE_SECONDS = 300
 
 export const getContentById = (id: number): Promise<IContent> => {
-    // A non-numeric id in the URL would reach the API as `NaN`
     if (!Number.isInteger(id) || id <= 0) {
         notFound()
     }

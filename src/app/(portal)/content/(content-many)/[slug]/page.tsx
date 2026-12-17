@@ -61,7 +61,6 @@ export default async function ContentManyBySlugPage(props: { params: Params }) {
         notFound()
     }
 
-    // `/content/SPECIAL` and `/content/special` would be duplicates
     if (params.slug !== type) {
         permanentRedirect(buildContentTypeUrl(type))
     }

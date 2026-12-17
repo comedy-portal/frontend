@@ -26,7 +26,6 @@ type ComedianProps = {
 }
 
 export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
-    // The server data renders the page right away; the query adds the user's own data (ratings, subscription)
     const { data: queryData } = comediansAPI.useGetComedianBySlugQuery(slug)
 
     const comedian = queryData ?? initialData

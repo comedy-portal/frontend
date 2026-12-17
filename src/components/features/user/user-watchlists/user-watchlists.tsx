@@ -10,7 +10,6 @@ type UserWatchlistsProps = {
     isAuth: boolean
 }
 
-// The filters live in the search params, which are read inside a Suspense boundary
 export const UserWatchlists = ({ username, currentYear, isAuth }: UserWatchlistsProps) => {
     return (
         <Suspense fallback={<UserWatchlistsFeedSkeleton />}>

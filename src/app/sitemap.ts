@@ -5,7 +5,6 @@ import { TOP_SPECIAL_YEARS } from '@/utils/constants'
 import { contentTypesDict } from '@/utils/dict/content-types'
 import { buildAbsoluteUrl, buildContentTypeUrl, buildTopSpecialUrl } from '@/utils/helpers/urls'
 
-// Static and listing pages only; the backend sitemap (see robots.ts) lists the entity pages
 export default function sitemap(): MetadataRoute.Sitemap {
     const pages: MetadataRoute.Sitemap = [
         { url: buildAbsoluteUrl('/'), changeFrequency: 'daily', priority: 1 },

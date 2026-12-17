@@ -2,7 +2,6 @@ import Script from 'next/script'
 
 const YANDEX_METRIKA_ID = 106072439
 
-// The official Yandex Metrika snippet, loaded after the page becomes interactive
 export const YandexMetrika = () => {
     return (
         <Script id="yandex-metrika" strategy="afterInteractive">

@@ -2,7 +2,6 @@ import type { MetadataRoute } from 'next'
 
 import { SITE_NAME } from '@/utils/constants'
 
-// Sizes must match the files: browsers skip a screenshot with a wrong size
 const DESKTOP_SCREENSHOTS = [
     { name: 'content-many', sizes: '1280x1231' },
     { name: 'top', sizes: '1280x1231' },

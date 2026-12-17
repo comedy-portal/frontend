@@ -15,7 +15,6 @@ export const NotificationsFeed = () => {
     const dispatch = useAppDispatch()
     const { data, isSuccess, isError } = notificationAPI.useGetNotificationsQuery()
 
-    // Opening the list marks every notification as read
     useEffect(() => {
         if (isSuccess && data.length > 0) {
             dispatch(setLastEventId(Math.max(...data.map(notification => notification.id))))

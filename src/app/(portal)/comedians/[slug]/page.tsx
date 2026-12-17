@@ -30,7 +30,6 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
 export default async function ComedianPage(props: { params: Params }) {
     const params = await props.params
-    // Server data for the first render, so the page content is in the HTML for search engines
     const comedian = await getComedianBySlug(params.slug)
 
     return (

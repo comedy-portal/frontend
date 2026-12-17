@@ -17,7 +17,6 @@ export const HeaderNotificationsBell = ({ onNavigate }: HeaderNotificationsBellP
 
     const lastEventId = useAppSelector(getLastEventId)
 
-    // The last seen notification comes from localStorage
     const hasNew =
         isRehydrated &&
         isSuccess &&

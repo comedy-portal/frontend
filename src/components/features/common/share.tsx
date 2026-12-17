@@ -17,7 +17,6 @@ type ShareProps = {
 export const Share = ({ title, text, url }: ShareProps) => {
     const toast = useToast()
 
-    // `false` on the server and during hydration, so both renders match
     const canShare = useSyncExternalStore(subscribeToNothing, getCanShare, getCannotShare)
 
     const handleShare = async () => {

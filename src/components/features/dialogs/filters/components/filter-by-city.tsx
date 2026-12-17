@@ -6,7 +6,6 @@ import classNames from 'classnames'
 import { ChevronDownIcon } from 'lucide-react'
 import { useOnClickOutside } from 'usehooks-ts'
 
-// An empty city means "all cities"
 const ALL_CITIES = ''
 
 type FilterByCityProps = {

@@ -2,7 +2,6 @@ import { cookies } from 'next/headers'
 
 const SILENT_AUTH_STATUSES = new Set([401, 403, 404])
 
-// Server-side fetch on behalf of the signed-in user; returns null when there is no valid session
 export const authFetch = async <T>(path: string): Promise<T | null> => {
     const cookieStore = await cookies()
     const accessToken = cookieStore.get('sAccessToken')?.value

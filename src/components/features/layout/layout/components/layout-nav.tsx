@@ -16,7 +16,6 @@ export type LayoutNavItem = {
 
 type LayoutNavProps = {
     items: LayoutNavItem[]
-    // The current filters, kept when switching between tabs of the same section
     query?: string
 }
 

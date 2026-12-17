@@ -49,7 +49,6 @@ export const RatingBar = ({
             return mark <= currentRating ? SEGMENT_CLASSES[getRatingColor(currentRating)] : 'bg-gray-300'
         }
 
-        // An empty editable bar previews the color of every mark
         return isEditable ? SEGMENT_CLASSES[getRatingColor(mark)] : 'bg-gray-200'
     }
 

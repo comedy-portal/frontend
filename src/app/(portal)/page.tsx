@@ -19,7 +19,6 @@ export const metadata: Metadata = {
             'топ стендап концертов',
         ],
     }),
-    // The home page shows the bare site name, without the title template
     title: { absolute: `${SITE_NAME} — лучшие стендапы и комедийные шоу с оценками и рецензиями` },
 }
 

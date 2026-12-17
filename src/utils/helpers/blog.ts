@@ -1,7 +1,6 @@
 import { blogArticles } from '@/content/blog'
 import { BlogArticle } from '@/utils/types/blog'
 
-// Newest first
 export const getAllArticles = (options: { limit?: number } = {}): BlogArticle[] => {
     const articles = [...blogArticles].sort((a, b) => +new Date(b.date) - +new Date(a.date))
 

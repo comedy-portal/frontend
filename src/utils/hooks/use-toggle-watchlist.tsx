@@ -31,7 +31,6 @@ export const useToggleWatchlist = ({ contentId, isAuth, isInWatchlist, onSuccess
             return
         }
 
-        // A double click must not add and remove the content right away
         if (isToggling) {
             return
         }

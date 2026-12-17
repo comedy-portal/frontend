@@ -28,7 +28,6 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
     const [pagination, setPagination] = useState<{ filterKey: string; cursor?: number }>({ filterKey: '' })
 
     const { sortBy, order } = getReviewsSortParams(filters.sort)
-    // The cursor belongs to one set of filters: changing a filter starts from the first page
     const filterKey = JSON.stringify({ ...filters, userId })
     const cursor = pagination.filterKey === filterKey ? pagination.cursor : undefined
     const isOwnProfile = isAuth && activeUserId === userId

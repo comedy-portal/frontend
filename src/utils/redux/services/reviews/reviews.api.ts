@@ -153,7 +153,6 @@ export const reviewsAPI = api.injectEndpoints({
                         dispatch(reviewsAPI.util.invalidateTags([{ type: 'Reviews', id: 'LIST' }]))
                     }
                 } catch {
-                    // The component that called the mutation reports the error
                     patches.forEach(patch => patch.undo())
                 }
             },
@@ -196,7 +195,6 @@ export const reviewsAPI = api.injectEndpoints({
                 try {
                     await queryFulfilled
                 } catch {
-                    // The component that called the mutation reports the error
                     patches.forEach(patch => patch.undo())
                 }
             },

@@ -7,7 +7,6 @@ type FaqExpanderProps = {
     children: ReactNode
 }
 
-// A native <details>: the answer stays in the HTML for search engines and works without JavaScript
 export const FaqExpander = ({ title, children }: FaqExpanderProps) => {
     return (
         <details className="group">

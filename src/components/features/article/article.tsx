@@ -16,7 +16,6 @@ type ArticleProps = {
 }
 
 export const Article = ({ slug, date, title, content }: ArticleProps) => {
-    // Titles are written with HTML entities for typography
     const plainTitle = title.replace(/&nbsp;/g, '\u00A0')
 
     return (

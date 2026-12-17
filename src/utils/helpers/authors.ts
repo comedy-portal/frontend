@@ -13,14 +13,12 @@ type ContentAuthors = {
 
 // Section: Names
 
-// Foreign agents are marked with an asterisk, explained in the footer
 export const formatComedianName = (comedian: Pick<IComedianBaseData, 'name' | 'surname' | 'isAgent'>): string => {
     return `${comedian.name} ${comedian.surname}${comedian.isAgent ? '\u00A0*' : ''}`
 }
 
 // Section: Content authors
 
-// One line for a content card: the group, the only comedian, or the first comedian and how many more
 export const getAuthorDisplayNameForContent = ({ comedians, group }: ContentAuthors): AuthorLink | undefined => {
     if (group) {
         return { name: group.name, url: buildGroupUrl(group.slug) }

@@ -18,7 +18,6 @@ type UserSidebarReviewsWithTypesProps = {
 export const UserSidebarReviewsWithTypes = ({ total, reviewsByType }: UserSidebarReviewsWithTypesProps) => {
     const [isOpen, setIsOpen] = useState(false)
 
-    // In the order of the content types navigation
     const reviewsByTypeRows = useMemo(() => {
         const counts = new Map(Object.entries(reviewsByType ?? {}).map(([type, count]) => [type.toLowerCase(), count]))
 

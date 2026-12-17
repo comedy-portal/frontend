@@ -48,7 +48,6 @@ export const buildTopSpecialUrl = (year?: number): string => {
 
 export const YANDEX_MAPS_ZOOM = 18
 
-// Yandex expects "lng,lat"
 export const buildYandexMapsUrl = (lat: number, lng: number): string => {
     return `https://yandex.ru/maps/?ll=${lng}%2C${lat}&z=${YANDEX_MAPS_ZOOM}&pt=${lng},${lat}`
 }

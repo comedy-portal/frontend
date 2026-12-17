@@ -7,7 +7,6 @@ import { TryRefreshComponent } from '@/utils/supertokens/try-refresh-component'
 
 type WithAuthOptions<T> = {
     getAuthData?: () => Promise<T>
-    // 'notFound' hides pages that only make sense for a signed-in user
     onUnauth?: 'render' | 'notFound'
     render: (props: { isAuth: boolean; data: T | null }) => ReactNode
 }
@@ -16,7 +15,6 @@ export const withAuth = async <T = unknown,>({ getAuthData, onUnauth = 'render',
     const { accessTokenPayload, hasToken } = await getSSRSessionHelper()
 
     if (!accessTokenPayload) {
-        // An expired token is refreshed on the client, which then reloads the page
         if (hasToken) {
             return <TryRefreshComponent key={Date.now()} />
         }

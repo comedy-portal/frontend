@@ -20,7 +20,6 @@ export const Venues = () => {
                     </section>
                 </div>
             </div>
-            {/* The filters live in the search params, which are read inside a Suspense boundary */}
             <Suspense fallback={<VenuesFeedSkeleton />}>
                 <div className="wrapper space-y-6 pt-6 pb-24">
                     <VenuesControls />

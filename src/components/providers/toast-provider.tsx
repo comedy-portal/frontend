@@ -35,7 +35,6 @@ export const useToast = (): ToastContextValue => {
 }
 
 export const ToastProvider = ({ children }: ToastProviderProps) => {
-    // A counter instead of Date.now(): two toasts shown in the same millisecond got the same id
     const nextIdRef = useRef(0)
 
     const [toasts, setToasts] = useState<ToastItem[]>([])

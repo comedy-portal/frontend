@@ -14,7 +14,6 @@ type LinksBlockProps = {
     links: ILink[]
 }
 
-// Icons from https://allsvgicons.com
 const PLATFORM_ICONS: Record<Platform, string> = {
     [Platform.BOOSTY]: '/icons/brand/boosty.svg',
     [Platform.INSTAGRAM]: '/icons/brand/instagram.svg',
@@ -32,8 +31,6 @@ const PLATFORM_ICONS: Record<Platform, string> = {
 export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
     const { data, isSuccess } = internalApi.useGetEdgeGeoQuery()
 
-    // Instagram links are hidden for visitors from Russia; until the country is known (and on the server)
-    // they are left out, so the rest of the links are rendered for search engines too
     const isInstagramAllowed = isSuccess && data.countryCode?.toUpperCase() !== 'RU'
 
     const visibleLinks = links.filter(link => link.platform !== Platform.INSTAGRAM || isInstagramAllowed)

@@ -25,7 +25,6 @@ type GroupProps = {
 }
 
 export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
-    // The server data renders the page right away; the query adds the user's own data (ratings, subscription)
     const { data: queryData } = groupsAPI.useGetGroupsBySlugQuery(slug)
 
     const group = queryData ?? initialData

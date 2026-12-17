@@ -11,7 +11,6 @@ import { ImageStub } from '@/components/ui/image-stub'
 const BLUR_DATA_URL =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO8eftuPQAIOAMS40NHBQAAAABJRU5ErkJggg=='
 
-// A new `src` resets the error state through the key
 export const ImageWithFallback = (imageProps: ImageProps) => {
     return <ImageWithFallbackImage key={`image-${String(imageProps.src)}`} {...imageProps} />
 }

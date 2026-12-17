@@ -10,7 +10,6 @@ export const TELEGRAM_CHANNEL_URL = 'https://t.me/comedyportal'
 
 // Top specials
 
-// Shown in the navigation in this order (newest first)
 export const TOP_SPECIAL_YEARS = [2026, 2025] as const
 export const CURRENT_TOP_SPECIAL_YEAR = TOP_SPECIAL_YEARS[0]
 

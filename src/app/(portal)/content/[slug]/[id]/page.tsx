@@ -37,7 +37,6 @@ export default async function ContentPage(props: { params: Params }) {
     const content = await getContentById(Number(params.id))
     const canonicalPath = buildContentUrl(content.type, content.id)
 
-    // The type in the URL is only decorative: a wrong one leads to the canonical address
     if (params.slug !== content.type.toLowerCase()) {
         permanentRedirect(canonicalPath)
     }

@@ -20,7 +20,6 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
         description: `У ${user.username} на Камеди Портале ${user._count.reviews} ${pluralizeRu(user._count.reviews, ['оценка', 'оценки', 'оценок'])} и ${user._count.textReviewsCount} ${pluralizeRu(user._count.textReviewsCount, ['рецензия', 'рецензии', 'рецензий'])} на стендап-спешлы и комедийные шоу.`,
         path: buildUserUrl(user.username),
         type: 'profile',
-        // A profile without a single review has nothing to show in search
         noindex: user._count.reviews === 0,
     })
 }

@@ -12,7 +12,6 @@ type VenueMapProps = {
 }
 
 export const VenueMap = ({ name, lat, lng }: VenueMapProps) => {
-    // Yandex expects "lng,lat"; `pm2rdm` is a red marker
     const imageParams = new URLSearchParams({
         ll: `${lng},${lat}`,
         z: String(YANDEX_MAPS_ZOOM),

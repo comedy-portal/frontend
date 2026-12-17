@@ -3,7 +3,6 @@ import { useMemo } from 'react'
 import { useAppSelector } from '@/utils/redux/hooks'
 import { IVenue } from '@/utils/types/venues'
 
-// Cities of every venue list already loaded on the page, sorted for the city filter
 export const useVenueCities = () => {
     const queries = useAppSelector(state => state.api.queries)
 

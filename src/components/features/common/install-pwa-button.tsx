@@ -16,7 +16,6 @@ type InstallPWAButtonProps = {
 
 export const InstallPWAButton = ({ width, height }: InstallPWAButtonProps) => {
     const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
-    // Browser-only values are read after mount, so the server and the first client render match
     const [isIosBrowser, setIsIosBrowser] = useState(false)
 
     useEffect(() => {

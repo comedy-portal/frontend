@@ -2,8 +2,6 @@ import { MAX_RATING, MIN_RATING } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { isContentType } from '@/utils/validation'
 
-// URL search params are untrusted input: every parser falls back to the default value
-
 export const parseEnumValue = <T extends string>(
     value: string | null,
     values: Record<string, T>,

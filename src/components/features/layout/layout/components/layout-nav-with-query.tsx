@@ -8,7 +8,6 @@ type LayoutNavWithQueryProps = {
     items: LayoutNavItem[]
 }
 
-// Reads the search params, so it is rendered inside a Suspense boundary
 export const LayoutNavWithQuery = ({ items }: LayoutNavWithQueryProps) => {
     const searchParams = useSearchParams()
 

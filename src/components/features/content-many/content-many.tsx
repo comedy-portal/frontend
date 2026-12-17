@@ -12,7 +12,6 @@ type ContentManyProps = {
     isAuth: boolean
 }
 
-// The filters live in the search params, which are read inside a Suspense boundary
 export const ContentMany = ({ currentYear, type, isAuth }: ContentManyProps) => {
     return (
         <Suspense fallback={<ContentManyFeedSkeleton />}>

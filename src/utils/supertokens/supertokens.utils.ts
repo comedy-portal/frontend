@@ -24,7 +24,6 @@ export const getSSRSessionHelper = async (): Promise<SSRSession> => {
         const accessTokenPayload = await verifyToken(accessToken)
         return { accessTokenPayload, hasToken: true }
     } catch {
-        // An expired or invalid token: the client refreshes the session
         return { accessTokenPayload: undefined, hasToken: true }
     }
 }

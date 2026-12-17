@@ -19,7 +19,6 @@ export const Confirmation = ({ title, message, intent = 'default', onConfirm }: 
 
     const [isConfirming, setIsConfirming] = useState(false)
 
-    // Enter and a click (or a double click) must not run the action twice
     const handleConfirm = async () => {
         if (isConfirming) {
             return

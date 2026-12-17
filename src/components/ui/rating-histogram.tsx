@@ -13,7 +13,6 @@ const BAR_CLASSES: Record<RatingColor, string> = {
     green: 'bg-green-400',
 }
 
-// An empty mark still shows a thin bar
 const MIN_BAR_HEIGHT_PERCENT = 5
 
 export const RatingHistogram = ({ ratings }: RatingHistogramProps) => {

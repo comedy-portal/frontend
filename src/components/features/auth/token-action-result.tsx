@@ -13,7 +13,6 @@ type TokenActionResultProps = {
     isDisabled?: boolean
 }
 
-// The result screen of a link from an email (account deletion, restore, email verification)
 export const TokenActionResult = ({ pendingMessage, message, isPending, isDisabled }: TokenActionResultProps) => {
     const router = useRouter()
 

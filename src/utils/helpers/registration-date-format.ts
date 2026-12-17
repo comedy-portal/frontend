@@ -1,8 +1,6 @@
 import { pluralizeRu } from '@/utils/helpers/plural'
 
-// How long a user has been on the site: "3 дня", "2 недели", "5 месяцев", "1 год"
 export const formatRegistrationDuration = (days: number): string => {
-    // A user registered today has been on the site for one day
     const safeDays = Math.max(days, 1)
 
     if (safeDays < 7) {

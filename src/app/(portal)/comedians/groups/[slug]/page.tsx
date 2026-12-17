@@ -28,7 +28,6 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
 export default async function GroupPage(props: { params: Params }) {
     const params = await props.params
-    // Server data for the first render, so the page content is in the HTML for search engines
     const group = await getGroupBySlug(params.slug)
 
     return (

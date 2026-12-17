@@ -18,7 +18,6 @@ type TopContentFeedProps = {
 }
 
 export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopContentFeedProps) => {
-    // The server list renders right away; the query adds the user's own ratings and watched progress
     const { data: queryData } = contentAPI.useGetTopContentQuery({ type, year, take })
 
     const topContent = queryData ?? initialData

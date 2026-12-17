@@ -29,7 +29,6 @@ export const useDialog = (): DialogContextValue => {
 
 export const DialogProvider = ({ children }: DialogProviderProps) => {
     const [content, setContent] = useState<ReactNode>(null)
-    // A new key for every opening, so a dialog never keeps state from an earlier one
     const [contentKey, setContentKey] = useState(0)
 
     const open = useCallback((nextContent: ReactNode) => {

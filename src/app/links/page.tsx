@@ -4,7 +4,6 @@ import Link from 'next/link'
 
 import { createMetadata } from '@/utils/helpers/metadata'
 
-// A service page with links for external catalogs: crawlers may follow the links, but the page stays out of search
 export const metadata: Metadata = createMetadata({
     title: 'Внешние ссылки',
     path: '/links',

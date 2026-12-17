@@ -2,7 +2,6 @@ import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Faq } from '@/components/features/faq/faq'
 import { buildFaqSchema } from '@/utils/helpers/schema-org'
 
-// Plain-text versions of the answers shown on the page
 const FAQ_ITEMS = [
     {
         question: 'Как устроены рейтинги на Камеди Портал?',

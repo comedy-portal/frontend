@@ -11,7 +11,6 @@ type WelcomeLoginButtonProps = {
     isAuth: boolean
 }
 
-// A link for a signed-in user, the sign-in dialog for everyone else
 export const WelcomeLoginButton = ({ caption, href, isAuth }: WelcomeLoginButtonProps) => {
     const dialog = useDialog()
 

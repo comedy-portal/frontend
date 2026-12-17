@@ -10,7 +10,6 @@ type AuthorContentProps = {
     isAuth: boolean
 }
 
-// The videos on a comedian or group page
 export const AuthorContent = ({ content, emptyMessage, isAuth }: AuthorContentProps) => {
     if (!content || content.length === 0) {
         return <EmptyMessage>{emptyMessage}</EmptyMessage>

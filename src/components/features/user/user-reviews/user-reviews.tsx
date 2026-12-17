@@ -11,7 +11,6 @@ type UserReviewsProps = {
     isAuth: boolean
 }
 
-// The filters live in the search params, which are read inside a Suspense boundary
 export const UserReviews = ({ userId, activeUserId, currentYear, isAuth }: UserReviewsProps) => {
     return (
         <Suspense fallback={<UserReviewsFeedSkeleton />}>

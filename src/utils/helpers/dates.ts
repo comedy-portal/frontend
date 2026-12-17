@@ -2,7 +2,6 @@ import { pluralizeRu } from '@/utils/helpers/plural'
 
 // Section: Dates
 
-// 3 -> "Март"
 export const getMonthNameRu = (monthNumber: number): string => {
     if (monthNumber < 1 || monthNumber > 12) {
         return ''
@@ -13,8 +12,6 @@ export const getMonthNameRu = (monthNumber: number): string => {
     return monthName.charAt(0).toUpperCase() + monthName.slice(1)
 }
 
-// "5 марта 2025 г.". In UTC, so a date without time (a birthday, an article date) is the same day
-// on the server and in every visitor's time zone, and the server HTML matches the browser render
 export const formatDate = (date: string | Date, locale: string = 'ru-RU'): string => {
     const value = typeof date === 'string' ? new Date(date) : date
 
@@ -48,7 +45,6 @@ export const getTimeAgo = (date: Date): string => {
 
 // Section: Durations
 
-// 95 minutes -> "1 ч 35 мин."
 export const formatDuration = (duration: number): string => {
     const hours = Math.floor(duration / 60)
     const minutes = duration % 60

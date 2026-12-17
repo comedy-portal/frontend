@@ -33,7 +33,6 @@ type ContentProps = {
 }
 
 export const Content = ({ contentId, initialData, activeUserId, isAuth }: ContentProps) => {
-    // The server data renders the page right away; the query adds the user's own review and watchlist state
     const { data: queryData } = contentAPI.useGetContentByIdQuery(contentId)
 
     const content = queryData ?? initialData

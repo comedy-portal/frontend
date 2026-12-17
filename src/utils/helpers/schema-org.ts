@@ -98,7 +98,6 @@ export const buildContentSchema = (content: IContent): JsonLdData => {
         datePublished: formatPartialDate(content.year, content.month),
         duration: content.duration ? formatIsoDuration(content.duration) : undefined,
         creator: creators,
-        // Movie has no `creator` in Google's documentation: the comedians are its performers
         actor: content.group ? undefined : creators,
         sameAs: buildSameAs(content.metaInfo?.links),
         aggregateRating: buildAggregateRating(content.rating.avgRating, content.rating.reviewsCount),
@@ -180,7 +179,6 @@ export const buildVenueSchema = (venue: IVenue): JsonLdData => {
         url,
         name: venue.name,
         description: venue.description,
-        // The same picture the venue page shows
         image: assetsUrlBuilder('venues', `${venue.slug}.jpg`),
         address: venue.address
             ? compact({
@@ -239,8 +237,6 @@ const getContentSchemaType = (type: ContentType | string): string => {
         case ContentType.PODCAST:
             return 'PodcastSeries'
         default:
-            // Specials and shows are filmed performances: Movie supports ratings in rich results, VideoObject
-            // would need an embedded video on the page
             return 'Movie'
     }
 }
@@ -283,12 +279,10 @@ const buildSameAs = (links: ILink[] | undefined): string[] => {
     return (links ?? []).map(link => getPlatformUrl(link)?.href).filter((href): href is string => Boolean(href))
 }
 
-// 2025, 3 -> "2025-03"; ISO 8601 allows a date without the day
 const formatPartialDate = (year: number, month: number | null): string => {
     return month ? `${year}-${String(month).padStart(2, '0')}` : String(year)
 }
 
-// 95 minutes -> "PT1H35M"
 const formatIsoDuration = (minutes: number): string => {
     const hours = Math.floor(minutes / 60)
     const restMinutes = minutes % 60
@@ -296,7 +290,6 @@ const formatIsoDuration = (minutes: number): string => {
     return `PT${hours > 0 ? `${hours}H` : ''}${restMinutes > 0 || hours === 0 ? `${restMinutes}M` : ''}`
 }
 
-// Drops empty values: Google reports `null`, `""` and `[]` as invalid fields
 const compact = (data: JsonLdData): JsonLdData => {
     return Object.fromEntries(
         Object.entries(data).filter(([, value]) => {

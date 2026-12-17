@@ -16,11 +16,9 @@ type CreateMetadataProps = {
     noindex?: boolean
 }
 
-// Size of the default share image; other images keep their own size
 const DEFAULT_OG_IMAGE_WIDTH = 1200
 const DEFAULT_OG_IMAGE_HEIGHT = 630
 
-// Every indexable page passes its own `path`: a page without a canonical would inherit the parent's one
 export const createMetadata = ({
     title,
     description = SITE_DESCRIPTION,
@@ -46,7 +44,6 @@ export const createMetadata = ({
         alternates: {
             canonical: path,
         },
-        // Indexable pages keep the defaults from the root layout
         ...(noindex ? { robots: { index: false, follow: true } } : {}),
         openGraph: {
             type,
@@ -67,7 +64,6 @@ export const createMetadata = ({
     }
 }
 
-// Agents are marked with " *" in the UI; titles and descriptions drop the mark
 export const stripAgentMark = (name: string): string => {
     return name.replace(/\u00A0\*$/, '')
 }
