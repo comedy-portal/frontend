@@ -1,22 +1,16 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { ClipboardEvent, FormEvent, KeyboardEvent, useRef, useState } from 'react'
 
 import classNames from 'classnames'
 import { ArrowLeftIcon } from 'lucide-react'
-import * as yup from 'yup'
 
-import { VerifyTimer } from '@/components/features/auth/verify-timer'
 import { Button } from '@/components/ui/forms/button'
 
-const CODE_LENGTH = 6
+import { VerifyTimer } from './verify-timer'
 
-const validationSchema = yup.object().shape({
-    otp: yup
-        .string()
-        .trim()
-        .matches(/^\d{6}$/, 'Введите корректный код подтверждения'),
-})
+const CODE_LENGTH = 6
+const CODE_REGEX = /^\d{6}$/
 
 const STATUS_MESSAGES: Record<string, string> = {
     EXPIRED_USER_INPUT_CODE_ERROR: 'Код подтверждения устарел',
@@ -32,69 +26,64 @@ type VerifyFormProps = {
     email: string
     status?: string
     isLoading: boolean
-    onVerifyOtp: (formData: FormData) => void
-    onResendOtp: () => void
+    onSubmit: (code: string) => void
+    onResendCode: () => void
     onBack: () => void
 }
 
-export const VerifyForm = ({ email, status, isLoading, onVerifyOtp, onResendOtp, onBack }: VerifyFormProps) => {
-    const [otpValues, setOtpValues] = useState<string[]>(Array(CODE_LENGTH).fill(''))
-    const [errors, setErrors] = useState<{ otp?: string }>({})
+export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, onBack }: VerifyFormProps) => {
     const inputsRef = useRef<(HTMLInputElement | null)[]>([])
 
-    const focusInput = (index: number) => inputsRef.current[index]?.focus()
+    const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(''))
+    const [codeError, setCodeError] = useState<string>()
 
-    const handleChange = (index: number, value: string) => {
-        if (!/^\d?$/.test(value)) return
-
-        const newOtp = [...otpValues]
-        newOtp[index] = value
-        setOtpValues(newOtp)
-
-        if (value && index < CODE_LENGTH - 1) focusInput(index + 1)
+    const focusInput = (index: number) => {
+        inputsRef.current[index]?.focus()
     }
 
-    const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
-        e.preventDefault()
-
-        const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, CODE_LENGTH)
-
-        if (!pasted) return
-
-        const newOtp = Array(CODE_LENGTH).fill('')
-        pasted.split('').forEach((char, i) => {
-            newOtp[i] = char
-        })
-
-        setOtpValues(newOtp)
-
-        const nextIndex = pasted.length < CODE_LENGTH ? pasted.length : CODE_LENGTH - 1
-        focusInput(nextIndex)
-    }
-
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-        if (e.key === 'Backspace' && !otpValues[index] && index > 0) focusInput(index - 1)
-    }
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        const otp = otpValues.join('')
-
-        try {
-            await validationSchema.validate({ otp }, { abortEarly: false })
-            setErrors({})
-            const form = new FormData()
-            form.append('otp', otp)
-            onVerifyOtp(form)
-        } catch (err: unknown) {
-            if (err instanceof yup.ValidationError) {
-                const formErrors: { [key: string]: string } = {}
-                err.inner.forEach(e => {
-                    if (e.path) formErrors[e.path] = e.message
-                })
-                setErrors(formErrors)
-            }
+    const handleChangeDigit = (index: number, value: string) => {
+        if (!/^\d?$/.test(value)) {
+            return
         }
+
+        setDigits(currentDigits => currentDigits.map((digit, digitIndex) => (digitIndex === index ? value : digit)))
+
+        if (value && index < CODE_LENGTH - 1) {
+            focusInput(index + 1)
+        }
+    }
+
+    const handlePasteCode = (event: ClipboardEvent<HTMLDivElement>) => {
+        event.preventDefault()
+
+        const pasted = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, CODE_LENGTH)
+
+        if (!pasted) {
+            return
+        }
+
+        setDigits(Array.from({ length: CODE_LENGTH }, (_, index) => pasted[index] ?? ''))
+        focusInput(Math.min(pasted.length, CODE_LENGTH - 1))
+    }
+
+    const handleFocusPreviousDigit = (event: KeyboardEvent<HTMLInputElement>, index: number) => {
+        if (event.key === 'Backspace' && !digits[index] && index > 0) {
+            focusInput(index - 1)
+        }
+    }
+
+    const handleSubmit = (event: FormEvent) => {
+        event.preventDefault()
+
+        const code = digits.join('')
+
+        if (!CODE_REGEX.test(code)) {
+            setCodeError('Введите корректный код подтверждения')
+            return
+        }
+
+        setCodeError(undefined)
+        onSubmit(code)
     }
 
     return (
@@ -104,55 +93,58 @@ export const VerifyForm = ({ email, status, isLoading, onVerifyOtp, onResendOtp,
                 Мы отправили письмо с кодом подтверждения на <strong>{email}</strong>
             </p>
 
-            {status && status !== 'OK' && (
+            {status && status !== 'OK' ? (
                 <div className="mb-4 rounded-lg border border-red-100 bg-red-50 p-4 text-center text-sm text-red-500">
-                    {STATUS_MESSAGES[status] || 'Произошла ошибка. Пожалуйста, попробуйте еще раз.'}
+                    {STATUS_MESSAGES[status] ?? STATUS_MESSAGES.GENERAL_ERROR}
                 </div>
-            )}
+            ) : null}
 
             <div className="mb-4">
                 <div className="mb-2 flex items-center justify-between">
-                    <label className="block text-sm font-semibold text-gray-700">Код</label>
-                    <VerifyTimer onResendOtp={onResendOtp} />
+                    <div className="text-sm font-semibold text-gray-700">Код</div>
+                    <VerifyTimer onResendCode={onResendCode} />
                 </div>
 
-                <div className="flex items-center justify-between sm:gap-x-2" onPasteCapture={handlePaste}>
-                    {Array.from({ length: CODE_LENGTH }).map((_, i) => (
+                <div className="flex items-center justify-between sm:gap-x-2" onPasteCapture={handlePasteCode}>
+                    {digits.map((digit, index) => (
                         <input
-                            key={i}
-                            ref={el => {
-                                inputsRef.current[i] = el
+                            key={`verify-code-digit-${index}`}
+                            ref={element => {
+                                inputsRef.current[index] = element
                             }}
                             type="text"
                             inputMode="numeric"
+                            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+                            aria-label={`Цифра ${index + 1} из ${CODE_LENGTH}`}
                             maxLength={1}
-                            value={otpValues[i]}
+                            value={digit}
                             disabled={isLoading}
                             className={classNames(
                                 'size-10 rounded-lg border text-center text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none disabled:cursor-no-drop disabled:opacity-30 sm:size-12',
-                                errors.otp
+                                codeError
                                     ? 'border-red-500'
                                     : 'border-gray-300 hover:border-gray-400 focus:border-gray-400',
                             )}
-                            onChange={e => handleChange(i, e.target.value)}
-                            onKeyDown={e => handleKeyDown(e, i)}
+                            onChange={event => handleChangeDigit(index, event.target.value)}
+                            onKeyDown={event => handleFocusPreviousDigit(event, index)}
                         />
                     ))}
                 </div>
-                {errors.otp && <p className="mt-1 text-xs text-red-500">{errors.otp}</p>}
+                {codeError ? <p className="mt-1 text-xs text-red-500">{codeError}</p> : null}
             </div>
 
-            <Button type="submit" className="mb-6 w-full" disabled={isLoading}>
+            <Button type="submit" disabled={isLoading} className="mb-6 w-full">
                 Подтвердить
             </Button>
 
-            <div
-                className="flex cursor-pointer items-center justify-center gap-x-1 text-sm text-gray-500 hover:text-gray-600"
+            <button
+                type="button"
+                className="flex w-full cursor-pointer items-center justify-center gap-x-1 text-sm text-gray-500 hover:text-gray-600"
                 onClick={onBack}
             >
                 <ArrowLeftIcon size={16} />
                 Изменить email
-            </div>
+            </button>
         </form>
     )
 }

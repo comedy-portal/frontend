@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+
 import { useDialog } from '@/components/providers/dialog-provider'
 import { Button } from '@/components/ui/forms/button'
 import { Keys } from '@/utils/enums/common'
@@ -9,13 +11,30 @@ type ConfirmationProps = {
     title: string
     message: string
     intent?: 'default' | 'danger'
-    onConfirm: () => void
+    onConfirm: () => void | Promise<void>
 }
 
 export const Confirmation = ({ title, message, intent = 'default', onConfirm }: ConfirmationProps) => {
     const dialog = useDialog()
 
-    useKeypress(Keys.ENTER, onConfirm)
+    const [isConfirming, setIsConfirming] = useState(false)
+
+    // Enter and a click (or a double click) must not run the action twice
+    const handleConfirm = async () => {
+        if (isConfirming) {
+            return
+        }
+
+        setIsConfirming(true)
+
+        try {
+            await onConfirm()
+        } finally {
+            setIsConfirming(false)
+        }
+    }
+
+    useKeypress(Keys.ENTER, handleConfirm)
 
     return (
         <div className="w-full sm:w-104">
@@ -26,7 +45,7 @@ export const Confirmation = ({ title, message, intent = 'default', onConfirm }: 
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row">
-                <Button intent={intent} onClick={onConfirm}>
+                <Button intent={intent} disabled={isConfirming} onClick={handleConfirm}>
                     Да, подтверждаю
                 </Button>
 

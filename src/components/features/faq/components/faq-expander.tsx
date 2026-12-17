@@ -1,37 +1,21 @@
-'use client'
+import { ReactNode } from 'react'
 
-import { useState } from 'react'
-
-import classNames from 'classnames'
-import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react'
+import { ChevronRightIcon } from 'lucide-react'
 
 type FaqExpanderProps = {
     title: string
-    children: React.ReactNode
+    children: ReactNode
 }
 
+// A native <details>: the answer stays in the HTML for search engines and works without JavaScript
 export const FaqExpander = ({ title, children }: FaqExpanderProps) => {
-    const [isOpen, setIsOpen] = useState(false)
-
-    const toggleOpen = () => {
-        setIsOpen(!isOpen)
-    }
-
     return (
-        <div>
-            <div
-                className={classNames(
-                    'flex cursor-pointer items-center justify-between rounded-lg bg-gray-200 p-4 transition-colors hover:bg-gray-300',
-                    {
-                        'bg-gray-300': isOpen,
-                    },
-                )}
-                onClick={toggleOpen}
-            >
-                <h3>{title}</h3>
-                <div className="text-gray-500">{isOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}</div>
-            </div>
-            {isOpen && <div className="p-4">{children}</div>}
-        </div>
+        <details className="group">
+            <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg bg-gray-200 p-4 transition-colors group-open:bg-gray-300 hover:bg-gray-300 [&::-webkit-details-marker]:hidden">
+                <h2>{title}</h2>
+                <ChevronRightIcon className="text-gray-500 transition-transform group-open:rotate-90" />
+            </summary>
+            <div className="p-4">{children}</div>
+        </details>
     )
 }

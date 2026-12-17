@@ -1,46 +1,77 @@
-import { ContentType } from '../enums/common'
+import { MAX_RATING, MIN_RATING } from '@/utils/constants'
+import { ContentType } from '@/utils/enums/common'
+import { isContentType } from '@/utils/validation'
 
-export function parseWithText(value: string | null, defaultValue: boolean): boolean {
-    if (value === null) return defaultValue
+// URL search params are untrusted input: every parser falls back to the default value
+
+export const parseEnumValue = <T extends string>(
+    value: string | null,
+    values: Record<string, T>,
+    defaultValue: T,
+): T => {
+    const allowedValues: string[] = Object.values(values)
+
+    if (value === null || !allowedValues.includes(value)) {
+        return defaultValue
+    }
+
+    return value as T
+}
+
+export const parseBoolean = (value: string | null, defaultValue: boolean): boolean => {
+    if (value === null) {
+        return defaultValue
+    }
+
     return value === 'true'
 }
 
-export function parseRating(value: string | null, defaultValue: number): number {
-    if (value === null) return defaultValue
+export const parseRating = (value: string | null, defaultValue: number): number => {
+    if (value === null) {
+        return defaultValue
+    }
+
     const num = Number(value)
-    if (isNaN(num)) return defaultValue
-    if (num < 0) return 0
-    if (num > 10) return 10
-    return num
+
+    if (isNaN(num)) {
+        return defaultValue
+    }
+
+    return Math.min(Math.max(num, MIN_RATING), MAX_RATING)
 }
 
-export function parseYear(
+export const parseYear = (
     value: string | null,
-    defaultValue: number | undefined = undefined,
+    defaultValue: number | undefined,
     min: number = 1900,
     max: number = new Date().getFullYear(),
-): number | undefined {
-    if (value === null) return defaultValue
+): number | undefined => {
+    if (value === null) {
+        return defaultValue
+    }
+
     const num = Number(value)
-    if (isNaN(num)) return defaultValue
-    if (num < min) return min
-    if (num > max) return max
-    return Math.floor(num)
+
+    if (isNaN(num)) {
+        return defaultValue
+    }
+
+    return Math.floor(Math.min(Math.max(num, min), max))
 }
 
-export function parseTypes(param: string | null): ContentType[] {
-    const VALID_CONTENT_TYPES = new Set<string>(Object.values(ContentType))
+export const parseTypes = (value: string | null): ContentType[] => {
+    if (!value) {
+        return []
+    }
 
-    if (!param) return []
-
-    return param
+    return value
         .split(',')
-        .map(v => v.trim())
-        .filter(v => VALID_CONTENT_TYPES.has(v)) as ContentType[]
+        .map(type => type.trim())
+        .filter(isContentType)
 }
 
-export function parseCity(value: string | null, defaultValue?: string): string | undefined {
-    if (!value) return defaultValue
-    const trimmed = value.trim()
-    return trimmed.length > 0 ? trimmed : defaultValue
+export const parseCity = (value: string | null, defaultValue?: string): string | undefined => {
+    const trimmed = value?.trim()
+
+    return trimmed ? trimmed : defaultValue
 }

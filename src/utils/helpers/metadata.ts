@@ -1,91 +1,73 @@
 import type { Metadata } from 'next'
 
-type MetadataType = 'website' | 'article'
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME } from '@/utils/constants'
+
+type MetadataType = 'website' | 'article' | 'profile' | 'video.movie'
 
 type CreateMetadataProps = {
     title?: string
     description?: string
-    path?: string
+    path: string
     image?: string
     type?: MetadataType
     keywords?: string[]
     publishedTime?: string
-    modifiedTime?: string
     authors?: { name: string; url?: string }[]
     noindex?: boolean
 }
 
-const SITE_NAME = 'Камеди Портал'
-// prettier-ignore
-const DEFAULT_DESCRIPTION = 'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.'
-const DEFAULT_IMAGE = '/images/og-default.jpg'
+// Size of the default share image; other images keep their own size
+const DEFAULT_OG_IMAGE_WIDTH = 1200
+const DEFAULT_OG_IMAGE_HEIGHT = 630
 
-export function createMetadata({
-    title = SITE_NAME,
-    description = DEFAULT_DESCRIPTION,
-    path = '/',
-    image = DEFAULT_IMAGE,
+// Every indexable page passes its own `path`: a page without a canonical would inherit the parent's one
+export const createMetadata = ({
+    title,
+    description = SITE_DESCRIPTION,
+    path,
+    image = DEFAULT_OG_IMAGE,
     type = 'website',
-    keywords = [],
+    keywords,
     publishedTime,
-    modifiedTime,
-    authors = [{ name: SITE_NAME }],
+    authors,
     noindex = false,
-}: CreateMetadataProps = {}): Metadata {
-    const siteUrl = process.env.NEXT_PUBLIC_WEBSITE_DOMAIN as string
-
-    const fullUrl = new URL(path, siteUrl).toString()
-    const imageUrl = new URL(image, siteUrl).toString()
+}: CreateMetadataProps): Metadata => {
+    const imageAlt = title ?? SITE_NAME
+    const ogImage =
+        image === DEFAULT_OG_IMAGE
+            ? { url: image, width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, alt: imageAlt }
+            : { url: image, alt: imageAlt }
 
     return {
-        metadataBase: new URL(siteUrl),
         title,
         description,
         keywords,
         authors,
         alternates: {
-            canonical: fullUrl,
+            canonical: path,
         },
-        robots: {
-            index: !noindex,
-            follow: !noindex,
-            googleBot: {
-                index: !noindex,
-                follow: !noindex,
-                'max-image-preview': 'large',
-                'max-snippet': -1,
-                'max-video-preview': -1,
-            },
-        },
+        // Indexable pages keep the defaults from the root layout
+        ...(noindex ? { robots: { index: false, follow: true } } : {}),
         openGraph: {
             type,
-            url: fullUrl,
-            title,
+            url: path,
+            title: title ?? SITE_NAME,
             description,
             siteName: SITE_NAME,
-            locale: 'ru_RU',
-            publishedTime,
-            modifiedTime,
-            images: [
-                {
-                    url: imageUrl,
-                    width: 1200,
-                    height: 630,
-                    alt: title,
-                },
-            ],
+            locale: SITE_LOCALE,
+            images: [ogImage],
+            ...(type === 'article' && publishedTime ? { publishedTime } : {}),
         },
         twitter: {
             card: 'summary_large_image',
-            title: title,
+            title: title ?? SITE_NAME,
             description,
-            images: [imageUrl],
-        },
-        category: 'entertainment',
-        appLinks: {
-            web: {
-                url: fullUrl,
-            },
+            images: [image],
         },
     }
+}
+
+// Agents are marked with " *" in the UI; titles and descriptions drop the mark
+export const stripAgentMark = (name: string): string => {
+    return name.replace(/\u00A0\*$/, '')
 }

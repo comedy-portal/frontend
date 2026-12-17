@@ -1,7 +1,7 @@
 import { ContentType } from '@/utils/enums/common'
 import { IComedianBaseData, IGroupBaseData, IImage, ILink, IRating } from '@/utils/types/common'
 
-export type IContentEntity = {
+type IContentEntity = {
     id: number
     name: string
     type: ContentType

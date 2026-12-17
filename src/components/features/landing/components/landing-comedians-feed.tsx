@@ -33,7 +33,7 @@ export const LandingComediansFeed = () => {
         <ScrollContainer className="grid auto-cols-[minmax(230px,1fr)] grid-flow-col gap-4">
             {data.items.map(item => (
                 <ComedianBlock
-                    key={item.slug}
+                    key={`landing-comedians-feed-item-${item.slug}`}
                     slug={item.slug}
                     name={item.name}
                     surname={item.surname}

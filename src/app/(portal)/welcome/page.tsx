@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import { Welcome } from '@/components/features/welcome/welcome'
 import { getUserData } from '@/services/user/user'
@@ -23,18 +23,11 @@ export const metadata: Metadata = createMetadata({
         'стендап шоу',
         'комедийный портал',
     ],
-    type: 'website',
 })
 
 export default function WelcomePage() {
     return withAuth({
-        getAuthData: async () => {
-            const userData = await getUserData()
-
-            if (!userData) return null
-
-            return { userName: userData.username }
-        },
-        render: ({ isAuth, data }) => <Welcome username={data?.userName} isAuth={isAuth} />,
+        getAuthData: getUserData,
+        render: ({ isAuth, data }) => <Welcome username={data?.username} isAuth={isAuth} />,
     })
 }

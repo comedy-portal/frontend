@@ -1,12 +1,12 @@
 import { ReactNode } from 'react'
 
 import { MicIcon } from 'lucide-react'
+import type { Metadata } from 'next'
 
 import Link from 'next/link'
-import { Metadata } from 'next/types'
 
 export const metadata: Metadata = {
-    robots: 'noindex, nofollow',
+    robots: { index: false, follow: false },
 }
 
 export default function AuthLayout({ children }: { children: ReactNode }) {

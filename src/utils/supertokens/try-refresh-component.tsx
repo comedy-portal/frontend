@@ -10,26 +10,33 @@ import { GlobalLoading } from '@/components/ui/global-loading'
 
 export const TryRefreshComponent = () => {
     const router = useRouter()
-    const [didError, setDidError] = useState(false)
+
+    const [hasError, setHasError] = useState(false)
 
     useEffect(() => {
-        void Session.attemptRefreshingSession()
-            .then(async success => {
-                if (success) {
+        const refreshSession = async () => {
+            try {
+                const hasSession = await Session.attemptRefreshingSession()
+
+                if (hasSession) {
                     router.refresh()
-                } else {
-                    await Session.signOut()
-                    router.push('/')
-                    router.refresh()
+                    return
                 }
-            })
-            .catch(() => {
-                setDidError(true)
-            })
+
+                await Session.signOut()
+                router.push('/')
+                router.refresh()
+            } catch (error) {
+                console.error('Failed to refresh the session', error)
+                setHasError(true)
+            }
+        }
+
+        void refreshSession()
     }, [router])
 
-    if (didError) {
-        return <div>Something went wrong, please reload the page</div>
+    if (hasError) {
+        return <div>Что-то пошло не так, перезагрузите страницу</div>
     }
 
     return <GlobalLoading />

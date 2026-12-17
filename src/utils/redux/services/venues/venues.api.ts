@@ -17,7 +17,7 @@ export const venuesAPI = api.injectEndpoints({
                 url: `venues/${slug}`,
                 method: 'GET',
             }),
-            providesTags: (result, error, slug) => [{ type: 'Venues', id: result?.id }],
+            providesTags: result => [{ type: 'Venues', id: result?.id }],
         }),
     }),
     overrideExisting: false,

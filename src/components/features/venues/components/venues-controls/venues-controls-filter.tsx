@@ -1,6 +1,6 @@
 'use client'
 
-import { VenuesFilter } from '@/components/features/dialogs/filters/venues-filters/venues-filter'
+import { VenuesFilter } from '@/components/features/dialogs/filters/venues-filter/venues-filter'
 import { FilterButton } from '@/components/ui/filter-button'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {

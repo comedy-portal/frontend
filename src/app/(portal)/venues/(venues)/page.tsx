@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import { Venues } from '@/components/features/venues/venues'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
@@ -9,7 +9,6 @@ export const metadata: Metadata = createMetadata({
     title: 'Площадки',
     description: 'На этой странице собраны стендап клубы, бары и концертные площадки, где регулярно проходят выступления русскоязычных комиков.',
     path: '/venues',
-    type: 'website',
     keywords: [
         'стендап клубы',
         'стендап-клубы',

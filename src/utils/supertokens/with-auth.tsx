@@ -1,34 +1,31 @@
 import { ReactNode } from 'react'
 
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 import { getSSRSessionHelper } from '@/utils/supertokens/supertokens.utils'
 import { TryRefreshComponent } from '@/utils/supertokens/try-refresh-component'
 
-type OnUnauth = 'render' | 'notFound' | { redirectTo: string }
-
-export async function withAuth<T = unknown>(options: {
+type WithAuthOptions<T> = {
     getAuthData?: () => Promise<T>
-    onUnauth?: OnUnauth
+    // 'notFound' hides pages that only make sense for a signed-in user
+    onUnauth?: 'render' | 'notFound'
     render: (props: { isAuth: boolean; data: T | null }) => ReactNode
-}) {
-    const { getAuthData, onUnauth = 'render', render } = options
+}
+
+export const withAuth = async <T = unknown,>({ getAuthData, onUnauth = 'render', render }: WithAuthOptions<T>) => {
     const { accessTokenPayload, hasToken } = await getSSRSessionHelper()
 
     if (!accessTokenPayload) {
-        if (!hasToken) {
-            if (onUnauth === 'notFound') {
-                redirect('/404')
-            }
-
-            if (typeof onUnauth === 'object') {
-                return redirect(onUnauth.redirectTo)
-            }
-
-            return render({ isAuth: false, data: null })
+        // An expired token is refreshed on the client, which then reloads the page
+        if (hasToken) {
+            return <TryRefreshComponent key={Date.now()} />
         }
 
-        return <TryRefreshComponent key={Date.now()} />
+        if (onUnauth === 'notFound') {
+            notFound()
+        }
+
+        return render({ isAuth: false, data: null })
     }
 
     const data = getAuthData ? await getAuthData() : null

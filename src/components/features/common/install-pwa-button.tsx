@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 import Image from 'next/image'
 
-interface BeforeInstallPromptEvent extends Event {
+type BeforeInstallPromptEvent = Event & {
     prompt: () => Promise<void>
     userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
 }
@@ -14,60 +14,49 @@ type InstallPWAButtonProps = {
     height: number
 }
 
-function detectIOS() {
-    if (typeof window === 'undefined') return false
-    return /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase())
-}
-
-function detectStandalone() {
-    if (typeof window === 'undefined') return false
-    return 'standalone' in window.navigator && window.navigator.standalone === true
-}
-
-export default function InstallPWAButton({ width, height }: InstallPWAButtonProps) {
+export const InstallPWAButton = ({ width, height }: InstallPWAButtonProps) => {
     const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
-
-    const isIos = detectIOS()
-    const isStandalone = detectStandalone()
+    // Browser-only values are read after mount, so the server and the first client render match
+    const [isIosBrowser, setIsIosBrowser] = useState(false)
 
     useEffect(() => {
-        const handler = (e: Event) => {
-            e.preventDefault()
-            setDeferredPrompt(e as BeforeInstallPromptEvent)
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs with the browser environment once
+        setIsIosBrowser(isIos() && !isStandalone())
+
+        const handleBeforeInstallPrompt = (event: Event) => {
+            event.preventDefault()
+            setDeferredPrompt(event as BeforeInstallPromptEvent)
         }
 
-        window.addEventListener('beforeinstallprompt', handler)
-        return () => window.removeEventListener('beforeinstallprompt', handler)
+        window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+        return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
     }, [])
 
-    const showButton = (isIos && !isStandalone) || deferredPrompt !== null
-
-    const handleInstallClick = async () => {
+    const handleInstallApp = async () => {
         if (deferredPrompt) {
             await deferredPrompt.prompt()
-            const choice = await deferredPrompt.userChoice
-            console.log(choice.outcome === 'accepted' ? 'PWA установлено' : 'Пользователь отказался от установки')
             setDeferredPrompt(null)
             return
         }
 
-        if (isIos) {
-            alert('Чтобы установить приложение, нажмите "Поделиться" → "На экран Домой"')
-        } else {
-            alert('Установка недоступна')
-        }
+        alert('Чтобы установить приложение, нажмите "Поделиться" → "На экран Домой"')
     }
 
-    if (!showButton) return null
+    if (!isIosBrowser && !deferredPrompt) {
+        return null
+    }
 
     return (
-        <Image
-            src="/images/pwa.svg"
-            width={width}
-            height={height}
-            className="cursor-pointer align-top"
-            onClick={handleInstallClick}
-            alt="Install Comedyportal App"
-        />
+        <button type="button" className="cursor-pointer" onClick={handleInstallApp}>
+            <Image src="/images/pwa.svg" alt="Установить приложение Камеди Портал" width={width} height={height} />
+        </button>
     )
+}
+
+const isIos = () => {
+    return /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase())
+}
+
+const isStandalone = () => {
+    return 'standalone' in window.navigator && window.navigator.standalone === true
 }

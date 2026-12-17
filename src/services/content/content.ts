@@ -1,35 +1,30 @@
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
-import { GetContentByIdResponse, GetContentManyParams, GetContentManyResponse } from './content.types'
+import { GetTopContentParams, GetTopContentResponse } from '@/utils/redux/services/content/content.types'
+import { IContent } from '@/utils/types/content'
 
-export async function getContentMany(getContentManyParams: GetContentManyParams): GetContentManyResponse {
-    const filteredParams = Object.fromEntries(
-        // Filter out undefined values from params
-        // and convert all values to strings
-        Object.entries(getContentManyParams).flatMap(([k, v]) => (v !== undefined ? [[k, String(v)]] : [])),
-    )
+import { apiFetch } from '../api-fetch'
 
-    const url = process.env.NEXT_PUBLIC_API_URL + '/content' + '?' + new URLSearchParams(filteredParams).toString()
-    const res = await fetch(url)
+// Anonymous top lists change slowly; signed-in users get their own data from the client query
+const TOP_CONTENT_REVALIDATE_SECONDS = 300
 
-    if (!res.ok) {
-        throw new Error(res.statusText)
+export const getContentById = (id: number): Promise<IContent> => {
+    // A non-numeric id in the URL would reach the API as `NaN`
+    if (!Number.isInteger(id) || id <= 0) {
+        notFound()
     }
 
-    return res.json()
+    return apiFetch<IContent>(`/content/${id}`)
 }
 
-export async function getContentById(id: number): GetContentByIdResponse {
-    const url = process.env.NEXT_PUBLIC_API_URL + '/content/' + id
-    const res = await fetch(url)
+export const getTopContent = ({ type, year, take }: GetTopContentParams): Promise<GetTopContentResponse> => {
+    const params = new URLSearchParams({ type, take: String(take) })
 
-    if (!res.ok) {
-        if (res.status === 404) {
-            redirect('/404')
-        }
-
-        throw new Error(res.statusText)
+    if (year) {
+        params.set('year', String(year))
     }
 
-    return res.json()
+    return apiFetch<GetTopContentResponse>(`/content/top?${params.toString()}`, {
+        revalidate: TOP_CONTENT_REVALIDATE_SECONDS,
+    })
 }

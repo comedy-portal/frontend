@@ -1,15 +1,21 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
+import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Layout } from '@/components/features/layout/layout/layout'
 import { TopContent } from '@/components/features/top-content/top-content'
+import { getTopContent } from '@/services/content/content'
 import { getSettings } from '@/services/settings/settings'
+import { TOP_SPECIAL_NAV } from '@/utils/dict/top-special-nav'
 import { ContentType } from '@/utils/enums/common'
 import { createMetadata } from '@/utils/helpers/metadata'
+import { buildBreadcrumbSchema, buildContentListSchema } from '@/utils/helpers/schema-org'
+import { buildTopSpecialUrl } from '@/utils/helpers/urls'
 import { GetTopContentTake } from '@/utils/redux/services/content/content.types'
 import { withAuth } from '@/utils/supertokens/with-auth'
+import { isTopSpecialYear } from '@/utils/validation'
 
 type Params = Promise<{ year: string }>
 
@@ -17,48 +23,58 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
     const params = await props.params
     const year = Number(params.year)
 
+    if (!isTopSpecialYear(year)) {
+        notFound()
+    }
+
     return createMetadata({
-        title: `Топ стендап спешлов за ${year} год`,
-        description: `На этой странице собраны лучшие русские стендап концерты ${year} года. Этот рейтинг сформирован на основе оценок сообщества.`,
-        path: `/top-special/${year}`,
+        title: `Топ стендап-спешлов ${year} года`,
+        description: `Лучшие русскоязычные стендап-спешлы ${year} года. Рейтинг по оценкам зрителей Камеди Портала, рецензии и где посмотреть.`,
+        path: buildTopSpecialUrl(year),
         keywords: [
             `стендап на русском ${year}`,
             'топ стендап концертов',
             `лучшие стендап концерты ${year}`,
             `стендап рейтинг ${year}`,
         ],
-        type: 'website',
     })
 }
-
-const ALLOWED_YEARS = [2025, 2026] as const
-const BREAKABLE_SPACE = ' '
 
 export default async function TopSpecialYearPage(props: { params: Params }) {
     const params = await props.params
     const year = Number(params.year)
 
-    if (!ALLOWED_YEARS.includes(year as (typeof ALLOWED_YEARS)[number])) {
-        redirect('/404')
+    if (!isTopSpecialYear(year)) {
+        notFound()
     }
 
-    const settings = await getSettings()
+    const [settings, topContent] = await Promise.all([
+        getSettings(),
+        getTopContent({ type: ContentType.SPECIAL, year, take: GetTopContentTake.FIFTY }),
+    ])
     const isCurrentYear = year === settings.currentYear
+    const title = `Топ стендап-спешлов ${year} года`
 
-    return withAuth({
-        render: ({ isAuth }) => (
-            <Layout
-                title="Топ спешлов"
-                size="sm"
-                sidebar={{
-                    component: (
-                        <>
-                            {isCurrentYear ? (
+    return (
+        <>
+            <JsonLd
+                data={[
+                    buildContentListSchema(title, buildTopSpecialUrl(year), topContent.items),
+                    buildBreadcrumbSchema([{ name: title, path: buildTopSpecialUrl(year) }]),
+                ]}
+            />
+            {await withAuth({
+                render: ({ isAuth }) => (
+                    <Layout
+                        title="Топ спешлов"
+                        size="sm"
+                        nav={TOP_SPECIAL_NAV}
+                        sidebar={{
+                            component: isCurrentYear ? (
                                 <div className="space-y-3">
                                     <p>
-                                        Этот топ стендап-спешлов <strong>за&nbsp;{year}&nbsp;год</strong>
-                                        {BREAKABLE_SPACE}формируется на&nbsp;основе оценок сообщества. В&nbsp;рейтинг
-                                        попадают выступления, набравшие{' '}
+                                        Этот топ стендап-спешлов <strong>за&nbsp;{year}&nbsp;год</strong> формируется
+                                        на&nbsp;основе оценок сообщества. В&nbsp;рейтинг попадают выступления, набравшие{' '}
                                         <strong>
                                             не&nbsp;менее {settings.currentYearTopSpecialsMinReviewsCount} оценок
                                         </strong>
@@ -78,9 +94,8 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                             ) : (
                                 <div className="space-y-3">
                                     <p>
-                                        Этот топ стендап-спешлов <strong>за&nbsp;{year}&nbsp;год</strong>
-                                        {BREAKABLE_SPACE}сформирован на&nbsp;основе оценок сообщества. В&nbsp;рейтинг
-                                        попали выступления, набравшие{' '}
+                                        Этот топ стендап-спешлов <strong>за&nbsp;{year}&nbsp;год</strong> сформирован
+                                        на&nbsp;основе оценок сообщества. В&nbsp;рейтинг попали выступления, набравшие{' '}
                                         <strong>не&nbsp;менее {settings.topContentMinReviewsCount} оценок</strong>.
                                     </p>
                                     <p>
@@ -92,19 +107,20 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                                         на&nbsp;итоги года.
                                     </p>
                                 </div>
-                            )}
-                        </>
-                    ),
-                    showOnMobile: true,
-                }}
-                nav={[
-                    { label: '2026', href: '/top-special/2026' },
-                    { label: '2025', href: '/top-special/2025' },
-                    { label: 'За всё время', href: '/top-special' },
-                ]}
-            >
-                <TopContent type={ContentType.SPECIAL} year={year} take={GetTopContentTake.FIFTY} isAuth={isAuth} />
-            </Layout>
-        ),
-    })
+                            ),
+                            showOnMobile: true,
+                        }}
+                    >
+                        <TopContent
+                            type={ContentType.SPECIAL}
+                            year={year}
+                            take={GetTopContentTake.FIFTY}
+                            initialData={topContent}
+                            isAuth={isAuth}
+                        />
+                    </Layout>
+                ),
+            })}
+        </>
+    )
 }

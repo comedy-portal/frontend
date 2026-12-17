@@ -13,38 +13,25 @@ import { Input } from '@/components/ui/forms/input'
 import { messages } from '@/messages'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
+import { usernameSchema } from '@/utils/validation'
+
+const validationSchema = yup.object().shape({
+    username: usernameSchema,
+})
 
 export const ChangeUsername = () => {
-    const router = useRouter()
     const dialog = useDialog()
+    const router = useRouter()
     const toast = useToast()
 
     const { data, isSuccess, isError } = userAPI.useGetUserDataQuery()
     const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
 
-    const initialValues: ChangeUserNameInputs = {
-        username: data?.username || '',
-    }
+    const isDisabled = isLoading || !isSuccess || !data.username
 
-    const validationSchema = yup.object().shape({
-        username: yup
-            .string()
-            .trim()
-            .min(2, 'Минимальная длина имени пользователя 2 символа')
-            .max(25, 'Максимальная длина имени пользователя 25 символов')
-            .matches(
-                /^[a-zA-Z0-9_-]+$/,
-                'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
-            )
-            .required('Имя пользователя обязательно'),
-    })
-
-    const handleSubmit = async (inputs: ChangeUserNameInputs) => {
+    const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
         try {
-            const trimmedInputs = {
-                username: inputs.username.trim(),
-            }
-            const response = await changeUsername(trimmedInputs).unwrap()
+            const response = await changeUsername({ username: inputs.username.trim() }).unwrap()
 
             switch (response.status) {
                 case 'OK':
@@ -61,18 +48,19 @@ export const ChangeUsername = () => {
                     toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
                     break
             }
-        } catch {
+        } catch (error) {
+            console.error('Failed to change the username', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
         }
     }
 
-    const formik = useFormik({
-        initialValues,
+    const formik = useFormik<ChangeUserNameInputs>({
+        initialValues: { username: data?.username ?? '' },
         enableReinitialize: true,
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
-        onSubmit: handleSubmit,
+        onSubmit: handleSaveUsername,
     })
 
     if (isError) {
@@ -88,19 +76,22 @@ export const ChangeUsername = () => {
             </p>
 
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-gray-700">Имя пользователя</label>
+                <label htmlFor="change-username" className="mb-2 block text-sm font-semibold text-gray-700">
+                    Имя пользователя
+                </label>
                 <Input
+                    id="change-username"
                     type="text"
                     name="username"
                     autoFocus
                     value={formik.values.username}
+                    disabled={isDisabled}
                     error={formik.errors.username}
-                    disabled={isLoading || !isSuccess || !data.username}
                     onChange={formik.handleChange}
                 />
             </div>
 
-            <Button type="submit" className="mb-4 w-full" disabled={isLoading || !isSuccess || !data.username}>
+            <Button type="submit" disabled={isDisabled} className="mb-4 w-full">
                 Сохранить
             </Button>
         </form>

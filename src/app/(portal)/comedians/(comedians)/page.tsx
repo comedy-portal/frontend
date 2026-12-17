@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import { Comedians } from '@/components/features/comedians/comedians/comedians'
 import { createMetadata } from '@/utils/helpers/metadata'
@@ -19,7 +19,6 @@ export const metadata: Metadata = createMetadata({
         'юмор',
         'Камеди Портал',
     ],
-    type: 'website',
 })
 
 export default function ComediansPage() {

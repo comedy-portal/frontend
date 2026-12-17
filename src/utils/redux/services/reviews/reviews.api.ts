@@ -54,9 +54,7 @@ export const reviewsAPI = api.injectEndpoints({
 
                 return newResponse
             },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
+            forceRefetch: ({ currentArg, previousArg }) => JSON.stringify(currentArg) !== JSON.stringify(previousArg),
             providesTags: [{ type: 'Reviews', id: 'LIST' }],
         }),
         getReviewsByContent: build.query<GetReviewsResponse, GetReviewsParams>({
@@ -86,9 +84,7 @@ export const reviewsAPI = api.injectEndpoints({
 
                 return newResponse
             },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
+            forceRefetch: ({ currentArg, previousArg }) => JSON.stringify(currentArg) !== JSON.stringify(previousArg),
             providesTags: (result, error, params) => [{ type: 'ReviewsByContent', id: params.content_id }],
         }),
         getReviewById: build.query<GetReviewByIdResponse, { id: number }>({
@@ -122,13 +118,13 @@ export const reviewsAPI = api.injectEndpoints({
                 method: 'PATCH',
                 body: inputs,
             }),
-            async onQueryStarted({ id, ...inputs }, { dispatch, getState, queryFulfilled }) {
+            onQueryStarted: async ({ id, ...inputs }, { dispatch, getState, queryFulfilled }) => {
                 // Get all active cached queries for 'getReviews' that might contain this review
                 const activeQueries = reviewsAPI.util
                     .selectInvalidatedBy(getState(), [{ type: 'Reviews', id: 'LIST' }])
                     .filter(entry => entry.endpointName === 'getReviews')
 
-                let shouldInvalidateAll = false
+                const shouldInvalidateAll = false
 
                 // Apply optimistic update to each cached query
                 const patches = activeQueries.map(entry =>
@@ -138,6 +134,7 @@ export const reviewsAPI = api.injectEndpoints({
                             entry.originalArgs, // Use the actual query arguments
                             draft => {
                                 const index = draft.items.findIndex(r => r.id === id)
+
                                 if (index !== -1) {
                                     draft.items[index] = {
                                         ...draft.items[index],
@@ -151,10 +148,12 @@ export const reviewsAPI = api.injectEndpoints({
 
                 try {
                     await queryFulfilled
+
                     if (shouldInvalidateAll) {
                         dispatch(reviewsAPI.util.invalidateTags([{ type: 'Reviews', id: 'LIST' }]))
                     }
                 } catch {
+                    // The component that called the mutation reports the error
                     patches.forEach(patch => patch.undo())
                 }
             },
@@ -176,7 +175,7 @@ export const reviewsAPI = api.injectEndpoints({
                 url: `reviews/${params.id}`,
                 method: 'DELETE',
             }),
-            async onQueryStarted(params, { dispatch, getState, queryFulfilled }) {
+            onQueryStarted: async (params, { dispatch, getState, queryFulfilled }) => {
                 const activeQueries = reviewsAPI.util
                     .selectInvalidatedBy(getState(), [{ type: 'Reviews', id: 'LIST' }])
                     .filter(entry => entry.endpointName === 'getReviews')
@@ -186,6 +185,7 @@ export const reviewsAPI = api.injectEndpoints({
                         reviewsAPI.util.updateQueryData('getReviews', entry.originalArgs, draft => {
                             const before = draft.items.length
                             draft.items = draft.items.filter(r => r.id !== params.id)
+
                             if (draft.items.length < before) {
                                 draft.total -= 1
                             }
@@ -196,6 +196,7 @@ export const reviewsAPI = api.injectEndpoints({
                 try {
                     await queryFulfilled
                 } catch {
+                    // The component that called the mutation reports the error
                     patches.forEach(patch => patch.undo())
                 }
             },

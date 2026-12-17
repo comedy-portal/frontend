@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
-import { formatDate } from '@/utils/helpers/common'
+import { formatDate } from '@/utils/helpers/dates'
 
 type BlogFeedItemProps = {
     slug: string

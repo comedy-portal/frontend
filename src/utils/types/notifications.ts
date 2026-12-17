@@ -1,4 +1,4 @@
-export enum NotificationType {
+enum NotificationType {
     COMEDIAN = 'comedian',
     GROUP = 'group',
     VENUE = 'venue',

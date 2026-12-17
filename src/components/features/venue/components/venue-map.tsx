@@ -1,43 +1,40 @@
-import { useMemo } from 'react'
-
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { YANDEX_MAPS_ZOOM, buildYandexMapsUrl } from '@/utils/helpers/urls'
+
+const MAP_SIZE = 450
+
 type VenueMapProps = {
+    name: string
     lat: number
     lng: number
 }
 
-export const VenueMap = ({ lat, lng }: VenueMapProps) => {
-    const { imgSrc, mapUrl } = useMemo(() => {
-        const params = new URLSearchParams({
-            ll: `${lng},${lat}`, // Yandex uses lng,lat order
-            z: '18',
-            l: 'map',
-            size: '450,450',
-            pt: `${lng},${lat},pm2rdm`, // red marker
-        })
-
-        return {
-            imgSrc: `https://static-maps.yandex.ru/1.x/?${params.toString()}`,
-            mapUrl: `https://yandex.ru/maps/?ll=${lng}%2C${lat}&z=18&pt=${lng},${lat}`,
-        }
-    }, [lat, lng])
+export const VenueMap = ({ name, lat, lng }: VenueMapProps) => {
+    // Yandex expects "lng,lat"; `pm2rdm` is a red marker
+    const imageParams = new URLSearchParams({
+        ll: `${lng},${lat}`,
+        z: String(YANDEX_MAPS_ZOOM),
+        l: 'map',
+        size: `${MAP_SIZE},${MAP_SIZE}`,
+        pt: `${lng},${lat},pm2rdm`,
+    })
 
     return (
         <Link
-            href={mapUrl}
+            href={buildYandexMapsUrl(lat, lng)}
             className="block overflow-hidden rounded-lg shadow"
             target="_blank"
             rel="noopener noreferrer"
         >
             <Image
-                src={imgSrc}
-                alt="Map preview"
-                width={450}
-                height={450}
-                className="aspect-square w-full object-cover"
+                src={`https://static-maps.yandex.ru/1.x/?${imageParams.toString()}`}
+                alt={`${name} на карте`}
+                width={MAP_SIZE}
+                height={MAP_SIZE}
                 loading="lazy"
+                className="aspect-square w-full object-cover"
             />
         </Link>
     )

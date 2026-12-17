@@ -9,15 +9,15 @@ import { useDialog } from '@/components/providers/dialog-provider'
 
 type HeaderSubmitContentProps = {
     isAuth: boolean
-    onClick?: () => void
+    onNavigate?: () => void
 }
 
-export const HeaderSubmitContent = ({ isAuth, onClick }: HeaderSubmitContentProps) => {
+export const HeaderSubmitContent = ({ isAuth, onNavigate }: HeaderSubmitContentProps) => {
     const dialog = useDialog()
     const router = useRouter()
 
-    const handleClick = () => {
-        onClick?.()
+    const handleOpenContentSubmit = () => {
+        onNavigate?.()
 
         if (!isAuth) {
             dialog.open(<SignUp />)
@@ -28,20 +28,22 @@ export const HeaderSubmitContent = ({ isAuth, onClick }: HeaderSubmitContentProp
     }
 
     return (
-        <div
-            className="cursor-pointer px-2 font-bold text-gray-300 hover:text-white lg:flex-none lg:px-0"
-            onClick={handleClick}
+        <button
+            type="button"
+            aria-label="Предложить контент"
+            className="cursor-pointer px-2 text-left font-bold text-gray-300 hover:text-white lg:flex-none lg:px-0"
+            onClick={handleOpenContentSubmit}
         >
-            <div className="flex items-center justify-between lg:hidden">
+            <span className="flex items-center justify-between lg:hidden">
                 Предложить контент
-                <div className="text-gray-700">
+                <span className="text-gray-700">
                     <PlusCircleIcon size={20} />
-                </div>
-            </div>
+                </span>
+            </span>
 
-            <div className="hidden lg:block">
+            <span className="hidden lg:block">
                 <PlusCircleIcon />
-            </div>
-        </div>
+            </span>
+        </button>
     )
 }

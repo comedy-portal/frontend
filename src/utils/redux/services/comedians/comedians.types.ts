@@ -3,8 +3,6 @@ import { IComedian } from '@/utils/types/comedian'
 import { PaginatedResponse } from '@/utils/types/common'
 
 export enum ComedianSortBy {
-    NAME = 'name',
-    SURNAME = 'surname',
     CREATED_AT = 'created_at',
 }
 

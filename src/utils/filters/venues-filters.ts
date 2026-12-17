@@ -1,11 +1,13 @@
-import { parseCity } from '../helpers/filters'
+import { Order } from '@/utils/enums/common'
+import { parseCity, parseEnumValue } from '@/utils/helpers/filters'
+import { VenueSortBy } from '@/utils/redux/services/venues/venues.types'
 
 export enum VenuesUrlSortBy {
     NAME_ASC = 'name_asc',
     CITY_ASC = 'city_asc',
 }
 
-export interface VenuesFiltersState {
+export type VenuesFiltersState = {
     sort: VenuesUrlSortBy
     city?: string
 }
@@ -15,20 +17,23 @@ export const DEFAULT_VENUES_FILTERS: VenuesFiltersState = {
     city: undefined,
 }
 
-const VALID_VENUES_SORTS = new Set<VenuesUrlSortBy>([VenuesUrlSortBy.NAME_ASC, VenuesUrlSortBy.CITY_ASC])
+const VENUES_SORT_PARAMS: Record<VenuesUrlSortBy, { sortBy: VenueSortBy; order: Order }> = {
+    [VenuesUrlSortBy.NAME_ASC]: { sortBy: VenueSortBy.NAME, order: Order.ASC },
+    [VenuesUrlSortBy.CITY_ASC]: { sortBy: VenueSortBy.CITY, order: Order.ASC },
+}
 
-export function parseVenuesFiltersFromSearchParams(params: URLSearchParams): VenuesFiltersState {
-    const sortParam = params.get('sort') as VenuesUrlSortBy | null
-    const sort = sortParam && VALID_VENUES_SORTS.has(sortParam) ? sortParam : DEFAULT_VENUES_FILTERS.sort
-    const city = parseCity(params.get('city'), DEFAULT_VENUES_FILTERS.city)
+export const getVenuesSortParams = (sort: VenuesUrlSortBy) => {
+    return VENUES_SORT_PARAMS[sort]
+}
 
+export const parseVenuesFiltersFromSearchParams = (params: URLSearchParams): VenuesFiltersState => {
     return {
-        sort,
-        city,
+        sort: parseEnumValue(params.get('sort'), VenuesUrlSortBy, DEFAULT_VENUES_FILTERS.sort),
+        city: parseCity(params.get('city'), DEFAULT_VENUES_FILTERS.city),
     }
 }
 
-export function buildVenuesFiltersQueryString(filters: VenuesFiltersState): string {
+export const buildVenuesFiltersQueryString = (filters: VenuesFiltersState): string => {
     const params = new URLSearchParams()
 
     if (filters.sort !== DEFAULT_VENUES_FILTERS.sort) {

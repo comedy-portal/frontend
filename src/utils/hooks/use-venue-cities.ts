@@ -1,25 +1,21 @@
 import { useMemo } from 'react'
-import { useSelector } from 'react-redux'
 
-import { RootState } from '@/utils/redux/store'
+import { useAppSelector } from '@/utils/redux/hooks'
+import { IVenue } from '@/utils/types/venues'
 
+// Cities of every venue list already loaded on the page, sorted for the city filter
 export const useVenueCities = () => {
-    const queries = useSelector((state: RootState) => state.api.queries)
-
-    const venuesArrays = Object.values(queries)
-        .filter(q => q?.endpointName === 'getVenues')
-        .map(q => q?.data)
-        .filter(Array.isArray)
+    const queries = useAppSelector(state => state.api.queries)
 
     return useMemo(() => {
-        const allVenues = venuesArrays.flat()
-        const unique = Array.from(new Set(allVenues.map(v => v.city?.trim()).filter(Boolean)))
+        const cities = Object.values(queries)
+            .filter(query => query?.endpointName === 'getVenues' && Array.isArray(query.data))
+            .flatMap(query => query?.data as IVenue[])
+            .map(venue => venue.city?.trim())
+            .filter((city): city is string => Boolean(city))
 
-        return unique
+        return Array.from(new Set(cities))
             .sort((a, b) => a.localeCompare(b, 'ru', { sensitivity: 'base' }))
-            .map(city => ({
-                value: city,
-                label: city,
-            }))
-    }, [venuesArrays])
+            .map(city => ({ value: city, label: city }))
+    }, [queries])
 }

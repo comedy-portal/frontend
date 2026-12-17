@@ -1,11 +1,12 @@
-'use client'
+import { ReactNode } from 'react'
 
-import { ReactNode, useEffect } from 'react'
-
-import { SparklesIcon } from 'lucide-react'
+import classNames from 'classnames'
 
 import Image from 'next/image'
 import Link from 'next/link'
+
+import { CURRENT_TOP_SPECIAL_YEAR } from '@/utils/constants'
+import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 
 import { WelcomeLoginButton } from './components/welcome-login-button'
 
@@ -20,14 +21,9 @@ type Feature = {
     text: ReactNode
     imgDesktop: string
     imgMobile: string
-    isNew?: boolean
 }
 
 export const Welcome = ({ username, isAuth }: WelcomeProps) => {
-    useEffect(() => {
-        console.log(isAuth)
-    }, [isAuth])
-
     const features: Feature[] = [
         {
             title: '🔔 Подписывайтесь на комиков и группы',
@@ -52,28 +48,28 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
                     <ul className="space-y-1">
                         <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
                             на странице{' '}
-                            <Link href="/content" className="text-blue-500 hover:text-blue-700">
+                            <Link href="/content" className="link">
                                 Контент
                             </Link>{' '}
                             можно просматривать весь каталог, сортировать по популярности и дате, фильтровать по типу;
                         </li>
                         <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
                             на странице{' '}
-                            <Link href="/comedians" className="text-blue-500 hover:text-blue-700">
+                            <Link href="/comedians" className="link">
                                 Комики
                             </Link>{' '}
                             собраны все артисты, представленные на площадке;
                         </li>
                         <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
                             на странице{' '}
-                            <Link href="/comedians/groups" className="text-blue-500 hover:text-blue-700">
+                            <Link href="/comedians/groups" className="link">
                                 Группы
                             </Link>{' '}
                             собраны объединения комиков;
                         </li>
                         <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
                             на странице{' '}
-                            <Link href="/venues" className="text-blue-500 hover:text-blue-700">
+                            <Link href="/venues" className="link">
                                 Площадки
                             </Link>{' '}
                             собраны стендап-клубы и концертные площадки, где проходят выступления на русском языке.
@@ -103,11 +99,11 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
                 <>
                     <p>
                         Смотрите топ стендап-спешлов за&nbsp;
-                        <Link href="/top-special" className="text-blue-500 hover:text-blue-700">
+                        <Link href="/top-special" className="link">
                             всё время
                         </Link>{' '}
                         и&nbsp;за&nbsp;
-                        <Link href="/top-special/2026" className="text-blue-500 hover:text-blue-700">
+                        <Link href={buildTopSpecialUrl(CURRENT_TOP_SPECIAL_YEAR)} className="link">
                             текущий год
                         </Link>
                         .
@@ -128,8 +124,12 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
                 <div className="space-y-2">
                     <p>
                         После регистрации Вы&nbsp;получаете собственный{' '}
-                        <WelcomeLoginButton caption="профиль" href={`/users/${username}`} isAuth={isAuth} />, где можно
-                        увидеть:
+                        <WelcomeLoginButton
+                            caption="профиль"
+                            href={username ? buildUserUrl(username) : '/'}
+                            isAuth={isAuth}
+                        />
+                        , где можно увидеть:
                     </p>
                     <ul className="space-y-1">
                         <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
@@ -171,7 +171,7 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
         <div>
             <div className="bg-gray-950 text-white">
                 <div className="wrapper relative h-130">
-                    <div className="absolute inset-0 bg-[url('/images/welcome/hero.jpg')] bg-cover bg-center bg-no-repeat mask-contain mask-no-repeat sm:mask-[linear-gradient(to_right,transparent_0%,black_30%,black_70%,transparent_100%)]"></div>
+                    <div className="absolute inset-0 bg-[url('/images/welcome/hero.jpg')] bg-cover bg-center bg-no-repeat mask-contain mask-no-repeat sm:mask-[linear-gradient(to_right,transparent_0%,black_30%,black_70%,transparent_100%)]" />
                     <section className="absolute inset-0 m-auto flex flex-col items-center justify-center space-y-8 text-center md:w-2/3">
                         <h1 className="text-4xl font-bold md:text-5xl">Добро пожаловать!</h1>
                         <p className="text-lg">
@@ -183,39 +183,34 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
                 </div>
             </div>
             <div className="wrapper flex flex-col gap-y-16 py-16 sm:gap-y-32">
-                {features.map((f, i) => (
+                {features.map((feature, index) => (
                     <section
-                        key={i}
-                        className={`flex flex-col items-center gap-8 sm:flex-row sm:gap-16 ${i % 2 === 1 ? 'sm:flex-row-reverse' : ''}`}
+                        key={`welcome-feature-${index}`}
+                        className={classNames(
+                            'flex flex-col items-center gap-8 sm:flex-row sm:gap-16',
+                            index % 2 === 1 ? 'sm:flex-row-reverse' : null,
+                        )}
                     >
                         <div className="flex w-full flex-col items-start gap-y-4 sm:w-1/2">
                             <div className="space-y-4">
-                                <h2 className="flex flex-col items-start gap-3 text-2xl font-bold">
-                                    {f.isNew && (
-                                        <span className="flex items-center gap-x-1 rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800">
-                                            <SparklesIcon size={16} />
-                                            Новое!
-                                        </span>
-                                    )}
-                                    {f.title}
-                                </h2>
-                                <div className="text-muted-foreground text-base leading-relaxed">{f.text}</div>
+                                <h2 className="flex flex-col items-start gap-3 text-2xl font-bold">{feature.title}</h2>
+                                <div className="text-base leading-relaxed">{feature.text}</div>
                             </div>
 
-                            {f.href && (
+                            {feature.href ? (
                                 <Link
-                                    href={f.href}
+                                    href={feature.href}
                                     className="hidden h-10 items-center justify-center rounded-lg border border-gray-700 px-6 text-sm font-bold text-gray-700 hover:border-gray-950 hover:text-gray-950 sm:inline-flex"
                                 >
                                     Подробнее
                                 </Link>
-                            )}
+                            ) : null}
                         </div>
 
                         <div className="hidden w-full overflow-hidden rounded shadow-2xl sm:block sm:w-1/2">
                             <Image
-                                src={f.imgDesktop}
-                                alt={f.title}
+                                src={feature.imgDesktop}
+                                alt={feature.title}
                                 width={800}
                                 height={600}
                                 className="h-auto w-full object-cover"
@@ -224,22 +219,22 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
 
                         <div className="block w-3/4 overflow-hidden sm:hidden">
                             <Image
-                                src={f.imgMobile}
-                                alt={f.title}
+                                src={feature.imgMobile}
+                                alt={feature.title}
                                 width={800}
                                 height={600}
                                 className="m-auto h-auto object-cover"
                             />
                         </div>
 
-                        {f.href && (
+                        {feature.href ? (
                             <Link
-                                href={f.href}
+                                href={feature.href}
                                 className="flex h-10 w-full items-center justify-center rounded-lg border border-gray-700 px-6 text-sm font-bold text-gray-700 hover:border-gray-950 hover:text-gray-950 sm:hidden"
                             >
                                 Подробнее
                             </Link>
-                        )}
+                        ) : null}
                     </section>
                 ))}
             </div>

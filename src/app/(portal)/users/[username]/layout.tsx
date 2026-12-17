@@ -1,6 +1,7 @@
 import { Layout } from '@/components/features/layout/layout/layout'
 import { UserSidebar } from '@/components/features/user/components/sidebar/user-sidebar'
 import { getUserByName } from '@/services/users/users'
+import { buildUserUrl } from '@/utils/helpers/urls'
 
 type Params = Promise<{ username: string }>
 
@@ -13,18 +14,15 @@ export default async function UsersLayout(props: { children: React.ReactNode; pa
             title="Профиль"
             size="sm"
             nav={[
-                { label: 'Оценки', href: `/users/${params.username}` },
-                {
-                    label: 'Избранное',
-                    href: `/users/${params.username}/watchlists`,
-                },
+                { label: 'Оценки', href: buildUserUrl(params.username) },
+                { label: 'Избранное', href: `${buildUserUrl(params.username)}/watchlists` },
             ]}
             sidebar={{
                 component: (
                     <UserSidebar
                         username={user.username}
                         daysSinceRegistration={user.daysSinceRegistration}
-                        _count={user._count}
+                        counts={user._count}
                     />
                 ),
                 showOnMobile: true,

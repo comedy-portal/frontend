@@ -11,44 +11,31 @@ import { Input } from '@/components/ui/forms/input'
 import { messages } from '@/messages'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
+import { usernameSchema } from '@/utils/validation'
 
 import { SettingsBlockChangeEmail } from './components/settings-block-change-email'
 import { SettingsRequestDeleteAccount } from './components/settings-request-delete-account'
 import { SettingsRequestPersonalData } from './components/settings-request-personal-data'
 import { SettingsRevokeSessions } from './components/settings-revoke-sessions'
 
+const validationSchema = yup.object().shape({
+    username: usernameSchema,
+})
+
 type SettingsProps = {
     username: string
 }
 
 export const Settings = ({ username }: SettingsProps) => {
-    const toast = useToast()
     const router = useRouter()
+    const toast = useToast()
 
     const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
 
-    const validationSchema = yup.object().shape({
-        username: yup
-            .string()
-            .trim()
-            .min(2, 'Минимальная длина имени пользователя 2 символа')
-            .max(25, 'Максимальная длина имени пользователя 25 символов')
-            .matches(
-                /^[a-zA-Z0-9_-]+$/,
-                'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
-            )
-            .required('Имя пользователя обязательно'),
-    })
+    const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
+        const trimmedInputs = { username: inputs.username.trim() }
 
-    const initialValues: ChangeUserNameInputs = {
-        username: username || '',
-    }
-
-    const handleSubmit = async (inputs: ChangeUserNameInputs) => {
         try {
-            const trimmedInputs = {
-                username: inputs.username.trim(),
-            }
             const response = await changeUsername(trimmedInputs).unwrap()
 
             switch (response.status) {
@@ -66,36 +53,40 @@ export const Settings = ({ username }: SettingsProps) => {
                     toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
                     break
             }
-        } catch {
+        } catch (error) {
+            console.error('Failed to change the username', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
         }
     }
 
-    const formik = useFormik({
-        initialValues,
+    const formik = useFormik<ChangeUserNameInputs>({
+        initialValues: { username },
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
-        onSubmit: handleSubmit,
+        onSubmit: handleSaveUsername,
     })
 
     return (
         <div className="flex flex-col gap-y-8">
             <form className="flex flex-col gap-y-8 sm:w-1/2" onSubmit={formik.handleSubmit}>
                 <div className="flex flex-col gap-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Имя пользователя</label>
+                    <label htmlFor="settings-username" className="text-sm font-semibold text-gray-700">
+                        Имя пользователя
+                    </label>
                     <Input
+                        id="settings-username"
                         name="username"
                         autoFocus
                         value={formik.values.username}
-                        error={formik.errors.username}
                         disabled={isLoading}
+                        error={formik.errors.username}
                         onChange={formik.handleChange}
                     />
                 </div>
 
                 <div className="flex gap-x-2">
-                    <Button type="submit" className="w-full sm:w-auto" disabled={isLoading || !formik.dirty}>
+                    <Button type="submit" disabled={isLoading || !formik.dirty} className="w-full sm:w-auto">
                         Сохранить настройки
                     </Button>
                 </div>

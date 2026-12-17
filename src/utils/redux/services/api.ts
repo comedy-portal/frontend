@@ -2,7 +2,7 @@ import { BaseQueryFn, FetchArgs, FetchBaseQueryError, createApi, fetchBaseQuery 
 import { Mutex } from 'async-mutex'
 import Session from 'supertokens-web-js/recipe/session'
 
-// Create a new mutex
+// Lets only one request refresh the session at a time
 const mutex = new Mutex()
 
 const baseQuery = fetchBaseQuery({
@@ -15,32 +15,35 @@ const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQue
     api,
     extraOptions,
 ) => {
-    // Wait until the mutex is available without locking it
+    // Wait until a running session refresh is finished
     await mutex.waitForUnlock()
 
     let result = await baseQuery(args, api, extraOptions)
-    if (result.error && result.error.status === 401) {
-        // Checking whether the mutex is locked
-        if (!mutex.isLocked()) {
-            const release = await mutex.acquire()
-            try {
-                // Try to get a new token
-                void Session.attemptRefreshingSession().then(async hasSession => {
-                    if (hasSession) {
-                        // todo: get new userInfo and revelidate tags???
-                        result = await baseQuery(args, api, extraOptions)
-                    }
-                })
-            } finally {
-                // Release must be called once the mutex should be released again.
-                release()
-            }
-        } else {
-            // Wait until the mutex is available without locking it
-            await mutex.waitForUnlock()
+
+    if (result.error?.status !== 401) {
+        return result
+    }
+
+    if (mutex.isLocked()) {
+        // Another request is refreshing the session: retry once it is done
+        await mutex.waitForUnlock()
+        return baseQuery(args, api, extraOptions)
+    }
+
+    const release = await mutex.acquire()
+
+    try {
+        const hasSession = await Session.attemptRefreshingSession()
+
+        if (hasSession) {
             result = await baseQuery(args, api, extraOptions)
         }
+    } catch (error) {
+        console.error('Failed to refresh the session', error)
+    } finally {
+        release()
     }
+
     return result
 }
 

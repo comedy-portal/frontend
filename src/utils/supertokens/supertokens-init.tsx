@@ -5,10 +5,14 @@ import SuperTokensAuth from 'supertokens-web-js'
 import { config } from '@/utils/supertokens/config'
 
 if (typeof window !== 'undefined') {
-    // we only want to call this init function on the frontend, so we check typeof window !== 'undefined'
+    // SuperTokens web SDK runs in the browser only
     SuperTokensAuth.init(config())
 }
 
-export const SuperTokensInit = ({ children }: { children: React.ReactNode }) => {
+type SuperTokensInitProps = {
+    children: React.ReactNode
+}
+
+export const SuperTokensInit = ({ children }: SuperTokensInitProps) => {
     return children
 }

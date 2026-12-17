@@ -1,6 +1,6 @@
 import { api } from '@/utils/redux/services/api'
 
-import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.type'
+import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 
 export const watchlistsAPI = api.injectEndpoints({
     endpoints: build => ({

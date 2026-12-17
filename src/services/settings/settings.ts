@@ -1,12 +1,14 @@
-import { GetSettingsResponse } from './settings.types'
+import { apiFetch } from '../api-fetch'
 
-export async function getSettings(): Promise<GetSettingsResponse> {
-    const url = process.env.NEXT_PUBLIC_API_URL + '/settings'
-    const res = await fetch(url)
+export type Settings = {
+    currentYear: number
+    currentYearTopSpecialsMinReviewsCount: number
+    topContentMinReviewsCount: number
+}
 
-    if (!res.ok) {
-        throw new Error(res.statusText)
-    }
+// The footer reads the settings on every page, and they change rarely
+const SETTINGS_REVALIDATE_SECONDS = 300
 
-    return res.json()
+export const getSettings = (): Promise<Settings> => {
+    return apiFetch<Settings>('/settings', { revalidate: SETTINGS_REVALIDATE_SECONDS })
 }

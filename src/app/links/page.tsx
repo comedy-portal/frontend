@@ -1,10 +1,15 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+import { createMetadata } from '@/utils/helpers/metadata'
+
+// A service page with links for external catalogs: crawlers may follow the links, but the page stays out of search
+export const metadata: Metadata = createMetadata({
     title: 'Внешние ссылки',
-}
+    path: '/links',
+    noindex: true,
+})
 
 export default function LinksPage() {
     return (

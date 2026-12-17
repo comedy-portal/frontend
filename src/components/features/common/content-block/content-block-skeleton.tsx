@@ -1,9 +1,9 @@
 import classNames from 'classnames'
 
-type ContentBlockSkeletonType = {
+type ContentBlockSkeletonProps = {
     className?: string
 }
 
-export const ContentBlockSkeleton = ({ className }: ContentBlockSkeletonType) => {
+export const ContentBlockSkeleton = ({ className }: ContentBlockSkeletonProps) => {
     return <div className={classNames(className, 'rounded-lg bg-gray-300')} />
 }

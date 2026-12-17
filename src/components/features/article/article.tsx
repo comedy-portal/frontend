@@ -1,11 +1,12 @@
-import { JSX, ReactNode } from 'react'
+import { ReactNode } from 'react'
 
 import { CalendarIcon, CircleArrowLeftIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
 import { Share } from '@/components/features/common/share'
-import { formatDate } from '@/utils/helpers/common'
+import { formatDate } from '@/utils/helpers/dates'
+import { buildAbsoluteUrl } from '@/utils/helpers/urls'
 
 type ArticleProps = {
     slug: string
@@ -15,7 +16,8 @@ type ArticleProps = {
 }
 
 export const Article = ({ slug, date, title, content }: ArticleProps) => {
-    const articleUrl = `${process.env.NEXT_PUBLIC_WEBSITE_DOMAIN}/blog/${slug}`
+    // Titles are written with HTML entities for typography
+    const plainTitle = title.replace(/&nbsp;/g, '\u00A0')
 
     return (
         <article className="wrapper space-y-12 pt-12 pb-24">
@@ -31,7 +33,7 @@ export const Article = ({ slug, date, title, content }: ArticleProps) => {
                         <CalendarIcon size={16} />
                         <time dateTime={date}>{formatDate(date)}</time>
                     </div>
-                    <Share title={title} url={articleUrl} />
+                    <Share title={plainTitle} url={buildAbsoluteUrl(`/blog/${slug}`)} />
                 </header>
 
                 <section className="space-y-8">{content}</section>

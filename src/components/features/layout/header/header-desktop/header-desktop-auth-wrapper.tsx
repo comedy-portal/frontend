@@ -5,15 +5,7 @@ import { HeaderDesktop } from './header-desktop'
 
 export const HeaderDesktopAuthWrapper = async () => {
     return withAuth({
-        getAuthData: async () => {
-            const userData = await getUserData()
-
-            if (!userData) {
-                return null
-            }
-
-            return { userName: userData.username }
-        },
-        render: ({ isAuth, data }) => <HeaderDesktop username={data?.userName ?? null} isAuth={isAuth} />,
+        getAuthData: getUserData,
+        render: ({ isAuth, data }) => <HeaderDesktop username={data?.username ?? null} isAuth={isAuth} />,
     })
 }

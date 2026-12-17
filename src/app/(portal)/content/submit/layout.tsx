@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import Link from 'next/link'
 
@@ -10,7 +10,6 @@ export const metadata: Metadata = createMetadata({
     title: 'Предложить контент',
     description: 'Если Вы знаете спешл, шоу, комика или площадку, которых ещё нет на Камеди Портал, Вы можете предложить этот контент для добавления в сервис.',
     path: '/content/submit',
-    type: 'website',
     noindex: true,
 })
 
@@ -30,7 +29,7 @@ export default function ContentSubmitLayout(props: { children: React.ReactNode }
                         </p>
                         <p>
                             Подробности о&nbsp;подходящем видео контенте можно посмотреть{' '}
-                            <Link href="/blog/content-formats" className="text-blue-500 hover:text-blue-700">
+                            <Link href="/blog/content-formats" className="link">
                                 здесь
                             </Link>
                             .

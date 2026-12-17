@@ -4,52 +4,56 @@ import jwksClient from 'jwks-rsa'
 
 import { cookies } from 'next/headers'
 
+type SSRSession = {
+    accessTokenPayload: JwtPayload | undefined
+    hasToken: boolean
+}
+
 const client = jwksClient({
     jwksUri: `${process.env.SUPERTOKENS_CONNECTION_URI}/.well-known/jwks.json`,
 })
 
-async function getAccessToken(): Promise<string | undefined> {
+export const getSSRSessionHelper = async (): Promise<SSRSession> => {
+    const accessToken = await getAccessToken()
+
+    if (!accessToken) {
+        return { accessTokenPayload: undefined, hasToken: false }
+    }
+
+    try {
+        const accessTokenPayload = await verifyToken(accessToken)
+        return { accessTokenPayload, hasToken: true }
+    } catch {
+        // An expired or invalid token: the client refreshes the session
+        return { accessTokenPayload: undefined, hasToken: true }
+    }
+}
+
+const getAccessToken = async (): Promise<string | undefined> => {
     const cookieStore = await cookies()
     return cookieStore.get('sAccessToken')?.value
 }
 
-function getPublicKey(header: JwtHeader, callback: SigningKeyCallback) {
-    client.getSigningKey(header.kid, (err, key) => {
-        if (err) {
-            callback(err)
-        } else {
-            const signingKey = key?.getPublicKey()
-            callback(null, signingKey)
+const getPublicKey = (header: JwtHeader, callback: SigningKeyCallback) => {
+    client.getSigningKey(header.kid, (error, key) => {
+        if (error) {
+            callback(error)
+            return
         }
+
+        callback(null, key?.getPublicKey())
     })
 }
 
-async function verifyToken(token: string): Promise<JwtPayload> {
+const verifyToken = (token: string): Promise<JwtPayload> => {
     return new Promise((resolve, reject) => {
-        JsonWebToken.verify(token, getPublicKey, {}, (err, decoded) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(decoded as JwtPayload)
+        JsonWebToken.verify(token, getPublicKey, {}, (error, decoded) => {
+            if (error) {
+                reject(error)
+                return
             }
+
+            resolve(decoded as JwtPayload)
         })
     })
-}
-
-export async function getSSRSessionHelper(): Promise<{
-    accessTokenPayload: JwtPayload | undefined
-    hasToken: boolean
-    error: Error | undefined
-}> {
-    const accessToken = await getAccessToken()
-    const hasToken = !!accessToken
-    try {
-        if (accessToken) {
-            const decoded = await verifyToken(accessToken)
-            return { accessTokenPayload: decoded, hasToken, error: undefined }
-        }
-        return { accessTokenPayload: undefined, hasToken, error: undefined }
-    } catch {
-        return { accessTokenPayload: undefined, hasToken, error: undefined }
-    }
 }

@@ -2,19 +2,24 @@
 
 import { RefObject, useRef, useState } from 'react'
 
-import { BookmarkIcon, CircleUserIcon, MicIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
+import { BookmarkIcon, CircleUserIcon, LogOutIcon, MicIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
 import { useOnClickOutside } from 'usehooks-ts'
 
 import Link from 'next/link'
 
 import { Search } from '@/components/features/common/search/search'
+import { CURRENT_TOP_SPECIAL_YEAR, SITE_NAME } from '@/utils/constants'
 import { Keys } from '@/utils/enums/common'
+import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
 import { HeaderLogin } from '../components/header-login'
-import { NotificationsBell } from '../components/header-notifications-bell'
+import { HeaderNotificationsBell } from '../components/header-notifications-bell'
+import { HeaderSignoutButton } from '../components/header-signout-button'
 import { HeaderSubmitContent } from '../components/header-submit-content'
-import { HeaderDesktopSignoutButton } from './components/header-desktop-signout-button'
+
+const MENU_LINK_CLASS_NAME =
+    'flex cursor-pointer items-center gap-2 px-4 text-sm text-gray-600 hover:text-gray-950 focus:outline-none'
 
 type HeaderDesktopProps = {
     username: string | null
@@ -22,26 +27,35 @@ type HeaderDesktopProps = {
 }
 
 export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
-    const ref = useRef<HTMLDivElement>(null)
+    const menuRef = useRef<HTMLDivElement>(null)
+
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    useOnClickOutside(ref as RefObject<HTMLDivElement>, () => setIsMenuOpen(false))
-    useKeypress(Keys.ESCAPE, () => setIsMenuOpen(false))
+    const handleCloseMenu = () => {
+        setIsMenuOpen(false)
+    }
+
+    const handleToggleMenu = () => {
+        setIsMenuOpen(!isMenuOpen)
+    }
+
+    useOnClickOutside(menuRef as RefObject<HTMLDivElement>, handleCloseMenu)
+    useKeypress(Keys.ESCAPE, handleCloseMenu)
 
     return (
         <div className="flex h-full flex-row items-center justify-between">
             <div className="flex h-full items-center justify-center gap-x-4 xl:gap-x-6">
                 <Link href="/" className="relative flex h-full items-center gap-x-2 whitespace-nowrap text-white">
                     <MicIcon size={32} strokeWidth={2} />
-                    <div className="text-[20px] leading-none font-extrabold uppercase">Камеди Портал</div>
+                    <div className="text-[20px] leading-none font-extrabold uppercase">{SITE_NAME}</div>
                 </Link>
 
                 <Search />
 
                 <nav className="flex items-center justify-center gap-x-3 text-sm xl:gap-x-4">
                     <Link
-                        href="/top-special/2026"
-                        className="rounded bg-[#46CE62] bg-[linear-gradient(rgba(70,206,98,.75),rgba(70,206,98,.4)),url('/images/top-entry-point-bg.png')] bg-cover bg-top bg-no-repeat px-2 py-1 font-bold text-nowrap text-white hover:text-white"
+                        href={buildTopSpecialUrl(CURRENT_TOP_SPECIAL_YEAR)}
+                        className="rounded bg-[linear-gradient(rgba(70,206,98,.75),rgba(70,206,98,.4)),url('/images/top-entry-point-bg.png')] bg-cover bg-top bg-no-repeat px-2 py-1 font-bold text-nowrap text-white hover:text-white"
                     >
                         Топ спешлов
                     </Link>
@@ -61,31 +75,34 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
                 <HeaderSubmitContent isAuth={isAuth} />
                 {isAuth && username ? (
                     <>
-                        <NotificationsBell />
+                        <HeaderNotificationsBell />
 
-                        <div className="relative" ref={ref}>
-                            <div
-                                onClick={() => setIsMenuOpen(prev => !prev)}
-                                className="cursor-pointer text-gray-300 hover:text-white"
+                        <div ref={menuRef} className="relative">
+                            <button
+                                type="button"
+                                aria-label="Меню профиля"
+                                aria-expanded={isMenuOpen}
+                                className="flex cursor-pointer text-gray-300 hover:text-white"
+                                onClick={handleToggleMenu}
                             >
                                 <CircleUserIcon />
-                            </div>
+                            </button>
 
-                            {isMenuOpen && (
+                            {isMenuOpen ? (
                                 <div className="absolute top-full right-0 z-20 mt-1 flex w-48 flex-col gap-y-5 overflow-hidden rounded-lg border border-gray-100 bg-white py-5 shadow-md">
                                     <Link
-                                        href={`/users/${username}`}
-                                        className="flex cursor-pointer items-center gap-2 px-4 text-sm text-gray-600 hover:text-gray-950"
-                                        onClick={() => setIsMenuOpen(false)}
+                                        href={buildUserUrl(username)}
+                                        className={MENU_LINK_CLASS_NAME}
+                                        onClick={handleCloseMenu}
                                     >
                                         <StarIcon size={20} />
                                         Оценки и рецензии
                                     </Link>
 
                                     <Link
-                                        href={`/users/${username}/watchlists`}
-                                        className="flex cursor-pointer items-center gap-2 px-4 text-sm text-gray-600 hover:text-gray-950"
-                                        onClick={() => setIsMenuOpen(false)}
+                                        href={`${buildUserUrl(username)}/watchlists`}
+                                        className={MENU_LINK_CLASS_NAME}
+                                        onClick={handleCloseMenu}
                                     >
                                         <BookmarkIcon size={20} />
                                         Избранное
@@ -93,8 +110,8 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
 
                                     <Link
                                         href="/me/subscriptions"
-                                        className="flex cursor-pointer items-center gap-2 px-4 text-sm text-gray-600 hover:text-gray-950"
-                                        onClick={() => setIsMenuOpen(false)}
+                                        className={MENU_LINK_CLASS_NAME}
+                                        onClick={handleCloseMenu}
                                     >
                                         <UsersIcon size={20} />
                                         Подписки
@@ -102,8 +119,8 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
 
                                     <Link
                                         href="/me/settings"
-                                        className="flex cursor-pointer items-center gap-2 px-4 text-sm text-gray-600 hover:text-gray-950"
-                                        onClick={() => setIsMenuOpen(false)}
+                                        className={MENU_LINK_CLASS_NAME}
+                                        onClick={handleCloseMenu}
                                     >
                                         <SettingsIcon size={20} />
                                         Настройки
@@ -111,9 +128,12 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
 
                                     <hr className="border-gray-100" />
 
-                                    <HeaderDesktopSignoutButton onClick={() => setIsMenuOpen(false)} />
+                                    <HeaderSignoutButton className={MENU_LINK_CLASS_NAME} onSignOut={handleCloseMenu}>
+                                        <LogOutIcon size={20} />
+                                        Выйти
+                                    </HeaderSignoutButton>
                                 </div>
-                            )}
+                            ) : null}
                         </div>
                     </>
                 ) : (

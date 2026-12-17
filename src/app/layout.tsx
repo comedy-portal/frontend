@@ -4,9 +4,9 @@ import type { Metadata, Viewport } from 'next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Roboto } from 'next/font/google'
 
-import YandexMetrika from '@/components/features/common/yandex-metrika'
+import { YandexMetrika } from '@/components/features/common/yandex-metrika'
 import { TailwindIndicator } from '@/components/ui/tailwind-indicator'
-import { createMetadata } from '@/utils/helpers/metadata'
+import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME } from '@/utils/constants'
 
 import './globals.css'
 
@@ -22,40 +22,54 @@ export const viewport: Viewport = {
     maximumScale: 1,
     userScalable: false,
     viewportFit: 'cover',
+    themeColor: '#030712',
 }
 
-// prettier-ignore
+// Defaults only: canonical and og:url are set per page, a value here would be inherited by every page
 export const metadata: Metadata = {
-    ...createMetadata({
-        title: 'Камеди Портал',
-        description: 'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.',
-        path: '/',
+    metadataBase: new URL(process.env.NEXT_PUBLIC_WEBSITE_DOMAIN as string),
+    title: {
+        default: SITE_NAME,
+        template: `%s — ${SITE_NAME}`,
+    },
+    description: SITE_DESCRIPTION,
+    applicationName: SITE_NAME,
+    category: 'entertainment',
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+        },
+    },
+    openGraph: {
+        siteName: SITE_NAME,
+        locale: SITE_LOCALE,
         type: 'website',
-        keywords: [
-            'Камеди Портал',
-            'русский стендап',
-            'комедийный портал',
-            'стендап концерты',
-            'рецензии на стендап',
-            'топ стендап концертов',
-        ],
-    }),
+    },
     appleWebApp: {
-        title: 'Камеди Портал',
+        capable: true,
+        title: SITE_NAME,
+        statusBarStyle: 'default',
+    },
+    formatDetection: {
+        telephone: false,
+    },
+    verification: {
+        yandex: '6efc8405e6c8df86',
+        other: {
+            'verify-admitad': '42d1abdfa5',
+        },
     },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="ru" className={classNames('h-full', roboto.className)}>
-            <head>
-                <meta name="apple-mobile-web-app-capable" content="yes" />
-                <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-                <meta name="verify-admitad" content="42d1abdfa5" />
-                <meta name="yandex-verification" content="6efc8405e6c8df86" />
-                <link rel="icon" href="/favicon.png" type="image/png" />
-                <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-            </head>
             <body className="h-full antialiased">
                 <Providers>{children}</Providers>
                 <TailwindIndicator />

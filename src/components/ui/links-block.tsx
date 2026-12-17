@@ -1,10 +1,11 @@
 'use client'
 
+import Image from 'next/image'
+
 import { Platform } from '@/utils/enums/common'
-import { getPlatformUrl } from '@/utils/helpers/common'
+import { getPlatformUrl } from '@/utils/helpers/links'
 import { internalApi } from '@/utils/redux/services/internal/internal.api'
 import { ILink } from '@/utils/types/common'
-import Image from 'next/image'
 
 import { ExternalLink } from './external-link'
 
@@ -13,8 +14,8 @@ type LinksBlockProps = {
     links: ILink[]
 }
 
-const platformIcons: Partial<Record<Platform, string>> = {
-    // https://allsvgicons.com
+// Icons from https://allsvgicons.com
+const PLATFORM_ICONS: Record<Platform, string> = {
     [Platform.BOOSTY]: '/icons/brand/boosty.svg',
     [Platform.INSTAGRAM]: '/icons/brand/instagram.svg',
     [Platform.OTHER]: '/icons/brand/other.svg',
@@ -29,21 +30,15 @@ const platformIcons: Partial<Record<Platform, string>> = {
 }
 
 export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
-    const { data, isLoading } = internalApi.useGetEdgeGeoQuery()
+    const { data, isSuccess } = internalApi.useGetEdgeGeoQuery()
 
-    if (isLoading) {
-        return null
-    }
+    // Instagram links are hidden for visitors from Russia; until the country is known (and on the server)
+    // they are left out, so the rest of the links are rendered for search engines too
+    const isInstagramAllowed = isSuccess && data.countryCode?.toUpperCase() !== 'RU'
 
+    const visibleLinks = links.filter(link => link.platform !== Platform.INSTAGRAM || isInstagramAllowed)
 
-    const filteredLinks = links.filter(link => {
-        if (data?.countryCode?.toUpperCase() === 'RU' && link.platform === Platform.INSTAGRAM) {
-            return false
-        }
-        return true
-    })
-
-    if (filteredLinks.length == 0) {
+    if (visibleLinks.length === 0) {
         return null
     }
 
@@ -51,16 +46,21 @@ export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
         <section className="space-y-4">
             <h3 className="font-bold">{caption}</h3>
             <div className="space-y-2">
-                {filteredLinks.map(link => {
+                {visibleLinks.map(link => {
                     const platformData = getPlatformUrl(link)
 
-                    if (!platformData) return null
+                    if (!platformData) {
+                        return null
+                    }
 
                     return (
                         <div key={`link-block-${link.platform}-${link.identifier}`}>
-                            <ExternalLink href={platformData.href} className="gap-x-2 text-blue-500 hover:text-blue-700">
+                            <ExternalLink
+                                href={platformData.href}
+                                className="gap-x-2 text-blue-500 hover:text-blue-700"
+                            >
                                 <Image
-                                    src={platformIcons[link.platform]!}
+                                    src={PLATFORM_ICONS[link.platform]}
                                     alt=""
                                     aria-hidden="true"
                                     width={24}

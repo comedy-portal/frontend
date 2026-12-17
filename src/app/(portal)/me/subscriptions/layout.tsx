@@ -1,39 +1,28 @@
 import { Layout } from '@/components/features/layout/layout/layout'
 import { UserSidebar } from '@/components/features/user/components/sidebar/user-sidebar'
-import { getUserData } from '@/services/user/user'
-import { getUserByName } from '@/services/users/users'
+import { getCurrentUserProfile } from '@/services/user/user'
 import { withAuth } from '@/utils/supertokens/with-auth'
+
+const SUBSCRIPTIONS_NAV = [
+    { label: 'Мои подписки', href: '/me/subscriptions' },
+    { label: 'Уведомления', href: '/me/subscriptions/notifications' },
+]
 
 export default function SubscriptionsLayout(props: { children: React.ReactNode }) {
     return withAuth({
         onUnauth: 'notFound',
-        getAuthData: async () => {
-            const userData = await getUserData()
-
-            if (!userData) {
-                return null
-            }
-
-            const user = await getUserByName(userData.username)
-            return { user }
-        },
+        getAuthData: getCurrentUserProfile,
         render: ({ data }) => (
             <Layout
                 title="Подписки"
                 size="sm"
-                nav={[
-                    { label: 'Мои подписки', href: '/me/subscriptions' },
-                    {
-                        label: 'Уведомления',
-                        href: '/me/subscriptions/notifications',
-                    },
-                ]}
+                nav={SUBSCRIPTIONS_NAV}
                 sidebar={{
                     component: data ? (
                         <UserSidebar
-                            username={data.user.username}
-                            daysSinceRegistration={data.user.daysSinceRegistration}
-                            _count={data.user._count}
+                            username={data.username}
+                            daysSinceRegistration={data.daysSinceRegistration}
+                            counts={data._count}
                         />
                     ) : null,
                     showOnMobile: false,

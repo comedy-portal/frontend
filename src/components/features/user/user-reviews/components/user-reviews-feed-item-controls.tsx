@@ -11,48 +11,61 @@ import { Confirmation } from '@/components/ui/confirmation'
 import { messages } from '@/messages'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 
-type UserReviewsFeedItemProps = {
+type UserReviewsFeedItemControlsProps = {
     id: number
     contentId: number
 }
 
-export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedItemProps) => {
+export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedItemControlsProps) => {
     const dialog = useDialog()
-    const toast = useToast()
     const router = useRouter()
+    const toast = useToast()
 
     const [deleteReview] = reviewsAPI.useDeleteReviewMutation()
 
-    const handleEditClick = () => {
+    const handleDeleteReview = async () => {
+        try {
+            await deleteReview({ id, contentId }).unwrap()
+            router.refresh()
+            dialog.close()
+        } catch (error) {
+            console.error('Failed to delete the review', error)
+            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+        }
+    }
+
+    const handleOpenReviewUpdateDialog = () => {
         dialog.open(<ReviewUpdate id={id} />)
     }
 
-    const handleDeleteClick = () => {
+    const handleOpenDeleteConfirmationDialog = () => {
         dialog.open(
             <Confirmation
                 title="Удаление рецензии"
                 message="Вы уверены, что хотите удалить эту рецензию? Это действие необратимо."
-                onConfirm={async () => {
-                    try {
-                        await deleteReview({ id, contentId })
-                        router.refresh()
-                        dialog.close()
-                    } catch {
-                        toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-                    }
-                }}
+                onConfirm={handleDeleteReview}
             />,
         )
     }
 
     return (
         <div className="flex items-center justify-start gap-x-4">
-            <div className="cursor-pointer text-xs text-gray-300 hover:text-gray-950" onClick={handleEditClick}>
+            <button
+                type="button"
+                aria-label="Изменить рецензию"
+                className="cursor-pointer text-xs text-gray-300 hover:text-gray-950"
+                onClick={handleOpenReviewUpdateDialog}
+            >
                 <SquarePenIcon />
-            </div>
-            <div className="cursor-pointer text-xs text-gray-300 hover:text-gray-950" onClick={handleDeleteClick}>
+            </button>
+            <button
+                type="button"
+                aria-label="Удалить рецензию"
+                className="cursor-pointer text-xs text-gray-300 hover:text-gray-950"
+                onClick={handleOpenDeleteConfirmationDialog}
+            >
                 <TrashIcon />
-            </div>
+            </button>
         </div>
     )
 }

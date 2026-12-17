@@ -1,56 +1,74 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
-import { redirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 import { ContentMany } from '@/components/features/content-many/content-many'
 import { getSettings } from '@/services/settings/settings'
-import { contentTypesDict } from '@/utils/dict/content-types'
 import { ContentType } from '@/utils/enums/common'
+import { getContentTypeLabel } from '@/utils/helpers/content-types'
 import { createMetadata } from '@/utils/helpers/metadata'
+import { buildContentTypeUrl } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
+import { isContentType } from '@/utils/validation'
 
-type Params = Promise<{ slug: ContentType }>
+type Params = Promise<{ slug: string }>
 
-// prettier-ignore
-const descriptions: Record<string, string> = {
-    [ContentType.SPECIAL]: 'Лучшие стендап-спешлы от известных комиков. Смотрите сольные выступления и открывайте новые имена в мире комедии.',
-    [ContentType.STANDUP]: 'Комедийные стендап-шоу с несколькими выступающими. Разные стили, свежие шутки и живые реакции зала — весь дух настоящего стендапа.',
-    [ContentType.BLOG]: 'Комики делятся мыслями, рассказывают закулисные истории и обсуждают всё, что вызывает смех. Узнайте комедию изнутри.',
-    [ContentType.DISCUSSION]: 'Споры, разговоры и смешные дебаты о жизни, культуре и юморе. Когда комики начинают обсуждать — без смеха не обойдётся.',
-    [ContentType.IMPROV_SHOW]: 'Полный хаос и весёлые импровизации! Смотрите, как комики шутят на ходу, создавая смешные сцены прямо на глазах у зрителей.',
-    [ContentType.PODCAST]: 'Слушайте комедийные подкасты — разговоры, шутки и интересные истории от любимых комиков в неформальной обстановке.',
-    [ContentType.ROAST_BATTLE]: 'Смелый юмор и жаркие шутки! Комики подкалывают друг друга без пощады, превращая сарказм в настоящее искусство.',
-    [ContentType.SERIES]: 'Комедийные сериалы и шоу — от классики до новых хитов. Наслаждайтесь историями, которые поднимают настроение.',
-    [ContentType.SKETCH]: 'Короткие сценки, абсурдные ситуации и мгновенный юмор. Смотрите подборку смешных скетчей от лучших комедийных команд.',
-    [ContentType.TALK_SHOW]: 'Юмор, разговоры и неожиданные гости! Самые интересные комедийные ток-шоу с известными личностями и остроумными ведущими.',
-    [ContentType.TEAM_SHOW]: 'Командные шоу, где выступают несколько комиков. Смотрите весёлые и неожиданные выступления, полные юмора и импровизации.',
+const DESCRIPTIONS: Record<ContentType, string> = {
+    [ContentType.SPECIAL]:
+        'Лучшие стендап-спешлы от известных комиков. Смотрите сольные выступления и открывайте новые имена в мире комедии.',
+    [ContentType.STANDUP]:
+        'Комедийные стендап-шоу с несколькими выступающими. Разные стили, свежие шутки и живые реакции зала — весь дух настоящего стендапа.',
+    [ContentType.BLOG]:
+        'Комики делятся мыслями, рассказывают закулисные истории и обсуждают всё, что вызывает смех. Узнайте комедию изнутри.',
+    [ContentType.DISCUSSION]:
+        'Споры, разговоры и смешные дебаты о жизни, культуре и юморе. Когда комики начинают обсуждать — без смеха не обойдётся.',
+    [ContentType.IMPROV_SHOW]:
+        'Полный хаос и весёлые импровизации! Смотрите, как комики шутят на ходу, создавая смешные сцены прямо на глазах у зрителей.',
+    [ContentType.PODCAST]:
+        'Слушайте комедийные подкасты — разговоры, шутки и интересные истории от любимых комиков в неформальной обстановке.',
+    [ContentType.ROAST_BATTLE]:
+        'Смелый юмор и жаркие шутки! Комики подкалывают друг друга без пощады, превращая сарказм в настоящее искусство.',
+    [ContentType.SERIES]:
+        'Комедийные сериалы и шоу — от классики до новых хитов. Наслаждайтесь историями, которые поднимают настроение.',
+    [ContentType.SKETCH]:
+        'Короткие сценки, абсурдные ситуации и мгновенный юмор. Смотрите подборку смешных скетчей от лучших комедийных команд.',
+    [ContentType.TALK_SHOW]:
+        'Юмор, разговоры и неожиданные гости! Самые интересные комедийные ток-шоу с известными личностями и остроумными ведущими.',
+    [ContentType.TEAM_SHOW]:
+        'Командные шоу, где выступают несколько комиков. Смотрите весёлые и неожиданные выступления, полные юмора и импровизации.',
 }
 
-// prettier-ignore
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
     const params = await props.params
-    const typeName = contentTypesDict.find(contentType => contentType.slug === params.slug)
-    const title = typeName?.label ? typeName.label : 'Камеди Портал'
-    const description = descriptions[params.slug] || 'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.'
+    const type = params.slug.toLowerCase()
+
+    if (!isContentType(type)) {
+        notFound()
+    }
 
     return createMetadata({
-        title,
-        description,
-        path: `/content/${params.slug}`,
-        type: 'website',
+        title: getContentTypeLabel(type),
+        description: DESCRIPTIONS[type],
+        path: buildContentTypeUrl(type),
     })
 }
 
 export default async function ContentManyBySlugPage(props: { params: Params }) {
     const params = await props.params
-    const settings = await getSettings()
+    const type = params.slug.toLowerCase()
 
-    // Check if the slug is included in the ContentType enum
-    if (!Object.values(ContentType).includes(params.slug.toLocaleLowerCase() as ContentType)) {
-        redirect('/404')
+    if (!isContentType(type)) {
+        notFound()
     }
 
+    // `/content/SPECIAL` and `/content/special` would be duplicates
+    if (params.slug !== type) {
+        permanentRedirect(buildContentTypeUrl(type))
+    }
+
+    const settings = await getSettings()
+
     return withAuth({
-        render: ({ isAuth }) => <ContentMany currentYear={settings.currentYear} slug={params.slug} isAuth={isAuth} />,
+        render: ({ isAuth }) => <ContentMany currentYear={settings.currentYear} type={type} isAuth={isAuth} />,
     })
 }

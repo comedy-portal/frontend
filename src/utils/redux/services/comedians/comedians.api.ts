@@ -31,9 +31,7 @@ export const comediansAPI = api.injectEndpoints({
 
                 return newResponse
             },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
+            forceRefetch: ({ currentArg, previousArg }) => JSON.stringify(currentArg) !== JSON.stringify(previousArg),
             providesTags: () => [{ type: 'Comedians', id: 'LIST' }],
         }),
         getComedianBySlug: build.query<GetComedianBySlugResponse, string>({
@@ -41,7 +39,7 @@ export const comediansAPI = api.injectEndpoints({
                 url: `comedians/${slug}`,
                 method: 'GET',
             }),
-            providesTags: (result, error, slug) => [{ type: 'Comedians', id: result?.id }],
+            providesTags: result => [{ type: 'Comedians', id: result?.id }],
         }),
     }),
     overrideExisting: false,

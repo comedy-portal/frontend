@@ -78,7 +78,7 @@ const categories: Category[] = [
 ]
 
 // prettier-ignore
-const article: BlogArticle = {
+export const comediansRatingArticle: BlogArticle = {
     slug: 'comedians-rating',
     date: '2025-12-12',
 
@@ -109,7 +109,7 @@ const article: BlogArticle = {
                     href="/comedians/dato-kadze"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:text-blue-700"
+                    className="link"
                 >
                     Давид Квахаджелидзе
                 </Link>{' '}
@@ -118,7 +118,7 @@ const article: BlogArticle = {
                     href="https://t.me/dato_kadze"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-500 hover:text-blue-700"
+                    className="link"
                 >
                     Telegram-канале
                 </Link>{' '}
@@ -145,8 +145,8 @@ const article: BlogArticle = {
             <div className="flex flex-col gap-y-4">
                 {categories.map((category, index) => (
                     <div
+                        key={`comedians-rating-category-${index}`}
                         className={`mx-auto grid w-full grid-cols-1 gap-x-4 gap-y-10 rounded-xl p-4 lg:grid-cols-[200px_1fr] ${category.bgColor}`}
-                        key={`category-${index}`}
                     >
                         <div
                             className={`${category.color} flex items-center justify-center rounded-xl p-4 text-center text-xl font-semibold lg:min-h-40`}
@@ -155,23 +155,25 @@ const article: BlogArticle = {
                         </div>
 
                         <div className="grid h-auto grid-cols-[repeat(auto-fit,minmax(144px,1fr))] gap-4">
-                            {category.comedians.map((c, i) => (
-                                <div key={i} className="flex flex-col items-start justify-start text-center">
+                            {category.comedians.map(comedian => (
+                                <div
+                                    key={`comedians-rating-comedian-${comedian.slug}`}
+                                    className="flex flex-col items-start justify-start text-center">
                                     <Link
-                                        href={`/comedians/${c.slug}`}
+                                        href={`/comedians/${comedian.slug}`}
                                         className="text-gray-700 hover:text-gray-950"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
                                         <ImageWithFallback
-                                            src={assetsUrlBuilder('comedians', `${c.slug}.jpg`)}
-                                            alt={c.name}
+                                            src={assetsUrlBuilder('comedians', `${comedian.slug}.jpg`)}
+                                            alt={comedian.name}
                                             width={144}
                                             height={144}
                                             className="mb-2 h-36 w-36 rounded-lg object-cover"
                                         />
-                                        <p className="text-sm leading-tight whitespace-nowrap">{c.name}</p>
-                                        {c.percent && <p className="text-xs font-bold">{c.percent}</p>}
+                                        <p className="text-sm leading-tight whitespace-nowrap">{comedian.name}</p>
+                                        {comedian.percent ? <p className="text-xs font-bold">{comedian.percent}</p> : null}
                                     </Link>
                                 </div>
                             ))}
@@ -189,5 +191,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

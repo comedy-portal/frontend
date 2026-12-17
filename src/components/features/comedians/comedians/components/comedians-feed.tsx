@@ -13,15 +13,21 @@ import { ComediansFeedSkeleton } from './comedians-feed-skeleton'
 export const ComediansFeed = () => {
     const [cursor, setCursor] = useState<number>()
 
-    const { data, isFetching, isSuccess, isError } = comediansAPI.useGetComediansQuery({
-        cursor,
-    })
+    const { data, isFetching, isSuccess, isError } = comediansAPI.useGetComediansQuery({ cursor })
+
+    const handleLoadMore = () => {
+        setCursor(data?.items.at(-1)?.id)
+    }
 
     if (isError) {
         return <CommonError />
     }
 
-    if (isSuccess && data.items.length === 0) {
+    if (!isSuccess) {
+        return <ComediansFeedSkeleton />
+    }
+
+    if (data.items.length === 0) {
         return (
             <EmptyMessage>
                 Контент в этой категории пока отсутствует.
@@ -29,10 +35,6 @@ export const ComediansFeed = () => {
                 Попробуйте выбрать другую категорию или зайдите позже.
             </EmptyMessage>
         )
-    }
-
-    if (!isSuccess) {
-        return <ComediansFeedSkeleton />
     }
 
     return (
@@ -50,14 +52,7 @@ export const ComediansFeed = () => {
                 ))}
             </div>
 
-            {data.items.length < data.total && (
-                <LoadMore
-                    isLoading={isFetching}
-                    onClick={() => {
-                        setCursor(data.items[data.items.length - 1]?.id)
-                    }}
-                />
-            )}
+            {data.items.length < data.total ? <LoadMore isLoading={isFetching} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

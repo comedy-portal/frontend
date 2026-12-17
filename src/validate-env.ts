@@ -1,6 +1,6 @@
 import * as yup from 'yup'
 
-interface EnvVariables {
+type EnvVariables = {
     NEXT_PUBLIC_API_BASE_PATH: string
     NEXT_PUBLIC_API_DOMAIN: string
     NEXT_PUBLIC_API_URL: string
@@ -42,7 +42,7 @@ const envSchema = yup.object().shape(
     ),
 )
 
-export default function validateEnv() {
+export const validateEnv = () => {
     const bold = '\x1b[1m'
     const red = '\x1b[31m'
     const green = '\x1b[32m'
@@ -53,11 +53,13 @@ export default function validateEnv() {
         console.log(` ${bold}${green}✓${reset} Environment variables validation passed`)
     } catch (error) {
         console.error(` ${bold}${red}✗${reset} Environment variables validation failed:`)
+
         if (error instanceof yup.ValidationError) {
             error.inner.forEach(err => {
                 console.error(`   - ${err.message}`)
             })
         }
+
         console.log(`   Please update the environment variables and relaunch the application.`)
     }
 }

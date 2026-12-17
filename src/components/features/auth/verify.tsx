@@ -1,13 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
 
 import { clearLoginAttemptInfo, consumeCode, resendCode } from 'supertokens-web-js/recipe/passwordless'
 
 import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { useAppDispatch } from '@/utils/redux/hooks'
 import { api } from '@/utils/redux/services/api'
 
 import { ChangeUsername } from './change-username'
@@ -19,43 +19,25 @@ type VerifyProps = {
 }
 
 export const Verify = ({ email, onBack }: VerifyProps) => {
-    const router = useRouter()
     const dialog = useDialog()
-    const dispatch = useDispatch()
+    const dispatch = useAppDispatch()
+    const router = useRouter()
+
     const [status, setStatus] = useState<string>()
     const [isLoading, setIsLoading] = useState(false)
 
-    const parseSupertokensError = async (err: unknown) => {
-        let statusCode: number | undefined
-        let message: string | undefined
-
-        try {
-            if (err instanceof Response) {
-                const data = await err.json()
-                statusCode = data.statusCode
-                message = data.message
-            } else if (typeof err === 'object' && err !== null) {
-                statusCode = (err as any)?.statusCode
-                message = (err as any)?.message
-            }
-        } catch (parseErr) {
-            console.error('Failed to parse error response', parseErr)
-        }
-
-        return { statusCode, message }
-    }
-
-    const handleVerifyOtp = async (formData: FormData) => {
+    const handleVerifyCode = async (code: string) => {
         setIsLoading(true)
+
         try {
-            const otp = formData.get('otp') as string
-            const response = await consumeCode({ userInputCode: otp })
+            const response = await consumeCode({ userInputCode: code })
             setStatus(response.status)
 
             if (response.status === 'OK') {
                 await clearLoginAttemptInfo()
                 dispatch(api.util.resetApiState())
 
+                // A new user is asked to pick a name right away
                 if (response.createdNewRecipeUser) {
                     dialog.open(<ChangeUsername />)
                 } else {
@@ -64,25 +46,23 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
 
                 router.refresh()
             }
-        } catch (err: unknown) {
-            const { statusCode, message } = await parseSupertokensError(err)
-
-            if (statusCode === 403 && message === 'USER_DEACTIVATED') {
-                setStatus('USER_DEACTIVATED')
-            } else {
-                setStatus('GENERAL_ERROR')
-            }
+        } catch (error) {
+            console.error('Failed to verify the code', error)
+            const { statusCode, message } = await parseSupertokensError(error)
+            setStatus(statusCode === 403 && message === 'USER_DEACTIVATED' ? 'USER_DEACTIVATED' : 'GENERAL_ERROR')
         } finally {
             setIsLoading(false)
         }
     }
 
-    const handleResendOtp = async () => {
+    const handleResendCode = async () => {
         setIsLoading(true)
+
         try {
             const response = await resendCode()
             setStatus(response.status)
-        } catch {
+        } catch (error) {
+            console.error('Failed to resend the code', error)
             setStatus('GENERAL_ERROR')
         } finally {
             setIsLoading(false)
@@ -94,9 +74,28 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
             email={email}
             status={status}
             isLoading={isLoading}
-            onVerifyOtp={handleVerifyOtp}
-            onResendOtp={handleResendOtp}
+            onSubmit={handleVerifyCode}
+            onResendCode={handleResendCode}
             onBack={onBack}
         />
     )
+}
+
+// SuperTokens rejects with a fetch Response or with a plain object, depending on the error
+const parseSupertokensError = async (error: unknown): Promise<{ statusCode?: number; message?: string }> => {
+    try {
+        if (error instanceof Response) {
+            const data = await error.json()
+            return { statusCode: data.statusCode, message: data.message }
+        }
+
+        if (typeof error === 'object' && error !== null) {
+            const { statusCode, message } = error as { statusCode?: number; message?: string }
+            return { statusCode, message }
+        }
+    } catch (parseError) {
+        console.error('Failed to parse the error response', parseError)
+    }
+
+    return {}
 }

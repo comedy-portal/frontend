@@ -1,7 +1,7 @@
 'use client'
 
 import { useFormik } from 'formik'
-import * as Yup from 'yup'
+import * as yup from 'yup'
 
 import { useDialog } from '@/components/providers/dialog-provider'
 import { Button } from '@/components/ui/forms/button'
@@ -11,6 +11,16 @@ import { complaintReasons } from '@/messages'
 import { ComplaintReasons } from '@/utils/enums/common'
 import { ReviewComplaintInputs } from '@/utils/redux/services/reviews/reviews.types'
 
+const REASONS = Object.values(ComplaintReasons)
+
+const validationSchema = yup.object().shape({
+    text: yup
+        .string()
+        .trim()
+        .min(20, 'Минимальная длина текста жалобы 20 символов')
+        .max(500, 'Максимальная длина текста жалобы 500 символов'),
+})
+
 type ComplaintFormProps = {
     initialValues: ReviewComplaintInputs
     isLoading: boolean
@@ -19,15 +29,6 @@ type ComplaintFormProps = {
 
 export const ComplaintForm = ({ initialValues, isLoading, onSubmit }: ComplaintFormProps) => {
     const dialog = useDialog()
-
-    const reasons = Object.values(ComplaintReasons)
-
-    const validationSchema = Yup.object().shape({
-        text: Yup.string()
-            .trim()
-            .min(20, `Минимальная длина текста жалобы 20 символов`)
-            .max(500, `Максимальная длина текста жалобы 500 символов`),
-    })
 
     const formik = useFormik({
         initialValues,
@@ -41,9 +42,9 @@ export const ComplaintForm = ({ initialValues, isLoading, onSubmit }: ComplaintF
         <form className="flex flex-col gap-y-6" onSubmit={formik.handleSubmit}>
             <div className="flex flex-col gap-y-4">
                 <div className="flex flex-col gap-y-2">
-                    {reasons.map(reason => (
+                    {REASONS.map(reason => (
                         <Radio
-                            key={reason}
+                            key={`complaint-reason-${reason}`}
                             id={reason}
                             name="reason"
                             value={reason}
@@ -60,6 +61,7 @@ export const ComplaintForm = ({ initialValues, isLoading, onSubmit }: ComplaintF
                     name="text"
                     value={formik.values.text}
                     placeholder="Введите текст жалобы..."
+                    aria-label="Текст жалобы"
                     error={formik.errors.text}
                     onChange={formik.handleChange}
                 />
@@ -68,7 +70,7 @@ export const ComplaintForm = ({ initialValues, isLoading, onSubmit }: ComplaintF
                 <Button type="submit" disabled={isLoading}>
                     Отправить
                 </Button>
-                <Button variant="outline" disabled={isLoading} onClick={() => dialog.close()}>
+                <Button variant="outline" disabled={isLoading} onClick={dialog.close}>
                     Отменить
                 </Button>
             </div>

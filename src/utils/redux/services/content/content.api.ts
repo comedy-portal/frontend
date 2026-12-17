@@ -42,9 +42,7 @@ export const contentAPI = api.injectEndpoints({
 
                 return newResponse
             },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
+            forceRefetch: ({ currentArg, previousArg }) => JSON.stringify(currentArg) !== JSON.stringify(previousArg),
             providesTags: () => [{ type: 'Content', id: 'LIST' }],
         }),
         getTrends: build.query<GetTrendsContentResponse, void>({

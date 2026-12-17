@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { CONTACT_EMAIL } from '@/utils/constants'
+
 export const LegalTermsOfUse = () => {
     return (
         <div className="flex flex-col gap-y-8">
@@ -109,8 +111,8 @@ export const LegalTermsOfUse = () => {
                 <h2 className="text-xl font-semibold">6. Служба поддержки</h2>
                 <p>
                     По&nbsp;вопросам, связанным с&nbsp;работой Сервиса, обращайтесь по&nbsp;адресу:{' '}
-                    <Link href="mailto:comedyportal.team@gmail.com" className="text-blue-500 hover:text-blue-700">
-                        comedyportal.team@gmail.com
+                    <Link href={`mailto:${CONTACT_EMAIL}`} className="link">
+                        {CONTACT_EMAIL}
                     </Link>
                 </p>
             </section>

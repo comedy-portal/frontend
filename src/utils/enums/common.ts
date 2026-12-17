@@ -38,11 +38,6 @@ export enum Order {
     DESC = 'desc',
 }
 
-export enum ItemToProcessStatus {
-    PENDING = 'pending',
-    RESOLVED = 'resolved',
-}
-
 export enum ComplaintReasons {
     ABUSE = 'ABUSE',
     BIASED = 'BIASED',

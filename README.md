@@ -6,12 +6,14 @@
 
 - [Node.js](https://nodejs.org/en/) >= v22.15.0
 
+Project context, architecture and code rules for contributors and AI agents are in [AGENTS.md](./AGENTS.md).
+
 ## Getting started
 
 Create a `.env` file similar to `.env.example`:
 
 ```bash
-cp .env .env.local
+cp .env.example .env
 ```
 
 ### Run app in development mode
@@ -46,6 +48,14 @@ Start the app:
 
 ```bash
 npm start
+```
+
+### Check the code
+
+```bash
+npx tsc --noEmit
+npm run lint
+npx prettier --check src
 ```
 
 ### Deploy app

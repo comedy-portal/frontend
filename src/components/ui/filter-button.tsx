@@ -1,33 +1,36 @@
 'use client'
 
-import { ListFilterIcon, ListFilterPlusIcon } from 'lucide-react'
+import { ReactNode } from 'react'
+
+import { ListFilterIcon } from 'lucide-react'
 
 import { useDialog } from '@/components/providers/dialog-provider'
 
 type FilterButtonProps = {
-    filterComponent: React.ReactNode
+    filterComponent: ReactNode
     isActive: boolean
 }
 
 export const FilterButton = ({ filterComponent, isActive }: FilterButtonProps) => {
     const dialog = useDialog()
 
-    const handleClick = () => {
+    const handleOpenFilterDialog = () => {
         dialog.open(filterComponent)
     }
 
     return (
-        <div
+        <button
+            type="button"
             className="flex cursor-pointer items-center gap-x-1.5 text-gray-700 hover:text-gray-950"
-            onClick={handleClick}
+            onClick={handleOpenFilterDialog}
         >
             <div className="relative">
                 <ListFilterIcon />
-                {isActive && (
+                {isActive ? (
                     <div className="absolute -top-0.5 -right-1 size-3 rounded-full border-2 border-white bg-red-500" />
-                )}
+                ) : null}
             </div>
             Фильтр
-        </div>
+        </button>
     )
 }

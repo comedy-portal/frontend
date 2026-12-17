@@ -1,21 +1,20 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 
 import { ContentBlock } from '@/components/features/common/content-block/content-block'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
-import { ContentType, Order } from '@/utils/enums/common'
+import { ContentType } from '@/utils/enums/common'
 import {
-    ContentUrlSortBy,
     buildContentFiltersQueryString,
+    getContentSortParams,
     parseContentFiltersFromSearchParams,
 } from '@/utils/filters/content-filters'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
-import { getAuthorDisplayNameForContent } from '@/utils/helpers/common'
+import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { contentAPI } from '@/utils/redux/services/content/content.api'
-import { ContentSortBy } from '@/utils/redux/services/content/content.types'
 
 import { ContentManyFeedSkeleton } from './content-many-feed-skeleton'
 
@@ -26,73 +25,39 @@ type ContentManyFeedProps = {
 
 export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
     const [filters] = useQueryFilters(parseContentFiltersFromSearchParams, buildContentFiltersQueryString)
-    const [pagination, setPagination] = useState<{ filterKey: string; cursor?: number }>({
-        filterKey: '',
-        cursor: undefined,
-    })
 
-    const { sortBy, order } = useMemo(() => {
-        let sortBy = ContentSortBy.DATE
-        let order = Order.DESC
+    const [pagination, setPagination] = useState<{ filterKey: string; cursor?: number }>({ filterKey: '' })
 
-        switch (filters.sort) {
-            case ContentUrlSortBy.DATE_DESC:
-                sortBy = ContentSortBy.DATE
-                order = Order.DESC
-                break
-
-            case ContentUrlSortBy.DATE_ASC:
-                sortBy = ContentSortBy.DATE
-                order = Order.ASC
-                break
-
-            case ContentUrlSortBy.RATING_DESC:
-                sortBy = ContentSortBy.RATING
-                order = Order.DESC
-                break
-
-            case ContentUrlSortBy.RATING_ASC:
-                sortBy = ContentSortBy.RATING
-                order = Order.ASC
-                break
-        }
-
-        return { sortBy, order }
-    }, [filters.sort])
-
-    const filterKey = useMemo(
-        () =>
-            JSON.stringify({
-                sort: filters.sort,
-                min_year: filters.min_year,
-                max_year: filters.max_year,
-                min_rating: filters.min_rating,
-                max_rating: filters.max_rating,
-                not_watched: filters.not_watched,
-                type,
-            }),
-        [filters.sort, filters.min_year, filters.max_year, filters.min_rating, filters.max_rating, filters.not_watched, type],
-    )
-
+    const { sortBy, order } = getContentSortParams(filters.sort)
+    // The cursor belongs to one set of filters: changing a filter starts from the first page
+    const filterKey = JSON.stringify({ ...filters, type })
     const cursor = pagination.filterKey === filterKey ? pagination.cursor : undefined
 
     const { data, isFetching, isSuccess, isError } = contentAPI.useGetContentManyQuery({
+        sort_by: sortBy,
         order,
-        cursor,
         type,
-        min_year: filters.min_year,
-        max_year: filters.max_year,
         min_rating: filters.min_rating,
         max_rating: filters.max_rating,
+        min_year: filters.min_year,
+        max_year: filters.max_year,
+        cursor,
         not_watched: filters.not_watched,
-        sort_by: sortBy,
     })
+
+    const handleLoadMore = () => {
+        setPagination({ filterKey, cursor: data?.items.at(-1)?.id })
+    }
 
     if (isError) {
         return <CommonError />
     }
 
-    if (isSuccess && data.items.length === 0) {
+    if (!isSuccess) {
+        return <ContentManyFeedSkeleton />
+    }
+
+    if (data.items.length === 0) {
         return (
             <EmptyMessage>
                 Контент в этой категории пока отсутствует.
@@ -100,10 +65,6 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
                 Попробуйте выбрать другую категорию или изменить фильтры.
             </EmptyMessage>
         )
-    }
-
-    if (!isSuccess) {
-        return <ContentManyFeedSkeleton />
     }
 
     return (
@@ -119,7 +80,6 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
                         duration={item.duration}
                         avgRating={item.rating.avgRating}
                         myRating={item.reviews?.[0]?.mark}
-                        myReviewId={item.reviews?.[0]?.id}
                         imageUrl={item.contentImages[0]?.url}
                         author={getAuthorDisplayNameForContent(item)}
                         isInWatchlist={(item.watchlists?.length ?? 0) > 0}
@@ -129,17 +89,7 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
                 ))}
             </div>
 
-            {data.items.length < data.total && (
-                <LoadMore
-                    isLoading={isFetching}
-                    onClick={() => {
-                        setPagination({
-                            filterKey,
-                            cursor: data.items[data.items.length - 1]?.id,
-                        })
-                    }}
-                />
-            )}
+            {data.items.length < data.total ? <LoadMore isLoading={isFetching} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

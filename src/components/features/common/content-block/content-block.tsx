@@ -1,24 +1,23 @@
 import Link from 'next/link'
 
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
-import { Rating } from '@/components/ui/rating'
 import { ContentType } from '@/utils/enums/common'
+import { buildContentUrl } from '@/utils/helpers/urls'
 
 import { ContentBlockBookmark } from './components/content-block-bookmark'
 import { ContentBlockDate } from './components/content-block-date'
 import { ContentBlockDuration } from './components/content-block-duration'
-import { ContentBlockType } from './components/content-block-tag'
+import { ContentBlockRatings } from './components/content-block-ratings'
+import { ContentBlockType } from './components/content-block-type'
 
-type ContentBlockType = {
+type ContentBlockProps = {
     id: number
     name: string
-    description?: string | null
     type: ContentType
     year: number
     duration: number | null
     avgRating: number
     myRating?: number
-    myReviewId?: number
     imageUrl?: string
     author?: {
         name: string
@@ -26,76 +25,66 @@ type ContentBlockType = {
     }
     isInWatchlist: boolean
     isAuth: boolean
-
-    // Workaround: This update fixes a feed issue on many content pages.
+    // Workaround: the bookmark is hidden on the content list pages, where it broke the feed
     hasWatchlistControl?: boolean
 }
 
-export const ContentBlock = (props: ContentBlockType) => {
+export const ContentBlock = ({
+    id,
+    name,
+    type,
+    year,
+    duration,
+    avgRating,
+    myRating,
+    imageUrl,
+    author,
+    isInWatchlist,
+    isAuth,
+    hasWatchlistControl,
+}: ContentBlockProps) => {
+    const contentUrl = buildContentUrl(type, id)
+
     return (
         <div className="relative flex h-full flex-col gap-y-4 rounded-lg bg-white p-4">
-            <Link href={`/content/${props.type.toLowerCase()}/${props.id}`} target="_blank">
-                <div className="absolute top-4 right-4 flex items-start">
-                    {props.myRating && (
-                        <div className="rounded-bl-lg bg-white pb-1 pl-1" title="Моя оценка">
-                            <Rating value={props.myRating} isHighlight className="size-8! text-sm" />
-                        </div>
-                    )}
-
-                    <div className="rounded-bl-lg bg-white pb-1 pl-1" title="Средний рейтинг">
-                        <Rating value={props.avgRating} className="size-12" />
-                    </div>
+            <Link href={contentUrl} target="_blank">
+                <div className="absolute top-4 right-4">
+                    <ContentBlockRatings avgRating={avgRating} myRating={myRating} isOverlay />
                 </div>
 
                 <ImageWithFallback
-                    src={props.imageUrl || ''}
+                    src={imageUrl ?? ''}
+                    alt={name}
                     width={254}
                     height={160}
                     className="aspect-video h-auto w-full rounded-lg align-top"
-                    alt={props.name}
                 />
             </Link>
 
-            <div>
-                <div className="flex flex-col">
-                    {props.author && (
-                        <Link href={props.author.url} className="text-sm text-gray-500 hover:text-gray-950">
-                            {props.author.name}
-                        </Link>
-                    )}
-
-                    <Link
-                        href={`/content/${props.type.toLowerCase()}/${props.id}`}
-                        className="line-clamp-1 max-h-6 font-bold"
-                        target="_blank"
-                        title={props.name}
-                    >
-                        {props.name}
+            <div className="flex flex-col">
+                {author ? (
+                    <Link href={author.url} className="text-sm text-gray-500 hover:text-gray-950">
+                        {author.name}
                     </Link>
-                </div>
+                ) : null}
 
-                {props.description && <div className="line-clamp-2 h-10 text-sm">{props.description}</div>}
+                <Link href={contentUrl} title={name} className="line-clamp-1 max-h-6 font-bold" target="_blank">
+                    {name}
+                </Link>
             </div>
 
             <div className="mt-auto flex items-center justify-between gap-x-4">
                 <div className="flex items-center gap-x-2">
                     <div className="flex items-center gap-x-1">
-                        <ContentBlockType slug={props.type} />
-                        <ContentBlockDate slug={props.type} year={props.year} />
+                        <ContentBlockType type={type} />
+                        <ContentBlockDate type={type} year={year} />
                     </div>
 
-                    <div className="flex items-center gap-x-2">
-                        {props.duration && <ContentBlockDuration duration={props.duration} />}
-                    </div>
+                    {duration ? <ContentBlockDuration duration={duration} /> : null}
                 </div>
 
-                {props.hasWatchlistControl ? (
-                    <ContentBlockBookmark
-                        name={props.name}
-                        contentId={props.id}
-                        isAuth={props.isAuth}
-                        isInWatchlist={props.isInWatchlist}
-                    />
+                {hasWatchlistControl ? (
+                    <ContentBlockBookmark name={name} contentId={id} isAuth={isAuth} isInWatchlist={isInWatchlist} />
                 ) : null}
             </div>
         </div>

@@ -5,9 +5,8 @@ import { Footer } from './footer'
 
 export const FooterAuthWrapper = async () => {
     const settings = await getSettings()
-    const currentYear = settings.currentYear
 
     return withAuth({
-        render: ({ isAuth }) => <Footer currentYear={currentYear} isAuth={isAuth} />,
+        render: ({ isAuth }) => <Footer currentYear={settings.currentYear} isAuth={isAuth} />,
     })
 }

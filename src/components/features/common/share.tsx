@@ -1,5 +1,7 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
+
 import { ShareIcon } from 'lucide-react'
 
 import { useToast } from '@/components/providers/toast-provider'
@@ -14,20 +16,19 @@ type ShareProps = {
 
 export const Share = ({ title, text, url }: ShareProps) => {
     const toast = useToast()
-    const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
+
+    // `false` on the server and during hydration, so both renders match
+    const canShare = useSyncExternalStore(subscribeToNothing, getCanShare, getCannotShare)
 
     const handleShare = async () => {
         try {
-            await navigator.share({
-                title,
-                text: text || '',
-                url,
-            })
-        } catch (err: unknown) {
-            if (err instanceof DOMException && err.name === 'AbortError') {
+            await navigator.share({ title, text: text ?? '', url })
+        } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') {
                 return
             }
 
+            console.error('Failed to share', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
         }
     }
@@ -47,4 +48,16 @@ export const Share = ({ title, text, url }: ShareProps) => {
             Поделиться
         </Button>
     )
+}
+
+const subscribeToNothing = () => {
+    return () => {}
+}
+
+const getCanShare = () => {
+    return typeof navigator.share === 'function'
+}
+
+const getCannotShare = () => {
+    return false
 }

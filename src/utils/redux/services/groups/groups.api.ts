@@ -25,9 +25,7 @@ export const groupsAPI = api.injectEndpoints({
                     }
                 }
             },
-            forceRefetch({ currentArg, previousArg }) {
-                return currentArg !== previousArg
-            },
+            forceRefetch: ({ currentArg, previousArg }) => currentArg !== previousArg,
             providesTags: () => [{ type: 'Groups', id: 'LIST' }],
         }),
         getGroupsBySlug: build.query<GetGroupsBySlugResponse, string>({
@@ -35,7 +33,7 @@ export const groupsAPI = api.injectEndpoints({
                 url: `groups/${slug}`,
                 method: 'GET',
             }),
-            providesTags: (result, error, slug) => [{ type: 'Groups', id: result?.id }],
+            providesTags: result => [{ type: 'Groups', id: result?.id }],
         }),
     }),
     overrideExisting: false,

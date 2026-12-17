@@ -7,29 +7,25 @@ import Link from 'next/link'
 import { Share } from '@/components/features/common/share'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ExternalLink } from '@/components/ui/external-link'
-import { GlobalLoading } from '@/components/ui/global-loading'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
-import { messages } from '@/messages'
+import { CONTACT_EMAIL } from '@/utils/constants'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { buildAbsoluteUrl, buildVenueUrl, buildYandexMapsUrl } from '@/utils/helpers/urls'
 import { venuesAPI } from '@/utils/redux/services/venues/venues.api'
+import { IVenue } from '@/utils/types/venues'
 
 import { VenueMap } from './components/venue-map'
 
 type VenueProps = {
     slug: string
+    initialData: IVenue
 }
 
-export const Venue = ({ slug }: VenueProps) => {
-    const { data, isSuccess, error } = venuesAPI.useGetVenueBySlugQuery(slug)
+export const Venue = ({ slug, initialData }: VenueProps) => {
+    const { data: queryData } = venuesAPI.useGetVenueBySlugQuery(slug)
 
-    if (!isSuccess) {
-        return <GlobalLoading />
-    }
-
-    if (error) {
-        return <div>{messages.COMMON_ERROR_MESSAGE}</div>
-    }
+    const venue = queryData ?? initialData
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
@@ -41,65 +37,61 @@ export const Venue = ({ slug }: VenueProps) => {
             <div className="flex flex-col-reverse gap-12 lg:flex-row">
                 <div className="flex flex-1 flex-col gap-y-12">
                     <ImageWithFallback
-                        src={assetsUrlBuilder('venues', `${data.slug}.jpg`)}
-                        alt={`${data.name}`}
-                        width={500}
-                        height={500}
+                        src={assetsUrlBuilder('venues', `${venue.slug}.jpg`)}
+                        alt={venue.name}
+                        width={800}
+                        height={450}
+                        preload
                         className="aspect-video w-full rounded-lg md:size-75 lg:size-auto"
                     />
 
-                    {data.description && (
+                    {venue.description ? (
                         <section className="space-y-6">
                             <h2 className="text-2xl font-bold">Описание</h2>
-                            <DescriptionBlock text={data.description} limit={1000} />
+                            <DescriptionBlock text={venue.description} limit={1000} />
                         </section>
-                    )}
+                    ) : null}
                 </div>
 
                 <div className="flex shrink-0 flex-col gap-y-12 md:flex-row md:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
-                    <VenueMap lat={data.lat} lng={data.lng} />
+                    <VenueMap name={venue.name} lat={venue.lat} lng={venue.lng} />
 
                     <div className="flex flex-col gap-y-6">
-                        <section className="space-y-6">
-                            <h1 className="text-4xl font-bold">{data.name}</h1>
-                        </section>
+                        <h1 className="text-4xl font-bold">{venue.name}</h1>
 
-                        {data.city && (
+                        {venue.city ? (
                             <section className="space-y-2">
-                                <h3 className="font-bold">Город</h3>
-                                <p>{data.city}</p>
+                                <h2 className="font-bold">Город</h2>
+                                <p>{venue.city}</p>
                             </section>
-                        )}
+                        ) : null}
 
-                        {data.address && (
+                        {venue.address ? (
                             <section className="space-y-2">
-                                <h3 className="font-bold">Адрес</h3>
-                                <p>
-                                    <ExternalLink
-                                        href={`https://yandex.ru/maps/?ll=${data.lng}%2C${data.lat}&z=18&pt=${data.lng},${data.lat}`}
-                                        className="link"
-                                    >
-                                        {data.address}
+                                <h2 className="font-bold">Адрес</h2>
+                                <address className="not-italic">
+                                    <ExternalLink href={buildYandexMapsUrl(venue.lat, venue.lng)} className="link">
+                                        {venue.address}
                                     </ExternalLink>
-                                </p>
+                                </address>
                             </section>
-                        )}
+                        ) : null}
 
-                        <LinksBlock caption="Ссылки" links={data.metaInfo?.links || []} />
+                        <LinksBlock caption="Ссылки" links={venue.metaInfo?.links ?? []} />
 
                         <p className="text-sm text-gray-400">
                             Данные могут обновляться — актуальную информацию смотрите на сайте площадки. Если нашли
                             неточность или стендап-клуба нет в списке, сообщите нам через{' '}
-                            <Link href="mailto:comedyportal.team@gmail.com" className="link">
+                            <Link href={`mailto:${CONTACT_EMAIL}`} className="link">
                                 почту
                             </Link>{' '}
                             или форму добавления контента.
                         </p>
 
                         <Share
-                            title={data.name}
-                            text={data.description}
-                            url={`${process.env.NEXT_PUBLIC_WEBSITE_DOMAIN}/venues/${data.slug}`}
+                            title={venue.name}
+                            text={venue.description}
+                            url={buildAbsoluteUrl(buildVenueUrl(venue.slug))}
                         />
                     </div>
                 </div>

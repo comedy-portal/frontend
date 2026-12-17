@@ -2,24 +2,24 @@ import { createSlice } from '@reduxjs/toolkit'
 
 import { RootState } from '@/utils/redux/store'
 
-interface UserState {
+type UserState = {
     lastEventId: number | null
     isCookieAccepted: boolean
 }
 
-export const initialState: UserState = {
+const initialState: UserState = {
     lastEventId: null,
     isCookieAccepted: false,
 }
 
-export const userSlice = createSlice({
+const userSlice = createSlice({
     name: 'user',
     initialState,
     reducers: {
-        setLastEventId(state, action) {
+        setLastEventId: (state, action) => {
             state.lastEventId = action.payload
         },
-        setCookieAccepted(state) {
+        setCookieAccepted: state => {
             state.isCookieAccepted = true
         },
     },
@@ -30,4 +30,4 @@ export const getIsCookieAccepted = (state: RootState) => state.user.isCookieAcce
 
 export const { setLastEventId, setCookieAccepted } = userSlice.actions
 
-export default userSlice.reducer
+export const userReducer = userSlice.reducer

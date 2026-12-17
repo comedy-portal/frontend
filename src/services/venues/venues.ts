@@ -1,19 +1,7 @@
-import { redirect } from 'next/navigation'
+import { IVenue } from '@/utils/types/venues'
 
-import { GetVenueBySlugResponse } from './venues.types'
+import { apiFetch } from '../api-fetch'
 
-export async function getVenueBySlug(slug: string): GetVenueBySlugResponse {
-    const url = process.env.NEXT_PUBLIC_API_URL + '/venues/' + slug
-
-    const res = await fetch(url)
-
-    if (!res.ok) {
-        if (res.status === 404) {
-            redirect('/404')
-        }
-
-        throw new Error(res.statusText)
-    }
-
-    return res.json()
+export const getVenueBySlug = (slug: string): Promise<IVenue> => {
+    return apiFetch<IVenue>(`/venues/${encodeURIComponent(slug)}`)
 }

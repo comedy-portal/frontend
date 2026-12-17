@@ -1,33 +1,29 @@
+'use client'
+
 import { MessageCircleWarningIcon } from 'lucide-react'
 
-import { SignUp } from '@/components/features/auth/sign-up'
-import { ComplainFormReview } from '@/components/features/dialogs/complaint/complain-form-review'
+import { ComplaintFormReview } from '@/components/features/dialogs/complaint/complaint-form-review'
 import { useDialog } from '@/components/providers/dialog-provider'
 
 type ContentReviewsFeedItemComplaintProps = {
     reviewId: number
-    isAuth: boolean
 }
 
-export const ContentReviewsFeedItemComplaint = ({ reviewId, isAuth }: ContentReviewsFeedItemComplaintProps) => {
+export const ContentReviewsFeedItemComplaint = ({ reviewId }: ContentReviewsFeedItemComplaintProps) => {
     const dialog = useDialog()
 
-    const handleClick = () => {
-        if (!isAuth) {
-            dialog.open(<SignUp />)
-            return
-        }
-
-        dialog.open(<ComplainFormReview reviewId={reviewId} />)
+    const handleOpenComplaintDialog = () => {
+        dialog.open(<ComplaintFormReview reviewId={reviewId} />)
     }
 
     return (
-        <div
-            onClick={handleClick}
+        <button
+            type="button"
             className="inline-flex cursor-pointer items-center gap-x-1 align-top text-xs text-gray-500 hover:text-red-500"
+            onClick={handleOpenComplaintDialog}
         >
             <MessageCircleWarningIcon size={16} />
             Пожаловаться
-        </div>
+        </button>
     )
 }

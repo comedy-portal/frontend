@@ -12,7 +12,7 @@ type LandingHeroProps = {
 export const LandingHero = ({ isAuth }: LandingHeroProps) => {
     const dialog = useDialog()
 
-    const handleClick = () => {
+    const handleOpenSignUpDialog = () => {
         dialog.open(<SignUp />)
     }
 
@@ -34,10 +34,11 @@ export const LandingHero = ({ isAuth }: LandingHeroProps) => {
                         С&nbsp;оценками, рецензиями и&nbsp;Вашей персональной историей просмотров.
                     </p>
                     <div className="flex flex-col justify-center gap-4 sm:flex-row md:justify-start" data-nosnippet>
-                        {!isAuth && (
+                        {isAuth ? null : (
                             <button
+                                type="button"
                                 className="h-12 cursor-pointer rounded-lg bg-white px-6 font-bold text-gray-950 focus:outline-none"
-                                onClick={handleClick}
+                                onClick={handleOpenSignUpDialog}
                             >
                                 Присоединиться
                             </button>

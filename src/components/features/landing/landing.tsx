@@ -28,7 +28,7 @@ export const Landing = ({ isAuth }: LandingProps) => {
                     </section>
 
                     <LandingBlock title="Последние релизы" moreTitle="Посмотреть все" url="/content?sort=date_desc">
-                        <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} take={10} isAuth={isAuth} />
+                        <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
                     <LandingBlock
@@ -39,19 +39,13 @@ export const Landing = ({ isAuth }: LandingProps) => {
                         <LandingContentFeed
                             sortBy={ContentSortBy.RATING}
                             order={Order.DESC}
-                            take={10}
-                            notWatched={true}
+                            isNotWatchedOnly
                             isAuth={isAuth}
                         />
                     </LandingBlock>
 
                     <LandingBlock title="Недавно добавленное" moreTitle="Посмотреть все" url="/content">
-                        <LandingContentFeed
-                            sortBy={ContentSortBy.CREATED_AT}
-                            order={Order.DESC}
-                            take={10}
-                            isAuth={isAuth}
-                        />
+                        <LandingContentFeed sortBy={ContentSortBy.CREATED_AT} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
                     <LandingBlock title="Комики" moreTitle="Все комики" url="/comedians">

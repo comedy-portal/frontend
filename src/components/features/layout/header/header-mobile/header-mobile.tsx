@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { MenuIcon, XIcon } from 'lucide-react'
 
-import { NotificationsBell } from '../components/header-notifications-bell'
+import { HeaderNotificationsBell } from '../components/header-notifications-bell'
 import { HeaderMobileLogo } from './components/header-mobile-logo'
 import { HeaderMobileMenu } from './components/header-mobile-menu'
 
@@ -14,30 +14,34 @@ type HeaderMobileProps = {
 }
 
 export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
-    const [isOpen, setIsOpen] = useState(false)
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    const openMobileMenu = () => {
-        setIsOpen(true)
+    const handleOpenMenu = () => {
+        setIsMenuOpen(true)
     }
 
-    const closeMobileMenu = () => {
-        setIsOpen(false)
+    const handleCloseMenu = () => {
+        setIsMenuOpen(false)
     }
 
     return (
         <div className="flex h-full items-center justify-between">
-            <HeaderMobileLogo closeMobileMenu={closeMobileMenu} />
+            <HeaderMobileLogo onNavigate={handleCloseMenu} />
 
             <div className="flex items-center gap-x-4">
-                {isAuth && username && <NotificationsBell closeMobileMenu={closeMobileMenu} />}
+                {isAuth && username ? <HeaderNotificationsBell onNavigate={handleCloseMenu} /> : null}
 
-                {isOpen ? (
-                    <XIcon className="text-gray-300" onClick={closeMobileMenu} />
-                ) : (
-                    <MenuIcon className="text-gray-300" onClick={openMobileMenu} />
-                )}
+                <button
+                    type="button"
+                    aria-label={isMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
+                    aria-expanded={isMenuOpen}
+                    className="text-gray-300"
+                    onClick={isMenuOpen ? handleCloseMenu : handleOpenMenu}
+                >
+                    {isMenuOpen ? <XIcon /> : <MenuIcon />}
+                </button>
 
-                {isOpen && <HeaderMobileMenu closeMobileMenu={closeMobileMenu} isAuth={isAuth} username={username} />}
+                {isMenuOpen ? <HeaderMobileMenu username={username} isAuth={isAuth} onClose={handleCloseMenu} /> : null}
             </div>
         </div>
     )

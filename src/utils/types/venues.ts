@@ -1,6 +1,6 @@
 import { IImage, ILink } from './common'
 
-export type IVenueMetaInfo = {
+type IVenueMetaInfo = {
     links: ILink[]
 }
 

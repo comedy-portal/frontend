@@ -16,7 +16,7 @@ export const RatingBarSkeleton = () => {
                 </div>
             </div>
 
-            <div className="size-12 flex-shrink-0 rounded-lg bg-gray-100" />
+            <div className="size-12 shrink-0 rounded-lg bg-gray-100" />
         </div>
     )
 }

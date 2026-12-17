@@ -1,6 +1,6 @@
 'use client'
 
-import { Dropdown } from '@/components/ui/dropdown'
+import { SortDropdown } from '@/components/features/common/sort-dropdown'
 import {
     ContentUrlSortBy,
     buildContentFiltersQueryString,
@@ -18,20 +18,9 @@ const SORT_OPTIONS = [
 export const ContentManyControlsSort = () => {
     const [filters, setFilters] = useQueryFilters(parseContentFiltersFromSearchParams, buildContentFiltersQueryString)
 
-    const activeSortOption = SORT_OPTIONS.find(option => option.value === filters.sort) ?? SORT_OPTIONS[0]
+    const handleChangeSort = (sort: ContentUrlSortBy) => {
+        setFilters({ ...filters, sort })
+    }
 
-    return (
-        <Dropdown
-            activeOption={activeSortOption.label}
-            items={SORT_OPTIONS.map(option => ({
-                label: option.label,
-                onClick: () => {
-                    setFilters({
-                        ...filters,
-                        sort: option.value,
-                    })
-                },
-            }))}
-        />
-    )
+    return <SortDropdown options={SORT_OPTIONS} value={filters.sort} onChange={handleChangeSort} />
 }

@@ -8,62 +8,54 @@ import { Keys } from '@/utils/enums/common'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
 import { SearchInput } from './components/search-input'
-import { HeaderSearchResult } from './components/search-result'
+import { SearchResult } from './components/search-result'
 
 type SearchProps = {
-    closeMobileMenu?: () => void
+    onSelect?: () => void
 }
 
-export const Search = ({ closeMobileMenu }: SearchProps) => {
-    const ref = useRef<HTMLDivElement>(null)
+export const Search = ({ onSelect }: SearchProps) => {
+    const rootRef = useRef<HTMLDivElement>(null)
 
-    const [searchTerm, setSearchTerm] = useState<string>('')
-    const [isLoading, setIsLoading] = useState<boolean>(false)
-    const [isResultVisible, setIsResultVisible] = useState<boolean>(false)
+    const [searchTerm, setSearchTerm] = useState('')
+    const [isResultVisible, setIsResultVisible] = useState(false)
 
-    useKeypress(Keys.ESCAPE, () => {
+    const handleHideResults = () => {
         setIsResultVisible(false)
-    })
+    }
+
+    const handleShowResults = () => {
+        setIsResultVisible(true)
+    }
+
+    const handleClearSearch = () => {
+        setSearchTerm('')
+        setIsResultVisible(false)
+    }
+
+    const handleSelectResult = () => {
+        handleClearSearch()
+        onSelect?.()
+    }
+
+    useKeypress(Keys.ESCAPE, handleHideResults)
 
     // TODO: Consider switching to a different package or waiting for a fix
     // Issue: `useOnClickOutside` does not support a `null` ref
     // More details: https://github.com/juliencrn/usehooks-ts/issues/663
-    useOnClickOutside(ref as RefObject<HTMLDivElement>, () => {
-        setIsResultVisible(false)
-    })
-
-    const handleInputClick = () => {
-        setIsResultVisible(true)
-    }
-
-    const handleInputClear = () => {
-        setSearchTerm('')
-        setIsResultVisible(false)
-    }
-
-    const hideResults = () => {
-        setSearchTerm('')
-        setIsResultVisible(false)
-        closeMobileMenu?.()
-    }
+    useOnClickOutside(rootRef as RefObject<HTMLDivElement>, handleHideResults)
 
     return (
-        <div className="relative w-full lg:w-60 xl:w-100" ref={ref}>
+        <div ref={rootRef} className="relative w-full lg:w-60 xl:w-100">
             <SearchInput
                 searchTerm={searchTerm}
-                isLoading={isLoading}
                 isResultVisible={isResultVisible}
                 onChange={setSearchTerm}
-                onClick={handleInputClick}
-                onClear={handleInputClear}
+                onClick={handleShowResults}
+                onClear={handleClearSearch}
             />
 
-            <HeaderSearchResult
-                searchTerm={searchTerm}
-                isResultVisible={isResultVisible}
-                setIsLoading={setIsLoading}
-                hideResults={hideResults}
-            />
+            <SearchResult searchTerm={searchTerm} isResultVisible={isResultVisible} onSelect={handleSelectResult} />
         </div>
     )
 }
