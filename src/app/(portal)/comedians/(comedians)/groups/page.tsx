@@ -6,7 +6,7 @@ import { createMetadata } from '@/utils/helpers/metadata'
 // prettier-ignore
 export const metadata: Metadata = createMetadata({
     title: 'Группы комиков',
-    description: 'Комедийные объединения, дуэты и команды стендап-комиков. Узнайте, какие группы создают лучшие шоу и спешлы на Камеди Портале.',
+    description: 'Комедийные объединения, дуэты и команды стендап-комиков. Узнайте, какие группы создают лучшие шоу и спешлы на Камеди Портал.',
     path: '/comedians/groups',
     keywords: [
         'группы комиков',

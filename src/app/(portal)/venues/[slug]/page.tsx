@@ -18,7 +18,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
         title: `${venue.name} — ${venue.city}`,
         description:
             venue.description ||
-            `${venue.name}, ${venue.city}${venue.address ? `, ${venue.address}` : ''}. Стендап-площадка, где выступают русскоязычные комики. Адрес, карта и ссылки на Камеди Портале.`,
+            `${venue.name}, ${venue.city}${venue.address ? `, ${venue.address}` : ''}. Стендап-площадка, где выступают русскоязычные комики. Адрес, карта и ссылки на Камеди Портал.`,
         path: buildVenueUrl(venue.slug),
         image: assetsUrlBuilder('venues', `${venue.slug}.jpg`),
         keywords: [

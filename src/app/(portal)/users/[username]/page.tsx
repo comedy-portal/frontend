@@ -17,7 +17,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
     return createMetadata({
         title: `Оценки и рецензии пользователя ${user.username}`,
-        description: `У ${user.username} на Камеди Портале ${user._count.reviews} ${pluralizeRu(user._count.reviews, ['оценка', 'оценки', 'оценок'])} и ${user._count.textReviewsCount} ${pluralizeRu(user._count.textReviewsCount, ['рецензия', 'рецензии', 'рецензий'])} на стендап-спешлы и комедийные шоу.`,
+        description: `У ${user.username} на Камеди Портал ${user._count.reviews} ${pluralizeRu(user._count.reviews, ['оценка', 'оценки', 'оценок'])} и ${user._count.textReviewsCount} ${pluralizeRu(user._count.textReviewsCount, ['рецензия', 'рецензии', 'рецензий'])} на стендап-спешлы и комедийные шоу.`,
         path: buildUserUrl(user.username),
         type: 'profile',
         noindex: user._count.reviews === 0,

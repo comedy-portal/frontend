@@ -69,5 +69,5 @@ const buildContentDescription = (content: ContentEntity, authors: string[], type
             ? ` Рейтинг ${content.rating.avgRating.toFixed(1)} из 10 по оценкам зрителей.`
             : ''
 
-    return `${typeLabel} «${content.name}» (${credits}).${rating} Оценки, рецензии и где посмотреть на Камеди Портале.`
+    return `${typeLabel} «${content.name}» (${credits}).${rating} Оценки, рецензии и где посмотреть на Камеди Портал.`
 }

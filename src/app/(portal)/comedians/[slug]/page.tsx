@@ -20,7 +20,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
         title: `${fullName}, стендап и спешлы`,
         description:
             comedian.metaInfo?.description ||
-            `${fullName}. Биография, лучшие стендап-выступления и спешлы с оценками и рецензиями зрителей на Камеди Портале.`,
+            `${fullName}. Биография, лучшие стендап-выступления и спешлы с оценками и рецензиями зрителей на Камеди Портал.`,
         path: buildComedianUrl(comedian.slug),
         image: assetsUrlBuilder('comedians', `${comedian.slug}.jpg`),
         type: 'profile',

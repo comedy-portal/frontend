@@ -29,7 +29,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
     return createMetadata({
         title: `Топ стендап-спешлов ${year} года`,
-        description: `Лучшие русскоязычные стендап-спешлы ${year} года. Рейтинг по оценкам зрителей Камеди Портала, рецензии и где посмотреть.`,
+        description: `Лучшие русскоязычные стендап-спешлы ${year} года. Рейтинг по оценкам зрителей Камеди Портал, рецензии и где посмотреть.`,
         path: buildTopSpecialUrl(year),
         keywords: [
             `стендап на русском ${year}`,

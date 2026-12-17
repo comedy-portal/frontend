@@ -19,7 +19,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
         title: `${group.name}, комедийная группа`,
         description:
             group.metaInfo?.description ||
-            `Комедийная группа ${group.name}. Участники, шоу и лучшие выступления с оценками и рецензиями зрителей на Камеди Портале.`,
+            `Комедийная группа ${group.name}. Участники, шоу и лучшие выступления с оценками и рецензиями зрителей на Камеди Портал.`,
         path: buildGroupUrl(group.slug),
         image: assetsUrlBuilder('groups', `${group.slug}.jpg`),
         keywords: [group.name, `${group.name} стендап`, `${group.name} шоу`, 'группа комиков', 'комедийная команда'],

@@ -215,6 +215,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 
 - The site is Russian only, there is no i18n library: user-facing texts are written inline in components (shared ones in `src/messages.ts`). Code, identifiers and comments are in English.
 - Russian typography: non-breaking spaces after short words (`&nbsp;` in JSX), «ёлочки», `&mdash;`. The asterisk after a comedian's name marks a foreign agent (explained in the footer); `formatComedianName` adds it.
+- The project name «Камеди Портал» is not declined: «на Камеди Портал», «зрителей Камеди Портал», never «на Камеди Портале», «Камеди Портала».
 - Texts for people read as written by a person.
 
 ## Packages

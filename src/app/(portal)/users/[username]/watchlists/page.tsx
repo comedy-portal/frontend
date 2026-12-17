@@ -15,7 +15,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
     return createMetadata({
         title: `Избранное пользователя ${user.username}`,
-        description: `Стендап-спешлы и шоу, которые ${user.username} сохранил в избранное на Камеди Портале.`,
+        description: `Стендап-спешлы и шоу, которые ${user.username} сохранил в избранное на Камеди Портал.`,
         path: `${buildUserUrl(user.username)}/watchlists`,
         type: 'profile',
         noindex: true,
