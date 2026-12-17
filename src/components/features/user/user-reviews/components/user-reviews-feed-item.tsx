@@ -6,12 +6,12 @@ import { Rating } from '@/components/ui/rating'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildContentUrl } from '@/utils/helpers/urls'
-import { IReview } from '@/utils/types/review'
+import { ReviewEntity } from '@/utils/types/review'
 
 import { UserReviewsFeedItemControls } from './user-reviews-feed-item-controls'
 
 type UserReviewsFeedItemProps = {
-    review: IReview
+    review: ReviewEntity
     isMyReview: boolean
 }
 

@@ -19,15 +19,16 @@ The repository `comedy-portal` has two projects:
 - SuperTokens (`supertokens-web-js` on the client, JWT check with `jsonwebtoken` + `jwks-rsa` on the server).
 - Formik + Yup for forms.
 - Deploy: Vercel (`.github/workflows/deploy.yml`, manual dispatch). Node 22.
+- CI: `.github/workflows/checks.yml` runs `typecheck`, `lint` and `format:check` on pushes to `master`/`develop` and on pull requests. The build is not in CI: prerendering needs a reachable API.
 
 ## Commands
 
 ```bash
 npm run dev          # dev server (Turbopack)
 npm run build        # production build (webpack)
-npx tsc --noEmit     # types
+npm run typecheck    # next typegen + tsc --noEmit
 npm run lint         # ESLint (src)
-npx prettier --check src
+npm run format:check # Prettier (src)
 ```
 
 `.env` comes from `.env.example`; `src/validate-env.ts` checks the variables on start.
@@ -52,7 +53,7 @@ src/
     constants.ts          app-wide values (site name, contact email, top-special years, filter limits)
     validation.ts         type guards and shared Yup schemas
     dict/                 configs (data only): content types, top-special navigation
-    enums/ types/         shared enums and domain types (`I…` names, see below)
+    enums/ types/         shared enums and domain types (see Types below)
     filters/              URL filter state per list: parse/build query, sort params, `isXFiltered`
     helpers/              pure logic by domain: urls, authors, dates, plural, rating, metadata, schema-org, ...
     hooks/                shared hooks
@@ -79,20 +80,136 @@ src/
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
 - Content that must be indexed is rendered on the server and stays in the DOM (FAQ uses `<details>`, not conditional rendering).
 
-## Code style
+## Code style and principles
 
-The owner's general rules (skill `ts-react-code-style`) apply, with these project adaptations:
+This is the owner's accepted code style, aligned with the owner's other projects (the `ts-react-code-style` skill and `mysavedplaces/app`) and adapted to Next.js and Tailwind. Rules in this file win over the skill. Follow them in every change, and follow the nearest existing code when it gives a more specific example.
 
-- **Files and exports**: kebab-case files, one component per file, named exports. Route files (`page.tsx`, `layout.tsx`, `route.ts`, `sitemap.ts`, ...) use `export default function` and only render feature components. Blog articles are named exports collected in `content/blog/index.ts`.
-- **Functions**: `const` arrow functions everywhere outside `src/app` (ESLint `func-style`). Exported functions first, private helpers at the end of the file.
-- **Types**: `type`, never `interface` (ESLint). Domain types keep the `I` prefix (`IContent`, `IComedian`, `ILink`, ...) on purpose: without it they collide with component names (`Content`, `Comedian`, `Venue`) and with `next/link`, `next/image`. New non-entity types have no prefix.
-- **Components**: props type `<Component>Props` right above the component, destructured props with defaults, prop order data → booleans → `className`/style → `on…` callbacks (also in JSX). Handlers are `handle<Action>` named after what they do (`handleSaveReview`, `handleOpenComplaintDialog`), callback props start with `on`. Conditional rendering is `cond ? <X /> : null` (ESLint `react/jsx-no-leaked-render`). Keys always have a prefix: ``key={`content-block-${id}`}``.
-- **'use client'** only on components rendered by a server component; files imported by client components are client already.
-- **Styles**: Tailwind classes; colors by role in `@theme` (`bg-top`, `bg-tripadvancer`), not raw hex in components. The `base`/SCSS rules of the general skill do not apply (no SCSS modules here). Inline `style` only for dynamic values.
-- **Accessibility**: clickable elements are `<button type="button">` or links, never `div onClick`; icon-only buttons have `aria-label`. `Button` defaults to `type="button"`.
-- **Async and errors**: `try/catch (error)` with `console.error('Failed to <action>', error)` and a toast (`messages.COMMON_ERROR`) when the user must know. Fire-and-forget calls are `void`ed.
-- **Every `if` has braces and blank lines around it** (ESLint `curly`, `padding-line-between-statements`). Prettier: 4 spaces, single quotes, no semicolons, 120 columns, sorted imports.
-- **Business rules** live in `utils/` (filters, helpers), components only wire data and UI. Reuse `utils/helpers/urls.ts`, `content-types.ts`, `authors.ts`, `dates.ts`, `plural.ts` instead of building strings in components.
+### Principles
+
+- Code must stay easy for a human to read. Prefer the simplest solution that fully works; no layers, generic abstractions or dependencies for a one-off use.
+- Extract a shared helper only when the same logic is repeated (two or more places) or is a business rule worth testing on its own. A single use stays local.
+- Business rules live in `utils/` (`helpers/`, `filters/`, `validation.ts`), not in JSX. Components wire data, handlers and layout.
+- Data changes go through RTK Query mutations (and Redux slice actions for local UI flags). A component passes its form values or ids to the mutation and handles only the UI around it: toast, closing the dialog, `router.refresh()`. Request payloads and API shapes are typed in `redux/services/<domain>/<domain>.types.ts`.
+- Focused changes over broad rewrites. Preserve local edits and unrelated work; never reset, discard or reformat unrelated files.
+- Preserve native browser behavior and accessibility (links stay links, buttons stay buttons, focus and keyboard work).
+- Comments explain *why* (a constraint, a browser or framework quirk, a non-obvious decision), never restate the code. Commented-out code is not kept.
+
+### Files and structure
+
+- File names are kebab-case. One component per file. Named exports everywhere except Next.js conventions.
+- Route files (`page.tsx`, `layout.tsx`, `route.ts`, `sitemap.ts`, `robots.ts`, `manifest.ts`, `not-found.tsx`) use `export default function`, export `metadata`/`generateMetadata`, fetch the data for the first render, add JSON-LD and render one feature component. Layout files only build the layout. Route params are typed with a local `type Params = Promise<{ … }>`.
+- A component's private parts live in its own `components/` folder and are named `<Parent><Part>` in `<parent>-<part>.tsx` (`ContentReviewsFeed` in `content/components/content-reviews/content-reviews-feed.tsx`). A feature's own hooks live in its `hooks/` folder, one file per hook named after it; hooks shared by several features or UI components live in `utils/hooks/` (`use-is-rehydrated.ts`).
+- Module order: imports; types and constants (a component's props type last, right above the component); the component or exported functions; private helpers used by them. Stateful modules (Redux slices, the store, providers with their context) keep their setup at the top.
+- Imports are grouped as React, third-party, `next/*`, `@/` aliases, CSS, then relative (Prettier's import sorting enforces it). Use `@/` for anything outside the current feature folder; relative imports only inside it.
+- `'use client'` only on components rendered by a server component (feature entries, providers, client primitives used from server code); everything a client component imports is client already.
+
+### Shared modules in `utils/`
+
+- `types/` — domain types used by more than one module, one file per domain (`content.ts`, `comedian.ts`, `common.ts` for shared parts). Types used by one feature stay in it; props and slice shapes stay next to their code; API request and response types stay in `redux/services/<domain>/<domain>.types.ts` and reuse the domain types.
+- `enums/common.ts` — string enums mirroring backend enums and sets of ids that code references by name (`ContentType`, `Platform`, `SubscriptionType`, `Order`). Sort-by enums of one endpoint stay in its `.types.ts`. Small variant sets are string-literal unions (`'primary' | 'secondary'`), not enums.
+- `constants.ts` — app-wide values and any value used by more than one module (site name, contact email, top-special years, filter limits, the theme color). No repeated magic numbers or strings. Module-private constants stay in their module.
+- `validation.ts` — type guards for untrusted data (URL params, API data, persisted state) and the shared Yup schemas. Validators are pure; do not re-implement a check that exists here.
+- `dict/` — configs as data only (content types, top-special navigation). The config is the single source of its list; functions working with it live in `helpers/` with the same name (`dict/content-types.ts` → `helpers/content-types.ts`). Entries are sorted alphabetically unless the order is shown in the UI.
+- `helpers/` — pure logic, one file per domain, named after it (`urls.ts`, `authors.ts`, `dates.ts`, `plural.ts`, `rating.ts`, `metadata.ts`, `schema-org.ts`). Exported functions grouped with `// Section` comments, private helpers last. No generic `common.ts` with domain logic.
+- `filters/` — URL filter state of each list: `parse…`/`build…` the query, sort params, `is…Filtered`, and `useQueryFilters`.
+- Imports between these modules form no cycles: `types/`, `enums/`, `constants.ts` import nothing from helpers, validation or Redux.
+
+### State and data
+
+- `redux/store.ts` holds the store; `redux/features/` the slices (`app`, `user`), persisted with `redux-persist`; `redux/services/` the RTK Query APIs, one folder per backend domain (`<domain>.api.ts` + `<domain>.types.ts`).
+- Read slices with typed hooks and one selector per value: `const isCookieAccepted = useAppSelector(getIsCookieAccepted)`. A selector returns a primitive or a stored reference, never a new array or object. Selectors are named `get…`/`getIs…` and live in the slice.
+- Persisted values are unknown until rehydration: components that read them wait for `useIsRehydrated()`.
+- Mutations are awaited with `.unwrap()` inside `try/catch`; a component shows a toast when the user must know. Do not call mutations from effects unless the action is the effect's purpose (marking notifications as read).
+- Server data of a page comes from `src/services` (`apiFetch`, `authFetch`) and is passed to the client as `initialData`; the query result replaces it (see Data flow).
+- Never put per-request or per-user data into the server store (it is a module singleton).
+
+### Naming
+
+- Components and types: PascalCase. Props type is `<Component>Props`, right above the component. `type`, never `interface`; no `I` prefix. A full backend record is `<Name>Entity` (`ContentEntity`, `ComedianEntity`), so it does not collide with components (`Content`, `Comedian`) or `next/link`/`next/image`. Role suffixes: `…Entity`, `…Base` (the short form inside other records), `…Preview`, `…Params` (query params), `…Inputs` (mutation payload), `…Response`, `…FiltersState`, `…Props`, `…Values` (form values).
+- Functions and variables: camelCase, named after what they do. Verbs: `build` (a URL, string or JSON-LD object), `parse` (untrusted input to a typed value or `null`), `get`/`resolve` (compute a value), `format` (a value for display: `formatDuration`, `formatComedianName`), `create` (`createMetadata`), `is`/`has` (checks and type guards), `toggle`.
+- Constants: UPPER_SNAKE_CASE. Configs in `dict/` keep their established camelCase names (`contentTypesDict`).
+- Booleans start with `is`, `has`, `should` or `can`, including state (`const [isOpen, setIsOpen] = useState(false)`) and props (`isAuth`, `isActive`). The one exception is `noindex` in `createMetadata`, which keeps the name of the robots directive.
+- Refs end with `Ref` (`rootRef`, `inputRef`).
+- Handlers:
+  - Callback props start with `on` (`onClose`, `onChange`, `onSelect`); handlers declared inside a component start with `handle`. Nothing else starts with `handle`.
+  - Every handler is named after what it does, even when it is the only one, never after the event: `onClick={handleToggleSubscription}`, `onSubmit={handleSaveReview}`, `onChange={handleChangeSearchQuery}`; not `handleClick`, `handleSubmit`, `handleChange`, `handleKeyDown`.
+  - Exception: a handler whose only job is to track the state the event reports keeps the event name (`handleFocus`/`handleBlur` setting `isFocused`), also when it forwards the same event to the caller's prop.
+  - A handler or callback prop that opens or closes a dialog ends with `Dialog`: `handleOpenComplaintDialog`, `handleOpenReviewCreateDialog`. A handler that does its own job and then closes the dialog is named after its job (`handleSaveReview`).
+- `catch (error)` always; event parameters are named `event`.
+
+### Components and props
+
+- Components are arrow functions with destructured props; defaults in the destructuring.
+- Props are ordered the same way everywhere (in the type, in the destructuring and in JSX): data and configuration first, then boolean flags, then `className`, then `on…` callbacks; `children` goes first among the data when the component wraps content. When passing props in JSX, follow exactly the order of the component's props type. A `{...spread}` always comes first on any element (`<input {...inputProps} ref={ref} className={…} />`), so the props after it win; `key` and props the type does not declare (DOM attributes passed through, `data-*`, `aria-*`) keep their place after the declared ones.
+- Order inside a component: hooks, local state, store values, derived values, effects, handlers, early returns, then JSX. The top is declared in blocks separated by a blank line:
+  1. Hooks that are not state or a store, destructured results first (`const { data: content } = …` is a store value, see 3), then the rest sorted alphabetically by hook name, then by variable name (`useDialog()`, `useIsRehydrated()`, `usePathname()`, `useRef()`, `useRouter()`, `useSearchParams()`, `useToast()`).
+  2. Local state (`useState`): data first, then booleans; inside each group by importance, alphabetically when nothing matters more.
+  3. Store values: `useAppSelector` values (data, then booleans), RTK Query hooks (queries, then mutations), then `useAppDispatch()`.
+  4. Derived values.
+
+  A hook that needs a value from a later block moves below that block.
+
+  Functions always come after values: every `const` that is not a function (derived values, `useMemo`) is declared before the first function (handlers, `useCallback`) and the first effect. A value goes below functions only when it is built from them (a context `value` made of `open`/`close`), and a function that an effect uses goes right above that effect.
+
+  ```tsx
+  const dialog = useDialog()
+  const router = useRouter()
+  const toast = useToast()
+
+  const [isToggling, setIsToggling] = useState(false)
+
+  const [subscribe] = subscriptionsAPI.useSubscribeMutation()
+  const [unsubscribe] = subscriptionsAPI.useUnsubscribeMutation()
+  ```
+- Conditional rendering uses `condition ? <X /> : null`, never `&&` (ESLint `react/jsx-no-leaked-render`).
+- A `key` always starts with a prefix that says what the item is, followed by its id, another stable value, or the index when there is nothing else: `` key={`content-block-${content.id}`} ``, `` key={`fact-${index}`} ``. Never a bare `key={id}` or `key={index}`.
+- JSX contains no multi-line inline functions. Handlers are named functions; an inline arrow only passes arguments to a named handler (`onClick={() => handleSelectCity(city)}`).
+- A component variable that holds another component is named `…Component` (`IconComponent`).
+- Reuse `components/ui/` and `components/features/common/` before adding a second component with the same purpose. Component names are unique across the project.
+- Navigation: `next/link` for links, `useRouter()` from `next/navigation` for navigation after an action. Internal links are built with `utils/helpers/urls.ts`; external links use `ExternalLink` (`target="_blank"` with `rel="noopener noreferrer"`).
+
+### Styles (Tailwind)
+
+- Styles are Tailwind classes in `className`. Class order is kept by `prettier-plugin-tailwindcss`. Conditional classes use `classNames` (`classNames('…', isActive ? '…' : '…', className)` or object syntax); no string concatenation or template literals for classes. Inline `style` only for dynamic values (a computed width, a CSS variable).
+- A primitive that takes `className` merges it last, so the caller can extend it.
+- Colors: there is no theme and none is planned. Components use Tailwind's default palette (the `gray` scale is the base: `text-gray-950` main text, `text-gray-500` secondary text, `bg-gray-100` page, `bg-white` cards, `border-gray-300` fields; `red-500` errors, `blue-500` links with `hover:text-blue-700`) and the few brand values already in `@theme` in `globals.css` (`top`, `tripadvancer`). Component-specific decorative colors (medals, the top-specials gradient) stay in their components as they are. Do not add new color roles or a theme without the owner's request.
+- No arbitrary values (`text-[20px]`, `mt-[13px]`) when a scale value fits; an arbitrary value needs a reason (an image or gradient background, a size the scale does not have). 
+- Shared layout classes live in `globals.css` (`wrapper`, `inner-wrapper-sm`, `inner-wrapper-lg`, `link`); do not repeat their contents in components.
+- Icons come from `lucide-react` (Next.js optimizes its imports, so importing from the package entry is fine) and are named `…Icon`. Sizes go through the `size` prop; icon color is inherited or set with a `text-…` class.
+- Images use `next/image` (`ImageWithFallback` for API images); decorative backgrounds may be CSS backgrounds.
+
+### UI primitives (`components/ui/`)
+
+- Small, domain-agnostic building blocks: `Button`, `Input`, `Textarea`, `Radio`, `Switcher`, `Dropdown`, `Dialog`, `Rating`, `RatingBar`, `EmptyMessage`, `LoadMore`, … Anything that knows about content, comedians, the API, Redux or dialogs belongs in `components/features/`.
+- A primitive gets all its text through props.
+- Visual variants use a `variant` (and `size`) prop with a map from the variant to its classes, not chains of ternaries.
+- A primitive that wraps a DOM element accepts its attributes and spreads them first; the rest object is named after the element (`inputProps`, `buttonProps`), and the primitive's own handlers call the caller's handler too.
+- Accessibility: clickable elements are `<button type="button">` or links, never `div onClick`; `Button` defaults to `type="button"`. Icon-only buttons and links have an `aria-label`. Interactive primitives set `aria-*` state when relevant (`aria-pressed`, `aria-expanded`, `aria-invalid`, `aria-checked`). Decorative images have an empty `alt`.
+- Unused props and variants are removed rather than kept "just in case".
+
+### App components (`components/features`, `providers`)
+
+- `components/features/<area>/` — one folder per screen or screen area; the entry component is named after the folder; route files only render it. Feature-only parts go in the feature's `components/` and `hooks/`.
+- `components/features/common/` — domain-aware components used by more than one feature (content blocks, search, share, banners, `seo/JsonLd`). A component used by one feature stays in it.
+- `components/features/dialogs/` — one folder per dialog kind (filters, review form, complaint). Dialogs open through `useDialog().open(<X />)`; every opening gets a new `key`, so a dialog never keeps state from an earlier one, and everything it starts with comes in props.
+- `components/providers/` — React context providers. Each exposes a `use…` hook that throws outside its provider and memoizes its context value.
+- Submit and toggle buttons are disabled while their request runs (`isLoading` from the mutation or local `is…ing` state), so a double click does not send twice.
+- A component that needs store data only inside a handler reads it there (`store.getState()` through a thunk or the mutation result) instead of subscribing.
+
+### Functions, async code, and errors
+
+- All functions are `const` arrow functions outside `src/app` (ESLint `func-style`), with a block body and explicit `return` unless trivial. `function` declarations only for route files' `export default function`; classes only for custom `Error` types.
+- TypeScript is strict; explicit types for data crossing module boundaries (services, helpers, props). Untrusted input (URL params, cookies, persisted state, API data used for logic) is parsed into a typed value or `null`, never trusted as is.
+- Fire-and-forget promises are marked with `void` and handle failure: `void promise.catch(error => { console.error('Failed to …', error) })`. A call to the project's own async function that catches its errors inside may be `void`ed without `.catch`.
+- Awaited actions are wrapped in `try/catch (error)` with `console.error('Failed to <action>', error)` and a toast (`messages.COMMON_ERROR`) when the user must know.
+- Browser-only values (`window`, `localStorage`, `navigator`, the time zone) are read after mount, never during render, so the server HTML matches the first client render.
+- Effects clean up their listeners and timers. State is not set synchronously in an effect: derive it during render; when an effect really syncs with the browser, disable the rule on that line with a reason.
+- Formatting: Prettier (4 spaces, single quotes, no semicolons, trailing commas, 120 columns, sorted imports, sorted Tailwind classes).
+- Every `if` has braces, even for a single `return`; an `if` is separated from the statements before and after it by a blank line (not needed when it opens or closes a block). ESLint enforces both; `npx eslint --fix` applies them.
+
+### Tests
+
+- **Temporary rule: no tests for now.** There is no test runner yet. Logic worth testing (filters parsing, schema-org builders, URL helpers, plural, dates) is kept pure in `utils/`, so tests can be added later without refactoring. When tests come, they follow the skill: `<file>.test.ts` next to the code, one `describe` per function, behavior-named `it()`.
 
 ## Texts and localization
 
@@ -110,23 +227,57 @@ The owner's general rules (skill `ts-react-code-style`) apply, with these projec
 ## Collaboration
 
 - Reply in Russian. Report briefly: what changed, what was kept on purpose and why, what the owner must do, exact check results.
+- The owner values careful, context-aware work across the whole affected feature, especially for naming. Make reasonable decisions and finish reversible work without asking for routine confirmation; ask only when information or approval is really missing.
+- Do not expand a request into unrelated refactoring.
 - Do not commit or push unless asked. Preserve local edits; focused changes over rewrites.
-- After a change run `npx tsc --noEmit`, `npm run lint`, `npx prettier --check src` and `npm run build`. The build fetches `/settings` from the API while prerendering, so it needs a reachable API (or a local mock).
-
-### Temporary rules
-
-- **No tests for now.** There is no test runner in the project yet; logic worth testing (filters parsing, schema-org builders, url helpers, plural) is kept pure in `utils/` so tests can be added later without refactoring.
+- After a change run `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build`. The build fetches `/settings` from the API while prerendering, so it needs a reachable API (or a local mock).
 
 ## Cleanup checklist
 
-When asked for a cleanup, check the scope against the rules above and the general skill:
+When the owner asks for a cleanup (or a review, refactor, or "bring it in order") without more detail, go through every item below for the requested scope (the whole project by default). Apply what is safe, keep behavior unchanged, and report what was changed, what was kept on purpose and why, and what the owner must do. Do not commit.
 
-- Packages: every dependency is imported, used by config/scripts or is a required peer/type package; directly imported packages are declared; dev/prod sections are right (anything `next.config.ts` imports at runtime stays in `dependencies`).
-- Unused files, exports, enum members, props, assets (`npx knip` helps; it is not a project dependency).
-- Duplicated logic goes to `utils/helpers` or a shared component.
-- Naming, handlers, prop order, keys, ternaries, `type` vs `interface`, arrow functions, braces.
-- Potential bugs: unawaited or un-`unwrap()`ed mutations, double submits, effects without cleanup, hydration mismatches (browser-only values read during render), stale closures.
-- SEO: metadata with `path`, JSON-LD for new entity pages, `notFound()` for missing data, content rendered on the server.
+A cleanup always checks the code against every rule in this file, not only the items listed here: the whole "Code style and principles" section, Data flow, SEO, Texts, and any rule the owner adds later. When the owner gives a new rule, record it in its section and it becomes part of the next cleanup automatically; add it to the list below only when it needs a specific check.
+
+**Packages (`package.json`)**
+
+- Every dependency is imported in code, referenced by configuration (`next.config.ts`, `eslint.config.mjs`, `.prettierrc`, `postcss.config.mjs`, scripts), a required peer of a package we use, or a build/type tool. Remove the rest with `npm uninstall`. Anything the code imports directly is declared; packages that only come in transitively are not.
+- `dependencies` hold what the app needs at runtime, including what `next.config.ts` imports (`next-pwa`); build, lint, format and type tools go to `devDependencies`.
+- Kept on purpose: `supertokens-node` and `supertokens-web-js` (pinned to the SuperTokens core, not updated), `@types/*`, `typescript`, Prettier plugins, `@tailwindcss/postcss`.
+- `npx knip` helps to find unused files, exports and dependencies (it is not a project dependency); `content/blog/_template.tsx` is kept as a template.
+
+**Code**
+
+- Remove files that nothing imports.
+- An export used only inside its own module stops being exported (except Next.js conventions).
+- Remove unused helpers, constants, enum members, types, Redux actions and selectors, RTK Query endpoints, props and component variants.
+- Remove unused imports and variables (search, ESLint does not report every case).
+- Remove guards the platform already provides and code kept "just in case".
+
+**Styles and assets**
+
+- Colors follow the Styles section: Tailwind palette and the existing `@theme` values; no new theme or color roles.
+- Arbitrary values only with a reason.
+- Classes merged with `classNames`, `className` of a primitive merged last; static inline styles become classes.
+- Remove files in `public/` that neither the code, the manifest nor the metadata references.
+
+**Duplication and consistency**
+
+- Repeated code (two or more places) becomes a shared helper, component, type or constant in the place the rules above define; a single use stays local.
+- Bring code in line with this file: naming (handlers named after what they do, `…Dialog` for opening dialogs, `on…` props, `handle…` only for handlers, `is…`/`has…` booleans, `…Ref` refs, `catch (error)`, `event`), prop order (a `{...spread}` first, JSX props in the order of the component's props type), the declaration blocks inside components (hooks, state, store, derived, values before functions), ternary rendering, prefixed keys, no multi-line inline functions in JSX, arrow functions, braces on every `if`, `// Section` order in `utils/` modules, data-only configs, thin route files, `@/` imports outside the feature folder.
+
+**Potential bugs and performance**
+
+- Go through every flow the cleanup touches looking for bugs that do not show in a quick test: races between async calls (stale responses, double clicks), unawaited or un-`unwrap()`ed mutations, flags that can get stuck when a request fails, effects that run too often or feed themselves, listeners and timers without cleanup, hydration mismatches (browser-only values read during render). Fix what is safe and report the rest.
+- Selectors return stable values; derived lists are built once (`useMemo` when they are expensive or passed to memoized children).
+- Content for search engines is rendered on the server; client-only rendering is limited to user-specific parts.
+
+**SEO**
+
+- Every indexable page sets metadata with `createMetadata({ path, … })`; personal and thin pages are `noindex`; missing data answers `notFound()`; new entity pages get JSON-LD and breadcrumbs.
+
+**Verification**
+
+- Run `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build` (with a reachable API or a local mock). Say what still needs a check in a browser and what could not be verified.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

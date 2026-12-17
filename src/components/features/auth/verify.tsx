@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { clearLoginAttemptInfo, consumeCode, resendCode } from 'supertokens-web-js/recipe/passwordless'
@@ -20,11 +18,12 @@ type VerifyProps = {
 
 export const Verify = ({ email, onBack }: VerifyProps) => {
     const dialog = useDialog()
-    const dispatch = useAppDispatch()
     const router = useRouter()
 
     const [status, setStatus] = useState<string>()
     const [isLoading, setIsLoading] = useState(false)
+
+    const dispatch = useAppDispatch()
 
     const handleVerifyCode = async (code: string) => {
         setIsLoading(true)

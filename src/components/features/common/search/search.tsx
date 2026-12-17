@@ -1,5 +1,3 @@
-'use client'
-
 import { RefObject, useRef, useState } from 'react'
 
 import { useOnClickOutside } from 'usehooks-ts'

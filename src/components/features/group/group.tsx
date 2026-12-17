@@ -1,26 +1,26 @@
 'use client'
 
 import classNames from 'classnames'
-import { CircleArrowLeftIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
 import { AuthorContent } from '@/components/features/common/author-content'
-import { FactsList } from '@/components/features/common/facts-list'
+import { FactsSection } from '@/components/features/common/facts-section'
 import { Share } from '@/components/features/common/share'
 import { SubscribeButton } from '@/components/features/common/subscribe-button'
+import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
+import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { groupsAPI } from '@/utils/redux/services/groups/groups.api'
-import { SubscriptionType } from '@/utils/redux/services/subscriptions/subscriptions.types'
-import { IGroup } from '@/utils/types/group'
+import { GroupEntity } from '@/utils/types/group'
 
 type GroupProps = {
     slug: string
-    initialData: IGroup
+    initialData: GroupEntity
     isAuth: boolean
 }
 
@@ -33,19 +33,11 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
-            <Link href="/comedians/groups" className="inline-flex items-center gap-x-2 hover:text-black">
-                <CircleArrowLeftIcon size={24} className="text-inherit" />
-                Все группы
-            </Link>
+            <BackLink href="/comedians/groups">Все группы</BackLink>
 
             <div className="flex flex-col-reverse gap-12 lg:flex-row">
                 <div className="flex flex-1 flex-col gap-y-12">
-                    {facts.length > 0 ? (
-                        <section className="space-y-6">
-                            <h2 className="text-2xl font-bold">Факты</h2>
-                            <FactsList facts={facts} />
-                        </section>
-                    ) : null}
+                    <FactsSection facts={facts} />
 
                     <section className="flex-1 space-y-6">
                         <h2 className={classNames('text-2xl font-bold', facts.length === 0 ? 'lg:hidden' : null)}>

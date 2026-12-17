@@ -4,19 +4,20 @@ import Link from 'next/link'
 
 import { SITE_NAME } from '@/utils/constants'
 
-type HeaderMobileLogoProps = {
-    onNavigate: () => void
+type SiteLogoProps = {
+    iconSize?: number
+    onNavigate?: () => void
 }
 
-export const HeaderMobileLogo = ({ onNavigate }: HeaderMobileLogoProps) => {
+export const SiteLogo = ({ iconSize = 32, onNavigate }: SiteLogoProps) => {
     return (
         <Link
             href="/"
             className="relative flex h-full items-center gap-x-2 whitespace-nowrap text-white"
             onClick={onNavigate}
         >
-            <MicIcon size={28} strokeWidth={2} />
-            <div className="text-[20px] leading-none font-extrabold uppercase">{SITE_NAME}</div>
+            <MicIcon size={iconSize} strokeWidth={2} />
+            <div className="text-xl leading-none font-extrabold uppercase">{SITE_NAME}</div>
         </Link>
     )
 }

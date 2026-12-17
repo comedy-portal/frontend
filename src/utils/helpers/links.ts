@@ -1,7 +1,7 @@
 import { Platform } from '@/utils/enums/common'
-import { ILink } from '@/utils/types/common'
+import { PlatformLink } from '@/utils/types/common'
 
-export const getPlatformUrl = ({ platform, identifier }: ILink) => {
+export const getPlatformUrl = ({ platform, identifier }: PlatformLink) => {
     switch (platform) {
         case Platform.YOUTUBE:
             return { href: `https://www.youtube.com/${identifier}`, label: 'YouTube' }

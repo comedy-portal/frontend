@@ -2,12 +2,6 @@ import { ButtonHTMLAttributes } from 'react'
 
 import classNames from 'classnames'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-    size?: 'sm' | 'md' | 'lg'
-    variant?: 'primary' | 'outline'
-    intent?: 'default' | 'danger'
-}
-
 const BASE_CLASSES =
     'cursor-pointer rounded-lg font-bold focus:outline-none disabled:cursor-no-drop disabled:opacity-30'
 
@@ -26,6 +20,12 @@ const VARIANT_CLASSES = {
         default: 'border border-gray-700 text-gray-700 enabled:hover:border-gray-950 enabled:hover:text-gray-950',
         danger: 'border border-red-500 text-red-500 enabled:hover:border-red-600 enabled:hover:text-red-600',
     },
+}
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+    size?: 'sm' | 'md' | 'lg'
+    variant?: 'primary' | 'outline'
+    intent?: 'default' | 'danger'
 }
 
 // `type` defaults to "button": a button inside a form must not submit it unless asked to

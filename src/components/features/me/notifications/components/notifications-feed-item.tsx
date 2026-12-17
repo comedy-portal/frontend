@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { getTimeAgo } from '@/utils/helpers/dates'
 import { buildContentUrl } from '@/utils/helpers/urls'
-import { INotification, INotificationContent } from '@/utils/types/notifications'
+import { NotificationContent, NotificationSource } from '@/utils/types/notifications'
 
 type NotificationsFeedItemProps = {
-    entity: INotification | null
-    content: INotificationContent
+    entity: NotificationSource | null
+    content: NotificationContent
     createdAt: Date
 }
 

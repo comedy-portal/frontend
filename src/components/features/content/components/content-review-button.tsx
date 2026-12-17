@@ -1,5 +1,3 @@
-'use client'
-
 import { StarIcon } from 'lucide-react'
 
 import { SignUp } from '@/components/features/auth/sign-up'

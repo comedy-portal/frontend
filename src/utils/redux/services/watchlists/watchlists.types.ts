@@ -1,5 +1,5 @@
 import { ContentType, Order } from '@/utils/enums/common'
-import { IWatchlist } from '@/utils/types/watchlist'
+import { WatchlistEntity } from '@/utils/types/watchlist'
 
 export enum WatchlistSortBy {
     CONTENT_DATE = 'content_date',
@@ -19,4 +19,4 @@ export type GetWatchlistParams = {
     cursor?: number
 }
 
-export type GetWatchlistResponse = IWatchlist[]
+export type GetWatchlistResponse = WatchlistEntity[]

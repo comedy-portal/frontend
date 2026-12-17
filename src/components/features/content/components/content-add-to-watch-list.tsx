@@ -1,5 +1,3 @@
-'use client'
-
 import { BookmarkIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/forms/button'

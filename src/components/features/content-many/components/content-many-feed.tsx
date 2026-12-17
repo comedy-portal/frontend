@@ -72,16 +72,8 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
                 {data.items.map(item => (
                     <ContentBlock
                         key={`content-many-feed-item-${item.id}`}
-                        id={item.id}
-                        name={item.name}
-                        type={item.type}
-                        year={item.year}
-                        duration={item.duration}
-                        avgRating={item.rating.avgRating}
-                        myRating={item.reviews?.[0]?.mark}
-                        imageUrl={item.contentImages[0]?.url}
+                        content={item}
                         author={getAuthorDisplayNameForContent(item)}
-                        isInWatchlist={(item.watchlists?.length ?? 0) > 0}
                         isAuth={isAuth}
                         hasWatchlistControl={false}
                     />

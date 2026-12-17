@@ -1,10 +1,9 @@
 'use client'
 
-import { CircleArrowLeftIcon } from 'lucide-react'
-
 import Link from 'next/link'
 
 import { Share } from '@/components/features/common/share'
+import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ExternalLink } from '@/components/ui/external-link'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
@@ -13,13 +12,13 @@ import { CONTACT_EMAIL } from '@/utils/constants'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { buildAbsoluteUrl, buildVenueUrl, buildYandexMapsUrl } from '@/utils/helpers/urls'
 import { venuesAPI } from '@/utils/redux/services/venues/venues.api'
-import { IVenue } from '@/utils/types/venues'
+import { VenueEntity } from '@/utils/types/venues'
 
 import { VenueMap } from './components/venue-map'
 
 type VenueProps = {
     slug: string
-    initialData: IVenue
+    initialData: VenueEntity
 }
 
 export const Venue = ({ slug, initialData }: VenueProps) => {
@@ -29,10 +28,7 @@ export const Venue = ({ slug, initialData }: VenueProps) => {
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
-            <Link href="/venues" className="inline-flex items-center gap-x-2 hover:text-black">
-                <CircleArrowLeftIcon size={24} className="text-inherit" />
-                Все площадки
-            </Link>
+            <BackLink href="/venues">Все площадки</BackLink>
 
             <div className="flex flex-col-reverse gap-12 lg:flex-row">
                 <div className="flex flex-1 flex-col gap-y-12">

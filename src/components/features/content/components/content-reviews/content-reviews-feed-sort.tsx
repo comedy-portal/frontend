@@ -1,5 +1,3 @@
-'use client'
-
 import { SortDropdown } from '@/components/features/common/sort-dropdown'
 import { ReviewsUrlSortBy } from '@/utils/filters/reviews-filters'
 

@@ -12,8 +12,8 @@ import { NotificationsFeedItem } from './notifications-feed-item'
 import { NotificationsFeedSkeleton } from './notifications-feed-skeleton'
 
 export const NotificationsFeed = () => {
-    const dispatch = useAppDispatch()
     const { data, isSuccess, isError } = notificationAPI.useGetNotificationsQuery()
+    const dispatch = useAppDispatch()
 
     useEffect(() => {
         if (isSuccess && data.length > 0) {

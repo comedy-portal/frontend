@@ -2,13 +2,6 @@ import classNames from 'classnames'
 
 import { RatingColor, getRatingColor } from '@/utils/helpers/rating'
 
-type RatingProps = {
-    value: number
-    isHighlight?: boolean
-    className?: string
-    onClick?: () => void
-}
-
 const BACKGROUND_CLASSES: Record<RatingColor, string> = {
     gray: 'bg-gray-200',
     red: 'bg-red-400',
@@ -21,6 +14,13 @@ const BORDER_CLASSES: Record<RatingColor, string> = {
     red: 'border-red-400 text-red-500',
     yellow: 'border-yellow-400 text-yellow-500',
     green: 'border-green-400 text-green-500',
+}
+
+type RatingProps = {
+    value: number
+    isHighlight?: boolean
+    className?: string
+    onClick?: () => void
 }
 
 export const Rating = ({ value, isHighlight, className, onClick }: RatingProps) => {

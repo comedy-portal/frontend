@@ -32,6 +32,12 @@ export const buildVenueUrl = (slug: string): string => {
     return `/venues/${slug}`
 }
 
+// Blog
+
+export const buildArticleUrl = (slug: string): string => {
+    return `/blog/${slug}`
+}
+
 // Users
 
 export const buildUserUrl = (username: string): string => {

@@ -1,5 +1,3 @@
-'use client'
-
 import { SquarePenIcon, TrashIcon } from 'lucide-react'
 
 import { useRouter } from 'next/navigation'

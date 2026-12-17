@@ -1,18 +1,11 @@
-'use client'
-
 import Image from 'next/image'
 
 import { Platform } from '@/utils/enums/common'
 import { getPlatformUrl } from '@/utils/helpers/links'
-import { internalApi } from '@/utils/redux/services/internal/internal.api'
-import { ILink } from '@/utils/types/common'
+import { internalAPI } from '@/utils/redux/services/internal/internal.api'
+import { PlatformLink } from '@/utils/types/common'
 
 import { ExternalLink } from './external-link'
-
-type LinksBlockProps = {
-    caption: string
-    links: ILink[]
-}
 
 const PLATFORM_ICONS: Record<Platform, string> = {
     [Platform.BOOSTY]: '/icons/brand/boosty.svg',
@@ -28,8 +21,13 @@ const PLATFORM_ICONS: Record<Platform, string> = {
     [Platform.YOUTUBE]: '/icons/brand/youtube.svg',
 }
 
+type LinksBlockProps = {
+    caption: string
+    links: PlatformLink[]
+}
+
 export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
-    const { data, isSuccess } = internalApi.useGetEdgeGeoQuery()
+    const { data, isSuccess } = internalAPI.useGetEdgeGeoQuery()
 
     const isInstagramAllowed = isSuccess && data.countryCode?.toUpperCase() !== 'RU'
 

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 
 import { useAppSelector } from '@/utils/redux/hooks'
-import { IVenue } from '@/utils/types/venues'
+import { VenueEntity } from '@/utils/types/venues'
 
 export const useVenueCities = () => {
     const queries = useAppSelector(state => state.api.queries)
@@ -9,7 +9,7 @@ export const useVenueCities = () => {
     return useMemo(() => {
         const cities = Object.values(queries)
             .filter(query => query?.endpointName === 'getVenues' && Array.isArray(query.data))
-            .flatMap(query => query?.data as IVenue[])
+            .flatMap(query => query?.data as VenueEntity[])
             .map(venue => venue.city?.trim())
             .filter((city): city is string => Boolean(city))
 

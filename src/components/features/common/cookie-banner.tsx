@@ -10,11 +10,10 @@ import { getIsCookieAccepted, setCookieAccepted } from '@/utils/redux/features/u
 import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
 
 export const CookieBanner = () => {
-    const dispatch = useAppDispatch()
-
     const isRehydrated = useIsRehydrated()
 
     const isCookieAccepted = useAppSelector(getIsCookieAccepted)
+    const dispatch = useAppDispatch()
 
     const handleAcceptCookies = () => {
         dispatch(setCookieAccepted())

@@ -1,5 +1,3 @@
-'use client'
-
 import { InputHTMLAttributes, Ref } from 'react'
 
 import classNames from 'classnames'

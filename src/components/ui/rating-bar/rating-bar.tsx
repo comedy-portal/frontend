@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import classNames from 'classnames'
@@ -7,6 +5,15 @@ import classNames from 'classnames'
 import { Rating } from '@/components/ui/rating'
 import { MAX_RATING } from '@/utils/constants'
 import { RatingColor, getRatingColor } from '@/utils/helpers/rating'
+
+const SEGMENT_CLASSES: Record<RatingColor, string> = {
+    gray: 'bg-gray-200',
+    red: 'bg-red-400',
+    yellow: 'bg-yellow-400',
+    green: 'bg-green-400',
+}
+
+const MARKS = Array.from({ length: MAX_RATING }, (_, index) => index + 1)
 
 type RatingBarProps = {
     value: number
@@ -18,15 +25,6 @@ type RatingBarProps = {
     onChange?: (value: number) => void
     onClick?: () => void
 }
-
-const SEGMENT_CLASSES: Record<RatingColor, string> = {
-    gray: 'bg-gray-200',
-    red: 'bg-red-400',
-    yellow: 'bg-yellow-400',
-    green: 'bg-green-400',
-}
-
-const MARKS = Array.from({ length: MAX_RATING }, (_, index) => index + 1)
 
 export const RatingBar = ({
     value,

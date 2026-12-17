@@ -14,22 +14,22 @@ type LayoutProps = {
         component: ReactNode
         showOnMobile?: boolean
     }
-    preserveQuery?: boolean
+    shouldPreserveQuery?: boolean
 }
 
-export const Layout = ({ children, title, size, nav, sidebar, preserveQuery }: LayoutProps) => {
+export const Layout = ({ children, title, size, nav, sidebar, shouldPreserveQuery }: LayoutProps) => {
     return (
         <div className="wrapper flex gap-x-12 pt-12 pb-24">
             <div className={classNames('flex-1 shrink-0', size === 'sm' ? 'inner-wrapper-sm' : 'inner-wrapper-lg')}>
                 <div className="mb-6 space-y-6">
                     <h1 className="text-4xl font-bold sm:text-3xl">{title}</h1>
                     {sidebar?.showOnMobile ? <div className="mb-12 block lg:hidden">{sidebar.component}</div> : null}
-                    {nav && nav.length > 0 && preserveQuery ? (
+                    {nav && nav.length > 0 && shouldPreserveQuery ? (
                         <Suspense fallback={<LayoutNav items={nav} />}>
                             <LayoutNavWithQuery items={nav} />
                         </Suspense>
                     ) : null}
-                    {nav && nav.length > 0 && !preserveQuery ? <LayoutNav items={nav} /> : null}
+                    {nav && nav.length > 0 && !shouldPreserveQuery ? <LayoutNav items={nav} /> : null}
                 </div>
                 {children}
             </div>

@@ -2,10 +2,6 @@ import classNames from 'classnames'
 
 import { RatingColor, getRatingColor } from '@/utils/helpers/rating'
 
-type RatingHistogramProps = {
-    ratings: number[]
-}
-
 const BAR_CLASSES: Record<RatingColor, string> = {
     gray: 'bg-gray-200',
     red: 'bg-red-400',
@@ -14,6 +10,10 @@ const BAR_CLASSES: Record<RatingColor, string> = {
 }
 
 const MIN_BAR_HEIGHT_PERCENT = 5
+
+type RatingHistogramProps = {
+    ratings: number[]
+}
 
 export const RatingHistogram = ({ ratings }: RatingHistogramProps) => {
     const maxCount = Math.max(...ratings)

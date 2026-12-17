@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { getArticle } from '@/utils/helpers/blog'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildArticleSchema, buildBreadcrumbSchema } from '@/utils/helpers/schema-org'
+import { buildArticleUrl } from '@/utils/helpers/urls'
 
 type Params = Promise<{ slug: string }>
 
@@ -21,7 +22,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
     return createMetadata({
         title: article.metadata.title,
         description: article.metadata.description,
-        path: `/blog/${article.slug}`,
+        path: buildArticleUrl(article.slug),
         image: article.preview.image,
         type: 'article',
         keywords: article.metadata.keywords,
@@ -44,7 +45,7 @@ export default async function BlogArticlePage(props: { params: Params }) {
                     buildArticleSchema(article),
                     buildBreadcrumbSchema([
                         { name: 'Блог', path: '/blog' },
-                        { name: article.metadata.title, path: `/blog/${article.slug}` },
+                        { name: article.metadata.title, path: buildArticleUrl(article.slug) },
                     ]),
                 ]}
             />

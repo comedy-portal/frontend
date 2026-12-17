@@ -1,4 +1,5 @@
 import { api } from '@/utils/redux/services/api'
+import { hasQueryArgsChanged, mergeCursorPage, serializeArgsWithoutCursor } from '@/utils/redux/services/cache'
 
 import { GetGroupsBySlugResponse, GetGroupsParams, GetGroupsResponse } from './groups.types'
 
@@ -10,22 +11,9 @@ export const groupsAPI = api.injectEndpoints({
                 method: 'GET',
                 params,
             }),
-            serializeQueryArgs: ({ endpointName }) => {
-                return endpointName
-            },
-            merge: (currentCache, newResponse, otherArgs) => {
-                if (otherArgs.arg.cursor === undefined) {
-                    return newResponse
-                }
-
-                if (currentCache) {
-                    return {
-                        ...newResponse,
-                        items: [...currentCache.items, ...newResponse.items],
-                    }
-                }
-            },
-            forceRefetch: ({ currentArg, previousArg }) => currentArg !== previousArg,
+            serializeQueryArgs: serializeArgsWithoutCursor,
+            merge: mergeCursorPage,
+            forceRefetch: hasQueryArgsChanged,
             providesTags: () => [{ type: 'Groups', id: 'LIST' }],
         }),
         getGroupsBySlug: build.query<GetGroupsBySlugResponse, string>({

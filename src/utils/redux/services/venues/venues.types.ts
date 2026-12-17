@@ -1,5 +1,5 @@
 import { Order } from '@/utils/enums/common'
-import { IVenue } from '@/utils/types/venues'
+import { VenueEntity } from '@/utils/types/venues'
 
 export enum VenueSortBy {
     CITY = 'city',
@@ -12,5 +12,5 @@ export type GetVenuesParams = {
     city?: string
 }
 
-export type GetVenuesResponse = IVenue[]
-export type GetVenueBySlugResponse = IVenue
+export type GetVenuesResponse = VenueEntity[]
+export type GetVenueBySlugResponse = VenueEntity

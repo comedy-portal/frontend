@@ -1,11 +1,11 @@
 import Link from 'next/link'
 
 import { buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
-import { IComedianBaseData, IGroupBaseData } from '@/utils/types/common'
+import { ComedianBase, GroupBase } from '@/utils/types/common'
 
 type ContentAuthorsProps = {
-    comedians: IComedianBaseData[]
-    group: IGroupBaseData | null
+    comedians: ComedianBase[]
+    group: GroupBase | null
 }
 
 export const ContentAuthors = ({ comedians, group }: ContentAuthorsProps) => {

@@ -1,5 +1,3 @@
-'use client'
-
 import { ChangeEvent } from 'react'
 
 import classNames from 'classnames'
@@ -14,7 +12,7 @@ type SearchInputProps = {
 }
 
 export const SearchInput = ({ searchTerm, isResultVisible, onChange, onClick, onClear }: SearchInputProps) => {
-    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const handleChangeSearchTerm = (event: ChangeEvent<HTMLInputElement>) => {
         onChange(event.target.value)
     }
 
@@ -35,7 +33,7 @@ export const SearchInput = ({ searchTerm, isResultVisible, onChange, onClick, on
                     'h-8.5 w-full rounded-lg bg-gray-700 px-9 text-sm text-gray-300 placeholder:text-gray-300 focus:bg-white focus:text-gray-950 focus:outline-none focus:placeholder:text-gray-950 [&::-webkit-search-cancel-button]:hidden',
                     isResultVisible ? 'bg-white text-gray-950 placeholder:text-gray-950' : null,
                 )}
-                onChange={handleChange}
+                onChange={handleChangeSearchTerm}
                 onClick={onClick}
             />
 

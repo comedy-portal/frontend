@@ -1,12 +1,12 @@
 import { ContentType } from '@/utils/enums/common'
 
-type ContentTypesDict = {
+type ContentTypeDictItem = {
     slug: ContentType
     label: string
     toBackLabel?: string
 }
 
-export const contentTypesDict: ContentTypesDict[] = [
+export const contentTypesDict: ContentTypeDictItem[] = [
     { slug: ContentType.SPECIAL, label: 'Спешл', toBackLabel: 'Все спешлы' },
     { slug: ContentType.STANDUP, label: 'Стендап', toBackLabel: 'Все стендапы' },
     { slug: ContentType.BLOG, label: 'Блоги', toBackLabel: 'Все блоги' },

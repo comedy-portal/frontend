@@ -1,9 +1,6 @@
-export type GetUserDataResponse = {
-    id: number
-    username: string
-    createdAt: Date
-    lastEventId: number | null
-}
+import { CurrentUser } from '@/utils/types/user'
+
+export type GetUserDataResponse = CurrentUser
 
 export type ChangeUserNameInputs = {
     username: string

@@ -1,10 +1,5 @@
-import { ISubscription } from '@/utils/types/subscription'
-
-export enum SubscriptionType {
-    COMEDIAN = 'comedian',
-    GROUP = 'group',
-    VENUE = 'venue',
-}
+import { SubscriptionType } from '@/utils/enums/common'
+import { SubscriptionEntity } from '@/utils/types/subscription'
 
 export type SubscribeInputs = {
     id: number
@@ -16,4 +11,4 @@ export type UnsubscribeInputs = {
     type: SubscriptionType
 }
 
-export type GetSubscriptionsResponse = ISubscription[]
+export type GetSubscriptionsResponse = SubscriptionEntity[]

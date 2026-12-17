@@ -1,5 +1,3 @@
-'use client'
-
 import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'

@@ -1,39 +1,38 @@
 import { ContentType } from '@/utils/enums/common'
-import { IComedianBaseData, IGroupBaseData, IImage, ILink, IRating } from '@/utils/types/common'
+import {
+    ComedianBase,
+    EntityMetaInfo,
+    GroupBase,
+    ImageEntity,
+    OwnDateMark,
+    OwnReview,
+    RatingSummary,
+} from '@/utils/types/common'
 
-type IContentEntity = {
+export type ContentPreview = {
     id: number
     name: string
     type: ContentType
     year: number
     month: number | null
-    metaInfo: {
-        description: string | null
-        facts: string[]
-        links: ILink[]
-    } | null
     duration: number | null
-    awards: { name: string }[]
-    createdAt: string
-    updatedAt: string
+    metaInfo: EntityMetaInfo | null
+    rating: RatingSummary
+    contentImages: ImageEntity[]
+    reviews?: OwnReview[]
+    watchlists?: OwnDateMark[]
 }
 
-export type IContent = IContentEntity & {
-    group: IGroupBaseData | null
-    comedians: IComedianBaseData[]
-    rating: IRating
-    // own review for logged-in user only, 1 object in the array
-    reviews?: {
-        id: number
-        mark: number
-        text?: string // not needed for "get content many"
-        createdAt: Date
-    }[]
-    // own added to watchlist date for logged-in user only, 1 object in the array
-    watchlists?: {
-        createdAt: Date
-    }[]
-    // reviews with text count (for /content/{id})
+// A content card in lists: the watchlist omits `metaInfo`
+export type ContentListItem = Omit<ContentPreview, 'metaInfo'> & {
+    metaInfo?: EntityMetaInfo | null
+}
+
+export type ContentEntity = ContentPreview & {
+    group: GroupBase | null
+    comedians: ComedianBase[]
+    awards: { name: string }[]
     _count?: { reviews: number }
-    contentImages: IImage[]
+    createdAt: string
+    updatedAt: string
 }

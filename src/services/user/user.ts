@@ -1,20 +1,12 @@
-import { IUser } from '@/utils/types/user'
+import { authFetch } from '@/services/auth-fetch'
+import { getUserByName } from '@/services/users/users'
+import { CurrentUser, UserEntity } from '@/utils/types/user'
 
-import { authFetch } from '../auth-fetch'
-import { getUserByName } from '../users/users'
-
-export type UserData = {
-    id: number
-    username: string
-    createdAt: Date
-    lastEventId: number | null
+export const getUserData = (): Promise<CurrentUser | null> => {
+    return authFetch<CurrentUser>('/user')
 }
 
-export const getUserData = (): Promise<UserData | null> => {
-    return authFetch<UserData>('/user')
-}
-
-export const getCurrentUserProfile = async (): Promise<IUser | null> => {
+export const getCurrentUserProfile = async (): Promise<UserEntity | null> => {
     const userData = await getUserData()
 
     return userData ? getUserByName(userData.username) : null

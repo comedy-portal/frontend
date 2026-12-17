@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { useDialog } from '@/components/providers/dialog-provider'

@@ -1,5 +1,3 @@
-'use client'
-
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { messages } from '@/messages'

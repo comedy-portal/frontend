@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { CommonError } from '@/components/ui/common-error'

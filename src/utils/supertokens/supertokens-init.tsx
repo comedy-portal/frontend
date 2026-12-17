@@ -1,5 +1,3 @@
-'use client'
-
 import SuperTokensAuth from 'supertokens-web-js'
 
 import { config } from '@/utils/supertokens/config'

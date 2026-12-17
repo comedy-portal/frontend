@@ -1,6 +1,6 @@
 import { ContentType } from '@/utils/enums/common'
 
-export type IUser = {
+export type UserEntity = {
     id: number
     username: string
     metaInfo: unknown
@@ -13,4 +13,11 @@ export type IUser = {
         reviewsByType: Partial<Record<ContentType, number>>
         reviewsByMark: Record<number, number>
     }
+}
+
+export type CurrentUser = {
+    id: number
+    username: string
+    createdAt: Date
+    lastEventId: number | null
 }

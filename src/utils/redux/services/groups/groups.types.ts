@@ -1,6 +1,6 @@
 import { Order } from '@/utils/enums/common'
 import { PaginatedResponse } from '@/utils/types/common'
-import { IGroup } from '@/utils/types/group'
+import { GroupEntity } from '@/utils/types/group'
 
 export type GetGroupsParams = {
     sort_by?: 'name'
@@ -9,5 +9,5 @@ export type GetGroupsParams = {
     cursor?: number
 }
 
-export type GetGroupsResponse = PaginatedResponse<IGroup>
-export type GetGroupsBySlugResponse = IGroup
+export type GetGroupsResponse = PaginatedResponse<GroupEntity>
+export type GetGroupsBySlugResponse = GroupEntity

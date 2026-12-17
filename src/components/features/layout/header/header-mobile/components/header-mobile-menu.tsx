@@ -1,5 +1,3 @@
-'use client'
-
 import { BookmarkIcon, CircleUserIcon, LogOutIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
 import { useScrollLock } from 'usehooks-ts'
 
@@ -26,8 +24,6 @@ type HeaderMobileMenuProps = {
 }
 
 export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenuProps) => {
-    useScrollLock()
-
     const userNav: HeaderMobileMenuLinkItem[] = username
         ? [
               { href: buildUserUrl(username), label: username, IconComponent: CircleUserIcon, shouldScroll: false },
@@ -38,13 +34,15 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
           ]
         : []
 
+    useScrollLock()
+
     return (
         <div className="wrapper absolute top-full right-0 left-0 flex h-screen flex-col gap-y-6 bg-gray-950 py-3">
             <Search onSelect={onClose} />
 
             <nav className="flex flex-col gap-y-4 text-sm text-gray-300">
                 {MAIN_NAV.map(item => (
-                    <HeaderMobileMenuLink key={`header-mobile-main-nav-${item.href}`} {...item} onNavigate={onClose} />
+                    <HeaderMobileMenuLink {...item} key={`header-mobile-main-nav-${item.href}`} onNavigate={onClose} />
                 ))}
             </nav>
 
@@ -54,8 +52,8 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
                 {isAuth && username ? (
                     userNav.map(item => (
                         <HeaderMobileMenuLink
-                            key={`header-mobile-user-nav-${item.label}`}
                             {...item}
+                            key={`header-mobile-user-nav-${item.label}`}
                             onNavigate={onClose}
                         />
                     ))

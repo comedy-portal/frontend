@@ -5,7 +5,7 @@ import { RatingHistogram } from '@/components/ui/rating-histogram'
 import { MAX_RATING } from '@/utils/constants'
 import { formatRegistrationDuration } from '@/utils/helpers/registration-date-format'
 import { buildAbsoluteUrl, buildUserUrl } from '@/utils/helpers/urls'
-import { IUser } from '@/utils/types/user'
+import { UserEntity } from '@/utils/types/user'
 
 import { UserSidebarReviewsWithTypes } from './components/user-sidebar-reviews-with-types'
 import { UserSidebarStatRow } from './components/user-sidebar-stat-row'
@@ -13,7 +13,7 @@ import { UserSidebarStatRow } from './components/user-sidebar-stat-row'
 type UserSidebarProps = {
     username: string
     daysSinceRegistration: number
-    counts: IUser['_count']
+    counts: UserEntity['_count']
 }
 
 export const UserSidebar = ({ username, daysSinceRegistration, counts }: UserSidebarProps) => {

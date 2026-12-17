@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-import { SITE_NAME } from '@/utils/constants'
+import { SITE_NAME, THEME_COLOR } from '@/utils/constants'
 
 const DESKTOP_SCREENSHOTS = [
     { name: 'content-many', sizes: '1280x1231' },
@@ -29,8 +29,8 @@ export default function manifest(): MetadataRoute.Manifest {
         display_override: ['window-controls-overlay', 'standalone', 'fullscreen'],
         orientation: 'portrait',
 
-        background_color: '#030712',
-        theme_color: '#030712',
+        background_color: THEME_COLOR,
+        theme_color: THEME_COLOR,
 
         categories: ['entertainment', 'video'],
 

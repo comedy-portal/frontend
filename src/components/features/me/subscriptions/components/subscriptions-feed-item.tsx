@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { BellOffIcon } from 'lucide-react'
@@ -11,10 +9,10 @@ import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { messages } from '@/messages'
+import { SubscriptionType } from '@/utils/enums/common'
 import { AssetCategory, assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { buildComedianUrl, buildGroupUrl, buildVenueUrl } from '@/utils/helpers/urls'
 import { subscriptionsAPI } from '@/utils/redux/services/subscriptions/subscriptions.api'
-import { SubscriptionType } from '@/utils/redux/services/subscriptions/subscriptions.types'
 
 const ASSET_CATEGORY_BY_SUBSCRIPTION_TYPE: Record<SubscriptionType, AssetCategory> = {
     [SubscriptionType.COMEDIAN]: 'comedians',

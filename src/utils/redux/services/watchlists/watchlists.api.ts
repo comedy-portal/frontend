@@ -1,4 +1,5 @@
 import { api } from '@/utils/redux/services/api'
+import { getContentUserDataTags } from '@/utils/redux/services/cache'
 
 import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 
@@ -31,15 +32,7 @@ export const watchlistsAPI = api.injectEndpoints({
                 method: 'POST',
                 body: { contentId },
             }),
-            invalidatesTags: (result, error, contentId) => [
-                { type: 'Watchlist', id: 'LIST' },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-            ],
+            invalidatesTags: (result, error, contentId) => getContentUserDataTags(contentId),
         }),
         deleteFromWatchlist: build.mutation<void, number>({
             query: contentId => ({
@@ -47,15 +40,7 @@ export const watchlistsAPI = api.injectEndpoints({
                 method: 'DELETE',
                 body: { contentId },
             }),
-            invalidatesTags: (result, error, contentId) => [
-                { type: 'Watchlist', id: 'LIST' },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-            ],
+            invalidatesTags: (result, error, contentId) => getContentUserDataTags(contentId),
         }),
     }),
     overrideExisting: false,

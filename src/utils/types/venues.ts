@@ -1,10 +1,6 @@
-import { IImage, ILink } from './common'
+import { ImageEntity, PlatformLink } from '@/utils/types/common'
 
-type IVenueMetaInfo = {
-    links: ILink[]
-}
-
-export type IVenue = {
+export type VenueEntity = {
     id: number
     name: string
     description: string
@@ -13,8 +9,8 @@ export type IVenue = {
     address: string
     lat: number
     lng: number
-    metaInfo: IVenueMetaInfo | null
-    venueImages: IImage[]
+    metaInfo: { links: PlatformLink[] } | null
+    venueImages: ImageEntity[]
     createdAt: string
     updatedAt: string
 }

@@ -1,15 +1,12 @@
-import { ContentType } from '@/utils/enums/common'
+import { ComedianBase, GroupBase, ImageEntity } from '@/utils/types/common'
+import { ContentEntity } from '@/utils/types/content'
+import { VenueEntity } from '@/utils/types/venues'
 
-export type ISearch = {
-    comedians: { name: string; surname: string; slug: string; isAgent: boolean }[]
-    content: {
-        id: number
-        name: string
-        type: ContentType
-        year: number
-        rating: { avgRating: number; reviewsCount: number }
-        contentImages: { id: number; url: string }[]
-    }[]
-    groups: { name: string; slug: string }[]
-    venues: { name: string; slug: string; city: string; address: string }[]
+export type SearchResult = {
+    comedians: Omit<ComedianBase, 'id'>[]
+    content: (Pick<ContentEntity, 'id' | 'name' | 'type' | 'year' | 'rating'> & {
+        contentImages: Pick<ImageEntity, 'id' | 'url'>[]
+    })[]
+    groups: Omit<GroupBase, 'id'>[]
+    venues: Pick<VenueEntity, 'name' | 'slug' | 'city' | 'address'>[]
 }

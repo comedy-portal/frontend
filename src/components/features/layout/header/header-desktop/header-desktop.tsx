@@ -2,13 +2,14 @@
 
 import { RefObject, useRef, useState } from 'react'
 
-import { BookmarkIcon, CircleUserIcon, LogOutIcon, MicIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
+import { BookmarkIcon, CircleUserIcon, LogOutIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
 import { useOnClickOutside } from 'usehooks-ts'
 
 import Link from 'next/link'
 
 import { Search } from '@/components/features/common/search/search'
-import { CURRENT_TOP_SPECIAL_YEAR, SITE_NAME } from '@/utils/constants'
+import { SiteLogo } from '@/components/features/common/site-logo'
+import { CURRENT_TOP_SPECIAL_YEAR } from '@/utils/constants'
 import { Keys } from '@/utils/enums/common'
 import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 import { useKeypress } from '@/utils/hooks/use-keypress'
@@ -45,10 +46,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
     return (
         <div className="flex h-full flex-row items-center justify-between">
             <div className="flex h-full items-center justify-center gap-x-4 xl:gap-x-6">
-                <Link href="/" className="relative flex h-full items-center gap-x-2 whitespace-nowrap text-white">
-                    <MicIcon size={32} strokeWidth={2} />
-                    <div className="text-[20px] leading-none font-extrabold uppercase">{SITE_NAME}</div>
-                </Link>
+                <SiteLogo />
 
                 <Search />
 

@@ -1,5 +1,3 @@
-'use client'
-
 import { Ref, TextareaHTMLAttributes } from 'react'
 
 import classNames from 'classnames'

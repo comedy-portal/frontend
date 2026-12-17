@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { createCode } from 'supertokens-web-js/recipe/passwordless'

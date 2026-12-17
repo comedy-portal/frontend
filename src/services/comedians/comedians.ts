@@ -1,7 +1,6 @@
-import { IComedian } from '@/utils/types/comedian'
+import { apiFetch } from '@/services/api-fetch'
+import { ComedianEntity } from '@/utils/types/comedian'
 
-import { apiFetch } from '../api-fetch'
-
-export const getComedianBySlug = (slug: string): Promise<IComedian> => {
-    return apiFetch<IComedian>(`/comedians/${encodeURIComponent(slug)}`)
+export const getComedianBySlug = (slug: string): Promise<ComedianEntity> => {
+    return apiFetch<ComedianEntity>(`/comedians/${encodeURIComponent(slug)}`)
 }

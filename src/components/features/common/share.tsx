@@ -15,9 +15,8 @@ type ShareProps = {
 }
 
 export const Share = ({ title, text, url }: ShareProps) => {
-    const toast = useToast()
-
     const canShare = useSyncExternalStore(subscribeToNothing, getCanShare, getCannotShare)
+    const toast = useToast()
 
     const handleShare = async () => {
         try {

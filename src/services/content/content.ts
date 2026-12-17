@@ -1,18 +1,17 @@
 import { notFound } from 'next/navigation'
 
+import { apiFetch } from '@/services/api-fetch'
 import { GetTopContentParams, GetTopContentResponse } from '@/utils/redux/services/content/content.types'
-import { IContent } from '@/utils/types/content'
-
-import { apiFetch } from '../api-fetch'
+import { ContentEntity } from '@/utils/types/content'
 
 const TOP_CONTENT_REVALIDATE_SECONDS = 300
 
-export const getContentById = (id: number): Promise<IContent> => {
+export const getContentById = (id: number): Promise<ContentEntity> => {
     if (!Number.isInteger(id) || id <= 0) {
         notFound()
     }
 
-    return apiFetch<IContent>(`/content/${id}`)
+    return apiFetch<ContentEntity>(`/content/${id}`)
 }
 
 export const getTopContent = ({ type, year, take }: GetTopContentParams): Promise<GetTopContentResponse> => {

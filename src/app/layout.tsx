@@ -6,7 +6,7 @@ import { Roboto } from 'next/font/google'
 
 import { YandexMetrika } from '@/components/features/common/yandex-metrika'
 import { TailwindIndicator } from '@/components/ui/tailwind-indicator'
-import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME } from '@/utils/constants'
+import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, THEME_COLOR } from '@/utils/constants'
 
 import './globals.css'
 
@@ -22,7 +22,7 @@ export const viewport: Viewport = {
     maximumScale: 1,
     userScalable: false,
     viewportFit: 'cover',
-    themeColor: '#030712',
+    themeColor: THEME_COLOR,
 }
 
 // Defaults only: canonical and og:url are set per page, a value here would be inherited by every page

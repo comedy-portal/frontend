@@ -4,14 +4,14 @@ import { ChevronRightIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
-type LandingBlockTypes = {
+type LandingBlockProps = {
     children: ReactNode
     title: string
     moreTitle: string
     url: string
 }
 
-export const LandingBlock = ({ children, title, moreTitle, url }: LandingBlockTypes) => {
+export const LandingBlock = ({ children, title, moreTitle, url }: LandingBlockProps) => {
     return (
         <section className="flex flex-col gap-y-6">
             <div className="flex items-center justify-between">

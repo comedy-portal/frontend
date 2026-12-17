@@ -22,13 +22,13 @@ export const InstallPWAButton = ({ width, height }: InstallPWAButtonProps) => {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs with the browser environment once
         setIsIosBrowser(isIos() && !isStandalone())
 
-        const handleBeforeInstallPrompt = (event: Event) => {
+        const handleDeferInstallPrompt = (event: Event) => {
             event.preventDefault()
             setDeferredPrompt(event as BeforeInstallPromptEvent)
         }
 
-        window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-        return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+        window.addEventListener('beforeinstallprompt', handleDeferInstallPrompt)
+        return () => window.removeEventListener('beforeinstallprompt', handleDeferInstallPrompt)
     }, [])
 
     const handleInstallApp = async () => {

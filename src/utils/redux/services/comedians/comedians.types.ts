@@ -1,5 +1,5 @@
 import { Order } from '@/utils/enums/common'
-import { IComedian } from '@/utils/types/comedian'
+import { ComedianEntity } from '@/utils/types/comedian'
 import { PaginatedResponse } from '@/utils/types/common'
 
 export enum ComedianSortBy {
@@ -15,5 +15,5 @@ export type GetComediansParams = {
     take?: number
 }
 
-export type GetComediansResponse = PaginatedResponse<IComedian>
-export type GetComedianBySlugResponse = IComedian
+export type GetComediansResponse = PaginatedResponse<ComedianEntity>
+export type GetComedianBySlugResponse = ComedianEntity

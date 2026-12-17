@@ -4,6 +4,8 @@ export const SITE_NAME = 'Камеди Портал'
 export const SITE_DESCRIPTION =
     'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.'
 export const SITE_LOCALE = 'ru_RU'
+// Tailwind gray-950: the browser bar and the PWA splash screen match the header
+export const THEME_COLOR = '#030712'
 export const DEFAULT_OG_IMAGE = '/images/og-default.jpg'
 export const CONTACT_EMAIL = 'comedyportal.team@gmail.com'
 export const TELEGRAM_CHANNEL_URL = 'https://t.me/comedyportal'

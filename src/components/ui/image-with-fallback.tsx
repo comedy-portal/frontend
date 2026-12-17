@@ -12,7 +12,7 @@ const BLUR_DATA_URL =
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO8eftuPQAIOAMS40NHBQAAAABJRU5ErkJggg=='
 
 export const ImageWithFallback = (imageProps: ImageProps) => {
-    return <ImageWithFallbackImage key={`image-${String(imageProps.src)}`} {...imageProps} />
+    return <ImageWithFallbackImage {...imageProps} key={`image-${String(imageProps.src)}`} />
 }
 
 const ImageWithFallbackImage = ({ src, alt, className, ...imageProps }: ImageProps) => {

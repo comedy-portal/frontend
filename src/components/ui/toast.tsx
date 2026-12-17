@@ -1,36 +1,36 @@
-'use client'
-
 import { ReactNode } from 'react'
 
-import { CircleCheckIcon, CircleXIcon, XIcon } from 'lucide-react'
+import { CircleCheckIcon, CircleXIcon, LucideIcon, XIcon } from 'lucide-react'
 
 import { useTimeout } from '@/utils/hooks/use-timeout'
 
 const TOAST_DURATION_MS = 5000
 
+export type ToastVariant = 'success' | 'error'
+
+const VARIANT_ICONS: Record<ToastVariant, { IconComponent: LucideIcon; className: string }> = {
+    success: { IconComponent: CircleCheckIcon, className: 'text-green-400' },
+    error: { IconComponent: CircleXIcon, className: 'text-red-400' },
+}
+
 type ToastProps = {
-    variant: 'success' | 'error'
+    variant: ToastVariant
     title: string
     message?: string
     onClose: () => void
 }
 
 export const Toast = ({ variant, title, message, onClose }: ToastProps) => {
+    const { IconComponent, className } = VARIANT_ICONS[variant]
+
     useTimeout(onClose, TOAST_DURATION_MS)
 
     return (
-        <div className="relative rounded-lg bg-white p-4 pr-16 text-sm shadow-lg" onClick={onClose}>
+        <div className="relative rounded-lg bg-white p-4 pr-16 text-sm shadow-lg">
             <div className="flex items-start gap-2">
-                {variant === 'success' ? (
-                    <div className="text-green-400">
-                        <CircleCheckIcon />
-                    </div>
-                ) : null}
-                {variant === 'error' ? (
-                    <div className="text-red-400">
-                        <CircleXIcon />
-                    </div>
-                ) : null}
+                <div className={className}>
+                    <IconComponent />
+                </div>
                 <div className="space-y-1 text-sm">
                     <div className="font-bold">{title}</div>
                     {message ? <div className="text-gray-500">{message}</div> : null}

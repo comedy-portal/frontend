@@ -1,4 +1,5 @@
 import { api } from '@/utils/redux/services/api'
+import { hasQueryArgsChanged, mergeCursorPage, serializeArgsWithoutCursor } from '@/utils/redux/services/cache'
 
 import {
     GetContentByIdResponse,
@@ -17,32 +18,9 @@ export const contentAPI = api.injectEndpoints({
                 method: 'GET',
                 params,
             }),
-            serializeQueryArgs: ({ queryArgs }) => {
-                return JSON.stringify({
-                    type: queryArgs.type,
-                    order: queryArgs.order,
-                    sort_by: queryArgs.sort_by,
-                    min_rating: queryArgs.min_rating,
-                    max_rating: queryArgs.max_rating,
-                    min_year: queryArgs.min_year,
-                    max_year: queryArgs.max_year,
-                })
-            },
-            merge: (currentCache, newResponse, { arg }) => {
-                if (arg.cursor === undefined) {
-                    return newResponse
-                }
-
-                if (currentCache) {
-                    return {
-                        ...newResponse,
-                        items: [...currentCache.items, ...newResponse.items],
-                    }
-                }
-
-                return newResponse
-            },
-            forceRefetch: ({ currentArg, previousArg }) => JSON.stringify(currentArg) !== JSON.stringify(previousArg),
+            serializeQueryArgs: serializeArgsWithoutCursor,
+            merge: mergeCursorPage,
+            forceRefetch: hasQueryArgsChanged,
             providesTags: () => [{ type: 'Content', id: 'LIST' }],
         }),
         getTrends: build.query<GetTrendsContentResponse, void>({

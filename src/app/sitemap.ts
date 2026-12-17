@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import { blogArticles } from '@/content/blog'
 import { TOP_SPECIAL_YEARS } from '@/utils/constants'
 import { contentTypesDict } from '@/utils/dict/content-types'
-import { buildAbsoluteUrl, buildContentTypeUrl, buildTopSpecialUrl } from '@/utils/helpers/urls'
+import { buildAbsoluteUrl, buildArticleUrl, buildContentTypeUrl, buildTopSpecialUrl } from '@/utils/helpers/urls'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const pages: MetadataRoute.Sitemap = [
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: buildAbsoluteUrl('/venues'), changeFrequency: 'weekly', priority: 0.7 },
         { url: buildAbsoluteUrl('/blog'), changeFrequency: 'weekly', priority: 0.6 },
         ...blogArticles.map(article => ({
-            url: buildAbsoluteUrl(`/blog/${article.slug}`),
+            url: buildAbsoluteUrl(buildArticleUrl(article.slug)),
             lastModified: article.date,
             changeFrequency: 'monthly' as const,
             priority: 0.6,

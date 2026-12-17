@@ -47,3 +47,9 @@ export enum ComplaintReasons {
     SPAM = 'SPAM',
     SPOILERS = 'SPOILERS',
 }
+
+export enum SubscriptionType {
+    COMEDIAN = 'comedian',
+    GROUP = 'group',
+    VENUE = 'venue',
+}

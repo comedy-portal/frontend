@@ -10,9 +10,9 @@ export const useKeypress = (key: Keys, action: () => void) => {
     })
 
     useEffect(() => {
-        const handleKeyup = (event: KeyboardEvent) => onKeyup(event)
+        const handleRunAction = (event: KeyboardEvent) => onKeyup(event)
 
-        window.addEventListener('keyup', handleKeyup)
-        return () => window.removeEventListener('keyup', handleKeyup)
+        window.addEventListener('keyup', handleRunAction)
+        return () => window.removeEventListener('keyup', handleRunAction)
     }, [])
 }

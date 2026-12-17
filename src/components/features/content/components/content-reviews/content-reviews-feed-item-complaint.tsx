@@ -1,5 +1,3 @@
-'use client'
-
 import { MessageCircleWarningIcon } from 'lucide-react'
 
 import { ComplaintFormReview } from '@/components/features/dialogs/complaint/complaint-form-review'

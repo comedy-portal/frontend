@@ -1,3 +1,5 @@
+import classNames from 'classnames'
+
 import Link from 'next/link'
 
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
@@ -17,7 +19,7 @@ type Comedian = {
     percent?: string
 }
 
-const categories: Category[] = [
+const CATEGORIES: Category[] = [
     {
         title: 'Элита/топ ру комедии',
         color: 'bg-red-300',
@@ -143,13 +145,19 @@ export const comediansRatingArticle: BlogArticle = {
                 аудитория оценивает тех или&nbsp;иных комиков.
             </p>
             <div className="flex flex-col gap-y-4">
-                {categories.map((category, index) => (
+                {CATEGORIES.map((category, index) => (
                     <div
                         key={`comedians-rating-category-${index}`}
-                        className={`mx-auto grid w-full grid-cols-1 gap-x-4 gap-y-10 rounded-xl p-4 lg:grid-cols-[200px_1fr] ${category.bgColor}`}
+                        className={classNames(
+                            'mx-auto grid w-full grid-cols-1 gap-x-4 gap-y-10 rounded-xl p-4 lg:grid-cols-[200px_1fr]',
+                            category.bgColor,
+                        )}
                     >
                         <div
-                            className={`${category.color} flex items-center justify-center rounded-xl p-4 text-center text-xl font-semibold lg:min-h-40`}
+                            className={classNames(
+                                'flex items-center justify-center rounded-xl p-4 text-center text-xl font-semibold lg:min-h-40',
+                                category.color,
+                            )}
                         >
                             {category.title}
                         </div>

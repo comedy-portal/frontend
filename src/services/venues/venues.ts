@@ -1,7 +1,6 @@
-import { IVenue } from '@/utils/types/venues'
+import { apiFetch } from '@/services/api-fetch'
+import { VenueEntity } from '@/utils/types/venues'
 
-import { apiFetch } from '../api-fetch'
-
-export const getVenueBySlug = (slug: string): Promise<IVenue> => {
-    return apiFetch<IVenue>(`/venues/${encodeURIComponent(slug)}`)
+export const getVenueBySlug = (slug: string): Promise<VenueEntity> => {
+    return apiFetch<VenueEntity>(`/venues/${encodeURIComponent(slug)}`)
 }

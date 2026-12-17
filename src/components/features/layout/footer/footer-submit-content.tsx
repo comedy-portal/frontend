@@ -13,7 +13,7 @@ export const FooterSubmitContent = ({ isAuth }: FooterSubmitContentProps) => {
     const dialog = useDialog()
     const router = useRouter()
 
-    const handleOpenContentSubmit = () => {
+    const handleOpenContentSubmitDialog = () => {
         if (!isAuth) {
             dialog.open(<SignUp />)
             return
@@ -23,7 +23,11 @@ export const FooterSubmitContent = ({ isAuth }: FooterSubmitContentProps) => {
     }
 
     return (
-        <button type="button" className="cursor-pointer text-sm hover:text-white" onClick={handleOpenContentSubmit}>
+        <button
+            type="button"
+            className="cursor-pointer text-sm hover:text-white"
+            onClick={handleOpenContentSubmitDialog}
+        >
             Предложить контент
         </button>
     )

@@ -10,17 +10,17 @@ import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 
 import { WelcomeLoginButton } from './components/welcome-login-button'
 
-type WelcomeProps = {
-    username?: string
-    isAuth: boolean
-}
-
 type Feature = {
     title: string
     href?: string
     text: ReactNode
     imgDesktop: string
     imgMobile: string
+}
+
+type WelcomeProps = {
+    username?: string
+    isAuth: boolean
 }
 
 export const Welcome = ({ username, isAuth }: WelcomeProps) => {

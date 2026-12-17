@@ -8,14 +8,14 @@ import Link from 'next/link'
 import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
 import { getTripadvancerBannerClosed, setTripadvancerBannerClosed } from '@/utils/redux/features/app-slice'
 import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
-import { internalApi } from '@/utils/redux/services/internal/internal.api'
+import { internalAPI } from '@/utils/redux/services/internal/internal.api'
 
 export const TripadvancerBanner = () => {
-    const dispatch = useAppDispatch()
     const isRehydrated = useIsRehydrated()
-    const { data, isLoading } = internalApi.useGetEdgeGeoQuery()
 
     const isClosed = useAppSelector(getTripadvancerBannerClosed)
+    const { data, isLoading } = internalAPI.useGetEdgeGeoQuery()
+    const dispatch = useAppDispatch()
 
     const handleCloseBanner = () => {
         dispatch(setTripadvancerBannerClosed(true))

@@ -6,7 +6,7 @@ import { appReducer } from '@/utils/redux/features/app-slice'
 import { userReducer } from '@/utils/redux/features/user-slice'
 import { api } from '@/utils/redux/services/api'
 
-import { internalApi } from './services/internal/internal.api'
+import { internalAPI } from './services/internal/internal.api'
 
 const createNoopStorage = () => {
     return {
@@ -28,7 +28,7 @@ const reducers = combineReducers({
     app: appReducer,
     user: userReducer,
     [api.reducerPath]: api.reducer,
-    [internalApi.reducerPath]: internalApi.reducer,
+    [internalAPI.reducerPath]: internalAPI.reducer,
 })
 
 const persistedReducer = persistReducer(persistConfig, reducers)
@@ -36,7 +36,7 @@ const persistedReducer = persistReducer(persistConfig, reducers)
 export const store = configureStore({
     reducer: persistedReducer,
     middleware: getDefaultMiddleware =>
-        getDefaultMiddleware({ serializableCheck: false }).concat([api.middleware, internalApi.middleware]),
+        getDefaultMiddleware({ serializableCheck: false }).concat([api.middleware, internalAPI.middleware]),
     devTools: process.env.NODE_ENV !== 'production',
 })
 

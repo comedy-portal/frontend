@@ -1,5 +1,3 @@
-'use client'
-
 import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 

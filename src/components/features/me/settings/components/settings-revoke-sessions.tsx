@@ -1,5 +1,3 @@
-'use client'
-
 import Session from 'supertokens-web-js/recipe/session'
 
 import { useRouter } from 'next/navigation'

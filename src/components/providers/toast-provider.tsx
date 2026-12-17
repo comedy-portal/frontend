@@ -1,10 +1,6 @@
-'use client'
-
 import { ReactNode, createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 
-import { Toast, ToastContainer } from '@/components/ui/toast'
-
-type ToastVariant = 'success' | 'error'
+import { Toast, ToastContainer, ToastVariant } from '@/components/ui/toast'
 
 type ToastItem = {
     id: number
@@ -18,10 +14,6 @@ type ToastContextValue = {
     error: (title: string, message?: string) => void
 }
 
-type ToastProviderProps = {
-    children: ReactNode
-}
-
 const ToastContext = createContext<ToastContextValue | null>(null)
 
 export const useToast = (): ToastContextValue => {
@@ -32,6 +24,10 @@ export const useToast = (): ToastContextValue => {
     }
 
     return context
+}
+
+type ToastProviderProps = {
+    children: ReactNode
 }
 
 export const ToastProvider = ({ children }: ToastProviderProps) => {

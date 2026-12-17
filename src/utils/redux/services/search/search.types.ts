@@ -1,7 +1,7 @@
-import { ISearch } from '@/utils/types/search'
+import { SearchResult } from '@/utils/types/search'
 
 export type SearchParams = {
     query: string
 }
 
-export type SearchResponse = ISearch
+export type SearchResponse = SearchResult

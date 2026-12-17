@@ -1,5 +1,3 @@
-'use client'
-
 import { PlusCircleIcon } from 'lucide-react'
 
 import { useRouter } from 'next/navigation'
@@ -16,7 +14,7 @@ export const HeaderSubmitContent = ({ isAuth, onNavigate }: HeaderSubmitContentP
     const dialog = useDialog()
     const router = useRouter()
 
-    const handleOpenContentSubmit = () => {
+    const handleOpenContentSubmitDialog = () => {
         onNavigate?.()
 
         if (!isAuth) {
@@ -32,7 +30,7 @@ export const HeaderSubmitContent = ({ isAuth, onNavigate }: HeaderSubmitContentP
             type="button"
             aria-label="Предложить контент"
             className="cursor-pointer px-2 text-left font-bold text-gray-300 hover:text-white lg:flex-none lg:px-0"
-            onClick={handleOpenContentSubmit}
+            onClick={handleOpenContentSubmitDialog}
         >
             <span className="flex items-center justify-between lg:hidden">
                 Предложить контент

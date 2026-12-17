@@ -1,5 +1,3 @@
-'use client'
-
 import { ClipboardEvent, FormEvent, KeyboardEvent, useRef, useState } from 'react'
 
 import classNames from 'classnames'
@@ -37,6 +35,10 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
     const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(''))
     const [codeError, setCodeError] = useState<string>()
 
+    const registerInput = (index: number) => (element: HTMLInputElement | null) => {
+        inputsRef.current[index] = element
+    }
+
     const focusInput = (index: number) => {
         inputsRef.current[index]?.focus()
     }
@@ -72,7 +74,7 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
         }
     }
 
-    const handleSubmit = (event: FormEvent) => {
+    const handleConfirmCode = (event: FormEvent) => {
         event.preventDefault()
 
         const code = digits.join('')
@@ -87,7 +89,7 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
     }
 
     return (
-        <form className="sm:w-96" onSubmit={handleSubmit}>
+        <form className="sm:w-96" onSubmit={handleConfirmCode}>
             <h1 className="mb-2 text-center text-lg font-semibold">Код подтверждения</h1>
             <p className="m-auto mb-8 text-center text-sm text-gray-500 sm:w-5/6">
                 Мы отправили письмо с кодом подтверждения на <strong>{email}</strong>
@@ -109,9 +111,7 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
                     {digits.map((digit, index) => (
                         <input
                             key={`verify-code-digit-${index}`}
-                            ref={element => {
-                                inputsRef.current[index] = element
-                            }}
+                            ref={registerInput(index)}
                             type="text"
                             inputMode="numeric"
                             autoComplete={index === 0 ? 'one-time-code' : 'off'}

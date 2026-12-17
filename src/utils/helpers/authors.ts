@@ -1,19 +1,19 @@
 import { buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
-import { IComedianBaseData, IGroupBaseData } from '@/utils/types/common'
+import { ComedianBase, GroupBase } from '@/utils/types/common'
 
-type AuthorLink = {
+export type AuthorLink = {
     name: string
     url: string
 }
 
 type ContentAuthors = {
-    comedians: IComedianBaseData[]
-    group: IGroupBaseData | null
+    comedians: ComedianBase[]
+    group: GroupBase | null
 }
 
 // Section: Names
 
-export const formatComedianName = (comedian: Pick<IComedianBaseData, 'name' | 'surname' | 'isAgent'>): string => {
+export const formatComedianName = (comedian: Pick<ComedianBase, 'name' | 'surname' | 'isAgent'>): string => {
     return `${comedian.name} ${comedian.surname}${comedian.isAgent ? '\u00A0*' : ''}`
 }
 

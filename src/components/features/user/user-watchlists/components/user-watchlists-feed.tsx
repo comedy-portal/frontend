@@ -58,17 +58,8 @@ export const UserWatchlistsFeed = ({ username, isAuth }: UserWatchlistsFeedProps
             {data.map(item => (
                 <ContentBlockRow
                     key={`user-watchlists-feed-item-${item.id}`}
-                    id={item.content.id}
-                    name={item.content.name}
-                    description={item.content.metaInfo?.description}
-                    type={item.content.type}
-                    year={item.content.year}
-                    duration={item.content.duration}
-                    avgRating={item.content.rating.avgRating}
-                    myRating={item.content.reviews?.[0]?.mark}
-                    imageUrl={item.content.contentImages[0]?.url}
+                    content={item.content}
                     author={getAuthorDisplayNameForContent(item.content)}
-                    isInWatchlist={(item.content.watchlists?.length ?? 0) > 0}
                     isAuth={isAuth}
                 />
             ))}

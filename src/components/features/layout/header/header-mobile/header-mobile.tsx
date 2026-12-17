@@ -4,8 +4,9 @@ import { useState } from 'react'
 
 import { MenuIcon, XIcon } from 'lucide-react'
 
+import { SiteLogo } from '@/components/features/common/site-logo'
+
 import { HeaderNotificationsBell } from '../components/header-notifications-bell'
-import { HeaderMobileLogo } from './components/header-mobile-logo'
 import { HeaderMobileMenu } from './components/header-mobile-menu'
 
 type HeaderMobileProps = {
@@ -26,7 +27,7 @@ export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
 
     return (
         <div className="flex h-full items-center justify-between">
-            <HeaderMobileLogo onNavigate={handleCloseMenu} />
+            <SiteLogo iconSize={28} onNavigate={handleCloseMenu} />
 
             <div className="flex items-center gap-x-4">
                 {isAuth && username ? <HeaderNotificationsBell onNavigate={handleCloseMenu} /> : null}

@@ -9,7 +9,7 @@ const CONTENT_NAV = [
 
 export default function ContentManyLayout(props: { children: React.ReactNode }) {
     return (
-        <Layout title="Контент" size="lg" nav={CONTENT_NAV} preserveQuery>
+        <Layout title="Контент" size="lg" nav={CONTENT_NAV} shouldPreserveQuery>
             {props.children}
         </Layout>
     )

@@ -1,5 +1,3 @@
-'use client'
-
 import { Dropdown } from '@/components/ui/dropdown'
 
 type SortOption<T extends string> = {

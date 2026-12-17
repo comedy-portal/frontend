@@ -41,18 +41,9 @@ export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopCon
                 {topContent.items.map((item, index) => (
                     <li key={`top-content-feed-item-${item.id}`}>
                         <ContentBlockRow
-                            id={item.id}
-                            name={item.name}
-                            description={item.metaInfo?.description}
-                            type={item.type}
-                            year={item.year}
-                            duration={item.duration}
-                            avgRating={item.rating.avgRating}
-                            myRating={item.reviews?.[0]?.mark}
-                            imageUrl={item.contentImages[0]?.url}
+                            content={item}
                             position={index + 1}
                             author={getAuthorDisplayNameForContent(item)}
-                            isInWatchlist={(item.watchlists?.length ?? 0) > 0}
                             isAuth={isAuth}
                         />
                     </li>

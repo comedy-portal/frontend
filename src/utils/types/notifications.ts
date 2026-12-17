@@ -1,32 +1,23 @@
-enum NotificationType {
-    COMEDIAN = 'comedian',
-    GROUP = 'group',
-    VENUE = 'venue',
+import { SubscriptionType } from '@/utils/enums/common'
+
+export type NotificationSource = {
+    type: SubscriptionType
+    id: number
+    name: string
+    slug: string
 }
 
-export type INotification =
-    | {
-          type: NotificationType.COMEDIAN
-          id: number
-          name: string
-          slug: string
-      }
-    | {
-          type: NotificationType.GROUP
-          id: number
-          name: string
-          slug: string
-      }
-    | {
-          type: NotificationType.VENUE
-          id: number
-          name: string
-          slug: string
-      }
-
-export type INotificationContent = {
+export type NotificationContent = {
     id: number
     name: string
     type: string
     contentImages: { url: string }[]
+}
+
+export type NotificationEntity = {
+    id: number
+    type: 'CONTENT_CREATED'
+    entity: NotificationSource | null
+    content: NotificationContent | null
+    createdAt: Date
 }

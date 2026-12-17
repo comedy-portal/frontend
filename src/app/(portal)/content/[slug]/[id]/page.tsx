@@ -12,7 +12,7 @@ import { createMetadata, stripAgentMark } from '@/utils/helpers/metadata'
 import { buildBreadcrumbSchema, buildContentBreadcrumbs, buildContentSchema } from '@/utils/helpers/schema-org'
 import { buildContentUrl } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
-import { IContent } from '@/utils/types/content'
+import { ContentEntity } from '@/utils/types/content'
 
 type Params = Promise<{ slug: string; id: string }>
 
@@ -62,7 +62,7 @@ export default async function ContentPage(props: { params: Params }) {
     )
 }
 
-const buildContentDescription = (content: IContent, authors: string[], typeLabel: string): string => {
+const buildContentDescription = (content: ContentEntity, authors: string[], typeLabel: string): string => {
     const credits = [...authors, String(content.year)].join(', ')
     const rating =
         content.rating.reviewsCount > 0

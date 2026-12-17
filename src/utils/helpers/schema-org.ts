@@ -11,12 +11,13 @@ import {
     buildGroupUrl,
     buildVenueUrl,
 } from '@/utils/helpers/urls'
+import { buildArticleUrl } from '@/utils/helpers/urls'
 import { BlogArticle } from '@/utils/types/blog'
-import { IComedian } from '@/utils/types/comedian'
-import { IComedianBaseData, IGroupBaseData, ILink } from '@/utils/types/common'
-import { IContent } from '@/utils/types/content'
-import { IGroup } from '@/utils/types/group'
-import { IVenue } from '@/utils/types/venues'
+import { ComedianEntity } from '@/utils/types/comedian'
+import { ComedianBase, GroupBase, PlatformLink } from '@/utils/types/common'
+import { ContentEntity } from '@/utils/types/content'
+import { GroupEntity } from '@/utils/types/group'
+import { VenueEntity } from '@/utils/types/venues'
 
 export type JsonLdData = Record<string, unknown>
 
@@ -81,7 +82,7 @@ export const buildBreadcrumbSchema = (items: BreadcrumbItem[]): JsonLdData => {
 
 // Section: Content
 
-export const buildContentSchema = (content: IContent): JsonLdData => {
+export const buildContentSchema = (content: ContentEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildContentUrl(content.type, content.id))
     const creators = buildCreators(content.comedians, content.group)
 
@@ -104,7 +105,7 @@ export const buildContentSchema = (content: IContent): JsonLdData => {
     })
 }
 
-export const buildContentListSchema = (name: string, path: string, items: IContent[]): JsonLdData => {
+export const buildContentListSchema = (name: string, path: string, items: ContentEntity[]): JsonLdData => {
     return {
         '@context': SCHEMA_CONTEXT,
         '@type': 'ItemList',
@@ -120,7 +121,7 @@ export const buildContentListSchema = (name: string, path: string, items: IConte
     }
 }
 
-export const buildContentBreadcrumbs = (content: IContent): BreadcrumbItem[] => {
+export const buildContentBreadcrumbs = (content: ContentEntity): BreadcrumbItem[] => {
     return [
         { name: 'Контент', path: '/content' },
         { name: getContentTypeLabel(content.type), path: buildContentTypeUrl(content.type) },
@@ -130,7 +131,7 @@ export const buildContentBreadcrumbs = (content: IContent): BreadcrumbItem[] => 
 
 // Section: Authors
 
-export const buildComedianSchema = (comedian: IComedian): JsonLdData => {
+export const buildComedianSchema = (comedian: ComedianEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildComedianUrl(comedian.slug))
 
     return compact({
@@ -150,7 +151,7 @@ export const buildComedianSchema = (comedian: IComedian): JsonLdData => {
     })
 }
 
-export const buildGroupSchema = (group: IGroup): JsonLdData => {
+export const buildGroupSchema = (group: GroupEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildGroupUrl(group.slug))
 
     return compact({
@@ -168,7 +169,7 @@ export const buildGroupSchema = (group: IGroup): JsonLdData => {
 
 // Section: Venues
 
-export const buildVenueSchema = (venue: IVenue): JsonLdData => {
+export const buildVenueSchema = (venue: VenueEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildVenueUrl(venue.slug))
     const hasCoordinates = Number.isFinite(venue.lat) && Number.isFinite(venue.lng)
 
@@ -195,7 +196,7 @@ export const buildVenueSchema = (venue: IVenue): JsonLdData => {
 // Section: Blog
 
 export const buildArticleSchema = (article: BlogArticle): JsonLdData => {
-    const url = buildAbsoluteUrl(`/blog/${article.slug}`)
+    const url = buildAbsoluteUrl(buildArticleUrl(article.slug))
 
     return compact({
         '@context': SCHEMA_CONTEXT,
@@ -255,7 +256,7 @@ const buildAggregateRating = (avgRating: number, ratingCount: number): JsonLdDat
     }
 }
 
-const buildCreators = (comedians: IComedianBaseData[], group: IGroupBaseData | null): JsonLdData[] => {
+const buildCreators = (comedians: ComedianBase[], group: GroupBase | null): JsonLdData[] => {
     if (group) {
         return [buildGroupReference(group)]
     }
@@ -263,19 +264,19 @@ const buildCreators = (comedians: IComedianBaseData[], group: IGroupBaseData | n
     return comedians.map(comedian => buildComedianReference(comedian))
 }
 
-const buildComedianReference = (comedian: Pick<IComedianBaseData, 'name' | 'surname' | 'slug'>): JsonLdData => {
+const buildComedianReference = (comedian: Pick<ComedianBase, 'name' | 'surname' | 'slug'>): JsonLdData => {
     const url = buildAbsoluteUrl(buildComedianUrl(comedian.slug))
 
     return { '@type': 'Person', '@id': url, name: `${comedian.name} ${comedian.surname}`, url }
 }
 
-const buildGroupReference = (group: IGroupBaseData): JsonLdData => {
+const buildGroupReference = (group: GroupBase): JsonLdData => {
     const url = buildAbsoluteUrl(buildGroupUrl(group.slug))
 
     return { '@type': 'PerformingGroup', '@id': url, name: group.name, url }
 }
 
-const buildSameAs = (links: ILink[] | undefined): string[] => {
+const buildSameAs = (links: PlatformLink[] | undefined): string[] => {
     return (links ?? []).map(link => getPlatformUrl(link)?.href).filter((href): href is string => Boolean(href))
 }
 

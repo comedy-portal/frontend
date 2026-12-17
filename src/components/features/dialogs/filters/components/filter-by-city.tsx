@@ -1,5 +1,3 @@
-'use client'
-
 import { ChangeEvent, RefObject, useMemo, useRef, useState } from 'react'
 
 import classNames from 'classnames'

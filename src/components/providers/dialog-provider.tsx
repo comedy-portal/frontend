@@ -1,5 +1,3 @@
-'use client'
-
 import { ReactNode, createContext, useCallback, useContext, useMemo, useState } from 'react'
 
 import { Dialog } from '@/components/ui/dialog'
@@ -9,10 +7,6 @@ import { useKeypress } from '@/utils/hooks/use-keypress'
 type DialogContextValue = {
     open: (content: ReactNode) => void
     close: () => void
-}
-
-type DialogProviderProps = {
-    children: ReactNode
 }
 
 const DialogContext = createContext<DialogContextValue | null>(null)
@@ -25,6 +19,10 @@ export const useDialog = (): DialogContextValue => {
     }
 
     return context
+}
+
+type DialogProviderProps = {
+    children: ReactNode
 }
 
 export const DialogProvider = ({ children }: DialogProviderProps) => {

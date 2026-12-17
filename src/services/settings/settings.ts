@@ -1,4 +1,4 @@
-import { apiFetch } from '../api-fetch'
+import { apiFetch } from '@/services/api-fetch'
 
 export type Settings = {
     currentYear: number

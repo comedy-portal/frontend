@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { BellOffIcon, BellPlusIcon } from 'lucide-react'
@@ -11,8 +9,8 @@ import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
 import { messages } from '@/messages'
+import { SubscriptionType } from '@/utils/enums/common'
 import { subscriptionsAPI } from '@/utils/redux/services/subscriptions/subscriptions.api'
-import { SubscriptionType } from '@/utils/redux/services/subscriptions/subscriptions.types'
 
 type SubscribeButtonProps = {
     id: number

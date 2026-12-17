@@ -1,4 +1,5 @@
 import { api } from '@/utils/redux/services/api'
+import { hasQueryArgsChanged, mergeCursorPage, serializeArgsWithoutCursor } from '@/utils/redux/services/cache'
 
 import { GetComedianBySlugResponse, GetComediansParams, GetComediansResponse } from './comedians.types'
 
@@ -10,28 +11,9 @@ export const comediansAPI = api.injectEndpoints({
                 method: 'GET',
                 params,
             }),
-            serializeQueryArgs: ({ queryArgs }) => {
-                return JSON.stringify({
-                    sort_by: queryArgs.sort_by,
-                    order: queryArgs.order,
-                    take: queryArgs.take,
-                })
-            },
-            merge: (currentCache, newResponse, { arg }) => {
-                if (arg.cursor === undefined) {
-                    return newResponse
-                }
-
-                if (currentCache) {
-                    return {
-                        ...newResponse,
-                        items: [...currentCache.items, ...newResponse.items],
-                    }
-                }
-
-                return newResponse
-            },
-            forceRefetch: ({ currentArg, previousArg }) => JSON.stringify(currentArg) !== JSON.stringify(previousArg),
+            serializeQueryArgs: serializeArgsWithoutCursor,
+            merge: mergeCursorPage,
+            forceRefetch: hasQueryArgsChanged,
             providesTags: () => [{ type: 'Comedians', id: 'LIST' }],
         }),
         getComedianBySlug: build.query<GetComedianBySlugResponse, string>({

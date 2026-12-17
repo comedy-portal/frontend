@@ -10,14 +10,7 @@ export const LandingBlogFeed = () => {
     return (
         <ScrollContainer className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto">
             {articles.map(article => (
-                <BlogFeedItem
-                    key={`landing-blog-feed-item-${article.slug}`}
-                    slug={article.slug}
-                    date={article.date}
-                    image={article.preview.image}
-                    title={article.preview.title}
-                    description={article.preview.description}
-                />
+                <BlogFeedItem key={`landing-blog-feed-item-${article.slug}`} article={article} />
             ))}
         </ScrollContainer>
     )
