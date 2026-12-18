@@ -1,5 +1,5 @@
 import { api } from '@/utils/redux/services/api'
-import { getContentUserDataTags } from '@/utils/redux/services/cache'
+import { getContentUserDataTags, patchContentUserData } from '@/utils/redux/services/cache'
 
 import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 
@@ -16,7 +16,7 @@ export const watchlistsAPI = api.injectEndpoints({
                 })
 
                 if (params.types?.length) {
-                    params.types.forEach(t => searchParams.append('types', t))
+                    params.types.forEach(type => searchParams.append('types', type))
                 }
 
                 return {
@@ -32,6 +32,19 @@ export const watchlistsAPI = api.injectEndpoints({
                 method: 'POST',
                 body: { contentId },
             }),
+            onQueryStarted: async (contentId, { dispatch, queryFulfilled }) => {
+                const patches = dispatch(
+                    patchContentUserData(contentId, content => {
+                        content.watchlists = [{ createdAt: new Date() }]
+                    }),
+                )
+
+                try {
+                    await queryFulfilled
+                } catch {
+                    patches.forEach(patch => patch.undo())
+                }
+            },
             invalidatesTags: (result, error, contentId) => getContentUserDataTags(contentId),
         }),
         deleteFromWatchlist: build.mutation<void, number>({
@@ -40,6 +53,19 @@ export const watchlistsAPI = api.injectEndpoints({
                 method: 'DELETE',
                 body: { contentId },
             }),
+            onQueryStarted: async (contentId, { dispatch, queryFulfilled }) => {
+                const patches = dispatch(
+                    patchContentUserData(contentId, content => {
+                        content.watchlists = []
+                    }),
+                )
+
+                try {
+                    await queryFulfilled
+                } catch {
+                    patches.forEach(patch => patch.undo())
+                }
+            },
             invalidatesTags: (result, error, contentId) => getContentUserDataTags(contentId),
         }),
     }),

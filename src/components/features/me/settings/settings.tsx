@@ -1,61 +1,34 @@
 'use client'
 
 import { useFormik } from 'formik'
-import * as yup from 'yup'
 
-import { useRouter } from 'next/navigation'
-
-import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
-import { messages } from '@/messages'
-import { userAPI } from '@/utils/redux/services/user/user.api'
+import { useSaveUsername } from '@/utils/hooks/use-save-username'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
-import { usernameSchema } from '@/utils/validation'
+import { usernameFormSchema } from '@/utils/validation'
 
 import { SettingsBlockChangeEmail } from './components/settings-block-change-email'
 import { SettingsRequestDeleteAccount } from './components/settings-request-delete-account'
 import { SettingsRequestPersonalData } from './components/settings-request-personal-data'
 import { SettingsRevokeSessions } from './components/settings-revoke-sessions'
 
-const validationSchema = yup.object().shape({
-    username: usernameSchema,
-})
-
 type SettingsProps = {
     username: string
 }
 
 export const Settings = ({ username }: SettingsProps) => {
-    const router = useRouter()
-    const toast = useToast()
-
-    const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
+    const { saveUsername, isLoading } = useSaveUsername()
 
     const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
-        const trimmedInputs = { username: inputs.username.trim() }
+        const { isSaved, error } = await saveUsername(inputs.username)
 
-        try {
-            const response = await changeUsername(trimmedInputs).unwrap()
+        if (isSaved) {
+            formik.resetForm({ values: { username: inputs.username.trim() } })
+        }
 
-            switch (response.status) {
-                case 'OK':
-                    formik.resetForm({ values: trimmedInputs })
-                    router.refresh()
-                    toast.success('Имя пользователя успешно изменено')
-                    break
-
-                case 'USERNAME_ALREADY_EXISTS_ERROR':
-                    formik.setErrors({ username: 'Это имя пользователя уже занято' })
-                    break
-
-                default:
-                    toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-                    break
-            }
-        } catch (error) {
-            console.error('Failed to change the username', error)
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+        if (error) {
+            formik.setErrors({ username: error })
         }
     }
 
@@ -63,7 +36,7 @@ export const Settings = ({ username }: SettingsProps) => {
         initialValues: { username },
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema,
+        validationSchema: usernameFormSchema,
         onSubmit: handleSaveUsername,
     })
 

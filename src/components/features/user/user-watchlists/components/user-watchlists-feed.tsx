@@ -24,7 +24,7 @@ export const UserWatchlistsFeed = ({ username, isAuth }: UserWatchlistsFeedProps
 
     const { sortBy, order } = getWatchlistsSortParams(filters.sort)
 
-    const { data, isFetching, isSuccess, isError } = watchlistsAPI.useGetWatchlistQuery({
+    const { currentData: data, isError } = watchlistsAPI.useGetWatchlistQuery({
         username,
         sort_by: sortBy,
         order,
@@ -39,7 +39,7 @@ export const UserWatchlistsFeed = ({ username, isAuth }: UserWatchlistsFeedProps
         return <CommonError />
     }
 
-    if (!isSuccess || isFetching) {
+    if (!data) {
         return <UserWatchlistsFeedSkeleton />
     }
 

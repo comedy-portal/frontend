@@ -1,18 +1,23 @@
 import { RatingBarSkeleton } from '@/components/ui/rating-bar/rating-bar-skeleton'
+import { Skeleton } from '@/components/ui/skeleton'
+import { TextSkeleton } from '@/components/ui/text-skeleton'
 
 export const ReviewUpdateSkeleton = () => {
     return (
-        <div role="status" className="flex w-full animate-pulse flex-col gap-y-6 sm:w-104">
-            <div className="my-1 h-6 w-40 rounded-lg bg-gray-100" />
+        <Skeleton className="w-full space-y-4 sm:w-104">
+            <TextSkeleton size="lg" variant="card" className="w-40" />
+            <hr className="border-gray-100" />
 
             <div className="flex flex-col gap-y-6">
                 <div className="flex flex-col gap-y-4">
                     <RatingBarSkeleton />
 
                     <div className="flex flex-col gap-y-2">
-                        <div className="my-1 h-4 w-40 rounded-lg bg-gray-100" />
+                        <TextSkeleton variant="card" className="w-20" />
                         <div className="h-42.5 rounded-lg bg-gray-100" />
                     </div>
+
+                    <TextSkeleton size="sm" variant="card" className="w-72" />
                 </div>
 
                 <div className="flex gap-x-2">
@@ -20,6 +25,6 @@ export const ReviewUpdateSkeleton = () => {
                     <div className="h-10 w-28.75 rounded-lg bg-gray-100" />
                 </div>
             </div>
-        </div>
+        </Skeleton>
     )
 }

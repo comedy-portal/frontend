@@ -1,9 +1,10 @@
 import { api } from '@/utils/redux/services/api'
 import {
+    CURSOR_PAGINATION,
+    buildCursorParam,
     getContentUserDataTags,
-    hasQueryArgsChanged,
-    mergeCursorPage,
-    serializeArgsWithoutCursor,
+    patchContentUserData,
+    patchReviewLists,
 } from '@/utils/redux/services/cache'
 
 import {
@@ -19,39 +20,33 @@ import {
 
 export const reviewsAPI = api.injectEndpoints({
     endpoints: build => ({
-        getReviews: build.query<GetReviewsResponse, GetReviewsParams>({
-            query: ({ types, ...rest }) => {
+        getReviews: build.infiniteQuery<GetReviewsResponse, GetReviewsParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg: { types, ...params }, pageParam }) => {
                 const searchParams = new URLSearchParams()
 
-                Object.entries(rest).forEach(([key, value]) => {
+                Object.entries({ ...params, cursor: buildCursorParam(pageParam) }).forEach(([key, value]) => {
                     if (value !== undefined) {
                         searchParams.append(key, String(value))
                     }
                 })
 
-                if (types?.length) {
-                    types.forEach(t => searchParams.append('types', t))
-                }
+                types?.forEach(type => searchParams.append('types', type))
 
                 return {
                     url: `reviews?${searchParams.toString()}`,
                     method: 'GET',
                 }
             },
-            serializeQueryArgs: serializeArgsWithoutCursor,
-            merge: mergeCursorPage,
-            forceRefetch: hasQueryArgsChanged,
             providesTags: [{ type: 'Reviews', id: 'LIST' }],
         }),
-        getReviewsByContent: build.query<GetReviewsResponse, GetReviewsParams>({
-            query: params => ({
+        getReviewsByContent: build.infiniteQuery<GetReviewsResponse, GetReviewsParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg, pageParam }) => ({
                 url: 'reviews',
                 method: 'GET',
-                params,
+                params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
-            serializeQueryArgs: serializeArgsWithoutCursor,
-            merge: mergeCursorPage,
-            forceRefetch: hasQueryArgsChanged,
             providesTags: (result, error, params) => [{ type: 'ReviewsByContent', id: params.content_id }],
         }),
         getReviewById: build.query<GetReviewByIdResponse, { id: number }>({
@@ -79,22 +74,29 @@ export const reviewsAPI = api.injectEndpoints({
                 method: 'PATCH',
                 body: inputs,
             }),
-            onQueryStarted: async ({ id, ...inputs }, { dispatch, getState, queryFulfilled }) => {
-                const activeQueries = reviewsAPI.util
-                    .selectInvalidatedBy(getState(), [{ type: 'Reviews', id: 'LIST' }])
-                    .filter(entry => entry.endpointName === 'getReviews')
-
-                const patches = activeQueries.map(entry =>
-                    dispatch(
-                        reviewsAPI.util.updateQueryData('getReviews', entry.originalArgs, draft => {
-                            const index = draft.items.findIndex(review => review.id === id)
-
-                            if (index !== -1) {
-                                draft.items[index] = { ...draft.items[index], ...inputs }
-                            }
+            onQueryStarted: async ({ id, contentId, mark, text }, { dispatch, queryFulfilled }) => {
+                const patches = [
+                    ...dispatch(
+                        patchContentUserData(contentId, content => {
+                            content.reviews?.forEach(review => {
+                                review.mark = mark
+                                review.text = text ?? undefined
+                            })
                         }),
                     ),
-                )
+                    ...dispatch(
+                        patchReviewLists(contentId, pages => {
+                            pages.forEach(page => {
+                                page.items.forEach(review => {
+                                    if (review.id === id) {
+                                        review.mark = mark
+                                        review.text = text
+                                    }
+                                })
+                            })
+                        }),
+                    ),
+                ]
 
                 try {
                     await queryFulfilled
@@ -114,23 +116,28 @@ export const reviewsAPI = api.injectEndpoints({
                 url: `reviews/${params.id}`,
                 method: 'DELETE',
             }),
-            onQueryStarted: async (params, { dispatch, getState, queryFulfilled }) => {
-                const activeQueries = reviewsAPI.util
-                    .selectInvalidatedBy(getState(), [{ type: 'Reviews', id: 'LIST' }])
-                    .filter(entry => entry.endpointName === 'getReviews')
-
-                const patches = activeQueries.map(entry =>
-                    dispatch(
-                        reviewsAPI.util.updateQueryData('getReviews', entry.originalArgs, draft => {
-                            const before = draft.items.length
-                            draft.items = draft.items.filter(review => review.id !== params.id)
-
-                            if (draft.items.length < before) {
-                                draft.total -= 1
-                            }
+            onQueryStarted: async ({ id, contentId }, { dispatch, queryFulfilled }) => {
+                const patches = [
+                    ...dispatch(
+                        patchContentUserData(contentId, content => {
+                            content.reviews = []
                         }),
                     ),
-                )
+                    ...dispatch(
+                        patchReviewLists(contentId, pages => {
+                            const page = pages.find(item => item.items.some(review => review.id === id))
+
+                            if (!page) {
+                                return
+                            }
+
+                            page.items = page.items.filter(review => review.id !== id)
+                            pages.forEach(item => {
+                                item.total -= 1
+                            })
+                        }),
+                    ),
+                ]
 
                 try {
                     await queryFulfilled

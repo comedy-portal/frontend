@@ -1,19 +1,17 @@
 import { api } from '@/utils/redux/services/api'
-import { hasQueryArgsChanged, mergeCursorPage, serializeArgsWithoutCursor } from '@/utils/redux/services/cache'
+import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
 
 import { GetGroupsBySlugResponse, GetGroupsParams, GetGroupsResponse } from './groups.types'
 
 export const groupsAPI = api.injectEndpoints({
     endpoints: build => ({
-        getGroups: build.query<GetGroupsResponse, GetGroupsParams>({
-            query: params => ({
+        getGroups: build.infiniteQuery<GetGroupsResponse, GetGroupsParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg, pageParam }) => ({
                 url: 'groups',
                 method: 'GET',
-                params,
+                params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
-            serializeQueryArgs: serializeArgsWithoutCursor,
-            merge: mergeCursorPage,
-            forceRefetch: hasQueryArgsChanged,
             providesTags: () => [{ type: 'Groups', id: 'LIST' }],
         }),
         getGroupsBySlug: build.query<GetGroupsBySlugResponse, string>({

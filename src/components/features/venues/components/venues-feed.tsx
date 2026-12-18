@@ -18,13 +18,13 @@ export const VenuesFeed = () => {
 
     const { sortBy, order } = getVenuesSortParams(filters.sort)
 
-    const { data, isSuccess, isError } = venuesAPI.useGetVenuesQuery({ sort_by: sortBy, order, city: filters.city })
+    const { currentData: data, isError } = venuesAPI.useGetVenuesQuery({ sort_by: sortBy, order, city: filters.city })
 
     if (isError) {
         return <CommonError />
     }
 
-    if (!isSuccess) {
+    if (!data) {
         return <VenuesFeedSkeleton />
     }
 

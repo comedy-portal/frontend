@@ -23,7 +23,6 @@ export type GetContentManyParams = {
     max_rating?: number
     min_year?: number
     max_year?: number
-    cursor?: number
     take?: number
     not_watched?: boolean
 }

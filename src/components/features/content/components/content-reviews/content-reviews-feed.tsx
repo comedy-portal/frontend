@@ -4,6 +4,7 @@ import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
 import { ReviewsUrlSortBy, getReviewsSortParams } from '@/utils/filters/reviews-filters'
+import { getLoadedItems } from '@/utils/redux/services/cache'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 
 import { ContentReviewsFeedItem } from './content-reviews-feed-item'
@@ -18,36 +19,36 @@ type ContentReviewsFeedProps = {
 
 export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentReviewsFeedProps) => {
     const [sort, setSort] = useState(ReviewsUrlSortBy.DATE_DESC)
-    const [cursor, setCursor] = useState<number>()
 
     const { sortBy, order } = getReviewsSortParams(sort)
 
-    const { data, isFetching, isSuccess, isError } = reviewsAPI.useGetReviewsByContentQuery({
-        content_id: contentId,
-        with_text: true,
-        cursor,
-        sort_by: sortBy,
-        order,
-    })
+    const { currentData, hasNextPage, isFetchingNextPage, isError, fetchNextPage } =
+        reviewsAPI.useGetReviewsByContentInfiniteQuery({
+            content_id: contentId,
+            with_text: true,
+            sort_by: sortBy,
+            order,
+        })
+
+    const items = getLoadedItems(currentData)
 
     const handleChangeSort = (nextSort: ReviewsUrlSortBy) => {
-        setCursor(undefined)
         setSort(nextSort)
     }
 
     const handleLoadMore = () => {
-        setCursor(data?.items.at(-1)?.id)
+        void fetchNextPage()
     }
 
     if (isError) {
         return <CommonError />
     }
 
-    if (!isSuccess) {
+    if (!items) {
         return <ContentReviewsFeedSkeleton />
     }
 
-    if (data.items.length === 0) {
+    if (items.length === 0) {
         return (
             <EmptyMessage>
                 Здесь пока нет рецензий.
@@ -61,7 +62,7 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentR
         <div className="flex flex-col gap-y-12">
             <div className="space-y-3">
                 <ContentReviewsFeedSort sort={sort} onSortChange={handleChangeSort} />
-                {data.items.map(item => (
+                {items.map(item => (
                     <ContentReviewsFeedItem
                         key={`content-reviews-feed-item-${item.id}`}
                         id={item.id}
@@ -74,7 +75,7 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentR
                 ))}
             </div>
 
-            {data.items.length < data.total ? <LoadMore isLoading={isFetching} onClick={handleLoadMore} /> : null}
+            {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

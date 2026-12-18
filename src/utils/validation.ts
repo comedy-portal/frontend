@@ -22,7 +22,7 @@ const EMAIL_REGEX =
 
 export const emailSchema = yup.string().trim().required('Введите почту').matches(EMAIL_REGEX, 'Введите почту')
 
-export const usernameSchema = yup
+const usernameSchema = yup
     .string()
     .trim()
     .min(2, 'Минимальная длина имени пользователя 2 символа')
@@ -32,3 +32,7 @@ export const usernameSchema = yup
         'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
     )
     .required('Имя пользователя обязательно')
+
+export const usernameFormSchema = yup.object({
+    username: usernameSchema,
+})

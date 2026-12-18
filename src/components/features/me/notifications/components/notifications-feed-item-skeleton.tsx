@@ -1,3 +1,3 @@
 export const NotificationsFeedItemSkeleton = () => {
-    return <div className="h-28 rounded-lg bg-gray-200" />
+    return <div className="h-20 rounded-lg bg-gray-200" />
 }

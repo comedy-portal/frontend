@@ -1,0 +1,11 @@
+import { RatingBarSkeleton } from '@/components/ui/rating-bar/rating-bar-skeleton'
+
+// Stands for «Моя оценка» and the review button while the user's own data loads
+export const ContentUserDataSkeleton = () => {
+    return (
+        <>
+            <RatingBarSkeleton variant="page" />
+            <div className="h-12 rounded-lg bg-gray-200" />
+        </>
+    )
+}

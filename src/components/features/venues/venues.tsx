@@ -1,5 +1,7 @@
 import { Suspense } from 'react'
 
+import { ListControlsSkeleton } from '@/components/features/common/list-controls-skeleton'
+
 import { VenuesControls } from './components/venues-controls/venues-controls'
 import { VenuesFeed } from './components/venues-feed'
 import { VenuesFeedSkeleton } from './components/venues-feed-skeleton'
@@ -20,7 +22,14 @@ export const Venues = () => {
                     </section>
                 </div>
             </div>
-            <Suspense fallback={<VenuesFeedSkeleton />}>
+            <Suspense
+                fallback={
+                    <div className="wrapper space-y-6 pt-6 pb-24">
+                        <ListControlsSkeleton />
+                        <VenuesFeedSkeleton />
+                    </div>
+                }
+            >
                 <div className="wrapper space-y-6 pt-6 pb-24">
                     <VenuesControls />
                     <VenuesFeed />

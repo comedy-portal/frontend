@@ -2,10 +2,12 @@ import { BaseQueryFn, FetchArgs, FetchBaseQueryError, createApi, fetchBaseQuery 
 import { Mutex } from 'async-mutex'
 import Session from 'supertokens-web-js/recipe/session'
 
+import { API_URL } from '@/utils/constants'
+
 const mutex = new Mutex()
 
 const baseQuery = fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_API_URL,
+    baseUrl: API_URL,
     credentials: 'include',
 })
 
@@ -54,6 +56,7 @@ export const api = createApi({
         'Reviews',
         'ReviewsByContent',
         'Subscriptions',
+        'User',
         'Venues',
         'Watchlist',
     ],

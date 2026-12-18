@@ -6,7 +6,14 @@ import { Roboto } from 'next/font/google'
 
 import { YandexMetrika } from '@/components/features/common/yandex-metrika'
 import { TailwindIndicator } from '@/components/ui/tailwind-indicator'
-import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, THEME_COLOR } from '@/utils/constants'
+import {
+    GA_MEASUREMENT_ID,
+    SITE_DESCRIPTION,
+    SITE_LOCALE,
+    SITE_NAME,
+    THEME_COLOR,
+    WEBSITE_DOMAIN,
+} from '@/utils/constants'
 
 import './globals.css'
 
@@ -27,7 +34,7 @@ export const viewport: Viewport = {
 
 // Defaults only: canonical and og:url are set per page, a value here would be inherited by every page
 export const metadata: Metadata = {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_WEBSITE_DOMAIN as string),
+    metadataBase: new URL(WEBSITE_DOMAIN),
     title: {
         default: SITE_NAME,
         template: `%s — ${SITE_NAME}`,
@@ -73,7 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <body className="h-full antialiased">
                 <Providers>{children}</Providers>
                 <TailwindIndicator />
-                <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID as string} />
+                {GA_MEASUREMENT_ID ? <GoogleAnalytics gaId={GA_MEASUREMENT_ID} /> : null}
                 <YandexMetrika />
             </body>
         </html>

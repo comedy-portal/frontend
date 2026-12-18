@@ -11,7 +11,6 @@ export type GetComediansParams = {
     order?: Order
     letter?: string
     born_today?: boolean
-    cursor?: number
     take?: number
 }
 

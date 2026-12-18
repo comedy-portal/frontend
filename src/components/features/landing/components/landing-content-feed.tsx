@@ -16,12 +16,14 @@ type LandingContentFeedProps = {
 }
 
 export const LandingContentFeed = ({ sortBy, order, isNotWatchedOnly = false, isAuth }: LandingContentFeedProps) => {
-    const { data, isSuccess, isError } = contentAPI.useGetContentManyQuery({
+    const { data, isSuccess, isError } = contentAPI.useGetContentManyInfiniteQuery({
         sort_by: sortBy,
         order,
         take: LANDING_FEED_SIZE,
         not_watched: isNotWatchedOnly,
     })
 
-    return <LandingContentScroller items={data?.items} isSuccess={isSuccess} isError={isError} isAuth={isAuth} />
+    return (
+        <LandingContentScroller items={data?.pages[0]?.items} isSuccess={isSuccess} isError={isError} isAuth={isAuth} />
+    )
 }

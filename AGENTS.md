@@ -31,7 +31,7 @@ npm run lint         # ESLint (src)
 npm run format:check # Prettier (src)
 ```
 
-`.env` comes from `.env.example`; `src/validate-env.ts` checks the variables on start.
+`.env` comes from `.env.example` and holds only what differs between environments: `NEXT_PUBLIC_WEBSITE_DOMAIN`, `NEXT_PUBLIC_API_DOMAIN` (origins without a trailing slash), `SUPERTOKENS_CONNECTION_URI`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (empty turns Google Analytics off) and the optional `NEXT_PUBLIC_TEST_USER_*` for `/api/edge-geo` in development. Everything else (API base path, assets URL, internal API, SuperTokens app name) is in `utils/constants.ts`, which is also the only place that reads `NEXT_PUBLIC_*` variables. `src/validate-env.ts` checks them on start; a new variable goes into `.env.example`, the schema and `constants.ts` together.
 
 ## Code map
 
@@ -68,6 +68,7 @@ src/
 - Entity pages (content, comedian, group, venue) and top lists pass the server data as `initialData` to the client feature component: it renders right away (and is in the HTML for search engines), and the RTK Query result replaces it to add the user's own data. Controls that depend on the user's data (subscribe, my rating, watchlist) are hidden while `isAuth && !queryData`.
 - Lists with filters keep the filter state in the URL (`utils/filters/*`, `useQueryFilters`). Components that read search params are rendered inside `<Suspense>`.
 - Redux persisted slices (`app`, `user`): banner closed, cookies accepted, last seen notification. There is no `PersistGate` (it blanked the server HTML); components that read persisted state wait for `useIsRehydrated()`.
+- Loading states: every page that waits for data on the server has a `loading.tsx` with a page skeleton (`<Feature>Skeleton` next to the feature), every client list or block that waits for a query shows its own skeleton, and a block that waits only for the user's own data shows a skeleton in its place instead of nothing. A skeleton repeats the markup of what it replaces (the same containers, gaps and grid), so nothing jumps when the data arrives, and all skeletons look the same: the root is `<Skeleton>` (`role="status"`, one pulse; skeletons nested in it stop their own), text on the page is `TextSkeleton` sized to the line height (`variant="card"` on white cards and dialogs), a card (content block, review, subscription) is one `bg-gray-200` block of the card's size whose height follows the same rules as the card (an image at 16:9 grows with the width), and images, buttons and fields are blocks of their exact size. A new skeleton is checked against the real component at a phone, tablet and desktop width. Lists show the skeleton while there is no data for the current filters (`currentData`), not on a background refetch or the next page.
 - The server Redux store is a module singleton shared by all requests: never put per-request or per-user data into it on the server.
 - Mutations are awaited with `.unwrap()`, otherwise errors never reach the `catch`.
 
@@ -120,6 +121,9 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Read slices with typed hooks and one selector per value: `const isCookieAccepted = useAppSelector(getIsCookieAccepted)`. A selector returns a primitive or a stored reference, never a new array or object. Selectors are named `get…`/`getIs…` and live in the slice.
 - Persisted values are unknown until rehydration: components that read them wait for `useIsRehydrated()`.
 - Mutations are awaited with `.unwrap()` inside `try/catch`; a component shows a toast when the user must know. Do not call mutations from effects unless the action is the effect's purpose (marking notifications as read).
+- Lists with a cursor (`content`, `comedians`, `groups`, `reviews`) are `build.infiniteQuery` with `CURSOR_PAGINATION` from `redux/services/cache.ts`: RTK keeps the cursor per set of filters and, on invalidation, refetches every loaded page in order. Components read `getLoadedItems(currentData)`, `hasNextPage`, `isFetchingNextPage` and call `fetchNextPage()`; they keep no cursor state of their own. The backend cursor is the id of the last item, and the backend order must end with `id` to be stable.
+- Tags: a change of the user's own data on a content (rating, review, watchlist) invalidates `getContentUserDataTags(contentId)`; a subscription invalidates `getSubscriptionTags(type, id)`. Ratings themselves are recalculated by the backend every 3 hours, so a mutation never needs to update `avgRating`.
+- Optimistic updates: a mutation whose result the user sees at once (watchlist, subscription, editing or deleting a review) patches the cache in `onQueryStarted` with the helpers from `cache.ts` (`patchContentUserData`, `patchReviewLists`, `patchSubscription`) and undoes the patches if the request fails; the invalidation then brings the server's version. Creating a review is not optimistic: the dialog waits for the new id.
 - Server data of a page comes from `src/services` (`apiFetch`, `authFetch`) and is passed to the client as `initialData`; the query result replaces it (see Data flow).
 - Never put per-request or per-user data into the server store (it is a module singleton).
 
@@ -274,6 +278,11 @@ A cleanup always checks the code against every rule in this file, not only the i
 
 - Repeated code (two or more places) becomes a shared helper, component, type or constant in the place the rules above define; a single use stays local.
 - Bring code in line with this file: naming (handlers named after what they do, `…Dialog` for opening dialogs, `on…` props, `handle…` only for handlers, `is…`/`has…` booleans, `…Ref` refs, `catch (error)`, `event`), prop order (a `{...spread}` first, JSX props in the order of the component's props type), the declaration blocks inside components (hooks, state, store, derived, values before functions), ternary rendering, prefixed keys, `// prettier-ignore` on objects of texts so long strings stay on the key's line, no multi-line inline functions in JSX, arrow functions, braces on every `if`, `// Section` order in `utils/` modules, data-only configs, thin route files, `@/` imports outside the feature folder.
+
+**Loading states and data**
+
+- Every server page that waits for data has a `loading.tsx`, every client list or block has its skeleton, and each skeleton matches its component at a phone, tablet and desktop width (see State and data).
+- Lists with a cursor are infinite queries, mutations invalidate every tag their change affects, and changes the user sees at once are optimistic.
 
 **Potential bugs and performance**
 

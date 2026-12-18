@@ -6,7 +6,6 @@ export type GetGroupsParams = {
     sort_by?: 'name'
     order?: Order
     letter?: string
-    cursor?: number
 }
 
 export type GetGroupsResponse = PaginatedResponse<GroupEntity>

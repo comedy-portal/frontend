@@ -1,19 +1,17 @@
 import { api } from '@/utils/redux/services/api'
-import { hasQueryArgsChanged, mergeCursorPage, serializeArgsWithoutCursor } from '@/utils/redux/services/cache'
+import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
 
 import { GetComedianBySlugResponse, GetComediansParams, GetComediansResponse } from './comedians.types'
 
 export const comediansAPI = api.injectEndpoints({
     endpoints: build => ({
-        getComedians: build.query<GetComediansResponse, GetComediansParams>({
-            query: params => ({
+        getComedians: build.infiniteQuery<GetComediansResponse, GetComediansParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg, pageParam }) => ({
                 url: 'comedians',
                 method: 'GET',
-                params,
+                params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
-            serializeQueryArgs: serializeArgsWithoutCursor,
-            merge: mergeCursorPage,
-            forceRefetch: hasQueryArgsChanged,
             providesTags: () => [{ type: 'Comedians', id: 'LIST' }],
         }),
         getComedianBySlug: build.query<GetComedianBySlugResponse, string>({

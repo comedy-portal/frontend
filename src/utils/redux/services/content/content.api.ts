@@ -1,5 +1,5 @@
 import { api } from '@/utils/redux/services/api'
-import { hasQueryArgsChanged, mergeCursorPage, serializeArgsWithoutCursor } from '@/utils/redux/services/cache'
+import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
 
 import {
     GetContentByIdResponse,
@@ -12,15 +12,13 @@ import {
 
 export const contentAPI = api.injectEndpoints({
     endpoints: build => ({
-        getContentMany: build.query<GetContentManyResponse, GetContentManyParams>({
-            query: params => ({
+        getContentMany: build.infiniteQuery<GetContentManyResponse, GetContentManyParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg, pageParam }) => ({
                 url: 'content',
                 method: 'GET',
-                params,
+                params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
-            serializeQueryArgs: serializeArgsWithoutCursor,
-            merge: mergeCursorPage,
-            forceRefetch: hasQueryArgsChanged,
             providesTags: () => [{ type: 'Content', id: 'LIST' }],
         }),
         getTrends: build.query<GetTrendsContentResponse, void>({

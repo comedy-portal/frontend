@@ -9,6 +9,7 @@ import { buildComedianUrl, buildContentUrl, buildGroupUrl, buildVenueUrl } from 
 import { searchAPI } from '@/utils/redux/services/search/search.api'
 
 import { SearchResultItem } from './search-result-item'
+import { SearchResultSkeleton } from './search-result-skeleton'
 
 const SEARCH_MIN_LENGTH = 3
 const SEARCH_DEBOUNCE_MS = 500
@@ -44,8 +45,12 @@ export const SearchResult = ({ searchTerm, isResultVisible, onSelect }: SearchRe
         return <div className="p-3 text-sm text-red-500">{messages.COMMON_ERROR_MESSAGE}</div>
     }
 
-    if (!items || !isResultVisible) {
+    if (!isQueryLongEnough || !isResultVisible) {
         return null
+    }
+
+    if (!items) {
+        return <SearchResultSkeleton />
     }
 
     if (isEmpty) {

@@ -1,7 +1,5 @@
 'use client'
 
-import { useState } from 'react'
-
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
@@ -11,6 +9,7 @@ import {
     parseReviewsFiltersFromSearchParams,
 } from '@/utils/filters/reviews-filters'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
+import { getLoadedItems } from '@/utils/redux/services/cache'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 
 import { UserReviewsFeedItem } from './user-reviews-feed-item'
@@ -25,37 +24,35 @@ type UserReviewsFeedProps = {
 export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFeedProps) => {
     const [filters] = useQueryFilters(parseReviewsFiltersFromSearchParams, buildReviewsFiltersQueryString)
 
-    const [pagination, setPagination] = useState<{ filterKey: string; cursor?: number }>({ filterKey: '' })
-
     const { sortBy, order } = getReviewsSortParams(filters.sort)
-    const filterKey = JSON.stringify({ ...filters, userId })
-    const cursor = pagination.filterKey === filterKey ? pagination.cursor : undefined
+
+    const { currentData, hasNextPage, isFetchingNextPage, isError, fetchNextPage } =
+        reviewsAPI.useGetReviewsInfiniteQuery({
+            user_id: userId,
+            sort_by: sortBy,
+            order,
+            with_text: filters.with_text,
+            types: filters.types,
+            content_min_year: filters.content_min_year,
+            content_max_year: filters.content_max_year,
+        })
+
+    const items = getLoadedItems(currentData)
     const isOwnProfile = isAuth && activeUserId === userId
 
-    const { data, isFetching, isSuccess, isError } = reviewsAPI.useGetReviewsQuery({
-        user_id: userId,
-        sort_by: sortBy,
-        order,
-        cursor,
-        with_text: filters.with_text,
-        types: filters.types,
-        content_min_year: filters.content_min_year,
-        content_max_year: filters.content_max_year,
-    })
-
     const handleLoadMore = () => {
-        setPagination({ filterKey, cursor: data?.items.at(-1)?.id })
+        void fetchNextPage()
     }
 
     if (isError) {
         return <CommonError />
     }
 
-    if (!isSuccess) {
+    if (!items) {
         return <UserReviewsFeedSkeleton />
     }
 
-    if (data.items.length === 0) {
+    if (items.length === 0) {
         return (
             <EmptyMessage>
                 Список оценок и рецензий пуст. Попробуйте зайти позже или изменить фильтр.
@@ -68,7 +65,7 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
     return (
         <div className="flex flex-col gap-y-12">
             <div className="space-y-3">
-                {data.items.map(item => (
+                {items.map(item => (
                     <UserReviewsFeedItem
                         key={`user-reviews-feed-item-${item.id}`}
                         review={item}
@@ -77,7 +74,7 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
                 ))}
             </div>
 
-            {data.items.length < data.total ? <LoadMore isLoading={isFetching} onClick={handleLoadMore} /> : null}
+            {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

@@ -12,7 +12,6 @@ export type GetReviewsParams = {
     user_id?: number
     sort_by?: ReviewSortBy
     order?: Order
-    cursor?: number
     mark?: number
     with_text?: boolean
     types?: ContentType[]

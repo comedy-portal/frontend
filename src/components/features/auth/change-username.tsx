@@ -1,54 +1,31 @@
 import { useFormik } from 'formik'
-import * as yup from 'yup'
-
-import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'
-import { useToast } from '@/components/providers/toast-provider'
 import { CommonError } from '@/components/ui/common-error'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
-import { messages } from '@/messages'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useSaveUsername } from '@/utils/hooks/use-save-username'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
-import { usernameSchema } from '@/utils/validation'
-
-const validationSchema = yup.object().shape({
-    username: usernameSchema,
-})
+import { usernameFormSchema } from '@/utils/validation'
 
 export const ChangeUsername = () => {
     const dialog = useDialog()
-    const router = useRouter()
-    const toast = useToast()
-
     const { data, isSuccess, isError } = userAPI.useGetUserDataQuery()
-    const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
+    const { saveUsername, isLoading } = useSaveUsername()
 
     const isDisabled = isLoading || !isSuccess || !data.username
 
     const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
-        try {
-            const response = await changeUsername({ username: inputs.username.trim() }).unwrap()
+        const { isSaved, error } = await saveUsername(inputs.username)
 
-            switch (response.status) {
-                case 'OK':
-                    toast.success('Имя пользователя успешно изменено')
-                    router.refresh()
-                    dialog.close()
-                    break
+        if (isSaved) {
+            dialog.close()
+        }
 
-                case 'USERNAME_ALREADY_EXISTS_ERROR':
-                    formik.setErrors({ username: 'Это имя пользователя уже занято' })
-                    break
-
-                default:
-                    toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-                    break
-            }
-        } catch (error) {
-            console.error('Failed to change the username', error)
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+        if (error) {
+            formik.setErrors({ username: error })
         }
     }
 
@@ -57,7 +34,7 @@ export const ChangeUsername = () => {
         enableReinitialize: true,
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema,
+        validationSchema: usernameFormSchema,
         onSubmit: handleSaveUsername,
     })
 
@@ -77,16 +54,20 @@ export const ChangeUsername = () => {
                 <label htmlFor="change-username" className="mb-2 block text-sm font-semibold text-gray-700">
                     Имя пользователя
                 </label>
-                <Input
-                    id="change-username"
-                    type="text"
-                    name="username"
-                    autoFocus
-                    value={formik.values.username}
-                    disabled={isDisabled}
-                    error={formik.errors.username}
-                    onChange={formik.handleChange}
-                />
+                {isSuccess ? (
+                    <Input
+                        id="change-username"
+                        type="text"
+                        name="username"
+                        autoFocus
+                        value={formik.values.username}
+                        disabled={isDisabled}
+                        error={formik.errors.username}
+                        onChange={formik.handleChange}
+                    />
+                ) : (
+                    <Skeleton className="h-10 rounded-lg bg-gray-100" />
+                )}
             </div>
 
             <Button type="submit" disabled={isDisabled} className="mb-4 w-full">

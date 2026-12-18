@@ -1,33 +1,33 @@
 'use client'
 
-import { useState } from 'react'
-
 import { ComedianBlock } from '@/components/features/common/comedian-block/comedian-block'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
+import { getLoadedItems } from '@/utils/redux/services/cache'
 import { groupsAPI } from '@/utils/redux/services/groups/groups.api'
 
 import { ComediansGroupsFeedSkeleton } from './comedians-groups-feed-skeleton'
 
 export const ComediansGroupsFeed = () => {
-    const [cursor, setCursor] = useState<number>()
+    const { currentData, hasNextPage, isFetchingNextPage, isError, fetchNextPage } =
+        groupsAPI.useGetGroupsInfiniteQuery({})
 
-    const { data, isFetching, isSuccess, isError } = groupsAPI.useGetGroupsQuery({ cursor })
+    const items = getLoadedItems(currentData)
 
     const handleLoadMore = () => {
-        setCursor(data?.items.at(-1)?.id)
+        void fetchNextPage()
     }
 
     if (isError) {
         return <CommonError />
     }
 
-    if (!isSuccess) {
+    if (!items) {
         return <ComediansGroupsFeedSkeleton />
     }
 
-    if (data.items.length === 0) {
+    if (items.length === 0) {
         return (
             <EmptyMessage>
                 Контент в этой категории пока отсутствует.
@@ -40,7 +40,7 @@ export const ComediansGroupsFeed = () => {
     return (
         <div className="flex flex-col gap-y-12">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
-                {data.items.map(item => (
+                {items.map(item => (
                     <ComedianBlock
                         key={`comedians-groups-feed-item-${item.slug}`}
                         slug={item.slug}
@@ -50,7 +50,7 @@ export const ComediansGroupsFeed = () => {
                 ))}
             </div>
 
-            {data.items.length < data.total ? <LoadMore isLoading={isFetching} onClick={handleLoadMore} /> : null}
+            {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

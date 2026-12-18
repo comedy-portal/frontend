@@ -1,46 +1,26 @@
 import * as yup from 'yup'
 
-type EnvVariables = {
-    NEXT_PUBLIC_API_BASE_PATH: string
-    NEXT_PUBLIC_API_DOMAIN: string
-    NEXT_PUBLIC_API_URL: string
-    NEXT_PUBLIC_APP_NAME: string
-    NEXT_PUBLIC_ASSETS_BASE_URL: string
-    NEXT_PUBLIC_WEBSITE_AUTH_CALLBACK_PATH: string
-    NEXT_PUBLIC_WEBSITE_DOMAIN: string
-    NEXT_PUBLIC_INTERNAL_API_URL: string
-    NODE_ENV: string
-    SUPERTOKENS_API_KEY: string
-    SUPERTOKENS_CONNECTION_URI: string
-    NEXT_PUBLIC_GA_MEASUREMENT_ID: string
+// An origin without a trailing slash: paths are appended to it. `yup.url()` rejects `localhost`
+const ORIGIN_REGEX = /^https?:\/\/[^\s/]+$/
+const ORIGIN_MESSAGE = '${path} must be an origin without a trailing slash, for example "http://localhost:3000"'
+const COORDINATE_REGEX = /^-?\d+(\.\d+)?$/
+const COORDINATE_MESSAGE = '${path} must be a number, for example "55.75"'
+
+// An empty value means "not set". Declared before the schema, which calls it while the module loads
+const optional = (regex: RegExp, message: string) => {
+    return yup.string().matches(regex, { message, excludeEmptyString: true })
 }
 
-const defaultValues: EnvVariables = {
-    NEXT_PUBLIC_API_BASE_PATH: '/api/v1',
-    NEXT_PUBLIC_API_DOMAIN: 'http://localhost:3001',
-    NEXT_PUBLIC_API_URL: 'http://localhost:3001/api/v1',
-    NEXT_PUBLIC_APP_NAME: 'ComedyPortal',
-    NEXT_PUBLIC_ASSETS_BASE_URL: 'https://assets.comedyportal.me',
-    NEXT_PUBLIC_WEBSITE_AUTH_CALLBACK_PATH: 'http://localhost:3000/auth/callback',
-    NEXT_PUBLIC_WEBSITE_DOMAIN: 'http://localhost:3000',
-    NEXT_PUBLIC_INTERNAL_API_URL: 'http://localhost:3000/api',
-    NODE_ENV: 'development',
-    SUPERTOKENS_API_KEY: 'SHOULD_BE_SET',
-    SUPERTOKENS_CONNECTION_URI: 'SHOULD_BE_SET',
-    NEXT_PUBLIC_GA_MEASUREMENT_ID: 'SHOULD_BE_SET',
-}
-
-const envSchema = yup.object().shape(
-    Object.keys(defaultValues).reduce(
-        (schema, key) => {
-            schema[key as keyof EnvVariables] = yup
-                .string()
-                .required(`${key} is required. Default: "${defaultValues[key as keyof EnvVariables]}"`)
-            return schema
-        },
-        {} as Record<keyof EnvVariables, yup.StringSchema>,
-    ),
-)
+// Only what differs between environments lives in `.env`; the other settings are in `utils/constants.ts`
+const envSchema = yup.object({
+    NEXT_PUBLIC_WEBSITE_DOMAIN: yup.string().required().matches(ORIGIN_REGEX, ORIGIN_MESSAGE),
+    NEXT_PUBLIC_API_DOMAIN: yup.string().required().matches(ORIGIN_REGEX, ORIGIN_MESSAGE),
+    SUPERTOKENS_CONNECTION_URI: yup.string().required().matches(ORIGIN_REGEX, ORIGIN_MESSAGE),
+    NEXT_PUBLIC_GA_MEASUREMENT_ID: optional(/^G-[A-Z0-9]+$/, '${path} must look like "G-XXXXXXXXXX"'),
+    NEXT_PUBLIC_TEST_USER_COUNTRY: optional(/^[A-Z]{2}$/, '${path} must be a country code, for example "RU"'),
+    NEXT_PUBLIC_TEST_USER_LAT: optional(COORDINATE_REGEX, COORDINATE_MESSAGE),
+    NEXT_PUBLIC_TEST_USER_LNG: optional(COORDINATE_REGEX, COORDINATE_MESSAGE),
+})
 
 export const validateEnv = () => {
     const bold = '\x1b[1m'
@@ -55,11 +35,11 @@ export const validateEnv = () => {
         console.error(` ${bold}${red}✗${reset} Environment variables validation failed:`)
 
         if (error instanceof yup.ValidationError) {
-            error.inner.forEach(err => {
-                console.error(`   - ${err.message}`)
+            error.errors.forEach(message => {
+                console.error(`   - ${message}`)
             })
         }
 
-        console.log(`   Please update the environment variables and relaunch the application.`)
+        console.log('   Please update the environment variables (see .env.example) and relaunch the application.')
     }
 }

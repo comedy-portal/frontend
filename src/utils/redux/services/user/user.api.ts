@@ -18,6 +18,7 @@ export const userAPI = api.injectEndpoints({
             query: () => ({
                 url: 'user',
             }),
+            providesTags: ['User'],
         }),
         changeUsername: build.mutation<ChangeUserNameInputsResponse, ChangeUserNameInputs>({
             query: body => ({
@@ -25,6 +26,7 @@ export const userAPI = api.injectEndpoints({
                 method: 'PATCH',
                 body,
             }),
+            invalidatesTags: result => (result?.status === 'OK' ? ['User'] : []),
         }),
         changeUserEmail: build.mutation<ChangeUserEmailResponse, ChangeUserEmailInputs>({
             query: inputs => ({

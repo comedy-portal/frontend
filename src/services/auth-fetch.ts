@@ -1,5 +1,7 @@
 import { cookies } from 'next/headers'
 
+import { API_URL } from '@/utils/constants'
+
 const SILENT_AUTH_STATUSES = new Set([401, 403, 404])
 
 export const authFetch = async <T>(path: string): Promise<T | null> => {
@@ -10,7 +12,7 @@ export const authFetch = async <T>(path: string): Promise<T | null> => {
         return null
     }
 
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
+    const response = await fetch(`${API_URL}${path}`, {
         cache: 'no-store',
         headers: {
             Authorization: `Bearer ${accessToken}`,

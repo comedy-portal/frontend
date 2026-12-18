@@ -1,9 +1,10 @@
+import { WEBSITE_DOMAIN } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 
 // Absolute
 
 export const buildAbsoluteUrl = (path: string): string => {
-    return new URL(path, process.env.NEXT_PUBLIC_WEBSITE_DOMAIN).toString()
+    return new URL(path, WEBSITE_DOMAIN).toString()
 }
 
 // Content
@@ -42,6 +43,13 @@ export const buildArticleUrl = (slug: string): string => {
 
 export const buildUserUrl = (username: string): string => {
     return `/users/${username}`
+}
+
+export const buildUserNav = (username: string) => {
+    return [
+        { label: 'Оценки', href: buildUserUrl(username) },
+        { label: 'Избранное', href: `${buildUserUrl(username)}/watchlists` },
+    ]
 }
 
 // Top specials

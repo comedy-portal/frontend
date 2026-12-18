@@ -1,6 +1,7 @@
 import { api } from '@/utils/redux/services/api'
+import { getSubscriptionTags, patchSubscription } from '@/utils/redux/services/cache'
 
-import { GetSubscriptionsResponse, SubscribeInputs, UnsubscribeInputs } from './subscriptions.types'
+import { GetSubscriptionsResponse, SubscriptionInputs } from './subscriptions.types'
 
 export const subscriptionsAPI = api.injectEndpoints({
     endpoints: build => ({
@@ -8,31 +9,39 @@ export const subscriptionsAPI = api.injectEndpoints({
             query: () => 'subscriptions',
             providesTags: () => [{ type: 'Subscriptions', id: 'LIST' }],
         }),
-        subscribe: build.mutation<void, SubscribeInputs>({
+        subscribe: build.mutation<void, SubscriptionInputs>({
             query: inputs => ({
                 url: 'subscriptions',
                 method: 'POST',
                 body: inputs,
             }),
-            invalidatesTags: (result, error, { id }) => [
-                { type: 'Groups', id },
-                { type: 'Comedians', id },
-                { type: 'Subscriptions', id: 'LIST' },
-                { type: 'Notifications', id: 'LIST' },
-            ],
+            onQueryStarted: async ({ id, type }, { dispatch, queryFulfilled }) => {
+                const patches = dispatch(patchSubscription(type, id, true))
+
+                try {
+                    await queryFulfilled
+                } catch {
+                    patches.forEach(patch => patch.undo())
+                }
+            },
+            invalidatesTags: (result, error, { id, type }) => getSubscriptionTags(type, id),
         }),
-        unsubscribe: build.mutation<void, UnsubscribeInputs>({
+        unsubscribe: build.mutation<void, SubscriptionInputs>({
             query: inputs => ({
                 url: 'subscriptions',
                 method: 'DELETE',
                 body: inputs,
             }),
-            invalidatesTags: (result, error, { id }) => [
-                { type: 'Groups', id },
-                { type: 'Comedians', id },
-                { type: 'Subscriptions', id: 'LIST' },
-                { type: 'Notifications', id: 'LIST' },
-            ],
+            onQueryStarted: async ({ id, type }, { dispatch, queryFulfilled }) => {
+                const patches = dispatch(patchSubscription(type, id, false))
+
+                try {
+                    await queryFulfilled
+                } catch {
+                    patches.forEach(patch => patch.undo())
+                }
+            },
+            invalidatesTags: (result, error, { id, type }) => getSubscriptionTags(type, id),
         }),
     }),
     overrideExisting: false,

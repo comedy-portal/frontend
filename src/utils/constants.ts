@@ -1,8 +1,20 @@
-// Site
+// Environment: only the values that differ between environments come from `.env` (see `validate-env.ts`)
 
+export const WEBSITE_DOMAIN = process.env.NEXT_PUBLIC_WEBSITE_DOMAIN as string
+export const API_DOMAIN = process.env.NEXT_PUBLIC_API_DOMAIN as string
+export const API_BASE_PATH = '/api/v1'
+export const API_URL = `${API_DOMAIN}${API_BASE_PATH}`
+// The Next.js route handlers of this app, same origin
+export const INTERNAL_API_URL = '/api'
+export const ASSETS_BASE_URL = 'https://assets.comedyportal.me'
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+// The app name SuperTokens shows in its emails
+export const AUTH_APP_NAME = 'ComedyPortal'
+
+// Site
 export const SITE_NAME = 'Камеди Портал'
-export const SITE_DESCRIPTION =
-    'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.'
+// prettier-ignore
+export const SITE_DESCRIPTION = 'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.'
 export const SITE_LOCALE = 'ru_RU'
 // Tailwind gray-950: the browser bar and the PWA splash screen match the header
 export const THEME_COLOR = '#030712'

@@ -12,6 +12,7 @@ import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
+import { Skeleton } from '@/components/ui/skeleton'
 import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
@@ -90,7 +91,9 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             <LinksBlock caption="Ссылки" links={group.metaInfo?.links ?? []} />
 
                             <div className="flex flex-col gap-y-6">
-                                {isUserDataLoading ? null : (
+                                {isUserDataLoading ? (
+                                    <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                                ) : (
                                     <SubscribeButton
                                         id={group.id}
                                         type={SubscriptionType.GROUP}

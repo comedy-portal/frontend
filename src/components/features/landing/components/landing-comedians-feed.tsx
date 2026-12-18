@@ -11,7 +11,7 @@ import { ComedianSortBy } from '@/utils/redux/services/comedians/comedians.types
 import { LandingComediansFeedSkeleton } from './landing-comedians-feed-skeleton'
 
 export const LandingComediansFeed = () => {
-    const { data, isSuccess, isError } = comediansAPI.useGetComediansQuery({
+    const { data, isSuccess, isError } = comediansAPI.useGetComediansInfiniteQuery({
         sort_by: ComedianSortBy.CREATED_AT,
         order: Order.DESC,
         take: 10,
@@ -21,17 +21,19 @@ export const LandingComediansFeed = () => {
         return <CommonError />
     }
 
-    if (isSuccess && data.items.length === 0) {
-        return null
+    const items = data?.pages[0]?.items
+
+    if (!isSuccess || !items) {
+        return <LandingComediansFeedSkeleton />
     }
 
-    if (!isSuccess) {
-        return <LandingComediansFeedSkeleton />
+    if (items.length === 0) {
+        return null
     }
 
     return (
         <ScrollContainer className="grid auto-cols-[minmax(230px,1fr)] grid-flow-col gap-4">
-            {data.items.map(item => (
+            {items.map(item => (
                 <ComedianBlock
                     key={`landing-comedians-feed-item-${item.slug}`}
                     slug={item.slug}

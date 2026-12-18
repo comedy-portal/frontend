@@ -8,6 +8,7 @@ import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
+import { Skeleton } from '@/components/ui/skeleton'
 import { getContentTypeBackLabel } from '@/utils/helpers/content-types'
 import { buildAbsoluteUrl, buildContentTypeUrl, buildContentUrl } from '@/utils/helpers/urls'
 import { contentAPI } from '@/utils/redux/services/content/content.api'
@@ -21,6 +22,7 @@ import { ContentMyRating } from './components/content-my-rating'
 import { ContentReviewButton } from './components/content-review-button'
 import { ContentReviewsFeed } from './components/content-reviews/content-reviews-feed'
 import { ContentTypeLink } from './components/content-type-link'
+import { ContentUserDataSkeleton } from './components/content-user-data-skeleton'
 
 type ContentProps = {
     contentId: number
@@ -76,7 +78,11 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
                         caption="Общий рейтинг"
                     />
 
-                    {isUserDataLoading ? null : (
+                    {isUserDataLoading ? (
+                        <Skeleton className="flex flex-col gap-y-6">
+                            <ContentUserDataSkeleton />
+                        </Skeleton>
+                    ) : (
                         <>
                             <ContentMyRating contentId={content.id} review={myReview} isAuth={isAuth} />
                             <ContentReviewButton contentId={content.id} review={myReview} isAuth={isAuth} />
@@ -98,7 +104,9 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
 
                     <LinksBlock caption="Где посмотреть" links={content.metaInfo?.links ?? []} />
 
-                    {isUserDataLoading ? null : (
+                    {isUserDataLoading ? (
+                        <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                    ) : (
                         <ContentAddToWatchList
                             contentId={content.id}
                             isAuth={isAuth}

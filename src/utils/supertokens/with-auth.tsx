@@ -16,7 +16,7 @@ export const withAuth = async <T = unknown,>({ getAuthData, onUnauth = 'render',
 
     if (!accessTokenPayload) {
         if (hasToken) {
-            return <TryRefreshComponent key={Date.now()} />
+            return <TryRefreshComponent key={`try-refresh-${Date.now()}`} />
         }
 
         if (onUnauth === 'notFound') {

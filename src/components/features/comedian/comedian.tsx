@@ -12,6 +12,7 @@ import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
+import { Skeleton } from '@/components/ui/skeleton'
 import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { formatDate } from '@/utils/helpers/dates'
@@ -102,7 +103,9 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
 
                         <LinksBlock caption="Ссылки" links={comedian.metaInfo?.links ?? []} />
 
-                        {isUserDataLoading ? null : (
+                        {isUserDataLoading ? (
+                            <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                        ) : (
                             <SubscribeButton
                                 id={comedian.id}
                                 type={SubscriptionType.COMEDIAN}

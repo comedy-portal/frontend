@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const SITE_URL = process.env.NEXT_PUBLIC_WEBSITE_DOMAIN as string
+import { API_DOMAIN, WEBSITE_DOMAIN } from '@/utils/constants'
 
 export default function robots(): MetadataRoute.Robots {
     return {
@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: ['/api/', '/auth/', '/me', '/content/submit', '/static-test'],
         },
-        sitemap: [`${SITE_URL}/sitemap.xml`, `${process.env.NEXT_PUBLIC_API_DOMAIN}/public/sitemap.xml`],
+        sitemap: [`${WEBSITE_DOMAIN}/sitemap.xml`, `${API_DOMAIN}/public/sitemap.xml`],
     }
 }
