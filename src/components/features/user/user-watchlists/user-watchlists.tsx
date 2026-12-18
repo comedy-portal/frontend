@@ -1,5 +1,8 @@
+import { Suspense } from 'react'
+
 import { UserWatchlistsControls } from './components/user-watchlists-controls/user-watchlists-controls'
 import { UserWatchlistsFeed } from './components/user-watchlists-feed'
+import { UserWatchlistsSkeleton } from './user-watchlists-skeleton'
 
 type UserWatchlistsProps = {
     username: string
@@ -9,9 +12,11 @@ type UserWatchlistsProps = {
 
 export const UserWatchlists = ({ username, currentYear, isAuth }: UserWatchlistsProps) => {
     return (
-        <div className="space-y-6">
-            <UserWatchlistsControls currentYear={currentYear} />
-            <UserWatchlistsFeed username={username} isAuth={isAuth} />
-        </div>
+        <Suspense fallback={<UserWatchlistsSkeleton />}>
+            <div className="space-y-6">
+                <UserWatchlistsControls currentYear={currentYear} />
+                <UserWatchlistsFeed username={username} isAuth={isAuth} />
+            </div>
+        </Suspense>
     )
 }

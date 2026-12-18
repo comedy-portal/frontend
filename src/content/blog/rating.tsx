@@ -5,7 +5,7 @@ import { Rating } from '@/components/ui/rating'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const ratingArticle: BlogArticle = {
     slug: 'rating',
     date: '2026-01-18',
 
@@ -92,5 +92,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

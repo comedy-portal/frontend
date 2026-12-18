@@ -10,17 +10,18 @@ import { LandingTrendsFeed } from './components/landing-trends-feed'
 import { LandingHero } from './landing-hero'
 
 type LandingProps = {
+    topSpecialYear: number
     isAuth: boolean
 }
 
-export const Landing = ({ isAuth }: LandingProps) => {
+export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
     return (
         <div>
             <LandingHero isAuth={isAuth} />
 
             <div className="wrapper py-8 sm:py-16" data-nosnippet>
                 <div className="flex flex-col gap-y-6 sm:gap-y-12">
-                    <LandingTopEntryPoint />
+                    <LandingTopEntryPoint year={topSpecialYear} />
 
                     <section className="flex flex-col gap-y-6">
                         <h2 className="text-2xl font-semibold">В тренде</h2>
@@ -28,7 +29,7 @@ export const Landing = ({ isAuth }: LandingProps) => {
                     </section>
 
                     <LandingBlock title="Последние релизы" moreTitle="Посмотреть все" url="/content?sort=date_desc">
-                        <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} take={10} isAuth={isAuth} />
+                        <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
                     <LandingBlock
@@ -39,19 +40,13 @@ export const Landing = ({ isAuth }: LandingProps) => {
                         <LandingContentFeed
                             sortBy={ContentSortBy.RATING}
                             order={Order.DESC}
-                            take={10}
-                            notWatched={true}
+                            isNotWatchedOnly
                             isAuth={isAuth}
                         />
                     </LandingBlock>
 
                     <LandingBlock title="Недавно добавленное" moreTitle="Посмотреть все" url="/content">
-                        <LandingContentFeed
-                            sortBy={ContentSortBy.CREATED_AT}
-                            order={Order.DESC}
-                            take={10}
-                            isAuth={isAuth}
-                        />
+                        <LandingContentFeed sortBy={ContentSortBy.CREATED_AT} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
                     <LandingBlock title="Комики" moreTitle="Все комики" url="/comedians">

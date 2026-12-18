@@ -1,19 +1,10 @@
-import { ContentType } from '@/utils/enums/common'
-import { IComedianBaseData, IGroupBaseData, IImage } from '@/utils/types/common'
+import { ContentEntity } from '@/utils/types/content'
 
-export type IReview = {
+export type ReviewEntity = {
     id: number
     mark: number
     text: string | null
-    content: {
-        id: number
-        name: string
-        year: number
-        type: ContentType
-        comedians: IComedianBaseData[]
-        group: IGroupBaseData | null
-        contentImages: IImage[]
-    }
+    content: Pick<ContentEntity, 'id' | 'name' | 'year' | 'type' | 'comedians' | 'group' | 'contentImages'>
     user: {
         id: number
         username: string

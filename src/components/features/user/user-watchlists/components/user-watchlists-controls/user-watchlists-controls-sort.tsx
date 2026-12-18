@@ -1,6 +1,6 @@
 'use client'
 
-import { Dropdown } from '@/components/ui/dropdown'
+import { SortDropdown } from '@/components/features/common/sort-dropdown'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
     WatchlistsUrlSortBy,
@@ -13,31 +13,16 @@ const SORT_OPTIONS = [
     { label: 'По дате премьеры', value: WatchlistsUrlSortBy.DATE_DESC },
     { label: 'По рейтингу', value: WatchlistsUrlSortBy.RATING_DESC },
 ]
-type UserReviewsSortProps = {
-    onChange?: (value?: number) => void
-}
 
-export const UserWatchlistsControlsSort = ({ onChange }: UserReviewsSortProps) => {
+export const UserWatchlistsControlsSort = () => {
     const [filters, setFilters] = useQueryFilters(
         parseWatchlistsFiltersFromSearchParams,
         buildWatchlistsFiltersQueryString,
     )
 
-    const activeSortOption = SORT_OPTIONS.find(option => option.value === filters.sort) ?? SORT_OPTIONS[0]
+    const handleChangeSort = (sort: WatchlistsUrlSortBy) => {
+        setFilters({ ...filters, sort })
+    }
 
-    return (
-        <Dropdown
-            activeOption={activeSortOption.label}
-            items={SORT_OPTIONS.map(option => ({
-                label: option.label,
-                onClick: () => {
-                    onChange?.()
-                    setFilters({
-                        ...filters,
-                        sort: option.value,
-                    })
-                },
-            }))}
-        />
-    )
+    return <SortDropdown options={SORT_OPTIONS} value={filters.sort} onChange={handleChangeSort} />
 }

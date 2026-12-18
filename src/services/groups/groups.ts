@@ -1,18 +1,6 @@
-import { redirect } from 'next/navigation'
+import { apiFetch } from '@/services/api-fetch'
+import { GroupEntity } from '@/utils/types/group'
 
-import { GetGroupsBySlugResponse } from './groups.types'
-
-export async function getGroupBySlug(slug: string): GetGroupsBySlugResponse {
-    const url = process.env.NEXT_PUBLIC_API_URL + '/groups/' + slug
-    const res = await fetch(url)
-
-    if (!res.ok) {
-        if (res.status === 404) {
-            redirect('/404')
-        }
-
-        throw new Error(res.statusText)
-    }
-
-    return res.json()
+export const getGroupBySlug = (slug: string): Promise<GroupEntity> => {
+    return apiFetch<GroupEntity>(`/groups/${encodeURIComponent(slug)}`)
 }

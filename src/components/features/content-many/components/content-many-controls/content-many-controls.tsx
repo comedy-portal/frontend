@@ -3,13 +3,12 @@ import { ContentManyControlsSort } from './content-many-controls-sort'
 
 type ContentManyControlsProps = {
     currentYear: number
-    isAuth: boolean
 }
 
-export const ContentManyControls = ({ currentYear, isAuth }: ContentManyControlsProps) => {
+export const ContentManyControls = ({ currentYear }: ContentManyControlsProps) => {
     return (
         <div className="flex items-center justify-between">
-            <ContentManyControlsFilter currentYear={currentYear} isAuth={isAuth} />
+            <ContentManyControlsFilter currentYear={currentYear} />
             <ContentManyControlsSort />
         </div>
     )

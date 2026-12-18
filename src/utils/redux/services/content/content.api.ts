@@ -1,4 +1,5 @@
 import { api } from '@/utils/redux/services/api'
+import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
 
 import {
     GetContentByIdResponse,
@@ -11,40 +12,13 @@ import {
 
 export const contentAPI = api.injectEndpoints({
     endpoints: build => ({
-        getContentMany: build.query<GetContentManyResponse, GetContentManyParams>({
-            query: params => ({
+        getContentMany: build.infiniteQuery<GetContentManyResponse, GetContentManyParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg, pageParam }) => ({
                 url: 'content',
                 method: 'GET',
-                params,
+                params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
-            serializeQueryArgs: ({ queryArgs }) => {
-                return JSON.stringify({
-                    type: queryArgs.type,
-                    order: queryArgs.order,
-                    sort_by: queryArgs.sort_by,
-                    min_rating: queryArgs.min_rating,
-                    max_rating: queryArgs.max_rating,
-                    min_year: queryArgs.min_year,
-                    max_year: queryArgs.max_year,
-                })
-            },
-            merge: (currentCache, newResponse, { arg }) => {
-                if (arg.cursor === undefined) {
-                    return newResponse
-                }
-
-                if (currentCache) {
-                    return {
-                        ...newResponse,
-                        items: [...currentCache.items, ...newResponse.items],
-                    }
-                }
-
-                return newResponse
-            },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
             providesTags: () => [{ type: 'Content', id: 'LIST' }],
         }),
         getTrends: build.query<GetTrendsContentResponse, void>({

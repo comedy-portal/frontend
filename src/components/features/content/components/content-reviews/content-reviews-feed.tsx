@@ -1,14 +1,11 @@
-'use client'
-
-import { useEffect, useMemo, useState } from 'react'
+import { useState } from 'react'
 
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
-import { Order } from '@/utils/enums/common'
-import { ReviewsUrlSortBy } from '@/utils/filters/reviews-filters'
+import { ReviewsUrlSortBy, getReviewsSortParams } from '@/utils/filters/reviews-filters'
+import { getLoadedItems } from '@/utils/redux/services/cache'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
-import { ReviewSortBy } from '@/utils/redux/services/reviews/reviews.types'
 
 import { ContentReviewsFeedItem } from './content-reviews-feed-item'
 import { ContentReviewsFeedSkeleton } from './content-reviews-feed-skeleton'
@@ -21,53 +18,37 @@ type ContentReviewsFeedProps = {
 }
 
 export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentReviewsFeedProps) => {
-    const [sort, setSort] = useState<ReviewsUrlSortBy>(ReviewsUrlSortBy.DATE_DESC)
-    const [cursor, setCursor] = useState<number>()
+    const [sort, setSort] = useState(ReviewsUrlSortBy.DATE_DESC)
 
-    const { sortBy, order } = useMemo(() => {
-        let sortBy: ReviewSortBy = ReviewSortBy.DATE
-        let order: Order = Order.DESC
+    const { sortBy, order } = getReviewsSortParams(sort)
 
-        switch (sort) {
-            case ReviewsUrlSortBy.DATE_DESC:
-                sortBy = ReviewSortBy.DATE
-                order = Order.DESC
-                break
-            case ReviewsUrlSortBy.DATE_ASC:
-                sortBy = ReviewSortBy.DATE
-                order = Order.ASC
-                break
-            case ReviewsUrlSortBy.MARK_DESC:
-                sortBy = ReviewSortBy.MARK
-                order = Order.DESC
-                break
-            case ReviewsUrlSortBy.MARK_ASC:
-                sortBy = ReviewSortBy.MARK
-                order = Order.ASC
-                break
-        }
+    const { currentData, hasNextPage, isFetchingNextPage, isError, fetchNextPage } =
+        reviewsAPI.useGetReviewsByContentInfiniteQuery({
+            content_id: contentId,
+            with_text: true,
+            sort_by: sortBy,
+            order,
+        })
 
-        return { sortBy, order }
-    }, [sort])
+    const items = getLoadedItems(currentData)
 
-    const handleSetSort = (sort: ReviewsUrlSortBy) => {
-        setCursor(undefined)
-        setSort(sort)
+    const handleChangeSort = (nextSort: ReviewsUrlSortBy) => {
+        setSort(nextSort)
     }
 
-    const { data, isFetching, isSuccess, isError } = reviewsAPI.useGetReviewsByContentQuery({
-        content_id: contentId,
-        with_text: true,
-        cursor,
-        sort_by: sortBy,
-        order,
-    })
+    const handleLoadMore = () => {
+        void fetchNextPage()
+    }
 
     if (isError) {
         return <CommonError />
     }
 
-    if (isSuccess && data.items.length === 0) {
+    if (!items) {
+        return <ContentReviewsFeedSkeleton />
+    }
+
+    if (items.length === 0) {
         return (
             <EmptyMessage>
                 Здесь пока нет рецензий.
@@ -77,38 +58,24 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentR
         )
     }
 
-    if (!isSuccess) {
-        return <ContentReviewsFeedSkeleton />
-    }
-
     return (
         <div className="flex flex-col gap-y-12">
             <div className="space-y-3">
-                <ContentReviewsFeedSort sort={sort} setSort={handleSetSort} />
-                {data.items.map(item => (
+                <ContentReviewsFeedSort sort={sort} onSortChange={handleChangeSort} />
+                {items.map(item => (
                     <ContentReviewsFeedItem
                         key={`content-reviews-feed-item-${item.id}`}
                         id={item.id}
-                        contentId={contentId}
-                        userId={item.user.id}
                         text={item.text}
-                        rating={item.mark}
+                        mark={item.mark}
                         username={item.user.username}
                         createdAt={item.createdAt}
-                        activeUserId={activeUserId}
-                        isAuth={isAuth}
+                        canComplain={isAuth ? activeUserId !== item.user.id : false}
                     />
                 ))}
             </div>
 
-            {data.items.length < data.total && (
-                <LoadMore
-                    isLoading={isFetching}
-                    onClick={() => {
-                        setCursor(data.items[data.items.length - 1]?.id)
-                    }}
-                />
-            )}
+            {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

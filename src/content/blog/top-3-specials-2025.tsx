@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const topSpecials2025Article: BlogArticle = {
     slug: 'top-3-specials-2025',
     date: '2026-01-01',
 
@@ -116,7 +116,7 @@ const article: BlogArticle = {
                 По&nbsp;
                 <Link
                     href="/images/top-specials/2025.jpg"
-                    className="text-blue-500 hover:text-blue-700"
+                    className="link"
                     target="_blank"
                 >
                     ссылке
@@ -128,5 +128,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

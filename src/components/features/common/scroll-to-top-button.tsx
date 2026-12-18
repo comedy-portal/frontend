@@ -5,35 +5,44 @@ import { useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import { ChevronsUpIcon } from 'lucide-react'
 
-export default function ScrollToTopButton() {
-    const [visible, setVisible] = useState(false)
-    const [scrollingUp, setScrollingUp] = useState(false)
-    const lastScrollY = useRef(0)
+const VISIBLE_AFTER_SCROLL_Y = 300
+
+export const ScrollToTopButton = () => {
+    const lastScrollYRef = useRef(0)
+
+    const [isVisible, setIsVisible] = useState(false)
+    const [isScrollingUp, setIsScrollingUp] = useState(false)
 
     useEffect(() => {
-        const handleScroll = () => {
+        const handleTrackScroll = () => {
             const currentScrollY = window.scrollY
-            setVisible(currentScrollY > 300)
-            setScrollingUp(currentScrollY < lastScrollY.current)
-            lastScrollY.current = currentScrollY
+
+            setIsVisible(currentScrollY > VISIBLE_AFTER_SCROLL_Y)
+            setIsScrollingUp(currentScrollY < lastScrollYRef.current)
+            lastScrollYRef.current = currentScrollY
         }
 
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+        window.addEventListener('scroll', handleTrackScroll, { passive: true })
+        return () => window.removeEventListener('scroll', handleTrackScroll)
     }, [])
 
-    const scrollToTop = () => {
+    const handleScrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
-    return visible ? (
+    if (!isVisible) {
+        return null
+    }
+
+    return (
         <button
-            onClick={scrollToTop}
-            className="fixed right-6 bottom-6 z-40 flex items-center gap-x-1 rounded-full bg-gray-600 p-3 text-white hover:bg-gray-950"
+            type="button"
             aria-label="Вернуться наверх"
+            className="fixed right-6 bottom-6 z-40 flex items-center gap-x-1 rounded-full bg-gray-600 p-3 text-white hover:bg-gray-950"
+            onClick={handleScrollToTop}
         >
             <ChevronsUpIcon />
-            <span className={classNames('sm:hidden!', scrollingUp ? 'block' : 'hidden')}>Вверх</span>
+            <span className={classNames('sm:hidden!', isScrollingUp ? 'block' : 'hidden')}>Вверх</span>
         </button>
-    ) : null
+    )
 }

@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import InstallPWAButton from '@/components/features/common/install-pwa-button'
+import { InstallPWAButton } from '@/components/features/common/install-pwa-button'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const pwaArticle: BlogArticle = {
     slug: 'pwa',
     date: '2026-01-17',
 
@@ -113,9 +113,7 @@ const article: BlogArticle = {
                 </ul>
             </section>
 
-            <p>Устанавливайте <strong>Камеди портал</strong> как приложение и&nbsp;наслаждайтесь контентом быстрее и&nbsp;удобнее, где&nbsp;бы вы&nbsp;ни&nbsp;были! А&nbsp;если есть идеи или пожелания по&nbsp;функционалу PWA&nbsp;&mdash; <Link href="mailto:comedyportal.team@gmail.com" className="text-blue-500 hover:text-blue-700">пишите нам</Link>.</p>
+            <p>Устанавливайте <strong>Камеди портал</strong> как приложение и&nbsp;наслаждайтесь контентом быстрее и&nbsp;удобнее, где&nbsp;бы вы&nbsp;ни&nbsp;были! А&nbsp;если есть идеи или пожелания по&nbsp;функционалу PWA&nbsp;&mdash; <Link href="mailto:comedyportal.team@gmail.com" className="link">пишите нам</Link>.</p>
         </>
     ),
 }
-
-export default article

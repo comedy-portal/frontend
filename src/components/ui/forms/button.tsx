@@ -1,22 +1,17 @@
 import { ButtonHTMLAttributes } from 'react'
 
 import classNames from 'classnames'
+import { LoaderCircleIcon } from 'lucide-react'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-    size?: 'sm' | 'md' | 'lg'
-    variant?: 'primary' | 'outline'
-    intent?: 'default' | 'danger'
-}
+const BASE_CLASSES = 'cursor-pointer rounded-lg font-bold focus:outline-none disabled:cursor-no-drop'
 
-const baseStyles = 'cursor-pointer rounded-lg font-bold focus:outline-none disabled:cursor-no-drop disabled:opacity-30'
-
-const sizeStyles = {
+const SIZE_CLASSES = {
     sm: 'h-8 px-4 text-xs',
     md: 'h-10 px-6 text-sm',
     lg: 'h-12 px-8 text-base',
 }
 
-const variantStyles = {
+const VARIANT_CLASSES = {
     primary: {
         default: 'bg-gray-700 text-white enabled:hover:bg-gray-950',
         danger: 'bg-red-500 text-white enabled:hover:bg-red-600',
@@ -27,13 +22,42 @@ const variantStyles = {
     },
 }
 
-export const Button = ({ size = 'md', variant = 'primary', intent = 'default', className, ...props }: ButtonProps) => {
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+    size?: 'sm' | 'md' | 'lg'
+    variant?: 'primary' | 'outline'
+    intent?: 'default' | 'danger'
+    isLoading?: boolean
+}
+
+// `type` defaults to "button": a button inside a form must not submit it unless asked to
+export const Button = ({
+    size = 'md',
+    variant = 'primary',
+    intent = 'default',
+    type = 'button',
+    isLoading = false,
+    disabled,
+    className,
+    children,
+    ...buttonProps
+}: ButtonProps) => {
     return (
         <button
-            {...props}
-            className={classNames(baseStyles, sizeStyles[size], variantStyles[variant][intent], className)}
+            {...buttonProps}
+            type={type}
+            disabled={disabled || isLoading}
+            aria-busy={isLoading}
+            className={classNames(
+                BASE_CLASSES,
+                SIZE_CLASSES[size],
+                VARIANT_CLASSES[variant][intent],
+                // A loading button stays readable, so the spinner is visible
+                isLoading ? 'inline-flex items-center justify-center gap-x-2 opacity-70' : 'disabled:opacity-30',
+                className,
+            )}
         >
-            {props.children}
+            {isLoading ? <LoaderCircleIcon size={16} className="shrink-0 animate-spin" aria-hidden /> : null}
+            {children}
         </button>
     )
 }

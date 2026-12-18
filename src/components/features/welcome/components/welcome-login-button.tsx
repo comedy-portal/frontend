@@ -14,16 +14,20 @@ type WelcomeLoginButtonProps = {
 export const WelcomeLoginButton = ({ caption, href, isAuth }: WelcomeLoginButtonProps) => {
     const dialog = useDialog()
 
-    const handleClick = () => {
+    const handleOpenSignUpDialog = () => {
         dialog.open(<SignUp />)
     }
 
-    return isAuth ? (
-        <Link href={href} className="text-blue-500 hover:text-blue-700">
-            {caption}
-        </Link>
-    ) : (
-        <button onClick={handleClick} className="cursor-pointer text-blue-500 hover:text-blue-700 hover:outline-none">
+    if (isAuth) {
+        return (
+            <Link href={href} className="link">
+                {caption}
+            </Link>
+        )
+    }
+
+    return (
+        <button type="button" className="link cursor-pointer hover:outline-none" onClick={handleOpenSignUpDialog}>
             {caption}
         </button>
     )

@@ -1,6 +1,10 @@
 import Link from 'next/link'
 
-export const LegalPrivacyPolicy = () => {
+type LegalPrivacyPolicyProps = {
+    supportEmail: string
+}
+
+export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) => {
     return (
         <div className="flex flex-col gap-y-8">
             <div className="space-y-4">
@@ -84,8 +88,8 @@ export const LegalPrivacyPolicy = () => {
                 <h2 className="text-xl font-semibold">9. Контакты</h2>
                 <p>
                     По&nbsp;вопросам свяжитесь с&nbsp;нами{' '}
-                    <Link href="mailto:comedyportal.team@gmail.com" className="text-blue-500 hover:text-blue-700">
-                        comedyportal.team@gmail.com
+                    <Link href={`mailto:${supportEmail}`} className="link">
+                        {supportEmail}
                     </Link>
                     .
                 </p>

@@ -1,5 +1,7 @@
 export const TailwindIndicator = () => {
-    if (process.env.NODE_ENV === 'production') return null
+    if (process.env.NODE_ENV === 'production') {
+        return null
+    }
 
     return (
         <div className="text-small fixed right-1 bottom-1 z-50 flex h-8 w-8 items-center justify-center rounded-full bg-gray-800 p-3 text-sm text-white">

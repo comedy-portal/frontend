@@ -1,10 +1,25 @@
 import type { MetadataRoute } from 'next'
 
+import { SITE_NAME } from '@/utils/constants'
+
+const DESKTOP_SCREENSHOTS = [
+    { name: 'content-many', sizes: '1280x1231' },
+    { name: 'top', sizes: '1280x1231' },
+    { name: 'review', sizes: '1280x1231' },
+    { name: 'reviews', sizes: '1280x1231' },
+    { name: 'watchlists', sizes: '1280x1231' },
+    { name: 'subscriptions', sizes: '1280x1231' },
+    { name: 'content-submit', sizes: '2560x2462' },
+]
+
+const MOBILE_SCREENSHOTS = ['content-many', 'top', 'review', 'reviews', 'watchlists', 'subscriptions', 'content-submit']
+
 export default function manifest(): MetadataRoute.Manifest {
     return {
         id: '/',
-        name: 'Камеди Портал',
-        short_name: 'Камеди Портал',
+        name: SITE_NAME,
+        short_name: SITE_NAME,
+        lang: 'ru',
         description: 'Камеди Портал – Лучшие стендапы и популярные шоу!',
 
         start_url: '/',
@@ -13,9 +28,6 @@ export default function manifest(): MetadataRoute.Manifest {
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone', 'fullscreen'],
         orientation: 'portrait',
-
-        background_color: '#030712',
-        theme_color: '#030712',
 
         categories: ['entertainment', 'video'],
 
@@ -39,90 +51,18 @@ export default function manifest(): MetadataRoute.Manifest {
         ],
 
         screenshots: [
-            {
-                src: '/images/screenshots/desktop/content-many.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/desktop/top.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/desktop/review.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/desktop/reviews.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/desktop/watchlists.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/desktop/subscriptions.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/desktop/content-submit.jpg',
-                sizes: '1280x1231',
-                type: 'image/jpg',
-                form_factor: 'wide',
-            },
-            {
-                src: '/images/screenshots/mobile/content-many.jpg',
-                sizes: '800x1573',
+            ...DESKTOP_SCREENSHOTS.map(({ name, sizes }) => ({
+                src: `/images/screenshots/desktop/${name}.jpg`,
+                sizes,
+                type: 'image/jpeg',
+                form_factor: 'wide' as const,
+            })),
+            ...MOBILE_SCREENSHOTS.map(name => ({
+                src: `/images/screenshots/mobile/${name}.png`,
+                sizes: '800x1576',
                 type: 'image/png',
-                form_factor: 'narrow',
-            },
-            {
-                src: '/images/screenshots/mobile/top.jpg',
-                sizes: '800x1573',
-                type: 'image/png',
-                form_factor: 'narrow',
-            },
-            {
-                src: '/images/screenshots/mobile/review.jpg',
-                sizes: '800x1573',
-                type: 'image/png',
-                form_factor: 'narrow',
-            },
-            {
-                src: '/images/screenshots/mobile/reviews.jpg',
-                sizes: '800x1573',
-                type: 'image/png',
-                form_factor: 'narrow',
-            },
-            {
-                src: '/images/screenshots/mobile/watchlists.jpg',
-                sizes: '800x1573',
-                type: 'image/png',
-                form_factor: 'narrow',
-            },
-            {
-                src: '/images/screenshots/mobile/subscriptions.jpg',
-                sizes: '800x1573',
-                type: 'image/png',
-                form_factor: 'narrow',
-            },
-            {
-                src: '/images/screenshots/mobile/content-submit.jpg',
-                sizes: '800x1573',
-                type: 'image/png',
-                form_factor: 'narrow',
-            },
+                form_factor: 'narrow' as const,
+            })),
         ],
 
         protocol_handlers: [

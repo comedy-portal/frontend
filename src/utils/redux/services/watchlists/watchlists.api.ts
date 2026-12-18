@@ -1,6 +1,7 @@
 import { api } from '@/utils/redux/services/api'
+import { USER_PROFILE_TAG, patchContentUserData } from '@/utils/redux/services/cache'
 
-import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.type'
+import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 
 export const watchlistsAPI = api.injectEndpoints({
     endpoints: build => ({
@@ -15,7 +16,7 @@ export const watchlistsAPI = api.injectEndpoints({
                 })
 
                 if (params.types?.length) {
-                    params.types.forEach(t => searchParams.append('types', t))
+                    params.types.forEach(type => searchParams.append('types', type))
                 }
 
                 return {
@@ -31,15 +32,21 @@ export const watchlistsAPI = api.injectEndpoints({
                 method: 'POST',
                 body: { contentId },
             }),
-            invalidatesTags: (result, error, contentId) => [
-                { type: 'Watchlist', id: 'LIST' },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-            ],
+            onQueryStarted: async (contentId, { dispatch, queryFulfilled }) => {
+                const patches = dispatch(
+                    patchContentUserData(contentId, content => {
+                        content.watchlists = [{ createdAt: new Date().toISOString() }]
+                    }),
+                )
+
+                try {
+                    await queryFulfilled
+                } catch {
+                    patches.forEach(patch => patch.undo())
+                }
+            },
+            // The optimistic patch updates the content everywhere, so loaded pages of lists are not refetched
+            invalidatesTags: [{ type: 'Watchlist', id: 'LIST' }, USER_PROFILE_TAG],
         }),
         deleteFromWatchlist: build.mutation<void, number>({
             query: contentId => ({
@@ -47,15 +54,20 @@ export const watchlistsAPI = api.injectEndpoints({
                 method: 'DELETE',
                 body: { contentId },
             }),
-            invalidatesTags: (result, error, contentId) => [
-                { type: 'Watchlist', id: 'LIST' },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-            ],
+            onQueryStarted: async (contentId, { dispatch, queryFulfilled }) => {
+                const patches = dispatch(
+                    patchContentUserData(contentId, content => {
+                        content.watchlists = []
+                    }),
+                )
+
+                try {
+                    await queryFulfilled
+                } catch {
+                    patches.forEach(patch => patch.undo())
+                }
+            },
+            invalidatesTags: [{ type: 'Watchlist', id: 'LIST' }, USER_PROFILE_TAG],
         }),
     }),
     overrideExisting: false,

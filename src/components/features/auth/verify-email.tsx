@@ -4,47 +4,39 @@ import { useState } from 'react'
 
 import { verifyEmail } from 'supertokens-web-js/recipe/emailverification'
 
-import { useRouter } from 'next/navigation'
-
-import { Button } from '@/components/ui/forms/button'
 import { useOnMountUnsafe } from '@/utils/hooks/use-on-mount-unsafe'
 
+import { TokenActionResult } from './token-action-result'
+
+type VerifyEmailStatus = Awaited<ReturnType<typeof verifyEmail>>['status']
+
+// prettier-ignore
+const MESSAGES: Partial<Record<VerifyEmailStatus, string>> = {
+    OK: 'Подтверждение электронной почты успешно завершено.',
+    EMAIL_VERIFICATION_INVALID_TOKEN_ERROR: 'Похоже, что ссылка для подтверждения электронной почты недействительна или истекла. В этом случае Вам нужно повторить запрос на изменение электронной почты.',
+}
+
 export const VerifyEmail = () => {
-    const router = useRouter()
-    const [status, setStatus] = useState<string>()
+    const [status, setStatus] = useState<VerifyEmailStatus>()
 
     useOnMountUnsafe(() => {
-        const handleVerifyEmail = async () => {
+        const confirmEmail = async () => {
             try {
                 const response = await verifyEmail()
                 setStatus(response.status)
-            } catch (err) {
-                console.error(err)
+            } catch (error) {
+                console.error('Failed to verify the email', error)
             }
         }
-        handleVerifyEmail()
+
+        void confirmEmail()
     })
 
-    if (!status) {
-        return <p className="text-center text-sm">Проверка электронной почты ...</p>
-    }
-
     return (
-        <div className="space-y-4">
-            {status === 'EMAIL_VERIFICATION_INVALID_TOKEN_ERROR' && (
-                <p className="text-center text-sm">
-                    Похоже, что ссылка для подтверждения электронной почты недействительна или истекла. В этом случае
-                    Вам нужно повторить запрос на изменение электронной почты.
-                </p>
-            )}
-
-            {status === 'OK' && (
-                <p className="text-center text-sm">Подтверждение электронной почты успешно завершено.</p>
-            )}
-
-            <Button variant="outline" className="w-full" onClick={() => router.replace('/')}>
-                На главную
-            </Button>
-        </div>
+        <TokenActionResult
+            pendingMessage="Проверка электронной почты..."
+            message={status ? MESSAGES[status] : null}
+            isPending={!status}
+        />
     )
 }

@@ -1,5 +1,3 @@
-'use client'
-
 import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'
@@ -7,9 +5,8 @@ import { useToast } from '@/components/providers/toast-provider'
 import { CommonError } from '@/components/ui/common-error'
 import { messages } from '@/messages'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
-import { UpdateReviewInputs } from '@/utils/redux/services/reviews/reviews.types'
 
-import { ReviewForm } from './review-form'
+import { ReviewForm, ReviewFormValues } from './review-form'
 import { ReviewUpdateSkeleton } from './review-update-skeleton'
 
 type ReviewUpdateProps = {
@@ -18,41 +15,38 @@ type ReviewUpdateProps = {
 
 export const ReviewUpdate = ({ id }: ReviewUpdateProps) => {
     const dialog = useDialog()
-    const toast = useToast()
     const router = useRouter()
-    const { data, isLoading: isReviewLoading, isSuccess, isError } = reviewsAPI.useGetReviewByIdQuery({ id })
+    const toast = useToast()
 
+    const { data, isSuccess, isError } = reviewsAPI.useGetReviewByIdQuery({ id })
     const [updateReview, { isLoading }] = reviewsAPI.useUpdateReviewMutation()
 
-    if (isReviewLoading || !isSuccess) {
-        return <ReviewUpdateSkeleton />
+    const handleSaveReview = async (values: ReviewFormValues) => {
+        if (!data) {
+            return
+        }
+
+        try {
+            await updateReview({
+                id,
+                contentId: data.content.id,
+                mark: values.mark,
+                text: values.text.trim() || null,
+            }).unwrap()
+            router.refresh()
+            dialog.close()
+        } catch (error) {
+            console.error('Failed to update the review', error)
+            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+        }
     }
 
     if (isError) {
         return <CommonError />
     }
 
-    const initialValues: UpdateReviewInputs = {
-        id: data.id,
-        contentId: data.content.id,
-        mark: data.mark,
-        text: data.text || '',
-    }
-
-    const handleSubmit = async (inputs: UpdateReviewInputs) => {
-        try {
-            const trimmedInputs = {
-                id: inputs.id,
-                contentId: inputs.contentId,
-                mark: inputs.mark,
-                ...(inputs.text?.trim().length ? { text: inputs.text.trim() } : { text: null }),
-            }
-            updateReview(trimmedInputs)
-            router.refresh()
-            dialog.close()
-        } catch {
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-        }
+    if (!isSuccess) {
+        return <ReviewUpdateSkeleton />
     }
 
     return (
@@ -60,9 +54,9 @@ export const ReviewUpdate = ({ id }: ReviewUpdateProps) => {
             <h1 className="text-lg font-bold">Моя рецензия</h1>
             <hr className="border-gray-950" />
             <ReviewForm
-                initialValues={initialValues}
+                initialValues={{ mark: data.mark, text: data.text ?? '' }}
                 isLoading={isLoading}
-                onSubmit={inputs => handleSubmit(inputs as UpdateReviewInputs)}
+                onSubmit={handleSaveReview}
             />
         </div>
     )

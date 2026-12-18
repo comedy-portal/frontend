@@ -1,6 +1,6 @@
 import { ComplaintReasons, ContentType, Order } from '@/utils/enums/common'
 import { PaginatedResponse } from '@/utils/types/common'
-import { IReview } from '@/utils/types/review'
+import { ReviewEntity } from '@/utils/types/review'
 
 export enum ReviewSortBy {
     DATE = 'date',
@@ -12,7 +12,6 @@ export type GetReviewsParams = {
     user_id?: number
     sort_by?: ReviewSortBy
     order?: Order
-    cursor?: number
     mark?: number
     with_text?: boolean
     types?: ContentType[]
@@ -20,8 +19,8 @@ export type GetReviewsParams = {
     content_max_year?: number
 }
 
-export type GetReviewsResponse = PaginatedResponse<IReview>
-export type GetReviewByIdResponse = IReview
+export type GetReviewsResponse = PaginatedResponse<ReviewEntity>
+export type GetReviewByIdResponse = ReviewEntity
 
 export type CreateReviewInputs = {
     contentId: number
@@ -29,11 +28,8 @@ export type CreateReviewInputs = {
     text: string | null
 }
 
-export type UpdateReviewInputs = {
+export type UpdateReviewInputs = CreateReviewInputs & {
     id: number
-    contentId: number
-    mark: number
-    text: string | null
 }
 
 export type ReviewComplaintInputs = {

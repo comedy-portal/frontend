@@ -1,50 +1,51 @@
-'use client'
-
-import { ReactNode, createContext, useCallback, useContext, useState } from 'react'
+import { ReactNode, createContext, useCallback, useContext, useMemo, useState } from 'react'
 
 import { Dialog } from '@/components/ui/dialog'
 import { Keys } from '@/utils/enums/common'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
-interface DialogContextInterface {
-    open(content: ReactNode): void
-    close(): void
+type DialogContextValue = {
+    open: (content: ReactNode) => void
+    close: () => void
 }
 
-const defaultValues: DialogContextInterface = {
-    open: () => {},
-    close: () => {},
-}
+const DialogContext = createContext<DialogContextValue | null>(null)
 
-export const DialogContext = createContext(defaultValues)
-
-export function useDialog(): DialogContextInterface {
+export const useDialog = (): DialogContextValue => {
     const context = useContext(DialogContext)
 
-    if (context === undefined) {
+    if (!context) {
         throw new Error('useDialog must be used within a DialogProvider')
     }
 
     return context
 }
 
-export function DialogProvider({ children }: { children: ReactNode }) {
-    const [content, setContent] = useState<ReactNode>(null)
+type DialogProviderProps = {
+    children: ReactNode
+}
 
-    const open = useCallback((content: ReactNode) => {
-        setContent(content)
+export const DialogProvider = ({ children }: DialogProviderProps) => {
+    const [content, setContent] = useState<ReactNode>(null)
+    const [contentKey, setContentKey] = useState(0)
+
+    const open = useCallback((nextContent: ReactNode) => {
+        setContent(nextContent)
+        setContentKey(key => key + 1)
     }, [])
 
     const close = useCallback(() => {
         setContent(null)
     }, [])
 
+    const value = useMemo(() => ({ open, close }), [open, close])
+
     useKeypress(Keys.ESCAPE, close)
 
     return (
-        <DialogContext.Provider value={{ open, close }}>
+        <DialogContext.Provider value={value}>
             {children}
-            {content && <Dialog content={content} onClose={close} />}
+            {content ? <Dialog key={`dialog-${contentKey}`} content={content} onClose={close} /> : null}
         </DialogContext.Provider>
     )
 }

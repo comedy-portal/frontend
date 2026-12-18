@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const subscriptionsArticle: BlogArticle = {
     slug: 'subscriptions',
     date: '2025-12-04',
 
@@ -96,5 +96,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

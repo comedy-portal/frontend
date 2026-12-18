@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import RangeSlider from 'react-range-slider-input'
 
 import classNames from 'classnames'
+
+import { MIN_CONTENT_YEAR } from '@/utils/constants'
 
 import 'react-range-slider-input/dist/style.css'
 
@@ -18,53 +20,37 @@ type FilterByDateProps = {
 }
 
 export const FilterByDate = ({ currentYear, value, onChange }: FilterByDateProps) => {
-    const MIN_YEAR = 2010
-    const MAX_YEAR = currentYear
-
-    const yearPresets: YearPreset[] = useMemo(
+    const yearPresets = useMemo<YearPreset[]>(
         () => [
-            { key: '1y', label: 'За год', range: [MAX_YEAR, MAX_YEAR] },
-            { key: '2y', label: 'За 2 года', range: [MAX_YEAR - 1, MAX_YEAR] },
-            { key: '3y', label: 'За 3 года', range: [MAX_YEAR - 2, MAX_YEAR] },
-            { key: '5y', label: 'За 5 лет', range: [MAX_YEAR - 4, MAX_YEAR] },
-            { key: '10y', label: 'За 10 лет', range: [MAX_YEAR - 9, MAX_YEAR] },
+            { key: '1y', label: 'За год', range: [currentYear, currentYear] },
+            { key: '2y', label: 'За 2 года', range: [currentYear - 1, currentYear] },
+            { key: '3y', label: 'За 3 года', range: [currentYear - 2, currentYear] },
+            { key: '5y', label: 'За 5 лет', range: [currentYear - 4, currentYear] },
+            { key: '10y', label: 'За 10 лет', range: [currentYear - 9, currentYear] },
         ],
-        [MAX_YEAR],
+        [currentYear],
     )
 
-    const displayRange = useMemo<[number, number]>(() => {
-        const DEFAULT_RANGE: [number, number] = [2010, currentYear]
-        return [value[0] ?? DEFAULT_RANGE[0], value[1] ?? DEFAULT_RANGE[1]]
-    }, [value, currentYear])
-
-    const activePreset = useMemo(() => {
-        const matched = yearPresets.find(p => p.range[0] === displayRange[0] && p.range[1] === displayRange[1])
-        return matched?.key ?? null
-    }, [displayRange, yearPresets])
-
-    const handlePresetClick = (preset: YearPreset) => {
-        onChange(preset.range)
-    }
-
-    const handleSliderChange = (next: number[]) => {
-        const range: [number, number] = [next[0], next[1]]
-        onChange(range)
-    }
+    const displayRange: [number, number] = [value[0] ?? MIN_CONTENT_YEAR, value[1] ?? currentYear]
+    const activePresetKey = yearPresets.find(
+        preset => preset.range[0] === displayRange[0] && preset.range[1] === displayRange[1],
+    )?.key
 
     return (
         <div className="flex flex-col gap-y-3">
-            <label className="text-sm font-semibold">По году выхода:</label>
+            <div className="text-sm font-semibold">По году выхода:</div>
 
             <div className="flex items-center gap-x-4">
                 <div className="w-12 text-sm">{displayRange[0]}</div>
 
                 <RangeSlider
-                    min={MIN_YEAR}
-                    max={MAX_YEAR}
+                    min={MIN_CONTENT_YEAR}
+                    max={currentYear}
                     step={1}
                     value={displayRange}
                     className="range"
-                    onInput={handleSliderChange}
+                    ariaLabel={['Год выхода с', 'Год выхода по']}
+                    onInput={onChange}
                 />
 
                 <div className="w-12 text-sm">{displayRange[1]}</div>
@@ -75,13 +61,14 @@ export const FilterByDate = ({ currentYear, value, onChange }: FilterByDateProps
                     <button
                         key={`filter-by-date-year-preset-${preset.key}`}
                         type="button"
-                        onClick={() => handlePresetClick(preset)}
+                        aria-pressed={activePresetKey === preset.key}
                         className={classNames(
                             'cursor-pointer rounded px-3 py-1 text-xs transition',
-                            activePreset === preset.key
+                            activePresetKey === preset.key
                                 ? 'bg-gray-600 text-white'
                                 : 'bg-gray-200 text-gray-600 hover:bg-gray-600 hover:text-white',
                         )}
+                        onClick={() => onChange(preset.range)}
                     >
                         {preset.label}
                     </button>

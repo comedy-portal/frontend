@@ -22,11 +22,11 @@ export const SubscriptionsFeed = () => {
                 У Вас пока нет подписок.
                 <br />
                 Подпишитесь на&nbsp;
-                <Link href="/comedians" className="text-blue-500 hover:text-blue-700">
+                <Link href="/comedians" className="link">
                     комика
                 </Link>{' '}
                 или{' '}
-                <Link href="/comedians/groups" className="text-blue-500 hover:text-blue-700">
+                <Link href="/comedians/groups" className="link">
                     группу
                 </Link>{' '}
                 на&nbsp;странице их&nbsp;профиля, чтобы не&nbsp;пропускать новые выступления и&nbsp;обновления.

@@ -1,20 +1,11 @@
-'use client'
-
 import { Platform } from '@/utils/enums/common'
-import { getPlatformUrl } from '@/utils/helpers/common'
-import { internalApi } from '@/utils/redux/services/internal/internal.api'
-import { ILink } from '@/utils/types/common'
-import Image from 'next/image'
+import { getPlatformUrl } from '@/utils/helpers/links'
+import { useAreMetaLinksAllowed } from '@/utils/hooks/use-are-meta-links-allowed'
+import { PlatformLink } from '@/utils/types/common'
 
-import { ExternalLink } from './external-link'
+import { IconLink } from './icon-link'
 
-type LinksBlockProps = {
-    caption: string
-    links: ILink[]
-}
-
-const platformIcons: Partial<Record<Platform, string>> = {
-    // https://allsvgicons.com
+const PLATFORM_ICONS: Record<Platform, string> = {
     [Platform.BOOSTY]: '/icons/brand/boosty.svg',
     [Platform.INSTAGRAM]: '/icons/brand/instagram.svg',
     [Platform.OTHER]: '/icons/brand/other.svg',
@@ -28,22 +19,17 @@ const platformIcons: Partial<Record<Platform, string>> = {
     [Platform.YOUTUBE]: '/icons/brand/youtube.svg',
 }
 
+type LinksBlockProps = {
+    caption: string
+    links: PlatformLink[]
+}
+
 export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
-    const { data, isLoading } = internalApi.useGetEdgeGeoQuery()
+    const isInstagramAllowed = useAreMetaLinksAllowed()
 
-    if (isLoading) {
-        return null
-    }
+    const visibleLinks = links.filter(link => link.platform !== Platform.INSTAGRAM || isInstagramAllowed)
 
-
-    const filteredLinks = links.filter(link => {
-        if (data?.countryCode?.toUpperCase() === 'RU' && link.platform === Platform.INSTAGRAM) {
-            return false
-        }
-        return true
-    })
-
-    if (filteredLinks.length == 0) {
+    if (visibleLinks.length === 0) {
         return null
     }
 
@@ -51,24 +37,20 @@ export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
         <section className="space-y-4">
             <h3 className="font-bold">{caption}</h3>
             <div className="space-y-2">
-                {filteredLinks.map(link => {
+                {visibleLinks.map(link => {
                     const platformData = getPlatformUrl(link)
 
-                    if (!platformData) return null
+                    if (!platformData) {
+                        return null
+                    }
 
                     return (
                         <div key={`link-block-${link.platform}-${link.identifier}`}>
-                            <ExternalLink href={platformData.href} className="gap-x-2 text-blue-500 hover:text-blue-700">
-                                <Image
-                                    src={platformIcons[link.platform]!}
-                                    alt=""
-                                    aria-hidden="true"
-                                    width={24}
-                                    height={24}
-                                    className="shrink-0"
-                                />
-                                <span>{platformData.label}</span>
-                            </ExternalLink>
+                            <IconLink
+                                href={platformData.href}
+                                icon={PLATFORM_ICONS[link.platform]}
+                                label={platformData.label}
+                            />
                         </div>
                     )
                 })}

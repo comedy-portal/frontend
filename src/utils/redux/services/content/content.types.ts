@@ -1,6 +1,6 @@
 import { ContentType, Order } from '@/utils/enums/common'
 import { PaginatedResponse } from '@/utils/types/common'
-import { IContent } from '@/utils/types/content'
+import { ContentEntity } from '@/utils/types/content'
 
 export enum ContentSortBy {
     CREATED_AT = 'created_at',
@@ -23,7 +23,6 @@ export type GetContentManyParams = {
     max_rating?: number
     min_year?: number
     max_year?: number
-    cursor?: number
     take?: number
     not_watched?: boolean
 }
@@ -34,11 +33,7 @@ export type GetTopContentParams = {
     take: GetTopContentTake
 }
 
-export type GetContentManyResponse = PaginatedResponse<IContent>
-export type GetTrendsContentResponse = IContent[]
-export type GetTopContentResponse = {
-    items: IContent[]
-    total: number
-    watchedCount: number
-}
-export type GetContentByIdResponse = IContent
+export type GetContentManyResponse = PaginatedResponse<ContentEntity>
+export type GetTrendsContentResponse = ContentEntity[]
+export type GetTopContentResponse = PaginatedResponse<ContentEntity> & { watchedCount: number }
+export type GetContentByIdResponse = ContentEntity

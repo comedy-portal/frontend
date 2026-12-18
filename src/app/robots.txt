@@ -1,5 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow:
-Sitemap: https://api.comedyportal.me/public/sitemap.xml
-Sitemap: https://comedyportal.me/sitemap.xml

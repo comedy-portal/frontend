@@ -5,14 +5,21 @@ import { CookieIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/forms/button'
+import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
 import { getIsCookieAccepted, setCookieAccepted } from '@/utils/redux/features/user-slice'
 import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
 
 export const CookieBanner = () => {
-    const dispatch = useAppDispatch()
-    const isCookieAccepted = useAppSelector(getIsCookieAccepted)
+    const isRehydrated = useIsRehydrated()
 
-    if (isCookieAccepted) {
+    const isCookieAccepted = useAppSelector(getIsCookieAccepted)
+    const dispatch = useAppDispatch()
+
+    const handleAcceptCookies = () => {
+        dispatch(setCookieAccepted())
+    }
+
+    if (!isRehydrated || isCookieAccepted) {
         return null
     }
 
@@ -29,7 +36,7 @@ export const CookieBanner = () => {
                         .
                     </p>
                 </div>
-                <Button size="sm" className="w-full sm:w-auto" onClick={() => dispatch(setCookieAccepted())}>
+                <Button size="sm" className="w-full sm:w-auto" onClick={handleAcceptCookies}>
                     Принять
                 </Button>
             </div>

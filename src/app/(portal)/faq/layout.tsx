@@ -19,7 +19,6 @@ export const metadata: Metadata = createMetadata({
         'PWA комедийный сайт',
         'предложить комедийный контент',
     ],
-    type: 'website',
 })
 
 export default function FaqLayout(props: { children: React.ReactNode }) {

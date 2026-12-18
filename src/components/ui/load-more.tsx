@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from '@/components/ui/forms/button'
 
 type LoadMoreProps = {

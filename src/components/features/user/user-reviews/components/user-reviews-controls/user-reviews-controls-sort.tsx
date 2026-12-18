@@ -1,6 +1,6 @@
 'use client'
 
-import { Dropdown } from '@/components/ui/dropdown'
+import { SortDropdown } from '@/components/features/common/sort-dropdown'
 import {
     ReviewsUrlSortBy,
     buildReviewsFiltersQueryString,
@@ -17,20 +17,10 @@ const SORT_OPTIONS = [
 
 export const UserReviewsControlsSort = () => {
     const [filters, setFilters] = useQueryFilters(parseReviewsFiltersFromSearchParams, buildReviewsFiltersQueryString)
-    const activeSortOption = SORT_OPTIONS.find(option => option.value === filters.sort) ?? SORT_OPTIONS[0]
 
-    return (
-        <Dropdown
-            activeOption={activeSortOption.label}
-            items={SORT_OPTIONS.map(option => ({
-                label: option.label,
-                onClick: () => {
-                    setFilters({
-                        ...filters,
-                        sort: option.value,
-                    })
-                },
-            }))}
-        />
-    )
+    const handleChangeSort = (sort: ReviewsUrlSortBy) => {
+        setFilters({ ...filters, sort })
+    }
+
+    return <SortDropdown options={SORT_OPTIONS} value={filters.sort} onChange={handleChangeSort} />
 }

@@ -1,15 +1,7 @@
-'use client'
-
 import { BookmarkIcon } from 'lucide-react'
 
-import { useRouter } from 'next/navigation'
-
-import { SignUp } from '@/components/features/auth/sign-up'
-import { useDialog } from '@/components/providers/dialog-provider'
-import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
-import { messages } from '@/messages'
-import { watchlistsAPI } from '@/utils/redux/services/watchlists/watchlists.api'
+import { useToggleWatchlist } from '@/utils/hooks/use-toggle-watchlist'
 
 type ContentAddToWatchListProps = {
     contentId: number
@@ -18,29 +10,17 @@ type ContentAddToWatchListProps = {
 }
 
 export const ContentAddToWatchList = ({ contentId, isAuth, isInWatchlist }: ContentAddToWatchListProps) => {
-    const toast = useToast()
-    const dialog = useDialog()
-    const router = useRouter()
-
-    const [addToWatchlist] = watchlistsAPI.useAddToWatchlistMutation()
-    const [deleteFromWatchlist] = watchlistsAPI.useDeleteFromWatchlistMutation()
-
-    const toggle = async () => {
-        if (!isAuth) {
-            dialog.open(<SignUp />)
-            return
-        }
-
-        try {
-            await (isInWatchlist ? deleteFromWatchlist(contentId) : addToWatchlist(contentId))
-            router.refresh()
-        } catch {
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-        }
-    }
+    const { toggleWatchlist, isToggling } = useToggleWatchlist({ contentId, isAuth, isInWatchlist })
 
     return (
-        <Button size="lg" variant="outline" className="flex items-center justify-center gap-x-2" onClick={toggle}>
+        <Button
+            size="lg"
+            variant="outline"
+            aria-pressed={isInWatchlist}
+            disabled={isToggling}
+            className="flex items-center justify-center gap-x-2"
+            onClick={toggleWatchlist}
+        >
             <BookmarkIcon
                 size={24}
                 strokeWidth={1.5}
