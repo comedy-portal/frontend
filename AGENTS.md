@@ -205,6 +205,15 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Browser-only values (`window`, `localStorage`, `navigator`, the time zone) are read after mount, never during render, so the server HTML matches the first client render.
 - Effects clean up their listeners and timers. State is not set synchronously in an effect: derive it during render; when an effect really syncs with the browser, disable the rule on that line with a reason.
 - Formatting: Prettier (4 spaces, single quotes, no semicolons, trailing commas, 120 columns, sorted imports, sorted Tailwind classes).
+- Objects of texts (message maps, descriptions by type, `metadata` with a long `description`) keep every value on the line of its key, however long: Prettier would move a long string to the next line, so the statement gets `// prettier-ignore` right above it.
+
+  ```ts
+  // prettier-ignore
+  const MESSAGES: Record<RestoreUserResponse['status'], string> = {
+      OK: 'Ваш аккаунт успешно восстановлен. …',
+      INVALID_TOKEN_ERROR: 'Похоже, что ссылка для восстановления аккаунта недействительна или истекла. …',
+  }
+  ```
 - Every `if` has braces, even for a single `return`; an `if` is separated from the statements before and after it by a blank line (not needed when it opens or closes a block). ESLint enforces both; `npx eslint --fix` applies them.
 
 ### Tests
@@ -264,7 +273,7 @@ A cleanup always checks the code against every rule in this file, not only the i
 **Duplication and consistency**
 
 - Repeated code (two or more places) becomes a shared helper, component, type or constant in the place the rules above define; a single use stays local.
-- Bring code in line with this file: naming (handlers named after what they do, `…Dialog` for opening dialogs, `on…` props, `handle…` only for handlers, `is…`/`has…` booleans, `…Ref` refs, `catch (error)`, `event`), prop order (a `{...spread}` first, JSX props in the order of the component's props type), the declaration blocks inside components (hooks, state, store, derived, values before functions), ternary rendering, prefixed keys, no multi-line inline functions in JSX, arrow functions, braces on every `if`, `// Section` order in `utils/` modules, data-only configs, thin route files, `@/` imports outside the feature folder.
+- Bring code in line with this file: naming (handlers named after what they do, `…Dialog` for opening dialogs, `on…` props, `handle…` only for handlers, `is…`/`has…` booleans, `…Ref` refs, `catch (error)`, `event`), prop order (a `{...spread}` first, JSX props in the order of the component's props type), the declaration blocks inside components (hooks, state, store, derived, values before functions), ternary rendering, prefixed keys, `// prettier-ignore` on objects of texts so long strings stay on the key's line, no multi-line inline functions in JSX, arrow functions, braces on every `if`, `// Section` order in `utils/` modules, data-only configs, thin route files, `@/` imports outside the feature folder.
 
 **Potential bugs and performance**
 

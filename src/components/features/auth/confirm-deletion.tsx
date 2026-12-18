@@ -10,10 +10,10 @@ import { ConfirmUserDeletionResponse } from '@/utils/redux/services/user/user.ty
 
 import { TokenActionResult } from './token-action-result'
 
+// prettier-ignore
 const MESSAGES: Record<ConfirmUserDeletionResponse['status'], string> = {
     OK: 'Мы начали процесс удаления Вашего аккаунта. Он может занять до нескольких дней. Пока удаление не завершено, Вы можете восстановить аккаунт по ссылке из письма, отправленного на Ваш адрес электронной почты.',
-    INVALID_TOKEN_ERROR:
-        'Похоже, что ссылка для удаления аккаунта недействительна или истекла. Пожалуйста, попробуйте снова запросить удаление аккаунта.',
+    INVALID_TOKEN_ERROR: 'Похоже, что ссылка для удаления аккаунта недействительна или истекла. Пожалуйста, попробуйте снова запросить удаление аккаунта.',
 }
 
 type ConfirmDeletionProps = {

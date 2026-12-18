@@ -8,10 +8,10 @@ import { RestoreUserResponse } from '@/utils/redux/services/user/user.types'
 
 import { TokenActionResult } from './token-action-result'
 
+// prettier-ignore
 const MESSAGES: Record<RestoreUserResponse['status'], string> = {
     OK: 'Ваш аккаунт успешно восстановлен. Вы можете войти, используя свои прежние учетные данные.',
-    INVALID_TOKEN_ERROR:
-        'Похоже, что ссылка для восстановления аккаунта недействительна или истекла. Пожалуйста, попробуйте снова запросить восстановление аккаунта.',
+    INVALID_TOKEN_ERROR: 'Похоже, что ссылка для восстановления аккаунта недействительна или истекла. Пожалуйста, попробуйте снова запросить восстановление аккаунта.',
 }
 
 type RestoreProps = {

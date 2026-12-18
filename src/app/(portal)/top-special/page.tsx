@@ -17,10 +17,10 @@ import { withAuth } from '@/utils/supertokens/with-auth'
 
 const TITLE = 'Топ стендап-спешлов за всё время'
 
+// prettier-ignore
 export const metadata: Metadata = createMetadata({
     title: TITLE,
-    description:
-        'Лучшие русскоязычные стендап-спешлы за всё время. Рейтинг по оценкам зрителей Камеди Портал, рецензии и где посмотреть.',
+    description: 'Лучшие русскоязычные стендап-спешлы за всё время. Рейтинг по оценкам зрителей Камеди Портал, рецензии и где посмотреть.',
     path: buildTopSpecialUrl(),
     keywords: ['топ стендап спешлов', 'лучшие стендап концерты', 'стендап рейтинг', 'стендап на русском'],
 })
