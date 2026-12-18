@@ -50,7 +50,6 @@ export const LandingContentScroller = ({
                     position={isNumbered ? index + 1 : undefined}
                     author={getAuthorDisplayNameForContent(item)}
                     isAuth={isAuth}
-                    hasWatchlistControl
                 />
             ))}
         </ScrollContainer>

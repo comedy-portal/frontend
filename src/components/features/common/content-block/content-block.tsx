@@ -15,11 +15,9 @@ type ContentBlockProps = {
     position?: number
     author?: AuthorLink
     isAuth: boolean
-    // Workaround: the bookmark is hidden on the content list pages, where it broke the feed
-    hasWatchlistControl?: boolean
 }
 
-export const ContentBlock = ({ content, position, author, isAuth, hasWatchlistControl }: ContentBlockProps) => {
+export const ContentBlock = ({ content, position, author, isAuth }: ContentBlockProps) => {
     const contentUrl = buildContentUrl(content.type, content.id)
     const title = position ? `${position}. ${content.name}` : content.name
 
@@ -54,14 +52,12 @@ export const ContentBlock = ({ content, position, author, isAuth, hasWatchlistCo
             <div className="mt-auto flex items-center justify-between gap-x-4">
                 <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
 
-                {hasWatchlistControl ? (
-                    <ContentBlockBookmark
-                        name={content.name}
-                        contentId={content.id}
-                        isAuth={isAuth}
-                        isInWatchlist={(content.watchlists?.length ?? 0) > 0}
-                    />
-                ) : null}
+                <ContentBlockBookmark
+                    name={content.name}
+                    contentId={content.id}
+                    isAuth={isAuth}
+                    isInWatchlist={(content.watchlists?.length ?? 0) > 0}
+                />
             </div>
         </div>
     )

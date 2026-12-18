@@ -16,6 +16,7 @@ export const SITE_DESCRIPTION = 'Лучшие стендапы и популяр
 export const SITE_LOCALE = 'ru_RU'
 export const DEFAULT_OG_IMAGE = '/images/og-default.jpg'
 export const TELEGRAM_CHANNEL_URL = 'https://t.me/comedyportal'
+export const THREADS_URL = 'https://www.threads.com/@comedyportal.me'
 
 // Filters
 

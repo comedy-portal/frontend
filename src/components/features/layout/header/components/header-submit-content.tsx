@@ -1,9 +1,6 @@
 import { PlusCircleIcon } from 'lucide-react'
 
-import { useRouter } from 'next/navigation'
-
-import { SignUp } from '@/components/features/auth/sign-up'
-import { useDialog } from '@/components/providers/dialog-provider'
+import { useOpenContentSubmit } from '@/utils/hooks/use-open-content-submit'
 
 type HeaderSubmitContentProps = {
     isAuth: boolean
@@ -11,18 +8,11 @@ type HeaderSubmitContentProps = {
 }
 
 export const HeaderSubmitContent = ({ isAuth, onNavigate }: HeaderSubmitContentProps) => {
-    const dialog = useDialog()
-    const router = useRouter()
+    const openContentSubmit = useOpenContentSubmit(isAuth)
 
-    const handleOpenContentSubmitDialog = () => {
+    const handleOpenContentSubmit = () => {
         onNavigate?.()
-
-        if (!isAuth) {
-            dialog.open(<SignUp />)
-            return
-        }
-
-        router.push('/content/submit')
+        openContentSubmit()
     }
 
     return (
@@ -30,7 +20,7 @@ export const HeaderSubmitContent = ({ isAuth, onNavigate }: HeaderSubmitContentP
             type="button"
             aria-label="Предложить контент"
             className="cursor-pointer px-2 text-left font-bold text-gray-300 hover:text-white lg:flex-none lg:px-0"
-            onClick={handleOpenContentSubmitDialog}
+            onClick={handleOpenContentSubmit}
         >
             <span className="flex items-center justify-between lg:hidden">
                 Предложить контент

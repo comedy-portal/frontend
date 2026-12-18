@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL } from '@/utils/constants'
+import { SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL, THREADS_URL } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -47,7 +47,7 @@ export const buildOrganizationSchema = (email: string): JsonLdData => {
         url: buildAbsoluteUrl('/'),
         logo: buildAbsoluteUrl('/icons/icon-512.png'),
         email,
-        sameAs: [TELEGRAM_CHANNEL_URL],
+        sameAs: [TELEGRAM_CHANNEL_URL, THREADS_URL],
     }
 }
 

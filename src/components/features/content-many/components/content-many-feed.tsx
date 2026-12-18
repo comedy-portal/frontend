@@ -72,7 +72,6 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
                         content={item}
                         author={getAuthorDisplayNameForContent(item)}
                         isAuth={isAuth}
-                        hasWatchlistControl={false}
                     />
                 ))}
             </div>
