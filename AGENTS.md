@@ -74,7 +74,7 @@ src/
 ## SEO
 
 - Every indexable page sets metadata with `createMetadata({ path, ... })`. The root layout has no canonical or `og:url` on purpose: Next.js inherits metadata, and a canonical in the layout became the canonical of every page. Titles use the template `%s — Камеди Портал`.
-- Personal, service and thin pages pass `noindex: true` (follow stays on): `/me/*`, `/links`, user watchlists, users without reviews. `/auth/*` is `noindex, nofollow`.
+- Personal, service and thin pages pass `noindex: true` (follow stays on): `/me/*`, user watchlists, users without reviews. `/auth/*` is `noindex, nofollow`.
 - Structured data: `<JsonLd data={...} />` in the route file with builders from `utils/helpers/schema-org.ts` (Movie/TVSeries/PodcastSeries for content, Person, PerformingGroup, EventVenue, BlogPosting, ItemList for tops, BreadcrumbList, FAQPage, WebSite + Organization on the home page). `serializeJsonLd` escapes `<`. Empty fields are dropped by `compact`.
 - URLs are built with `utils/helpers/urls.ts`; the content type in `/content/<type>/<id>` is canonicalized with a 308 redirect, `/content/SPECIAL` redirects to `/content/special`.
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
