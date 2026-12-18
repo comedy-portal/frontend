@@ -47,6 +47,15 @@ export const Settings = ({ user }: SettingsProps) => {
         const values = normalizeSettingsFormValues(inputs)
         const isUsernameChanged = values.username.toLowerCase() !== user.username.toLowerCase()
 
+        // The profile goes first: after a failed username the profile is saved, the page keeps its address
+        try {
+            await updateProfile({ about: values.about, social: values.social }).unwrap()
+        } catch (error) {
+            console.error('Failed to update the profile', error)
+            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+            return
+        }
+
         if (isUsernameChanged) {
             const { isSaved, error } = await saveUsername(values.username)
 
@@ -54,14 +63,6 @@ export const Settings = ({ user }: SettingsProps) => {
                 formik.setErrors({ username: error })
                 return
             }
-        }
-
-        try {
-            await updateProfile({ about: values.about, social: values.social }).unwrap()
-        } catch (error) {
-            console.error('Failed to update the profile', error)
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-            return
         }
 
         formik.resetForm({ values })

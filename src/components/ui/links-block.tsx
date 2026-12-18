@@ -1,11 +1,9 @@
-import Image from 'next/image'
-
 import { Platform } from '@/utils/enums/common'
 import { getPlatformUrl } from '@/utils/helpers/links'
 import { useAreMetaLinksAllowed } from '@/utils/hooks/use-are-meta-links-allowed'
 import { PlatformLink } from '@/utils/types/common'
 
-import { ExternalLink } from './external-link'
+import { IconLink } from './icon-link'
 
 const PLATFORM_ICONS: Record<Platform, string> = {
     [Platform.BOOSTY]: '/icons/brand/boosty.svg',
@@ -48,20 +46,11 @@ export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
 
                     return (
                         <div key={`link-block-${link.platform}-${link.identifier}`}>
-                            <ExternalLink
+                            <IconLink
                                 href={platformData.href}
-                                className="gap-x-2 text-blue-500 hover:text-blue-700"
-                            >
-                                <Image
-                                    src={PLATFORM_ICONS[link.platform]}
-                                    alt=""
-                                    aria-hidden="true"
-                                    width={24}
-                                    height={24}
-                                    className="size-6 shrink-0 object-contain"
-                                />
-                                <span>{platformData.label}</span>
-                            </ExternalLink>
+                                icon={PLATFORM_ICONS[link.platform]}
+                                label={platformData.label}
+                            />
                         </div>
                     )
                 })}

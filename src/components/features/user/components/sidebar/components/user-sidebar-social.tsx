@@ -1,6 +1,4 @@
-import Image from 'next/image'
-
-import { ExternalLink } from '@/components/ui/external-link'
+import { IconLink } from '@/components/ui/icon-link'
 import { socialAppsDict } from '@/utils/dict/social-apps'
 import { SocialApp } from '@/utils/enums/common'
 import { useAreMetaLinksAllowed } from '@/utils/hooks/use-are-meta-links-allowed'
@@ -37,21 +35,12 @@ export const UserSidebarSocial = ({ social }: UserSidebarSocialProps) => {
             <div className="space-y-2">
                 {links.map(link => (
                     <div key={`user-sidebar-social-${link.app}`}>
-                        <ExternalLink
+                        <IconLink
                             href={`${link.url}${encodeURIComponent(link.username)}`}
+                            icon={link.icon}
+                            label={link.label}
                             rel="nofollow ugc noopener noreferrer"
-                            className="gap-x-2 text-blue-500 hover:text-blue-700"
-                        >
-                            <Image
-                                src={link.icon}
-                                alt=""
-                                aria-hidden="true"
-                                width={24}
-                                height={24}
-                                className="size-6 shrink-0 object-contain"
-                            />
-                            <span>{link.label}</span>
-                        </ExternalLink>
+                        />
                     </div>
                 ))}
             </div>

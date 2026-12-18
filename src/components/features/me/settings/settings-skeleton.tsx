@@ -8,10 +8,24 @@ const BLOCK_LINE_CLASSES = ['w-full', 'w-full sm:w-1/2', 'w-full sm:hidden', 'w-
 export const SettingsSkeleton = () => {
     return (
         <Skeleton className="flex flex-col gap-y-8">
-            <div className="flex flex-col gap-y-8 sm:w-1/2">
-                <div className="flex flex-col gap-y-2">
+            <div className="flex flex-col gap-y-8">
+                <div className="flex flex-col gap-y-2 sm:w-1/2">
                     <TextSkeleton size="sm" className="w-32" />
                     <div className="h-10 rounded-lg bg-gray-200" />
+                </div>
+
+                <div className="flex flex-col gap-y-2">
+                    <TextSkeleton size="sm" className="w-16" />
+                    {/* Five rows of the `text-sm` textarea with its padding and border */}
+                    <div className="h-31.5 rounded-lg bg-gray-200" />
+                </div>
+
+                <div className="flex flex-col gap-y-2 sm:w-1/2">
+                    <TextSkeleton size="sm" className="w-20" />
+                    <div className="flex gap-x-2">
+                        <div className="h-10 flex-1 rounded-lg bg-gray-200" />
+                        <div className="w-10 shrink-0" />
+                    </div>
                 </div>
 
                 <div className="h-10 w-full rounded-lg bg-gray-200 sm:w-48" />
