@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export default function NotFound() {
     return (
-        <div className="wrapper flex h-full items-center justify-center">
+        <div className="wrapper flex min-h-dvh items-center justify-center py-12" data-not-found>
             <div className="flex flex-col gap-y-8 text-center">
                 <MicOffIcon size={128} className="m-auto" />
                 <h1 className="text-2xl font-bold">Страница не найдена</h1>
