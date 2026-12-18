@@ -18,3 +18,8 @@ export const pluralizeRu = (count: number, [one, few, many]: PluralForms): strin
 
     return many
 }
+
+// For length limits in form errors: «2 символа», «25 символов»
+export const formatCharactersCount = (count: number): string => {
+    return `${count} ${pluralizeRu(count, ['символ', 'символа', 'символов'])}`
+}

@@ -11,19 +11,17 @@ import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { messages } from '@/messages'
 import { SubscriptionType } from '@/utils/enums/common'
 import { AssetCategory, assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
-import { buildComedianUrl, buildGroupUrl, buildVenueUrl } from '@/utils/helpers/urls'
+import { buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { subscriptionsAPI } from '@/utils/redux/services/subscriptions/subscriptions.api'
 
 const ASSET_CATEGORY_BY_SUBSCRIPTION_TYPE: Record<SubscriptionType, AssetCategory> = {
     [SubscriptionType.COMEDIAN]: 'comedians',
     [SubscriptionType.GROUP]: 'groups',
-    [SubscriptionType.VENUE]: 'venues',
 }
 
 const URL_BUILDER_BY_SUBSCRIPTION_TYPE: Record<SubscriptionType, (slug: string) => string> = {
     [SubscriptionType.COMEDIAN]: buildComedianUrl,
     [SubscriptionType.GROUP]: buildGroupUrl,
-    [SubscriptionType.VENUE]: buildVenueUrl,
 }
 
 type SubscriptionsFeedItemProps = {

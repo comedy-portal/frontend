@@ -5,10 +5,18 @@ export type PaginatedResponse<T> = {
     items: T[]
 }
 
+// The body of every error response of the backend
+export type ApiErrorResponse = {
+    statusCode: number
+    message: string
+    // The failed checks of a request that did not pass validation (`message` is `VALIDATION_ERROR`)
+    errors?: string[]
+}
+
 export type ImageEntity = {
     id: number
     url: string
-    copyright: string
+    copyright: string | null
     isCover: boolean
 }
 
@@ -46,10 +54,10 @@ export type GroupBase = {
 export type OwnReview = {
     id: number
     mark: number
-    text?: string
-    createdAt: Date
+    text?: string | null
+    createdAt: string
 }
 
 export type OwnDateMark = {
-    createdAt: Date
+    createdAt: string
 }

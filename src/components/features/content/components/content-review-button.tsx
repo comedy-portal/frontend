@@ -5,13 +5,11 @@ import { ReviewCreate } from '@/components/features/dialogs/reviews-form/review-
 import { ReviewUpdate } from '@/components/features/dialogs/reviews-form/review-update'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { Button } from '@/components/ui/forms/button'
+import { OwnReview } from '@/utils/types/common'
 
 type ContentReviewButtonProps = {
     contentId: number
-    review?: {
-        id: number
-        text?: string
-    }
+    review?: OwnReview
     isAuth: boolean
 }
 

@@ -72,7 +72,8 @@ export const RatingBar = ({
                     <div className="flex items-center justify-between text-gray-700">
                         <div className="font-bold">{caption}</div>
 
-                        {reviewsCount ? <div className="text-sm text-gray-500">Оценок: {reviewsCount}</div> : null}
+                        {/* temporary hidden */}
+                        {/* {reviewsCount ? <div className="text-sm text-gray-500">Оценок: {reviewsCount}</div> : null} */}
 
                         {onClick ? (
                             <button

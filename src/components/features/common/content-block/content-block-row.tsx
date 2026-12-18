@@ -27,7 +27,7 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
     return (
         <div className="relative flex flex-col gap-4 rounded-lg bg-white p-4 lg:flex-row">
             <div className="absolute top-4 right-4 lg:hidden">
-                <ContentBlockRatings avgRating={content.rating.avgRating} myRating={myRating} isOverlay />
+                <ContentBlockRatings avgRating={content.rating?.avgRating ?? 0} myRating={myRating} isOverlay />
             </div>
 
             <Link href={contentUrl} className="shrink-0" target="_blank">
@@ -62,7 +62,7 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                         </div>
 
                         <div className="hidden lg:block">
-                            <ContentBlockRatings avgRating={content.rating.avgRating} myRating={myRating} />
+                            <ContentBlockRatings avgRating={content.rating?.avgRating ?? 0} myRating={myRating} />
                         </div>
                     </div>
 

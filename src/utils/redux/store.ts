@@ -1,4 +1,5 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
+import { setupListeners } from '@reduxjs/toolkit/query'
 import { persistReducer, persistStore } from 'redux-persist'
 import createWebStorage from 'redux-persist/lib/storage/createWebStorage'
 
@@ -40,7 +41,11 @@ export const store = configureStore({
     devTools: process.env.NODE_ENV !== 'production',
 })
 
-export const persistor = persistStore(store)
+// Loads the saved state and keeps saving it
+persistStore(store)
+
+// Enables `refetchOnFocus` and `refetchOnReconnect` of the queries that ask for them
+setupListeners(store.dispatch)
 
 export type AppDispatch = typeof store.dispatch
 export type RootState = ReturnType<typeof store.getState>

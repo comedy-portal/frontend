@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { LegalTermsOfUse } from '@/components/features/legal/legal-terms-of-use'
+import { getSettings } from '@/services/settings/settings'
 import { createMetadata } from '@/utils/helpers/metadata'
 
 // prettier-ignore
@@ -10,6 +11,8 @@ export const metadata: Metadata = createMetadata({
     path: '/legal/terms-of-use',
 })
 
-export default function LegalTermsOfUsePage() {
-    return <LegalTermsOfUse />
+export default async function LegalTermsOfUsePage() {
+    const settings = await getSettings()
+
+    return <LegalTermsOfUse supportEmail={settings.supportEmail} />
 }

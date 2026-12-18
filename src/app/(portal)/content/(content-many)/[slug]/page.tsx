@@ -30,7 +30,7 @@ const DESCRIPTIONS: Record<ContentType, string> = {
 
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
     const params = await props.params
-    const type = params.slug.toLowerCase()
+    const type = params.slug.toUpperCase()
 
     if (!isContentType(type)) {
         notFound()
@@ -45,13 +45,13 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
 export default async function ContentManyBySlugPage(props: { params: Params }) {
     const params = await props.params
-    const type = params.slug.toLowerCase()
+    const type = params.slug.toUpperCase()
 
     if (!isContentType(type)) {
         notFound()
     }
 
-    if (params.slug !== type) {
+    if (params.slug !== type.toLowerCase()) {
         permanentRedirect(buildContentTypeUrl(type))
     }
 

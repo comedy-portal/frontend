@@ -9,8 +9,9 @@ import Link from 'next/link'
 
 import { Search } from '@/components/features/common/search/search'
 import { SiteLogo } from '@/components/features/common/site-logo'
-import { CURRENT_TOP_SPECIAL_YEAR } from '@/utils/constants'
+import { useSettings } from '@/components/providers/settings-provider'
 import { Keys } from '@/utils/enums/common'
+import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
 import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
@@ -29,8 +30,11 @@ type HeaderDesktopProps = {
 
 export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
     const menuRef = useRef<HTMLDivElement>(null)
+    const settings = useSettings()
 
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+    const topSpecialYear = getCurrentTopSpecialYear(settings.topSpecials.years)
 
     const handleCloseMenu = () => {
         setIsMenuOpen(false)
@@ -52,7 +56,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
 
                 <nav className="flex items-center justify-center gap-x-3 text-sm xl:gap-x-4">
                     <Link
-                        href={buildTopSpecialUrl(CURRENT_TOP_SPECIAL_YEAR)}
+                        href={buildTopSpecialUrl(topSpecialYear)}
                         className="rounded bg-[linear-gradient(rgba(70,206,98,.75),rgba(70,206,98,.4)),url('/images/top-entry-point-bg.png')] bg-cover bg-top bg-no-repeat px-2 py-1 font-bold text-nowrap text-white hover:text-white"
                     >
                         Топ спешлов

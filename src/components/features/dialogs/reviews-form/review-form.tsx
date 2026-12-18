@@ -2,26 +2,29 @@ import { useFormik } from 'formik'
 import * as yup from 'yup'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { useSettings } from '@/components/providers/settings-provider'
 import { ExternalLink } from '@/components/ui/external-link'
 import { Button } from '@/components/ui/forms/button'
 import { Textarea } from '@/components/ui/forms/textarea'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
+import { formatCharactersCount } from '@/utils/helpers/plural'
+import { SettingsEntity } from '@/utils/types/settings'
 
 export type ReviewFormValues = {
     mark: number
     text: string
 }
 
-const REVIEW_TEXT_MAX_LENGTH = 2000
-
-const validationSchema = yup.object().shape({
-    mark: yup.number().min(1, 'Рейтинг обязателен').required('Рейтинг обязателен'),
-    text: yup
-        .string()
-        .trim()
-        .min(20, 'Минимальная длина текста отзыва 20 символов')
-        .max(REVIEW_TEXT_MAX_LENGTH, `Максимальная длина текста отзыва ${REVIEW_TEXT_MAX_LENGTH} символов`),
-})
+const buildValidationSchema = ({ mark, text }: SettingsEntity['validation']['review']) => {
+    return yup.object().shape({
+        mark: yup.number().min(mark.min, 'Рейтинг обязателен').required('Рейтинг обязателен'),
+        text: yup
+            .string()
+            .trim()
+            .min(text.minLength, `Минимальная длина текста отзыва ${formatCharactersCount(text.minLength)}`)
+            .max(text.maxLength, `Максимальная длина текста отзыва ${formatCharactersCount(text.maxLength)}`),
+    })
+}
 
 type ReviewFormProps = {
     initialValues: ReviewFormValues
@@ -31,12 +34,15 @@ type ReviewFormProps = {
 
 export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormProps) => {
     const dialog = useDialog()
+    const settings = useSettings()
+
+    const { review } = settings.validation
 
     const formik = useFormik({
         initialValues,
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema,
+        validationSchema: buildValidationSchema(review),
         onSubmit,
     })
 
@@ -65,7 +71,7 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
                         autoFocus
                         placeholder="Введите текст ..."
                         rows={6}
-                        maxLength={REVIEW_TEXT_MAX_LENGTH}
+                        maxLength={review.text.maxLength}
                         value={formik.values.text}
                         disabled={isLoading}
                         error={formik.errors.text}
@@ -83,7 +89,7 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
             </div>
 
             <div className="flex gap-x-2">
-                <Button type="submit" disabled={isLoading}>
+                <Button type="submit" isLoading={isLoading}>
                     Сохранить
                 </Button>
                 <Button variant="outline" disabled={isLoading} onClick={dialog.close}>

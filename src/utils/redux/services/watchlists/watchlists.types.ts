@@ -16,7 +16,6 @@ export type GetWatchlistParams = {
     max_rating?: number
     min_year?: number
     max_year?: number
-    cursor?: number
 }
 
 export type GetWatchlistResponse = WatchlistEntity[]

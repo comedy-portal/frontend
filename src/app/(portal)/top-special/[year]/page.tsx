@@ -8,22 +8,21 @@ import { Layout } from '@/components/features/layout/layout/layout'
 import { TopContent } from '@/components/features/top-content/top-content'
 import { getTopContent } from '@/services/content/content'
 import { getSettings } from '@/services/settings/settings'
-import { TOP_SPECIAL_NAV } from '@/utils/dict/top-special-nav'
 import { ContentType } from '@/utils/enums/common'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildBreadcrumbSchema, buildContentListSchema } from '@/utils/helpers/schema-org'
+import { buildTopSpecialNav, getCurrentTopSpecialYear, isTopSpecialYear } from '@/utils/helpers/top-specials'
 import { buildTopSpecialUrl } from '@/utils/helpers/urls'
 import { GetTopContentTake } from '@/utils/redux/services/content/content.types'
 import { withAuth } from '@/utils/supertokens/with-auth'
-import { isTopSpecialYear } from '@/utils/validation'
 
 type Params = Promise<{ year: string }>
 
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
-    const params = await props.params
+    const [params, settings] = await Promise.all([props.params, getSettings()])
     const year = Number(params.year)
 
-    if (!isTopSpecialYear(year)) {
+    if (!isTopSpecialYear(settings.topSpecials.years, year)) {
         notFound()
     }
 
@@ -41,18 +40,15 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 }
 
 export default async function TopSpecialYearPage(props: { params: Params }) {
-    const params = await props.params
+    const [params, settings] = await Promise.all([props.params, getSettings()])
     const year = Number(params.year)
 
-    if (!isTopSpecialYear(year)) {
+    if (!isTopSpecialYear(settings.topSpecials.years, year)) {
         notFound()
     }
 
-    const [settings, topContent] = await Promise.all([
-        getSettings(),
-        getTopContent({ type: ContentType.SPECIAL, year, take: GetTopContentTake.FIFTY }),
-    ])
-    const isCurrentYear = year === settings.currentYear
+    const topContent = await getTopContent({ type: ContentType.SPECIAL, year, take: GetTopContentTake.FIFTY })
+    const isCurrentYear = year === getCurrentTopSpecialYear(settings.topSpecials.years)
     const title = `Топ стендап-спешлов ${year} года`
 
     return (
@@ -68,17 +64,13 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                     <Layout
                         title="Топ спешлов"
                         size="sm"
-                        nav={TOP_SPECIAL_NAV}
+                        nav={buildTopSpecialNav(settings.topSpecials.years)}
                         sidebar={{
                             component: isCurrentYear ? (
                                 <div className="space-y-3">
                                     <p>
                                         Этот топ стендап-спешлов <strong>за&nbsp;{year}&nbsp;год</strong> формируется
-                                        на&nbsp;основе оценок сообщества. В&nbsp;рейтинг попадают выступления, набравшие{' '}
-                                        <strong>
-                                            не&nbsp;менее {settings.currentYearTopSpecialsMinReviewsCount} оценок
-                                        </strong>
-                                        .
+                                        на&nbsp;основе оценок сообщества.
                                     </p>
                                     <p>
                                         Любимый спешл ещё не&nbsp;в&nbsp;топе?{' '}
@@ -95,8 +87,7 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                                 <div className="space-y-3">
                                     <p>
                                         Этот топ стендап-спешлов <strong>за&nbsp;{year}&nbsp;год</strong> сформирован
-                                        на&nbsp;основе оценок сообщества. В&nbsp;рейтинг попали выступления, набравшие{' '}
-                                        <strong>не&nbsp;менее {settings.topContentMinReviewsCount} оценок</strong>.
+                                        на&nbsp;основе оценок сообщества.
                                     </p>
                                     <p>
                                         Победители уже{' '}

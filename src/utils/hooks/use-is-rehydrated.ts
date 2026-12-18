@@ -1,18 +1,5 @@
-import { useSyncExternalStore } from 'react'
-
+import { useIsClient } from '@/utils/hooks/use-is-client'
 import { useAppSelector } from '@/utils/redux/hooks'
-
-const subscribeToNothing = () => {
-    return () => {}
-}
-
-const useIsClient = () => {
-    return useSyncExternalStore(
-        subscribeToNothing,
-        () => true,
-        () => false,
-    )
-}
 
 export const useIsRehydrated = (): boolean => {
     const isClient = useIsClient()

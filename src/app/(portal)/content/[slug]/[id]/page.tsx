@@ -64,10 +64,9 @@ export default async function ContentPage(props: { params: Params }) {
 
 const buildContentDescription = (content: ContentEntity, authors: string[], typeLabel: string): string => {
     const credits = [...authors, String(content.year)].join(', ')
-    const rating =
-        content.rating.reviewsCount > 0
-            ? ` Рейтинг ${content.rating.avgRating.toFixed(1)} из 10 по оценкам зрителей.`
-            : ''
+    const rating = content.rating?.reviewsCount
+        ? ` Рейтинг ${content.rating.avgRating.toFixed(1)} из 10 по оценкам зрителей.`
+        : ''
 
     return `${typeLabel} «${content.name}» (${credits}).${rating} Оценки, рецензии и где посмотреть на Камеди Портал.`
 }

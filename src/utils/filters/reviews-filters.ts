@@ -63,7 +63,7 @@ export const buildReviewsFiltersQueryString = (filters: ReviewsFiltersState): st
     }
 
     if (filters.types.length > 0) {
-        params.set('types', filters.types.join(','))
+        params.set('types', filters.types.map(type => type.toLowerCase()).join(','))
     }
 
     if (filters.content_min_year !== DEFAULT_REVIEWS_FILTERS.content_min_year) {

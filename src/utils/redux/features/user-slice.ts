@@ -2,6 +2,8 @@ import { createSlice } from '@reduxjs/toolkit'
 
 import { RootState } from '@/utils/redux/store'
 
+import { resetSessionState } from './session-actions'
+
 type UserState = {
     lastEventId: number | null
     isCookieAccepted: boolean
@@ -22,6 +24,11 @@ const userSlice = createSlice({
         setCookieAccepted: state => {
             state.isCookieAccepted = true
         },
+    },
+    extraReducers: builder => {
+        builder.addCase(resetSessionState, state => {
+            state.lastEventId = null
+        })
     },
 })
 

@@ -28,7 +28,7 @@ export const ContentBlock = ({ content, position, author, isAuth, hasWatchlistCo
             <Link href={contentUrl} target="_blank">
                 <div className="absolute top-4 right-4">
                     <ContentBlockRatings
-                        avgRating={content.rating.avgRating}
+                        avgRating={content.rating?.avgRating ?? 0}
                         myRating={content.reviews?.[0]?.mark}
                         isOverlay
                     />

@@ -1,6 +1,7 @@
 import { api } from '@/utils/redux/services/api'
 import {
     CURSOR_PAGINATION,
+    USER_PROFILE_TAG,
     buildCursorParam,
     getContentUserDataTags,
     patchContentUserData,
@@ -66,13 +67,14 @@ export const reviewsAPI = api.injectEndpoints({
                 { type: 'Reviews', id: 'LIST' },
                 { type: 'ReviewsByContent', id: inputs.contentId },
                 ...getContentUserDataTags(inputs.contentId),
+                USER_PROFILE_TAG,
             ],
         }),
         updateReview: build.mutation<void, UpdateReviewInputs>({
-            query: ({ id, ...inputs }) => ({
+            query: ({ id, mark, text }) => ({
                 url: `reviews/${id}`,
                 method: 'PATCH',
-                body: inputs,
+                body: { mark, text },
             }),
             onQueryStarted: async ({ id, contentId, mark, text }, { dispatch, queryFulfilled }) => {
                 const patches = [
@@ -108,6 +110,7 @@ export const reviewsAPI = api.injectEndpoints({
                 { type: 'Reviews', id: inputs.id },
                 { type: 'ReviewsByContent', id: inputs.contentId },
                 ...getContentUserDataTags(inputs.contentId),
+                USER_PROFILE_TAG,
             ],
         }),
 
@@ -149,11 +152,12 @@ export const reviewsAPI = api.injectEndpoints({
                 { type: 'Reviews', id: params.id },
                 { type: 'ReviewsByContent', id: params.contentId },
                 ...getContentUserDataTags(params.contentId),
+                USER_PROFILE_TAG,
             ],
         }),
         createReviewComplaint: build.mutation<void, ReviewComplaintInputs>({
-            query: inputs => ({
-                url: `reviews/${inputs.reviewId}/complaints`,
+            query: ({ reviewId, ...inputs }) => ({
+                url: `reviews/${reviewId}/complaints`,
                 method: 'POST',
                 body: inputs,
             }),

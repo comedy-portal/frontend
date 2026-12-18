@@ -1,16 +1,21 @@
+'use client'
+
 import { Layout } from '@/components/features/layout/layout/layout'
+import { useSettings } from '@/components/providers/settings-provider'
 import { ParagraphsSkeleton } from '@/components/ui/paragraphs-skeleton'
 import { Skeleton } from '@/components/ui/skeleton'
-import { TOP_SPECIAL_NAV } from '@/utils/dict/top-special-nav'
+import { buildTopSpecialNav } from '@/utils/helpers/top-specials'
 
 import { TopContentFeedSkeleton } from './components/top-content-feed-skeleton'
 
 export const TopContentPageSkeleton = () => {
+    const settings = useSettings()
+
     return (
         <Layout
             title="Топ спешлов"
             size="sm"
-            nav={TOP_SPECIAL_NAV}
+            nav={buildTopSpecialNav(settings.topSpecials.years)}
             sidebar={{
                 component: (
                     <Skeleton>

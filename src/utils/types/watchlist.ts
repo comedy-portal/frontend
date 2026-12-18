@@ -3,7 +3,7 @@ import { ContentListItem } from '@/utils/types/content'
 
 export type WatchlistEntity = {
     id: number
-    createdAt: Date
+    createdAt: string
     content: ContentListItem & {
         comedians: ComedianBase[]
         group: GroupBase | null

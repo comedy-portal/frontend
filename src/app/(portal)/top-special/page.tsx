@@ -7,10 +7,10 @@ import { Layout } from '@/components/features/layout/layout/layout'
 import { TopContent } from '@/components/features/top-content/top-content'
 import { getTopContent } from '@/services/content/content'
 import { getSettings } from '@/services/settings/settings'
-import { TOP_SPECIAL_NAV } from '@/utils/dict/top-special-nav'
 import { ContentType } from '@/utils/enums/common'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildBreadcrumbSchema, buildContentListSchema } from '@/utils/helpers/schema-org'
+import { buildTopSpecialNav } from '@/utils/helpers/top-specials'
 import { buildTopSpecialUrl } from '@/utils/helpers/urls'
 import { GetTopContentTake } from '@/utils/redux/services/content/content.types'
 import { withAuth } from '@/utils/supertokens/with-auth'
@@ -30,6 +30,7 @@ export default async function TopSpecialAllTimePage() {
         getSettings(),
         getTopContent({ type: ContentType.SPECIAL, take: GetTopContentTake.FIFTY }),
     ])
+    const topSpecialNav = buildTopSpecialNav(settings.topSpecials.years)
 
     return (
         <>
@@ -44,14 +45,13 @@ export default async function TopSpecialAllTimePage() {
                     <Layout
                         title="Топ спешлов"
                         size="sm"
-                        nav={TOP_SPECIAL_NAV}
+                        nav={topSpecialNav}
                         sidebar={{
                             component: (
                                 <div className="space-y-3">
                                     <p>
                                         Этот топ стендап-спешлов <strong>за&nbsp;всё время</strong> формируется
-                                        на&nbsp;основе оценок сообщества. В&nbsp;рейтинг попадают выступления, набравшие{' '}
-                                        <strong>не&nbsp;менее {settings.topContentMinReviewsCount} оценок</strong>.
+                                        на&nbsp;основе оценок сообщества.
                                     </p>
                                     <p>
                                         <Link href="/content/special?sort=rating_asc" className="link">

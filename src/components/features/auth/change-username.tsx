@@ -1,6 +1,7 @@
 import { useFormik } from 'formik'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { useSettings } from '@/components/providers/settings-provider'
 import { CommonError } from '@/components/ui/common-error'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
@@ -8,14 +9,16 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useSaveUsername } from '@/utils/hooks/use-save-username'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
-import { usernameFormSchema } from '@/utils/validation'
+import { buildUsernameFormSchema } from '@/utils/validation'
 
 export const ChangeUsername = () => {
     const dialog = useDialog()
+    const settings = useSettings()
     const { data, isSuccess, isError } = userAPI.useGetUserDataQuery()
     const { saveUsername, isLoading } = useSaveUsername()
 
     const isDisabled = isLoading || !isSuccess || !data.username
+    const validationSchema = buildUsernameFormSchema(settings.validation.username)
 
     const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
         const { isSaved, error } = await saveUsername(inputs.username)
@@ -34,7 +37,7 @@ export const ChangeUsername = () => {
         enableReinitialize: true,
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema: usernameFormSchema,
+        validationSchema,
         onSubmit: handleSaveUsername,
     })
 

@@ -19,11 +19,9 @@ export const UserSidebarReviewsWithTypes = ({ total, reviewsByType }: UserSideba
     const [isOpen, setIsOpen] = useState(false)
 
     const reviewsByTypeRows = useMemo(() => {
-        const counts = new Map(Object.entries(reviewsByType ?? {}).map(([type, count]) => [type.toLowerCase(), count]))
-
         return contentTypesDict
-            .filter(contentType => counts.has(contentType.slug))
-            .map(contentType => ({ ...contentType, count: counts.get(contentType.slug) ?? 0 }))
+            .filter(contentType => reviewsByType?.[contentType.type] !== undefined)
+            .map(contentType => ({ ...contentType, count: reviewsByType?.[contentType.type] ?? 0 }))
     }, [reviewsByType])
 
     const hasReviews = reviewsByTypeRows.length > 0
@@ -52,16 +50,16 @@ export const UserSidebarReviewsWithTypes = ({ total, reviewsByType }: UserSideba
                     <div className="whitespace-nowrap">Оценено выступлений</div>
                 )}
 
-                <div className="mt-1 h-1.25 grow border-b-2 border-dotted border-black/40" />
+                <div className="mt-1 h-1.25 min-w-2 grow border-b-2 border-dotted border-black/40" />
 
-                <div className="text-xl font-bold">{total}</div>
+                <div className="shrink-0 text-xl font-bold">{total}</div>
             </div>
 
             {hasReviews && isOpen ? (
                 <ul className="ml-4 flex flex-col gap-y-1">
                     {reviewsByTypeRows.map(row => (
                         <UserSidebarStatRow
-                            key={`user-sidebar-reviews-type-${row.slug}`}
+                            key={`user-sidebar-reviews-type-${row.type}`}
                             label={row.label}
                             value={row.count}
                             variant="sub"

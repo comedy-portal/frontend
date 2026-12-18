@@ -1,7 +1,8 @@
 import * as yup from 'yup'
 
-import { TOP_SPECIAL_YEARS } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
+import { formatCharactersCount } from '@/utils/helpers/plural'
+import { SettingsEntity } from '@/utils/types/settings'
 
 // Type guards
 
@@ -11,10 +12,6 @@ export const isContentType = (value: string): value is ContentType => {
     return CONTENT_TYPES.has(value)
 }
 
-export const isTopSpecialYear = (value: number): value is (typeof TOP_SPECIAL_YEARS)[number] => {
-    return (TOP_SPECIAL_YEARS as readonly number[]).includes(value)
-}
-
 // Forms
 
 const EMAIL_REGEX =
@@ -22,17 +19,18 @@ const EMAIL_REGEX =
 
 export const emailSchema = yup.string().trim().required('Введите почту').matches(EMAIL_REGEX, 'Введите почту')
 
-const usernameSchema = yup
-    .string()
-    .trim()
-    .min(2, 'Минимальная длина имени пользователя 2 символа')
-    .max(25, 'Максимальная длина имени пользователя 25 символов')
-    .matches(
-        /^[a-zA-Z0-9_-]+$/,
-        'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
-    )
-    .required('Имя пользователя обязательно')
-
-export const usernameFormSchema = yup.object({
-    username: usernameSchema,
-})
+// Limits come from the backend settings
+export const buildUsernameFormSchema = ({ minLength, maxLength }: SettingsEntity['validation']['username']) => {
+    return yup.object({
+        username: yup
+            .string()
+            .trim()
+            .min(minLength, `Минимальная длина имени пользователя ${formatCharactersCount(minLength)}`)
+            .max(maxLength, `Максимальная длина имени пользователя ${formatCharactersCount(maxLength)}`)
+            .matches(
+                /^[a-zA-Z0-9_-]+$/,
+                'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
+            )
+            .required('Имя пользователя обязательно'),
+    })
+}

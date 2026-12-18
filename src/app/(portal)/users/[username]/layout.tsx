@@ -15,13 +15,7 @@ export default async function UsersLayout(props: { children: React.ReactNode; pa
             size="sm"
             nav={buildUserNav(params.username)}
             sidebar={{
-                component: (
-                    <UserSidebar
-                        username={user.username}
-                        daysSinceRegistration={user.daysSinceRegistration}
-                        counts={user._count}
-                    />
-                ),
+                component: <UserSidebar initialData={user} />,
                 showOnMobile: true,
             }}
         >

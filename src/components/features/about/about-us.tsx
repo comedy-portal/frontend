@@ -2,9 +2,11 @@ import { InfoIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
-import { CONTACT_EMAIL } from '@/utils/constants'
+type AboutUsProps = {
+    supportEmail: string
+}
 
-export const AboutUs = () => {
+export const AboutUs = ({ supportEmail }: AboutUsProps) => {
     return (
         <div className="space-y-8">
             <div className="space-y-4">
@@ -55,8 +57,8 @@ export const AboutUs = () => {
                     <p>
                         Если Вы заметили какие-либо проблемы или у Вас есть вопросы и предложения, пожалуйста, пишите
                         нам на{' '}
-                        <Link href={`mailto:${CONTACT_EMAIL}`} className="link">
-                            {CONTACT_EMAIL}
+                        <Link href={`mailto:${supportEmail}`} className="link">
+                            {supportEmail}
                         </Link>
                         . Ваше мнение важно для нас!
                     </p>

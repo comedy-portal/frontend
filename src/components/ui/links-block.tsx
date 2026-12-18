@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { Platform } from '@/utils/enums/common'
 import { getPlatformUrl } from '@/utils/helpers/links'
+import { useIsClient } from '@/utils/hooks/use-is-client'
 import { internalAPI } from '@/utils/redux/services/internal/internal.api'
 import { PlatformLink } from '@/utils/types/common'
 
@@ -27,9 +28,11 @@ type LinksBlockProps = {
 }
 
 export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
+    const isClient = useIsClient()
     const { data, isSuccess } = internalAPI.useGetEdgeGeoQuery()
 
-    const isInstagramAllowed = isSuccess && data.countryCode?.toUpperCase() !== 'RU'
+    // The server does not know the geo, a cached answer must not change the hydrated HTML
+    const isInstagramAllowed = isClient && isSuccess && data.countryCode?.toUpperCase() !== 'RU'
 
     const visibleLinks = links.filter(link => link.platform !== Platform.INSTAGRAM || isInstagramAllowed)
 

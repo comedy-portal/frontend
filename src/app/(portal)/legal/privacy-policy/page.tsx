@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { LegalPrivacyPolicy } from '@/components/features/legal/legal-privacy-policy'
+import { getSettings } from '@/services/settings/settings'
 import { createMetadata } from '@/utils/helpers/metadata'
 
 // prettier-ignore
@@ -10,6 +11,8 @@ export const metadata: Metadata = createMetadata({
     path: '/legal/privacy-policy',
 })
 
-export default function LegalPrivacyPolicyPage() {
-    return <LegalPrivacyPolicy />
+export default async function LegalPrivacyPolicyPage() {
+    const settings = await getSettings()
+
+    return <LegalPrivacyPolicy supportEmail={settings.supportEmail} />
 }

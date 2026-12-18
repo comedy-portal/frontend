@@ -73,8 +73,8 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
                     <h1 className="text-4xl font-bold">{content.name}</h1>
 
                     <RatingBar
-                        value={content.rating.avgRating}
-                        reviewsCount={content.rating.reviewsCount}
+                        value={content.rating?.avgRating ?? 0}
+                        reviewsCount={content.rating?.reviewsCount ?? 0}
                         caption="Общий рейтинг"
                     />
 

@@ -64,12 +64,6 @@ export const parseTypes = (value: string | null): ContentType[] => {
 
     return value
         .split(',')
-        .map(type => type.trim())
+        .map(type => type.trim().toUpperCase())
         .filter(isContentType)
-}
-
-export const parseCity = (value: string | null, defaultValue?: string): string | undefined => {
-    const trimmed = value?.trim()
-
-    return trimmed ? trimmed : defaultValue
 }

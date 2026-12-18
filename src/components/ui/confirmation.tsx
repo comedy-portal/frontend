@@ -42,11 +42,11 @@ export const Confirmation = ({ title, message, intent = 'default', onConfirm }: 
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row">
-                <Button intent={intent} disabled={isConfirming} onClick={handleConfirm}>
+                <Button intent={intent} isLoading={isConfirming} onClick={handleConfirm}>
                     Да, подтверждаю
                 </Button>
 
-                <Button variant="outline" intent={intent} onClick={dialog.close}>
+                <Button variant="outline" intent={intent} disabled={isConfirming} onClick={dialog.close}>
                     Отмена
                 </Button>
             </div>

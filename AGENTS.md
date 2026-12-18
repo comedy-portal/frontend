@@ -4,7 +4,7 @@ Context for agents and new contributors. Read it before changing the code; updat
 
 ## Product
 
-«Камеди Портал» (https://comedyportal.me) is a Russian-language catalog of stand-up specials and comedy shows: ratings and reviews from users, top lists by year, comedian and group profiles, venues, a blog, subscriptions to comedians with notifications, personal watchlists. The audience is Russian-speaking, inside and outside Russia (Instagram links are hidden and the Tripadvancer banner is not shown for visitors from Russia).
+«Камеди Портал» (https://comedyportal.me) is a Russian-language catalog of stand-up specials and comedy shows: ratings and reviews from users, top lists by year, comedian and group profiles, a blog, subscriptions to comedians with notifications, personal watchlists. The audience is Russian-speaking, inside and outside Russia (Instagram links are hidden and the Tripadvancer banner is not shown for visitors from Russia).
 
 The repository `comedy-portal` has two projects:
 
@@ -31,7 +31,7 @@ npm run lint         # ESLint (src)
 npm run format:check # Prettier (src)
 ```
 
-`.env` comes from `.env.example` and holds only what differs between environments: `NEXT_PUBLIC_WEBSITE_DOMAIN`, `NEXT_PUBLIC_API_DOMAIN` (origins without a trailing slash), `SUPERTOKENS_CONNECTION_URI`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (empty turns Google Analytics off) and the optional `NEXT_PUBLIC_TEST_USER_*` for `/api/edge-geo` in development. Everything else (API base path, assets URL, internal API, SuperTokens app name) is in `utils/constants.ts`, which is also the only place that reads `NEXT_PUBLIC_*` variables. `src/validate-env.ts` checks them on start; a new variable goes into `.env.example`, the schema and `constants.ts` together.
+`.env` comes from `.env.example` and holds only what differs between environments: `NEXT_PUBLIC_WEBSITE_DOMAIN`, `NEXT_PUBLIC_API_DOMAIN` (origins without a trailing slash), `SUPERTOKENS_CONNECTION_URI`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (empty turns Google Analytics off) and the optional `NEXT_PUBLIC_TEST_USER_*` for `/api/edge-geo` in development. Everything else (API base path, assets URL, internal API) is in `utils/constants.ts`, which is also the only place that reads `NEXT_PUBLIC_*` variables. `src/validate-env.ts` checks them on start; a new variable goes into `.env.example`, the schema and `constants.ts` together.
 
 ## Code map
 
@@ -50,9 +50,9 @@ src/
   content/blog/           blog articles as data (`BlogArticle`), listed in `index.ts`; `_template.tsx` is the template
   services/               server-side fetches for server components (`apiFetch`, `authFetch`)
   utils/
-    constants.ts          app-wide values (site name, contact email, top-special years, filter limits)
+    constants.ts          app-wide values (site name, filter limits, the rating scale)
     validation.ts         type guards and shared Yup schemas
-    dict/                 configs (data only): content types, top-special navigation
+    dict/                 configs (data only): content types
     enums/ types/         shared enums and domain types (see Types below)
     filters/              URL filter state per list: parse/build query, sort params, `isXFiltered`
     helpers/              pure logic by domain: urls, authors, dates, plural, rating, metadata, schema-org, ...
@@ -65,9 +65,10 @@ src/
 
 - Server components fetch public data through `src/services` (`apiFetch` turns a 404 into `notFound()`). Never `redirect('/404')`: it answers 307/200 instead of 404.
 - `withAuth({ getAuthData, onUnauth, render })` reads the SuperTokens access token from cookies. `onUnauth: 'notFound'` hides personal pages. An expired token renders `TryRefreshComponent`, which refreshes the session on the client.
-- Entity pages (content, comedian, group, venue) and top lists pass the server data as `initialData` to the client feature component: it renders right away (and is in the HTML for search engines), and the RTK Query result replaces it to add the user's own data. Controls that depend on the user's data (subscribe, my rating, watchlist) are hidden while `isAuth && !queryData`.
+- Entity pages (content, comedian, group) and top lists pass the server data as `initialData` to the client feature component: it renders right away (and is in the HTML for search engines), and the RTK Query result replaces it to add the user's own data. Controls that depend on the user's data (subscribe, my rating, watchlist) are hidden while `isAuth && !queryData`.
 - Lists with filters keep the filter state in the URL (`utils/filters/*`, `useQueryFilters`). Components that read search params are rendered inside `<Suspense>`.
-- Redux persisted slices (`app`, `user`): banner closed, cookies accepted, last seen notification. There is no `PersistGate` (it blanked the server HTML); components that read persisted state wait for `useIsRehydrated()`.
+- Redux persisted slices (`app`, `user`): banner closed, cookies accepted, last seen notification. There is no `PersistGate` (it blanked the server HTML); components that read persisted state wait for `useIsRehydrated()`. Signing in or out dispatches `resetSessionState()` (`redux/features/session-actions.ts`): the slices reset what belongs to the session (the banner, the last seen notification) in memory, and redux-persist saves it; device settings such as the cookie consent stay.
+- Backend settings (`GET /settings`, type `SettingsEntity` in `utils/types/settings.ts`): validation limits (username, review, complaint, search), the top-special years (newest first, the first is the current top), the support email, the current year and the app name (SuperTokens is initialized with it in `SuperTokensInit`). They are the only source of these values: the root layout fetches them once and passes them to `SettingsProvider`, client components read `useSettings()`, server components and routes call `getSettings()` and pass what a component needs as props. Do not copy such a value into `constants.ts`; the rating scale (`MIN_RATING`/`MAX_RATING`) stays there because the URL filter parsers need it before any request, and it matches `validation.rating` of the settings.
 - Loading states: every page that waits for data on the server has a `loading.tsx` with a page skeleton (`<Feature>Skeleton` next to the feature), every client list or block that waits for a query shows its own skeleton, and a block that waits only for the user's own data shows a skeleton in its place instead of nothing. A skeleton repeats the markup of what it replaces (the same containers, gaps and grid), so nothing jumps when the data arrives, and all skeletons look the same: the root is `<Skeleton>` (`role="status"`, one pulse; skeletons nested in it stop their own), text on the page is `TextSkeleton` sized to the line height (`variant="card"` on white cards and dialogs), a card (content block, review, subscription) is one `bg-gray-200` block of the card's size whose height follows the same rules as the card (an image at 16:9 grows with the width), and images, buttons and fields are blocks of their exact size. A new skeleton is checked against the real component at a phone, tablet and desktop width. Lists show the skeleton while there is no data for the current filters (`currentData`), not on a background refetch or the next page.
 - The server Redux store is a module singleton shared by all requests: never put per-request or per-user data into it on the server.
 - Mutations are awaited with `.unwrap()`, otherwise errors never reach the `catch`.
@@ -76,7 +77,7 @@ src/
 
 - Every indexable page sets metadata with `createMetadata({ path, ... })`. The root layout has no canonical or `og:url` on purpose: Next.js inherits metadata, and a canonical in the layout became the canonical of every page. Titles use the template `%s — Камеди Портал`.
 - Personal, service and thin pages pass `noindex: true` (follow stays on): `/me/*`, user watchlists, users without reviews. `/auth/*` is `noindex, nofollow`.
-- Structured data: `<JsonLd data={...} />` in the route file with builders from `utils/helpers/schema-org.ts` (Movie/TVSeries/PodcastSeries for content, Person, PerformingGroup, EventVenue, BlogPosting, ItemList for tops, BreadcrumbList, FAQPage, WebSite + Organization on the home page). `serializeJsonLd` escapes `<`. Empty fields are dropped by `compact`.
+- Structured data: `<JsonLd data={...} />` in the route file with builders from `utils/helpers/schema-org.ts` (Movie/TVSeries/PodcastSeries for content, Person, PerformingGroup, BlogPosting, ItemList for tops, BreadcrumbList, FAQPage, WebSite + Organization on the home page). `serializeJsonLd` escapes `<`. Empty fields are dropped by `compact`.
 - URLs are built with `utils/helpers/urls.ts`; the content type in `/content/<type>/<id>` is canonicalized with a 308 redirect, `/content/SPECIAL` redirects to `/content/special`.
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
 - Content that must be indexed is rendered on the server and stays in the DOM (FAQ uses `<details>`, not conditional rendering).
@@ -107,10 +108,11 @@ This is the owner's accepted code style, aligned with the owner's other projects
 ### Shared modules in `utils/`
 
 - `types/` — domain types used by more than one module, one file per domain (`content.ts`, `comedian.ts`, `common.ts` for shared parts). Types used by one feature stay in it; props and slice shapes stay next to their code; API request and response types stay in `redux/services/<domain>/<domain>.types.ts` and reuse the domain types.
+- API types match the backend entities and DTOs exactly: the same fields, `| null` where the backend has it, dates as ISO strings (`string`, never `Date`, since they come from JSON), enum values as the API sends them (`ContentType` is upper case; URLs use it in lower case and parsers upper-case it back). A change of a backend entity changes its frontend type in the same task.
 - `enums/common.ts` — string enums mirroring backend enums and sets of ids that code references by name (`ContentType`, `Platform`, `SubscriptionType`, `Order`). Sort-by enums of one endpoint stay in its `.types.ts`. Small variant sets are string-literal unions (`'primary' | 'secondary'`), not enums.
-- `constants.ts` — app-wide values and any value used by more than one module (site name, contact email, top-special years, filter limits, the theme color). No repeated magic numbers or strings. Module-private constants stay in their module.
+- `constants.ts` — app-wide values and any value used by more than one module (site name, filter limits, the rating scale); values the backend owns come from its settings, not from here. No repeated magic numbers or strings. Module-private constants stay in their module.
 - `validation.ts` — type guards for untrusted data (URL params, API data, persisted state) and the shared Yup schemas. Validators are pure; do not re-implement a check that exists here.
-- `dict/` — configs as data only (content types, top-special navigation). The config is the single source of its list; functions working with it live in `helpers/` with the same name (`dict/content-types.ts` → `helpers/content-types.ts`). Entries are sorted alphabetically unless the order is shown in the UI.
+- `dict/` — configs as data only (content types). Lists built from the backend settings are helpers (`helpers/top-specials.ts`: `buildTopSpecialNav`, `getCurrentTopSpecialYear`, `isTopSpecialYear`). The config is the single source of its list; functions working with it live in `helpers/` with the same name (`dict/content-types.ts` → `helpers/content-types.ts`). Entries are sorted alphabetically unless the order is shown in the UI.
 - `helpers/` — pure logic, one file per domain, named after it (`urls.ts`, `authors.ts`, `dates.ts`, `plural.ts`, `rating.ts`, `metadata.ts`, `schema-org.ts`). Exported functions grouped with `// Section` comments, private helpers last. No generic `common.ts` with domain logic.
 - `filters/` — URL filter state of each list: `parse…`/`build…` the query, sort params, `is…Filtered`, and `useQueryFilters`.
 - Imports between these modules form no cycles: `types/`, `enums/`, `constants.ts` import nothing from helpers, validation or Redux.
@@ -122,7 +124,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Persisted values are unknown until rehydration: components that read them wait for `useIsRehydrated()`.
 - Mutations are awaited with `.unwrap()` inside `try/catch`; a component shows a toast when the user must know. Do not call mutations from effects unless the action is the effect's purpose (marking notifications as read).
 - Lists with a cursor (`content`, `comedians`, `groups`, `reviews`) are `build.infiniteQuery` with `CURSOR_PAGINATION` from `redux/services/cache.ts`: RTK keeps the cursor per set of filters and, on invalidation, refetches every loaded page in order. Components read `getLoadedItems(currentData)`, `hasNextPage`, `isFetchingNextPage` and call `fetchNextPage()`; they keep no cursor state of their own. The backend cursor is the id of the last item, and the backend order must end with `id` to be stable.
-- Tags: a change of the user's own data on a content (rating, review, watchlist) invalidates `getContentUserDataTags(contentId)`; a subscription invalidates `getSubscriptionTags(type, id)`. Ratings themselves are recalculated by the backend every 3 hours, so a mutation never needs to update `avgRating`.
+- Tags: a change of the user's own data on a content (rating, review) invalidates `getContentUserDataTags(contentId)` and `USER_PROFILE_TAG` (the profile stats); a watchlist change is fully covered by its optimistic patch, so it invalidates only the watchlist list and `USER_PROFILE_TAG`, and loaded pages of content lists are neither refetched nor reset; a subscription invalidates `getSubscriptionTags(type, id)`. The profile sidebar (`UserSidebar`) reads `usersAPI.getUserByName` with the server data as the initial value and refetches on focus, because the profile layout stays mounted between its tabs. Ratings themselves are recalculated by the backend every 3 hours, so a mutation never needs to update `avgRating`.
 - Optimistic updates: a mutation whose result the user sees at once (watchlist, subscription, editing or deleting a review) patches the cache in `onQueryStarted` with the helpers from `cache.ts` (`patchContentUserData`, `patchReviewLists`, `patchSubscription`) and undoes the patches if the request fails; the invalidation then brings the server's version. Creating a review is not optimistic: the dialog waits for the new id.
 - Server data of a page comes from `src/services` (`apiFetch`, `authFetch`) and is passed to the client as `initialData`; the query result replaces it (see Data flow).
 - Never put per-request or per-user data into the server store (it is a module singleton).
@@ -188,6 +190,8 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - A primitive gets all its text through props.
 - Visual variants use a `variant` (and `size`) prop with a map from the variant to its classes, not chains of ternaries.
 - A primitive that wraps a DOM element accepts its attributes and spreads them first; the rest object is named after the element (`inputProps`, `buttonProps`), and the primitive's own handlers call the caller's handler too.
+- Buttons that start a request pass `isLoading` to `Button` (a spinner, the button is disabled and `aria-busy`), not only `disabled`; `Confirmation` does this for its confirm button.
+- Values known only in the browser (the visitor's geo, persisted state, `window`) are read after hydration: `useIsClient()` or `useIsRehydrated()`, so the first client render matches the server HTML.
 - Accessibility: clickable elements are `<button type="button">` or links, never `div onClick`; `Button` defaults to `type="button"`. Icon-only buttons and links have an `aria-label`. Interactive primitives set `aria-*` state when relevant (`aria-pressed`, `aria-expanded`, `aria-invalid`, `aria-checked`). Decorative images have an empty `alt`.
 - Unused props and variants are removed rather than kept "just in case".
 

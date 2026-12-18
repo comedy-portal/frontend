@@ -2,7 +2,7 @@ import { contentTypesDict } from '@/utils/dict/content-types'
 import { ContentType } from '@/utils/enums/common'
 
 const findContentType = (type: ContentType | string) => {
-    return contentTypesDict.find(item => item.slug === type.toLowerCase())
+    return contentTypesDict.find(item => item.type === type.toUpperCase())
 }
 
 export const getContentTypeLabel = (type: ContentType | string): string => {

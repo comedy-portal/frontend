@@ -72,7 +72,7 @@ export const ContentSubmit = () => {
         <form className="flex flex-col gap-y-8" onSubmit={formik.handleSubmit}>
             <div className="flex flex-col gap-y-2">
                 <label htmlFor="content-submit-url" className="text-sm font-semibold text-gray-700">
-                    Ссылка на видео, комика или площадку
+                    Ссылка на видео или комика
                 </label>
                 <Input
                     id="content-submit-url"
@@ -102,7 +102,7 @@ export const ContentSubmit = () => {
             </div>
 
             <div className="flex gap-x-2">
-                <Button type="submit" disabled={isLoading || !formik.dirty} className="w-full sm:w-auto">
+                <Button type="submit" disabled={!formik.dirty} isLoading={isLoading} className="w-full sm:w-auto">
                     Отправить предложение
                 </Button>
             </div>

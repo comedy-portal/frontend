@@ -4,7 +4,7 @@ import { buildContentTypeUrl } from '@/utils/helpers/urls'
 
 const CONTENT_NAV = [
     { label: 'Все', href: '/content' },
-    ...contentTypesDict.map(({ slug, label }) => ({ label, href: buildContentTypeUrl(slug) })),
+    ...contentTypesDict.map(({ type, label }) => ({ label, href: buildContentTypeUrl(type) })),
 ]
 
 export default function ContentManyLayout(props: { children: React.ReactNode }) {

@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
         unoptimized: true,
         remotePatterns: [
             { protocol: 'https', hostname: 'img.youtube.com' },
-            { protocol: 'https', hostname: 'static-maps.yandex.ru' },
             { protocol: 'https', hostname: 'assets.comedyportal.me' },
         ],
     },

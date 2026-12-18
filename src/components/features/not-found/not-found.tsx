@@ -2,10 +2,13 @@ import { MicIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
-import { CURRENT_TOP_SPECIAL_YEAR } from '@/utils/constants'
 import { buildTopSpecialUrl } from '@/utils/helpers/urls'
 
-export const NotFound = () => {
+type NotFoundProps = {
+    topSpecialYear: number
+}
+
+export const NotFound = ({ topSpecialYear }: NotFoundProps) => {
     return (
         <div
             className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-gray-950 px-4 py-16 text-white"
@@ -55,10 +58,10 @@ export const NotFound = () => {
                         На главную
                     </Link>
                     <Link
-                        href={buildTopSpecialUrl(CURRENT_TOP_SPECIAL_YEAR)}
+                        href={buildTopSpecialUrl(topSpecialYear)}
                         className="flex h-12 items-center justify-center rounded-lg bg-top px-8 font-bold text-white hover:opacity-90"
                     >
-                        Топ спешлов {CURRENT_TOP_SPECIAL_YEAR}
+                        Топ спешлов {topSpecialYear}
                     </Link>
                 </div>
             </div>

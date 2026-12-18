@@ -23,7 +23,6 @@ type AuthorUserData = {
 const SUBSCRIPTION_TAG_TYPES = {
     [SubscriptionType.COMEDIAN]: 'Comedians',
     [SubscriptionType.GROUP]: 'Groups',
-    [SubscriptionType.VENUE]: 'Venues',
 } as const
 
 // Section: Infinite lists
@@ -60,6 +59,9 @@ export const getContentUserDataTags = (contentId: number) => {
         { type: 'Watchlist', id: 'LIST' },
     ] as const
 }
+
+// The stats of every profile: the own profile counts the reviews and the watchlist
+export const USER_PROFILE_TAG = { type: 'UserProfile' } as const
 
 export const getSubscriptionTags = (type: SubscriptionType, id: number) => {
     return [
@@ -98,7 +100,7 @@ export const patchReviewLists = (
 }
 
 export const patchSubscription = (type: SubscriptionType, id: number, isActive: boolean): CacheThunk<PatchResult[]> => {
-    const marks = isActive ? [{ createdAt: new Date() }] : []
+    const marks = isActive ? [{ createdAt: new Date().toISOString() }] : []
 
     return (dispatch, getState) => {
         const authorPatches = patchCachedQueries([{ type: SUBSCRIPTION_TAG_TYPES[type], id }], draft => {

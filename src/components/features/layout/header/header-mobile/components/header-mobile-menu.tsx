@@ -2,20 +2,14 @@ import { BookmarkIcon, CircleUserIcon, LogOutIcon, SettingsIcon, StarIcon, Users
 import { useScrollLock } from 'usehooks-ts'
 
 import { Search } from '@/components/features/common/search/search'
-import { CURRENT_TOP_SPECIAL_YEAR } from '@/utils/constants'
+import { useSettings } from '@/components/providers/settings-provider'
+import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
 import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 
 import { HeaderLogin } from '../../components/header-login'
 import { HeaderSignoutButton } from '../../components/header-signout-button'
 import { HeaderSubmitContent } from '../../components/header-submit-content'
 import { HeaderMobileMenuLink, HeaderMobileMenuLinkItem } from './header-mobile-menu-link'
-
-const MAIN_NAV: HeaderMobileMenuLinkItem[] = [
-    { href: buildTopSpecialUrl(CURRENT_TOP_SPECIAL_YEAR), label: 'Топ спешлов', isHighlighted: true },
-    { href: '/content', label: 'Контент' },
-    { href: '/comedians', label: 'Комики' },
-    { href: '/blog', label: 'Блог' },
-]
 
 type HeaderMobileMenuProps = {
     username: string | null
@@ -24,6 +18,18 @@ type HeaderMobileMenuProps = {
 }
 
 export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenuProps) => {
+    const settings = useSettings()
+
+    const mainNav: HeaderMobileMenuLinkItem[] = [
+        {
+            href: buildTopSpecialUrl(getCurrentTopSpecialYear(settings.topSpecials.years)),
+            label: 'Топ спешлов',
+            isHighlighted: true,
+        },
+        { href: '/content', label: 'Контент' },
+        { href: '/comedians', label: 'Комики' },
+        { href: '/blog', label: 'Блог' },
+    ]
     const userNav: HeaderMobileMenuLinkItem[] = username
         ? [
               { href: buildUserUrl(username), label: username, IconComponent: CircleUserIcon, shouldScroll: false },
@@ -41,7 +47,7 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
             <Search onSelect={onClose} />
 
             <nav className="flex flex-col gap-y-4 text-sm text-gray-300">
-                {MAIN_NAV.map(item => (
+                {mainNav.map(item => (
                     <HeaderMobileMenuLink {...item} key={`header-mobile-main-nav-${item.href}`} onNavigate={onClose} />
                 ))}
             </nav>

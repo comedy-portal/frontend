@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL } from '@/utils/constants'
+import { SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -9,7 +9,6 @@ import {
     buildContentTypeUrl,
     buildContentUrl,
     buildGroupUrl,
-    buildVenueUrl,
 } from '@/utils/helpers/urls'
 import { buildArticleUrl } from '@/utils/helpers/urls'
 import { BlogArticle } from '@/utils/types/blog'
@@ -17,7 +16,6 @@ import { ComedianEntity } from '@/utils/types/comedian'
 import { ComedianBase, GroupBase, PlatformLink } from '@/utils/types/common'
 import { ContentEntity } from '@/utils/types/content'
 import { GroupEntity } from '@/utils/types/group'
-import { VenueEntity } from '@/utils/types/venues'
 
 export type JsonLdData = Record<string, unknown>
 
@@ -39,7 +37,7 @@ export const serializeJsonLd = (data: JsonLdData | JsonLdData[]): string => {
 
 // Section: Site
 
-export const buildOrganizationSchema = (): JsonLdData => {
+export const buildOrganizationSchema = (email: string): JsonLdData => {
     return {
         '@context': SCHEMA_CONTEXT,
         '@type': 'Organization',
@@ -48,7 +46,7 @@ export const buildOrganizationSchema = (): JsonLdData => {
         alternateName: 'Comedy Portal',
         url: buildAbsoluteUrl('/'),
         logo: buildAbsoluteUrl('/icons/icon-512.png'),
-        email: CONTACT_EMAIL,
+        email,
         sameAs: [TELEGRAM_CHANNEL_URL],
     }
 }
@@ -101,7 +99,9 @@ export const buildContentSchema = (content: ContentEntity): JsonLdData => {
         creator: creators,
         actor: content.group ? undefined : creators,
         sameAs: buildSameAs(content.metaInfo?.links),
-        aggregateRating: buildAggregateRating(content.rating.avgRating, content.rating.reviewsCount),
+        aggregateRating: content.rating
+            ? buildAggregateRating(content.rating.avgRating, content.rating.reviewsCount)
+            : undefined,
     })
 }
 
@@ -167,32 +167,6 @@ export const buildGroupSchema = (group: GroupEntity): JsonLdData => {
     })
 }
 
-// Section: Venues
-
-export const buildVenueSchema = (venue: VenueEntity): JsonLdData => {
-    const url = buildAbsoluteUrl(buildVenueUrl(venue.slug))
-    const hasCoordinates = Number.isFinite(venue.lat) && Number.isFinite(venue.lng)
-
-    return compact({
-        '@context': SCHEMA_CONTEXT,
-        '@type': 'EventVenue',
-        '@id': url,
-        url,
-        name: venue.name,
-        description: venue.description,
-        image: assetsUrlBuilder('venues', `${venue.slug}.jpg`),
-        address: venue.address
-            ? compact({
-                  '@type': 'PostalAddress',
-                  streetAddress: venue.address,
-                  addressLocality: venue.city,
-              })
-            : undefined,
-        geo: hasCoordinates ? { '@type': 'GeoCoordinates', latitude: venue.lat, longitude: venue.lng } : undefined,
-        sameAs: buildSameAs(venue.metaInfo?.links),
-    })
-}
-
 // Section: Blog
 
 export const buildArticleSchema = (article: BlogArticle): JsonLdData => {
@@ -232,7 +206,7 @@ export const buildFaqSchema = (items: { question: string; answer: string }[]): J
 // Section: Private helpers
 
 const getContentSchemaType = (type: ContentType | string): string => {
-    switch (type.toLowerCase()) {
+    switch (type.toUpperCase()) {
         case ContentType.SERIES:
             return 'TVSeries'
         case ContentType.PODCAST:

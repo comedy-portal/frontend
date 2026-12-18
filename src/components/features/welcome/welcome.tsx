@@ -5,7 +5,6 @@ import classNames from 'classnames'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { CURRENT_TOP_SPECIAL_YEAR } from '@/utils/constants'
 import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
 
 import { WelcomeLoginButton } from './components/welcome-login-button'
@@ -20,10 +19,11 @@ type Feature = {
 
 type WelcomeProps = {
     username?: string
+    topSpecialYear: number
     isAuth: boolean
 }
 
-export const Welcome = ({ username, isAuth }: WelcomeProps) => {
+export const Welcome = ({ username, topSpecialYear, isAuth }: WelcomeProps) => {
     const features: Feature[] = [
         {
             title: '🔔 Подписывайтесь на комиков и группы',
@@ -44,7 +44,7 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
             title: '🔍 Весь контент в одном месте',
             text: (
                 <div className="space-y-2">
-                    <p>Ищите комиков, шоу или площадки прямо через строку поиска.</p>
+                    <p>Ищите комиков и шоу прямо через строку поиска.</p>
                     <ul className="space-y-1">
                         <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
                             на странице{' '}
@@ -65,14 +65,7 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
                             <Link href="/comedians/groups" className="link">
                                 Группы
                             </Link>{' '}
-                            собраны объединения комиков;
-                        </li>
-                        <li className="relative pl-4 before:absolute before:top-3 before:left-0 before:size-1.5 before:rounded-full before:bg-gray-950">
-                            на странице{' '}
-                            <Link href="/venues" className="link">
-                                Площадки
-                            </Link>{' '}
-                            собраны стендап-клубы и концертные площадки, где проходят выступления на русском языке.
+                            собраны объединения комиков.
                         </li>
                     </ul>
                 </div>
@@ -103,7 +96,7 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
                             всё время
                         </Link>{' '}
                         и&nbsp;за&nbsp;
-                        <Link href={buildTopSpecialUrl(CURRENT_TOP_SPECIAL_YEAR)} className="link">
+                        <Link href={buildTopSpecialUrl(topSpecialYear)} className="link">
                             текущий год
                         </Link>
                         .
@@ -157,7 +150,7 @@ export const Welcome = ({ username, isAuth }: WelcomeProps) => {
             href: '/blog/content-submit',
             text: (
                 <p>
-                    Не&nbsp;нашли любимое шоу, комика или площадку? Сообщите нам! У&nbsp;нас есть удобная{' '}
+                    Не&nbsp;нашли любимое шоу или комика? Сообщите нам! У&nbsp;нас есть удобная{' '}
                     <WelcomeLoginButton caption="форма" href="/content/submit" isAuth={isAuth} /> для
                     предложений&nbsp;&mdash; помогите расширить каталог <strong>Камеди Портал</strong>.
                 </p>

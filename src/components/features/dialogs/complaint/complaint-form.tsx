@@ -2,22 +2,27 @@ import { useFormik } from 'formik'
 import * as yup from 'yup'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { useSettings } from '@/components/providers/settings-provider'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { Radio } from '@/components/ui/forms/radio'
 import { complaintReasons } from '@/messages'
 import { ComplaintReasons } from '@/utils/enums/common'
+import { formatCharactersCount } from '@/utils/helpers/plural'
 import { ReviewComplaintInputs } from '@/utils/redux/services/reviews/reviews.types'
+import { SettingsEntity } from '@/utils/types/settings'
 
 const REASONS = Object.values(ComplaintReasons)
 
-const validationSchema = yup.object().shape({
-    text: yup
-        .string()
-        .trim()
-        .min(20, 'Минимальная длина текста жалобы 20 символов')
-        .max(500, 'Максимальная длина текста жалобы 500 символов'),
-})
+const buildValidationSchema = ({ text }: SettingsEntity['validation']['complaint']) => {
+    return yup.object().shape({
+        text: yup
+            .string()
+            .trim()
+            .min(text.minLength, `Минимальная длина текста жалобы ${formatCharactersCount(text.minLength)}`)
+            .max(text.maxLength, `Максимальная длина текста жалобы ${formatCharactersCount(text.maxLength)}`),
+    })
+}
 
 type ComplaintFormProps = {
     initialValues: ReviewComplaintInputs
@@ -27,12 +32,13 @@ type ComplaintFormProps = {
 
 export const ComplaintForm = ({ initialValues, isLoading, onSubmit }: ComplaintFormProps) => {
     const dialog = useDialog()
+    const settings = useSettings()
 
     const formik = useFormik({
         initialValues,
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema,
+        validationSchema: buildValidationSchema(settings.validation.complaint),
         onSubmit,
     })
 
@@ -65,7 +71,7 @@ export const ComplaintForm = ({ initialValues, isLoading, onSubmit }: ComplaintF
                 />
             </div>
             <div className="flex gap-x-2">
-                <Button type="submit" disabled={isLoading}>
+                <Button type="submit" isLoading={isLoading}>
                     Отправить
                 </Button>
                 <Button variant="outline" disabled={isLoading} onClick={dialog.close}>

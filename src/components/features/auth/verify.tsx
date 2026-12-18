@@ -5,8 +5,10 @@ import { clearLoginAttemptInfo, consumeCode, resendCode } from 'supertokens-web-
 import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { resetSessionState } from '@/utils/redux/features/session-actions'
 import { useAppDispatch } from '@/utils/redux/hooks'
 import { api } from '@/utils/redux/services/api'
+import { ApiErrorResponse } from '@/utils/types/common'
 
 import { ChangeUsername } from './change-username'
 import { VerifyForm } from './verify-form'
@@ -34,6 +36,7 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
 
             if (response.status === 'OK') {
                 await clearLoginAttemptInfo()
+                dispatch(resetSessionState())
                 dispatch(api.util.resetApiState())
 
                 if (response.createdNewRecipeUser) {
@@ -79,15 +82,15 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
     )
 }
 
-const parseSupertokensError = async (error: unknown): Promise<{ statusCode?: number; message?: string }> => {
+const parseSupertokensError = async (error: unknown): Promise<Partial<ApiErrorResponse>> => {
     try {
         if (error instanceof Response) {
-            const data = await error.json()
+            const data: Partial<ApiErrorResponse> = await error.json()
             return { statusCode: data.statusCode, message: data.message }
         }
 
         if (typeof error === 'object' && error !== null) {
-            const { statusCode, message } = error as { statusCode?: number; message?: string }
+            const { statusCode, message } = error as Partial<ApiErrorResponse>
             return { statusCode, message }
         }
     } catch (parseError) {

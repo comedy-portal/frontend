@@ -18,11 +18,11 @@ export const FilterByTypes = ({ value, onChange }: FilterByTypesProps) => {
             <div className="text-sm font-semibold">По типу контента:</div>
             <div className="flex flex-wrap gap-2">
                 {contentTypesDict.map(contentType => {
-                    const isActive = value.includes(contentType.slug)
+                    const isActive = value.includes(contentType.type)
 
                     return (
                         <button
-                            key={`filter-by-types-item-${contentType.slug}`}
+                            key={`filter-by-types-item-${contentType.type}`}
                             type="button"
                             aria-pressed={isActive}
                             className={classNames(
@@ -31,7 +31,7 @@ export const FilterByTypes = ({ value, onChange }: FilterByTypesProps) => {
                                     ? 'bg-gray-500 text-white'
                                     : 'bg-gray-200 text-gray-500 hover:bg-gray-500 hover:text-white',
                             )}
-                            onClick={() => handleToggleType(contentType.slug)}
+                            onClick={() => handleToggleType(contentType.type)}
                         >
                             {contentType.label}
                         </button>

@@ -2,6 +2,8 @@ import { createSlice } from '@reduxjs/toolkit'
 
 import { RootState } from '@/utils/redux/store'
 
+import { resetSessionState } from './session-actions'
+
 type AppState = {
     tripadvancerBannerClosed?: boolean
 }
@@ -17,6 +19,9 @@ const appSlice = createSlice({
         setTripadvancerBannerClosed: (state, action: { payload: boolean }) => {
             state.tripadvancerBannerClosed = action.payload
         },
+    },
+    extraReducers: builder => {
+        builder.addCase(resetSessionState, () => initialState)
     },
 })
 

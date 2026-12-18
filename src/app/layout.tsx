@@ -6,14 +6,8 @@ import { Roboto } from 'next/font/google'
 
 import { YandexMetrika } from '@/components/features/common/yandex-metrika'
 import { TailwindIndicator } from '@/components/ui/tailwind-indicator'
-import {
-    GA_MEASUREMENT_ID,
-    SITE_DESCRIPTION,
-    SITE_LOCALE,
-    SITE_NAME,
-    THEME_COLOR,
-    WEBSITE_DOMAIN,
-} from '@/utils/constants'
+import { getSettings } from '@/services/settings/settings'
+import { GA_MEASUREMENT_ID, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, WEBSITE_DOMAIN } from '@/utils/constants'
 
 import './globals.css'
 
@@ -29,7 +23,6 @@ export const viewport: Viewport = {
     maximumScale: 1,
     userScalable: false,
     viewportFit: 'cover',
-    themeColor: THEME_COLOR,
 }
 
 // Defaults only: canonical and og:url are set per page, a value here would be inherited by every page
@@ -74,11 +67,13 @@ export const metadata: Metadata = {
     },
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    const settings = await getSettings()
+
     return (
         <html lang="ru" className={classNames('h-full', roboto.className)}>
             <body className="h-full antialiased">
-                <Providers>{children}</Providers>
+                <Providers settings={settings}>{children}</Providers>
                 <TailwindIndicator />
                 {GA_MEASUREMENT_ID ? <GoogleAnalytics gaId={GA_MEASUREMENT_ID} /> : null}
                 <YandexMetrika />

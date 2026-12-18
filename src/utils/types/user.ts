@@ -3,8 +3,7 @@ import { ContentType } from '@/utils/enums/common'
 export type UserEntity = {
     id: number
     username: string
-    metaInfo: unknown
-    createdAt: Date
+    metaInfo: Record<string, unknown> | null
     daysSinceRegistration: number
     _count: {
         reviews: number
@@ -18,6 +17,6 @@ export type UserEntity = {
 export type CurrentUser = {
     id: number
     username: string
-    createdAt: Date
+    createdAt: string
     lastEventId: number | null
 }

@@ -17,7 +17,7 @@ export type ContentPreview = {
     month: number | null
     duration: number | null
     metaInfo: EntityMetaInfo | null
-    rating: RatingSummary
+    rating: RatingSummary | null
     contentImages: ImageEntity[]
     reviews?: OwnReview[]
     watchlists?: OwnDateMark[]

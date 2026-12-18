@@ -2,11 +2,12 @@
 
 import { useFormik } from 'formik'
 
+import { useSettings } from '@/components/providers/settings-provider'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { useSaveUsername } from '@/utils/hooks/use-save-username'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
-import { usernameFormSchema } from '@/utils/validation'
+import { buildUsernameFormSchema } from '@/utils/validation'
 
 import { SettingsBlockChangeEmail } from './components/settings-block-change-email'
 import { SettingsRequestDeleteAccount } from './components/settings-request-delete-account'
@@ -19,6 +20,9 @@ type SettingsProps = {
 
 export const Settings = ({ username }: SettingsProps) => {
     const { saveUsername, isLoading } = useSaveUsername()
+    const settings = useSettings()
+
+    const validationSchema = buildUsernameFormSchema(settings.validation.username)
 
     const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
         const { isSaved, error } = await saveUsername(inputs.username)
@@ -36,7 +40,7 @@ export const Settings = ({ username }: SettingsProps) => {
         initialValues: { username },
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema: usernameFormSchema,
+        validationSchema,
         onSubmit: handleSaveUsername,
     })
 
@@ -59,7 +63,7 @@ export const Settings = ({ username }: SettingsProps) => {
                 </div>
 
                 <div className="flex gap-x-2">
-                    <Button type="submit" disabled={isLoading || !formik.dirty} className="w-full sm:w-auto">
+                    <Button type="submit" disabled={!formik.dirty} isLoading={isLoading} className="w-full sm:w-auto">
                         Сохранить настройки
                     </Button>
                 </div>

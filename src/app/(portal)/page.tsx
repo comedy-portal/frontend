@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 
 import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Landing } from '@/components/features/landing/landing'
+import { getSettings } from '@/services/settings/settings'
 import { SITE_NAME } from '@/utils/constants'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/utils/helpers/schema-org'
+import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
 import { withAuth } from '@/utils/supertokens/with-auth'
 
 export const metadata: Metadata = {
@@ -23,11 +25,14 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
+    const settings = await getSettings()
+    const topSpecialYear = getCurrentTopSpecialYear(settings.topSpecials.years)
+
     return (
         <>
-            <JsonLd data={[buildWebSiteSchema(), buildOrganizationSchema()]} />
+            <JsonLd data={[buildWebSiteSchema(), buildOrganizationSchema(settings.supportEmail)]} />
             {await withAuth({
-                render: ({ isAuth }) => <Landing isAuth={isAuth} />,
+                render: ({ isAuth }) => <Landing topSpecialYear={topSpecialYear} isAuth={isAuth} />,
             })}
         </>
     )

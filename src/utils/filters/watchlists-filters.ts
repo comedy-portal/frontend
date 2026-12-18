@@ -66,7 +66,7 @@ export const buildWatchlistsFiltersQueryString = (filters: WatchlistsFiltersStat
     }
 
     if (filters.types.length > 0) {
-        params.set('types', filters.types.join(','))
+        params.set('types', filters.types.map(type => type.toLowerCase()).join(','))
     }
 
     if (filters.min_year !== DEFAULT_WATCHLISTS_FILTERS.min_year) {

@@ -1,7 +1,8 @@
-import { SubscriptionType } from '@/utils/enums/common'
+import { ContentType } from '@/utils/enums/common'
 
 export type NotificationSource = {
-    type: SubscriptionType
+    // Venues are not on the site yet, but the API still sends their events
+    type: 'comedian' | 'group' | 'venue'
     id: number
     name: string
     slug: string
@@ -10,7 +11,7 @@ export type NotificationSource = {
 export type NotificationContent = {
     id: number
     name: string
-    type: string
+    type: ContentType
     contentImages: { url: string }[]
 }
 
@@ -19,5 +20,5 @@ export type NotificationEntity = {
     type: 'CONTENT_CREATED'
     entity: NotificationSource | null
     content: NotificationContent | null
-    createdAt: Date
+    createdAt: string
 }

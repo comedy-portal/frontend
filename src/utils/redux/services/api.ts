@@ -57,7 +57,7 @@ export const api = createApi({
         'ReviewsByContent',
         'Subscriptions',
         'User',
-        'Venues',
+        'UserProfile',
         'Watchlist',
     ],
     endpoints: () => ({}),

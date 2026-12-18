@@ -1,8 +1,6 @@
 export enum Keys {
     ENTER = 'Enter',
     ESCAPE = 'Escape',
-    UP = 'ArrowUp',
-    DOWN = 'ArrowDown',
 }
 
 export enum Platform {
@@ -19,18 +17,19 @@ export enum Platform {
     YOUTUBE = 'YOUTUBE',
 }
 
+// Values as the API sends them; URLs use them in lower case
 export enum ContentType {
-    DISCUSSION = 'discussion',
-    BLOG = 'blog',
-    IMPROV_SHOW = 'improv_show',
-    PODCAST = 'podcast',
-    ROAST_BATTLE = 'roast_battle',
-    SERIES = 'series',
-    SKETCH = 'sketch',
-    SPECIAL = 'special',
-    STANDUP = 'standup',
-    TALK_SHOW = 'talk_show',
-    TEAM_SHOW = 'team_show',
+    DISCUSSION = 'DISCUSSION',
+    BLOG = 'BLOG',
+    IMPROV_SHOW = 'IMPROV_SHOW',
+    PODCAST = 'PODCAST',
+    ROAST_BATTLE = 'ROAST_BATTLE',
+    SERIES = 'SERIES',
+    SKETCH = 'SKETCH',
+    SPECIAL = 'SPECIAL',
+    STANDUP = 'STANDUP',
+    TALK_SHOW = 'TALK_SHOW',
+    TEAM_SHOW = 'TEAM_SHOW',
 }
 
 export enum Order {
@@ -51,5 +50,4 @@ export enum ComplaintReasons {
 export enum SubscriptionType {
     COMEDIAN = 'comedian',
     GROUP = 'group',
-    VENUE = 'venue',
 }

@@ -22,13 +22,7 @@ export default function SettingsLayout(props: { children: React.ReactNode }) {
                 title="Настройки"
                 size="sm"
                 sidebar={{
-                    component: data ? (
-                        <UserSidebar
-                            username={data.username}
-                            daysSinceRegistration={data.daysSinceRegistration}
-                            counts={data._count}
-                        />
-                    ) : null,
+                    component: data ? <UserSidebar initialData={data} /> : null,
                     showOnMobile: false,
                 }}
             >

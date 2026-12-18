@@ -133,7 +133,7 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
                 {codeError ? <p className="mt-1 text-xs text-red-500">{codeError}</p> : null}
             </div>
 
-            <Button type="submit" disabled={isLoading} className="mb-6 w-full">
+            <Button type="submit" isLoading={isLoading} className="mb-6 w-full">
                 Подтвердить
             </Button>
 

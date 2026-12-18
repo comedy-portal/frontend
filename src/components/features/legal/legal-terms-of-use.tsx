@@ -1,8 +1,10 @@
 import Link from 'next/link'
 
-import { CONTACT_EMAIL } from '@/utils/constants'
+type LegalTermsOfUseProps = {
+    supportEmail: string
+}
 
-export const LegalTermsOfUse = () => {
+export const LegalTermsOfUse = ({ supportEmail }: LegalTermsOfUseProps) => {
     return (
         <div className="flex flex-col gap-y-8">
             <div className="space-y-4">
@@ -111,8 +113,8 @@ export const LegalTermsOfUse = () => {
                 <h2 className="text-xl font-semibold">6. Служба поддержки</h2>
                 <p>
                     По&nbsp;вопросам, связанным с&nbsp;работой Сервиса, обращайтесь по&nbsp;адресу:{' '}
-                    <Link href={`mailto:${CONTACT_EMAIL}`} className="link">
-                        {CONTACT_EMAIL}
+                    <Link href={`mailto:${supportEmail}`} className="link">
+                        {supportEmail}
                     </Link>
                 </p>
             </section>

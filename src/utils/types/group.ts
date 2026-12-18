@@ -2,11 +2,11 @@ import { ComedianBase, EntityMetaInfo, GroupBase, ImageEntity, OwnDateMark } fro
 import { ContentPreview } from '@/utils/types/content'
 
 export type GroupEntity = GroupBase & {
-    metaInfo: EntityMetaInfo
-    content: ContentPreview[] | null
-    comedians: ComedianBase[]
+    metaInfo: EntityMetaInfo | null
+    content: ContentPreview[]
+    comedians: (ComedianBase & { comedianImages: ImageEntity[] })[]
     groupImages: ImageEntity[]
     groupSubscriptions?: OwnDateMark[]
-    createdAt: Date
-    updatedAt: Date
+    createdAt: string
+    updatedAt: string
 }

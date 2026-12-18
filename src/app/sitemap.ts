@@ -1,28 +1,29 @@
 import type { MetadataRoute } from 'next'
 
 import { blogArticles } from '@/content/blog'
-import { TOP_SPECIAL_YEARS } from '@/utils/constants'
+import { getSettings } from '@/services/settings/settings'
 import { contentTypesDict } from '@/utils/dict/content-types'
 import { buildAbsoluteUrl, buildArticleUrl, buildContentTypeUrl, buildTopSpecialUrl } from '@/utils/helpers/urls'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const settings = await getSettings()
+
     const pages: MetadataRoute.Sitemap = [
         { url: buildAbsoluteUrl('/'), changeFrequency: 'daily', priority: 1 },
         { url: buildAbsoluteUrl('/content'), changeFrequency: 'daily', priority: 0.9 },
-        ...contentTypesDict.map(({ slug }) => ({
-            url: buildAbsoluteUrl(buildContentTypeUrl(slug)),
+        ...contentTypesDict.map(({ type }) => ({
+            url: buildAbsoluteUrl(buildContentTypeUrl(type)),
             changeFrequency: 'daily' as const,
             priority: 0.8,
         })),
         { url: buildAbsoluteUrl(buildTopSpecialUrl()), changeFrequency: 'daily', priority: 0.9 },
-        ...TOP_SPECIAL_YEARS.map(year => ({
+        ...settings.topSpecials.years.map(year => ({
             url: buildAbsoluteUrl(buildTopSpecialUrl(year)),
             changeFrequency: 'daily' as const,
             priority: 0.9,
         })),
         { url: buildAbsoluteUrl('/comedians'), changeFrequency: 'weekly', priority: 0.8 },
         { url: buildAbsoluteUrl('/comedians/groups'), changeFrequency: 'weekly', priority: 0.7 },
-        { url: buildAbsoluteUrl('/venues'), changeFrequency: 'weekly', priority: 0.7 },
         { url: buildAbsoluteUrl('/blog'), changeFrequency: 'weekly', priority: 0.6 },
         ...blogArticles.map(article => ({
             url: buildAbsoluteUrl(buildArticleUrl(article.slug)),

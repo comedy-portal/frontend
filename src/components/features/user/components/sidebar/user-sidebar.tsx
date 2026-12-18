@@ -1,3 +1,5 @@
+'use client'
+
 import { CircleUserIcon } from 'lucide-react'
 
 import { Share } from '@/components/features/common/share'
@@ -5,23 +7,30 @@ import { RatingHistogram } from '@/components/ui/rating-histogram'
 import { MAX_RATING } from '@/utils/constants'
 import { formatRegistrationDuration } from '@/utils/helpers/registration-date-format'
 import { buildAbsoluteUrl, buildUserUrl } from '@/utils/helpers/urls'
+import { usersAPI } from '@/utils/redux/services/users/users.api'
 import { UserEntity } from '@/utils/types/user'
 
 import { UserSidebarReviewsWithTypes } from './components/user-sidebar-reviews-with-types'
 import { UserSidebarStatRow } from './components/user-sidebar-stat-row'
 
 type UserSidebarProps = {
-    username: string
-    daysSinceRegistration: number
-    counts: UserEntity['_count']
+    initialData: UserEntity
 }
 
-export const UserSidebar = ({ username, daysSinceRegistration, counts }: UserSidebarProps) => {
+// The layout stays mounted while the profile tabs change, so the stats refresh on their own:
+// after the viewer's reviews and watchlist change and when the browser tab gets focus again
+export const UserSidebar = ({ initialData }: UserSidebarProps) => {
+    const { data: queryData } = usersAPI.useGetUserByNameQuery(initialData.username, {
+        refetchOnMountOrArgChange: true,
+        refetchOnFocus: true,
+    })
+
+    const { username, daysSinceRegistration, _count: counts } = queryData ?? initialData
     const ratings = Array.from({ length: MAX_RATING }, (_, index) => counts.reviewsByMark[index + 1] ?? 0)
 
     return (
         <div className="flex flex-col gap-y-6">
-            <div className="relative space-y-6 rounded-2xl bg-white p-12">
+            <div className="relative space-y-6 rounded-2xl bg-white p-12 lg:px-6 xl:px-12">
                 <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
 
                 <div className="flex flex-col items-center space-y-4">

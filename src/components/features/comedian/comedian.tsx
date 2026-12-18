@@ -18,11 +18,11 @@ import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
-import { ComedianEntity } from '@/utils/types/comedian'
+import { ComedianDetailsEntity } from '@/utils/types/comedian'
 
 type ComedianProps = {
     slug: string
-    initialData: ComedianEntity
+    initialData: ComedianDetailsEntity
     isAuth: boolean
 }
 

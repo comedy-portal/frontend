@@ -67,7 +67,7 @@ export const SignUpForm = ({ status, isLoading, onSubmit }: SignUpFormProps) => 
                 />
             </div>
 
-            <Button type="submit" disabled={isLoading} className="mb-4 w-full">
+            <Button type="submit" isLoading={isLoading} className="mb-4 w-full">
                 Продолжить
             </Button>
 

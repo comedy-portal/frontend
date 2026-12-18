@@ -1,5 +1,5 @@
 import { api } from '@/utils/redux/services/api'
-import { getContentUserDataTags, patchContentUserData } from '@/utils/redux/services/cache'
+import { USER_PROFILE_TAG, patchContentUserData } from '@/utils/redux/services/cache'
 
 import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 
@@ -35,7 +35,7 @@ export const watchlistsAPI = api.injectEndpoints({
             onQueryStarted: async (contentId, { dispatch, queryFulfilled }) => {
                 const patches = dispatch(
                     patchContentUserData(contentId, content => {
-                        content.watchlists = [{ createdAt: new Date() }]
+                        content.watchlists = [{ createdAt: new Date().toISOString() }]
                     }),
                 )
 
@@ -45,7 +45,8 @@ export const watchlistsAPI = api.injectEndpoints({
                     patches.forEach(patch => patch.undo())
                 }
             },
-            invalidatesTags: (result, error, contentId) => getContentUserDataTags(contentId),
+            // The optimistic patch updates the content everywhere, so loaded pages of lists are not refetched
+            invalidatesTags: [{ type: 'Watchlist', id: 'LIST' }, USER_PROFILE_TAG],
         }),
         deleteFromWatchlist: build.mutation<void, number>({
             query: contentId => ({
@@ -66,7 +67,7 @@ export const watchlistsAPI = api.injectEndpoints({
                     patches.forEach(patch => patch.undo())
                 }
             },
-            invalidatesTags: (result, error, contentId) => getContentUserDataTags(contentId),
+            invalidatesTags: [{ type: 'Watchlist', id: 'LIST' }, USER_PROFILE_TAG],
         }),
     }),
     overrideExisting: false,

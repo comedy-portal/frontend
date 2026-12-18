@@ -2,16 +2,16 @@ import { useEffect } from 'react'
 
 import { useDebounceCallback } from 'usehooks-ts'
 
+import { useSettings } from '@/components/providers/settings-provider'
 import { messages } from '@/messages'
 import { formatComedianName } from '@/utils/helpers/authors'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
-import { buildComedianUrl, buildContentUrl, buildGroupUrl, buildVenueUrl } from '@/utils/helpers/urls'
+import { buildComedianUrl, buildContentUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { searchAPI } from '@/utils/redux/services/search/search.api'
 
 import { SearchResultItem } from './search-result-item'
 import { SearchResultSkeleton } from './search-result-skeleton'
 
-const SEARCH_MIN_LENGTH = 3
 const SEARCH_DEBOUNCE_MS = 500
 
 type SearchResultProps = {
@@ -21,31 +21,30 @@ type SearchResultProps = {
 }
 
 export const SearchResult = ({ searchTerm, isResultVisible, onSelect }: SearchResultProps) => {
+    const settings = useSettings()
+
     const [search, { data, isSuccess, isError }] = searchAPI.useLazySearchQuery()
 
     const debouncedSearch = useDebounceCallback(search, SEARCH_DEBOUNCE_MS)
 
+    const { minLength, maxLength } = settings.validation.searchQuery
     const query = searchTerm.trim()
-    const isQueryLongEnough = query.length >= SEARCH_MIN_LENGTH
-    const items = isSuccess && isQueryLongEnough ? data : null
+    const isQueryValid = query.length >= minLength && query.length <= maxLength
+    const items = isSuccess && isQueryValid ? data : null
     const isEmpty =
-        items !== null &&
-        items.comedians.length === 0 &&
-        items.groups.length === 0 &&
-        items.content.length === 0 &&
-        items.venues.length === 0
+        items !== null && items.comedians.length === 0 && items.groups.length === 0 && items.content.length === 0
 
     useEffect(() => {
-        if (isQueryLongEnough) {
+        if (isQueryValid) {
             void debouncedSearch({ query })
         }
-    }, [debouncedSearch, isQueryLongEnough, query])
+    }, [debouncedSearch, isQueryValid, query])
 
     if (isError) {
         return <div className="p-3 text-sm text-red-500">{messages.COMMON_ERROR_MESSAGE}</div>
     }
 
-    if (!isQueryLongEnough || !isResultVisible) {
+    if (!isQueryValid || !isResultVisible) {
         return null
     }
 
@@ -100,21 +99,6 @@ export const SearchResult = ({ searchTerm, isResultVisible, onSelect }: SearchRe
                             key={`search-result-item-group-${item.slug}`}
                             title={item.name}
                             href={buildGroupUrl(item.slug)}
-                            onSelect={onSelect}
-                        />
-                    ))}
-                </div>
-            ) : null}
-
-            {items.venues.length > 0 ? (
-                <div>
-                    <div className="p-2 text-sm text-gray-500">Площадки</div>
-                    {items.venues.map(item => (
-                        <SearchResultItem
-                            key={`search-result-item-venue-${item.slug}`}
-                            title={item.name}
-                            info={`${item.city}, ${item.address}`}
-                            href={buildVenueUrl(item.slug)}
                             onSelect={onSelect}
                         />
                     ))}

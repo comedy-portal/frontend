@@ -14,13 +14,7 @@ export default function SubscriptionsLayout(props: { children: React.ReactNode }
                 size="sm"
                 nav={SUBSCRIPTIONS_NAV}
                 sidebar={{
-                    component: data ? (
-                        <UserSidebar
-                            username={data.username}
-                            daysSinceRegistration={data.daysSinceRegistration}
-                            counts={data._count}
-                        />
-                    ) : null,
+                    component: data ? <UserSidebar initialData={data} /> : null,
                     showOnMobile: false,
                 }}
             >

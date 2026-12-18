@@ -7,6 +7,6 @@ export const FooterAuthWrapper = async () => {
     const settings = await getSettings()
 
     return withAuth({
-        render: ({ isAuth }) => <Footer currentYear={settings.currentYear} isAuth={isAuth} />,
+        render: ({ isAuth }) => <Footer settings={settings} isAuth={isAuth} />,
     })
 }

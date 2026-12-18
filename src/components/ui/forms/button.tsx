@@ -1,9 +1,9 @@
 import { ButtonHTMLAttributes } from 'react'
 
 import classNames from 'classnames'
+import { LoaderCircleIcon } from 'lucide-react'
 
-const BASE_CLASSES =
-    'cursor-pointer rounded-lg font-bold focus:outline-none disabled:cursor-no-drop disabled:opacity-30'
+const BASE_CLASSES = 'cursor-pointer rounded-lg font-bold focus:outline-none disabled:cursor-no-drop'
 
 const SIZE_CLASSES = {
     sm: 'h-8 px-4 text-xs',
@@ -26,6 +26,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     size?: 'sm' | 'md' | 'lg'
     variant?: 'primary' | 'outline'
     intent?: 'default' | 'danger'
+    isLoading?: boolean
 }
 
 // `type` defaults to "button": a button inside a form must not submit it unless asked to
@@ -34,14 +35,29 @@ export const Button = ({
     variant = 'primary',
     intent = 'default',
     type = 'button',
+    isLoading = false,
+    disabled,
     className,
+    children,
     ...buttonProps
 }: ButtonProps) => {
     return (
         <button
             {...buttonProps}
             type={type}
-            className={classNames(BASE_CLASSES, SIZE_CLASSES[size], VARIANT_CLASSES[variant][intent], className)}
-        />
+            disabled={disabled || isLoading}
+            aria-busy={isLoading}
+            className={classNames(
+                BASE_CLASSES,
+                SIZE_CLASSES[size],
+                VARIANT_CLASSES[variant][intent],
+                // A loading button stays readable, so the spinner is visible
+                isLoading ? 'inline-flex items-center justify-center gap-x-2 opacity-70' : 'disabled:opacity-30',
+                className,
+            )}
+        >
+            {isLoading ? <LoaderCircleIcon size={16} className="shrink-0 animate-spin" aria-hidden /> : null}
+            {children}
+        </button>
     )
 }

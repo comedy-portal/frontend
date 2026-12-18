@@ -17,12 +17,12 @@ export const UserSidebarStatRow = ({ label, value, variant = 'main' }: UserSideb
 
             <div
                 className={classNames(
-                    'mt-1 grow border-dotted',
+                    'mt-1 min-w-2 grow border-dotted',
                     isMain ? 'h-1.25 border-b-2 border-black/40' : 'h-1 border-b border-black/25',
                 )}
             />
 
-            <div className={classNames('font-bold', isMain ? 'text-xl' : null)}>{value}</div>
+            <div className={classNames('shrink-0 font-bold', isMain ? 'text-xl' : null)}>{value}</div>
         </li>
     )
 }

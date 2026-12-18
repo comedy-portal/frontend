@@ -1,13 +1,8 @@
 import { apiFetch } from '@/services/api-fetch'
-
-export type Settings = {
-    currentYear: number
-    currentYearTopSpecialsMinReviewsCount: number
-    topContentMinReviewsCount: number
-}
+import { SettingsEntity } from '@/utils/types/settings'
 
 const SETTINGS_REVALIDATE_SECONDS = 300
 
-export const getSettings = (): Promise<Settings> => {
-    return apiFetch<Settings>('/settings', { revalidate: SETTINGS_REVALIDATE_SECONDS })
+export const getSettings = (): Promise<SettingsEntity> => {
+    return apiFetch<SettingsEntity>('/settings', { revalidate: SETTINGS_REVALIDATE_SECONDS })
 }
