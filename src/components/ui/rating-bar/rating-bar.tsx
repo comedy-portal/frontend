@@ -17,7 +17,6 @@ const MARKS = Array.from({ length: MAX_RATING }, (_, index) => index + 1)
 
 type RatingBarProps = {
     value: number
-    reviewsCount?: number
     caption: string
     error?: string
     isEditable?: boolean
@@ -26,16 +25,7 @@ type RatingBarProps = {
     onClick?: () => void
 }
 
-export const RatingBar = ({
-    value,
-    reviewsCount,
-    caption,
-    error,
-    isEditable,
-    isHighlight,
-    onChange,
-    onClick,
-}: RatingBarProps) => {
+export const RatingBar = ({ value, caption, error, isEditable, isHighlight, onChange, onClick }: RatingBarProps) => {
     const [hoveredMark, setHoveredMark] = useState<number | null>(null)
 
     const currentRating = hoveredMark ?? value
@@ -71,9 +61,6 @@ export const RatingBar = ({
                 <div className="flex w-full flex-col gap-y-2">
                     <div className="flex items-center justify-between text-gray-700">
                         <div className="font-bold">{caption}</div>
-
-                        {/* temporary hidden */}
-                        {/* {reviewsCount ? <div className="text-sm text-gray-500">Оценок: {reviewsCount}</div> : null} */}
 
                         {onClick ? (
                             <button

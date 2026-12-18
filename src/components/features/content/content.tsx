@@ -72,11 +72,7 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
                 <div className="flex shrink-0 flex-col gap-y-6 sm:w-92">
                     <h1 className="text-4xl font-bold">{content.name}</h1>
 
-                    <RatingBar
-                        value={content.rating?.avgRating ?? 0}
-                        reviewsCount={content.rating?.reviewsCount ?? 0}
-                        caption="Общий рейтинг"
-                    />
+                    <RatingBar value={content.rating?.avgRating ?? 0} caption="Общий рейтинг" />
 
                     {isUserDataLoading ? (
                         <Skeleton className="flex flex-col gap-y-6">
