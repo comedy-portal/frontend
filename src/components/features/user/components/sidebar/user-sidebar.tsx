@@ -10,7 +10,9 @@ import { buildAbsoluteUrl, buildUserUrl } from '@/utils/helpers/urls'
 import { usersAPI } from '@/utils/redux/services/users/users.api'
 import { UserEntity } from '@/utils/types/user'
 
+import { UserSidebarAbout } from './components/user-sidebar-about'
 import { UserSidebarReviewsWithTypes } from './components/user-sidebar-reviews-with-types'
+import { UserSidebarSocial } from './components/user-sidebar-social'
 import { UserSidebarStatRow } from './components/user-sidebar-stat-row'
 
 type UserSidebarProps = {
@@ -25,11 +27,11 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
         refetchOnFocus: true,
     })
 
-    const { username, daysSinceRegistration, _count: counts } = queryData ?? initialData
+    const { username, about, social, daysSinceRegistration, _count: counts } = queryData ?? initialData
     const ratings = Array.from({ length: MAX_RATING }, (_, index) => counts.reviewsByMark[index + 1] ?? 0)
 
     return (
-        <div className="flex flex-col gap-y-6">
+        <div className="flex flex-col gap-y-12">
             <div className="relative space-y-6 rounded-2xl bg-white p-12 lg:px-6 xl:px-12">
                 <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
 
@@ -52,8 +54,13 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
                 <div className="absolute -bottom-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
             </div>
 
-            {counts.reviews > 0 ? <RatingHistogram ratings={ratings} /> : null}
-            <Share title={username} url={buildAbsoluteUrl(buildUserUrl(username))} />
+            {/* The same spacing and headings as the sidebar of a comedian or a group */}
+            <div className="flex flex-col gap-y-6">
+                {about ? <UserSidebarAbout about={about} /> : null}
+                {counts.reviews > 0 ? <RatingHistogram ratings={ratings} /> : null}
+                <UserSidebarSocial social={social} />
+                <Share title={username} url={buildAbsoluteUrl(buildUserUrl(username))} />
+            </div>
         </div>
     )
 }

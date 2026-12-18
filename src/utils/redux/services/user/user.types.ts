@@ -1,4 +1,4 @@
-import { CurrentUser } from '@/utils/types/user'
+import { CurrentUser, SocialLinks } from '@/utils/types/user'
 
 export type GetUserDataResponse = CurrentUser
 
@@ -8,6 +8,11 @@ export type ChangeUserNameInputs = {
 
 export type ChangeUserNameInputsResponse = {
     status: 'OK' | 'USERNAME_ALREADY_EXISTS_ERROR'
+}
+
+export type UpdateProfileInputs = {
+    about: string
+    social: SocialLinks
 }
 
 export type ChangeUserEmailInputs = {

@@ -4,7 +4,7 @@ Context for agents and new contributors. Read it before changing the code; updat
 
 ## Product
 
-«Камеди Портал» (https://comedyportal.me) is a Russian-language catalog of stand-up specials and comedy shows: ratings and reviews from users, top lists by year, comedian and group profiles, a blog, subscriptions to comedians with notifications, personal watchlists. The audience is Russian-speaking, inside and outside Russia (Instagram links are hidden and the Tripadvancer banner is not shown for visitors from Russia).
+«Камеди Портал» (https://comedyportal.me) is a Russian-language catalog of stand-up specials and comedy shows: ratings and reviews from users, top lists by year, comedian and group profiles, a blog, subscriptions to comedians with notifications, personal watchlists. The audience is Russian-speaking, inside and outside Russia (Instagram links, and Facebook and Threads links in user profiles, are hidden and the Tripadvancer banner is not shown for visitors from Russia).
 
 The repository `comedy-portal` has two projects:
 
@@ -76,7 +76,8 @@ src/
 ## SEO
 
 - Every indexable page sets metadata with `createMetadata({ path, ... })`. The root layout has no canonical or `og:url` on purpose: Next.js inherits metadata, and a canonical in the layout became the canonical of every page. Titles use the template `%s — Камеди Портал`.
-- Personal, service and thin pages pass `noindex: true` (follow stays on): `/me/*`, user watchlists, users without reviews. `/auth/*` is `noindex, nofollow`.
+- Personal, service and thin pages pass `noindex: true` (follow stays on): `/me/*`, the private profile tabs, user watchlists, users without reviews. `/auth/*` is `noindex, nofollow`.
+- The profile (`/users/[username]`) has public tabs (reviews, watchlist) and the owner's tabs (`/subscriptions`, `/settings`, built by `buildUserNav(username, isOwner)`); an owner's tab returns 404 for anyone else. The notifications page (`/me/notifications`) stands alone, without tabs. The profile shows the user's "about" text and social links (`dict/social-apps.ts`: the link is the app's address followed by the username; Facebook, Instagram and Threads are hidden for visitors from Russia, `useAreMetaLinksAllowed`), saved together with the username on the settings tab.
 - Structured data: `<JsonLd data={...} />` in the route file with builders from `utils/helpers/schema-org.ts` (Movie/TVSeries/PodcastSeries for content, Person, PerformingGroup, BlogPosting, ItemList for tops, BreadcrumbList, FAQPage, WebSite + Organization on the home page). `serializeJsonLd` escapes `<`. Empty fields are dropped by `compact`.
 - URLs are built with `utils/helpers/urls.ts`; the content type in `/content/<type>/<id>` is canonicalized with a 308 redirect, `/content/SPECIAL` redirects to `/content/special`.
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
@@ -247,6 +248,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Reply in Russian. Report briefly: what changed, what was kept on purpose and why, what the owner must do, exact check results.
 - The owner values careful, context-aware work across the whole affected feature, especially for naming. Make reasonable decisions and finish reversible work without asking for routine confirmation; ask only when information or approval is really missing.
 - Do not expand a request into unrelated refactoring.
+- Plans of both projects are in `ROADMAP.md` of the frontend. Read a feature's entry before working on it, add the decisions made on the way and remove the entry once the feature ships.
 - Do not commit or push unless asked. Preserve local edits; focused changes over rewrites.
 - After a change run `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build`. The build fetches `/settings` from the API while prerendering, so it needs a reachable API (or a local mock).
 

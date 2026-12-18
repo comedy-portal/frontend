@@ -1,5 +1,3 @@
-import { useRouter } from 'next/navigation'
-
 import { useToast } from '@/components/providers/toast-provider'
 import { messages } from '@/messages'
 import { userAPI } from '@/utils/redux/services/user/user.api'
@@ -10,8 +8,8 @@ type SaveUsernameResult = {
 }
 
 // Shared by the username dialog after sign-up and the settings page; the caller shows `error` under its field
+// and the success, as the settings page saves the username together with the rest of the profile
 export const useSaveUsername = () => {
-    const router = useRouter()
     const toast = useToast()
 
     const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
@@ -21,9 +19,6 @@ export const useSaveUsername = () => {
             const response = await changeUsername({ username: username.trim() }).unwrap()
 
             if (response.status === 'OK') {
-                toast.success('Имя пользователя успешно изменено')
-                router.refresh()
-
                 return { isSaved: true }
             }
 

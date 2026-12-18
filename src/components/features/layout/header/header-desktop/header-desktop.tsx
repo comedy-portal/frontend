@@ -12,7 +12,13 @@ import { SiteLogo } from '@/components/features/common/site-logo'
 import { useSettings } from '@/components/providers/settings-provider'
 import { Keys } from '@/utils/enums/common'
 import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
-import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
+import {
+    buildTopSpecialUrl,
+    buildUserSettingsUrl,
+    buildUserSubscriptionsUrl,
+    buildUserUrl,
+    buildUserWatchlistsUrl,
+} from '@/utils/helpers/urls'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
 import { HeaderLogin } from '../components/header-login'
@@ -98,11 +104,11 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
                                         onClick={handleCloseMenu}
                                     >
                                         <StarIcon size={20} />
-                                        Оценки и рецензии
+                                        Оценки
                                     </Link>
 
                                     <Link
-                                        href={`${buildUserUrl(username)}/watchlists`}
+                                        href={buildUserWatchlistsUrl(username)}
                                         className={MENU_LINK_CLASS_NAME}
                                         onClick={handleCloseMenu}
                                     >
@@ -111,7 +117,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
                                     </Link>
 
                                     <Link
-                                        href="/me/subscriptions"
+                                        href={buildUserSubscriptionsUrl(username)}
                                         className={MENU_LINK_CLASS_NAME}
                                         onClick={handleCloseMenu}
                                     >
@@ -120,7 +126,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
                                     </Link>
 
                                     <Link
-                                        href="/me/settings"
+                                        href={buildUserSettingsUrl(username)}
                                         className={MENU_LINK_CLASS_NAME}
                                         onClick={handleCloseMenu}
                                     >

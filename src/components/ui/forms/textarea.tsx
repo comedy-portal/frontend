@@ -24,7 +24,7 @@ export const Textarea = ({ ref, error, className, ...textareaProps }: TextareaPr
                     ref={ref}
                     aria-invalid={error ? true : undefined}
                     className={classNames(
-                        'w-full resize-none rounded-lg border border-gray-300 bg-white p-3 align-top focus:outline-none disabled:cursor-no-drop disabled:opacity-30',
+                        'w-full resize-none rounded-lg border border-gray-300 bg-white p-3 align-top text-sm focus:outline-none disabled:cursor-no-drop disabled:opacity-30',
                         error ? 'border-red-500' : 'hover:border-gray-400 focus:border-gray-400',
                     )}
                 />

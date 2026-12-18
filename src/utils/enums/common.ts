@@ -3,6 +3,17 @@ export enum Keys {
     ESCAPE = 'Escape',
 }
 
+// Social networks a user can link in the profile
+export enum SocialApp {
+    FACEBOOK = 'FACEBOOK',
+    INSTAGRAM = 'INSTAGRAM',
+    TELEGRAM = 'TELEGRAM',
+    THREADS = 'THREADS',
+    TIKTOK = 'TIKTOK',
+    X = 'X',
+    YOUTUBE = 'YOUTUBE',
+}
+
 export enum Platform {
     BOOSTY = 'BOOSTY',
     INSTAGRAM = 'INSTAGRAM',

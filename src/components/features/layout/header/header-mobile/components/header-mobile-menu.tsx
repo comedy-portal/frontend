@@ -4,7 +4,13 @@ import { useScrollLock } from 'usehooks-ts'
 import { Search } from '@/components/features/common/search/search'
 import { useSettings } from '@/components/providers/settings-provider'
 import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
-import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
+import {
+    buildTopSpecialUrl,
+    buildUserSettingsUrl,
+    buildUserSubscriptionsUrl,
+    buildUserUrl,
+    buildUserWatchlistsUrl,
+} from '@/utils/helpers/urls'
 
 import { HeaderLogin } from '../../components/header-login'
 import { HeaderSignoutButton } from '../../components/header-signout-button'
@@ -33,10 +39,10 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
     const userNav: HeaderMobileMenuLinkItem[] = username
         ? [
               { href: buildUserUrl(username), label: username, IconComponent: CircleUserIcon, shouldScroll: false },
-              { href: buildUserUrl(username), label: 'Оценки и рецензии', IconComponent: StarIcon },
-              { href: `${buildUserUrl(username)}/watchlists`, label: 'Избранное', IconComponent: BookmarkIcon },
-              { href: '/me/subscriptions', label: 'Подписки', IconComponent: UsersIcon },
-              { href: '/me/settings', label: 'Настройки', IconComponent: SettingsIcon },
+              { href: buildUserUrl(username), label: 'Оценки', IconComponent: StarIcon },
+              { href: buildUserWatchlistsUrl(username), label: 'Избранное', IconComponent: BookmarkIcon },
+              { href: buildUserSubscriptionsUrl(username), label: 'Подписки', IconComponent: UsersIcon },
+              { href: buildUserSettingsUrl(username), label: 'Настройки', IconComponent: SettingsIcon },
           ]
         : []
 

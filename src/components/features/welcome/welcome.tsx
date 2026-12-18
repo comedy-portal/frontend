@@ -5,7 +5,7 @@ import classNames from 'classnames'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { buildTopSpecialUrl, buildUserUrl } from '@/utils/helpers/urls'
+import { buildTopSpecialUrl, buildUserSettingsUrl, buildUserUrl } from '@/utils/helpers/urls'
 
 import { WelcomeLoginButton } from './components/welcome-login-button'
 
@@ -137,8 +137,12 @@ export const Welcome = ({ username, topSpecialYear, isAuth }: WelcomeProps) => {
                     </ul>
                     <p className="mt-4">
                         💡 Совет: сразу{' '}
-                        <WelcomeLoginButton caption="поменяйте свой никнейм" href="/me/settings" isAuth={isAuth} />.
-                        По&nbsp;умолчанию выдаётся базовый, а&nbsp;уникальное имя сделает Ваш профиль заметнее.
+                        <WelcomeLoginButton
+                            caption="поменяйте свой никнейм"
+                            href={username ? buildUserSettingsUrl(username) : '/'}
+                            isAuth={isAuth}
+                        />
+                        . По&nbsp;умолчанию выдаётся базовый, а&nbsp;уникальное имя сделает Ваш профиль заметнее.
                     </p>
                 </div>
             ),

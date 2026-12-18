@@ -15,6 +15,8 @@ export type SettingsEntity = {
     currentYear: number
     validation: {
         username: LengthLimits
+        about: { maxLength: number }
+        socialUsername: { maxLength: number }
         review: { mark: RangeLimits; text: LengthLimits }
         complaint: { text: LengthLimits }
         rating: RangeLimits

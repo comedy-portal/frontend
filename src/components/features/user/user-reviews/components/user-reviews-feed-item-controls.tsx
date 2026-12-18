@@ -41,6 +41,7 @@ export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedIt
             <Confirmation
                 title="Удаление рецензии"
                 message="Вы уверены, что хотите удалить эту рецензию? Это действие необратимо."
+                intent="danger"
                 onConfirm={handleDeleteReview}
             />,
         )

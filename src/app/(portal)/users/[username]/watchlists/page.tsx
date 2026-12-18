@@ -4,7 +4,7 @@ import { UserWatchlists } from '@/components/features/user/user-watchlists/user-
 import { getSettings } from '@/services/settings/settings'
 import { getUserByName } from '@/services/users/users'
 import { createMetadata } from '@/utils/helpers/metadata'
-import { buildUserUrl } from '@/utils/helpers/urls'
+import { buildUserWatchlistsUrl } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
 
 type Params = Promise<{ username: string }>
@@ -16,7 +16,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
     return createMetadata({
         title: `Избранное пользователя ${user.username}`,
         description: `Стендап-спешлы и шоу, которые ${user.username} сохранил в избранное на Камеди Портал.`,
-        path: `${buildUserUrl(user.username)}/watchlists`,
+        path: buildUserWatchlistsUrl(user.username),
         type: 'profile',
         noindex: true,
     })

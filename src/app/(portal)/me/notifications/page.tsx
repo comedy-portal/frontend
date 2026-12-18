@@ -1,32 +1,34 @@
 import type { Metadata } from 'next'
 
 import { Layout } from '@/components/features/layout/layout/layout'
+import { Notifications } from '@/components/features/me/notifications/notifications'
 import { UserSidebar } from '@/components/features/user/components/sidebar/user-sidebar'
 import { getCurrentUserProfile } from '@/services/user/user'
 import { createMetadata } from '@/utils/helpers/metadata'
+import { NOTIFICATIONS_URL } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
 
 export const metadata: Metadata = createMetadata({
-    title: 'Настройки',
-    description: 'Настройки вашего профиля и персональных данных на Камеди Портал.',
-    path: '/me/settings',
+    title: 'Уведомления',
+    description: 'Смотрите последние уведомления о новых спешлах, шоу и активности на Камеди Портал.',
+    path: NOTIFICATIONS_URL,
     noindex: true,
 })
 
-export default function SettingsLayout(props: { children: React.ReactNode }) {
+export default function NotificationsPage() {
     return withAuth({
         onUnauth: 'notFound',
         getAuthData: getCurrentUserProfile,
         render: ({ data }) => (
             <Layout
-                title="Настройки"
+                title="Уведомления"
                 size="sm"
                 sidebar={{
                     component: data ? <UserSidebar initialData={data} /> : null,
                     showOnMobile: false,
                 }}
             >
-                {props.children}
+                <Notifications />
             </Layout>
         ),
     })

@@ -1,6 +1,6 @@
 import * as yup from 'yup'
 
-import { ContentType } from '@/utils/enums/common'
+import { ContentType, SocialApp } from '@/utils/enums/common'
 import { formatCharactersCount } from '@/utils/helpers/plural'
 import { SettingsEntity } from '@/utils/types/settings'
 
@@ -19,18 +19,46 @@ const EMAIL_REGEX =
 
 export const emailSchema = yup.string().trim().required('Введите почту').matches(EMAIL_REGEX, 'Введите почту')
 
+const SOCIAL_USERNAME_REGEX = /^@?[a-zA-Z0-9._-]+$/
+
 // Limits come from the backend settings
-export const buildUsernameFormSchema = ({ minLength, maxLength }: SettingsEntity['validation']['username']) => {
+const buildUsernameSchema = ({ minLength, maxLength }: SettingsEntity['validation']['username']) => {
+    return yup
+        .string()
+        .trim()
+        .min(minLength, `Минимальная длина имени пользователя ${formatCharactersCount(minLength)}`)
+        .max(maxLength, `Максимальная длина имени пользователя ${formatCharactersCount(maxLength)}`)
+        .matches(
+            /^[a-zA-Z0-9_-]+$/,
+            'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
+        )
+        .required('Имя пользователя обязательно')
+}
+
+export const buildUsernameFormSchema = (limits: SettingsEntity['validation']['username']) => {
+    return yup.object({ username: buildUsernameSchema(limits) })
+}
+
+// An empty social username removes the link, so only a filled one is checked
+export const buildSettingsFormSchema = (validation: SettingsEntity['validation']) => {
+    const socialUsernameSchema = yup
+        .string()
+        .trim()
+        .max(
+            validation.socialUsername.maxLength,
+            `Максимальная длина ${formatCharactersCount(validation.socialUsername.maxLength)}`,
+        )
+        .matches(SOCIAL_USERNAME_REGEX, {
+            message: 'Только имя пользователя: латинские буквы, цифры и символы . _ -',
+            excludeEmptyString: true,
+        })
+
     return yup.object({
-        username: yup
+        username: buildUsernameSchema(validation.username),
+        about: yup
             .string()
             .trim()
-            .min(minLength, `Минимальная длина имени пользователя ${formatCharactersCount(minLength)}`)
-            .max(maxLength, `Максимальная длина имени пользователя ${formatCharactersCount(maxLength)}`)
-            .matches(
-                /^[a-zA-Z0-9_-]+$/,
-                'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
-            )
-            .required('Имя пользователя обязательно'),
+            .max(validation.about.maxLength, `Максимальная длина ${formatCharactersCount(validation.about.maxLength)}`),
+        social: yup.object(Object.fromEntries(Object.values(SocialApp).map(app => [app, socialUsernameSchema]))),
     })
 }

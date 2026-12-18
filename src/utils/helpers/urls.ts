@@ -35,14 +35,39 @@ export const buildArticleUrl = (slug: string): string => {
 
 // Users
 
+export const NOTIFICATIONS_URL = '/me/notifications'
+
 export const buildUserUrl = (username: string): string => {
     return `/users/${username}`
 }
 
-export const buildUserNav = (username: string) => {
-    return [
+export const buildUserWatchlistsUrl = (username: string): string => {
+    return `${buildUserUrl(username)}/watchlists`
+}
+
+export const buildUserSubscriptionsUrl = (username: string): string => {
+    return `${buildUserUrl(username)}/subscriptions`
+}
+
+export const buildUserSettingsUrl = (username: string): string => {
+    return `${buildUserUrl(username)}/settings`
+}
+
+// Subscriptions and settings are only the owner's tabs
+export const buildUserNav = (username: string, isOwner: boolean) => {
+    const publicNav = [
         { label: 'Оценки', href: buildUserUrl(username) },
-        { label: 'Избранное', href: `${buildUserUrl(username)}/watchlists` },
+        { label: 'Избранное', href: buildUserWatchlistsUrl(username) },
+    ]
+
+    if (!isOwner) {
+        return publicNav
+    }
+
+    return [
+        ...publicNav,
+        { label: 'Подписки', href: buildUserSubscriptionsUrl(username) },
+        { label: 'Настройки', href: buildUserSettingsUrl(username) },
     ]
 }
 

@@ -2,6 +2,7 @@ import { BellIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
+import { NOTIFICATIONS_URL } from '@/utils/helpers/urls'
 import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
 import { getLastEventId } from '@/utils/redux/features/user-slice'
 import { useAppSelector } from '@/utils/redux/hooks'
@@ -25,7 +26,7 @@ export const HeaderNotificationsBell = ({ onNavigate }: HeaderNotificationsBellP
 
     return (
         <Link
-            href="/me/subscriptions/notifications"
+            href={NOTIFICATIONS_URL}
             aria-label={hasNew ? 'Уведомления, есть новые' : 'Уведомления'}
             className="relative cursor-pointer text-gray-300 hover:text-white"
             onClick={onNavigate}

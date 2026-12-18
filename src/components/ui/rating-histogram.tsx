@@ -19,8 +19,8 @@ export const RatingHistogram = ({ ratings }: RatingHistogramProps) => {
     const maxCount = Math.max(...ratings)
 
     return (
-        <section className="space-y-6">
-            <h3 className="font-bold">Распределение оценок</h3>
+        <section className="space-y-4">
+            <h2 className="font-bold">Распределение оценок</h2>
             <div className="flex h-36 w-full gap-1">
                 {ratings.map((count, index) => {
                     const mark = index + 1

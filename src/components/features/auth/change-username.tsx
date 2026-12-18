@@ -1,7 +1,10 @@
 import { useFormik } from 'formik'
 
+import { useRouter } from 'next/navigation'
+
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useSettings } from '@/components/providers/settings-provider'
+import { useToast } from '@/components/providers/toast-provider'
 import { CommonError } from '@/components/ui/common-error'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
@@ -13,7 +16,9 @@ import { buildUsernameFormSchema } from '@/utils/validation'
 
 export const ChangeUsername = () => {
     const dialog = useDialog()
+    const router = useRouter()
     const settings = useSettings()
+    const toast = useToast()
     const { data, isSuccess, isError } = userAPI.useGetUserDataQuery()
     const { saveUsername, isLoading } = useSaveUsername()
 
@@ -24,6 +29,8 @@ export const ChangeUsername = () => {
         const { isSaved, error } = await saveUsername(inputs.username)
 
         if (isSaved) {
+            toast.success('Имя пользователя успешно изменено')
+            router.refresh()
             dialog.close()
         }
 
