@@ -1,8 +1,7 @@
-import ScrollContainer from 'react-indiana-drag-scroll'
-
 import { ContentBlock } from '@/components/features/common/content-block/content-block'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
+import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { ContentEntity } from '@/utils/types/content'
 
@@ -42,7 +41,7 @@ export const LandingContentScroller = ({
     }
 
     return (
-        <ScrollContainer className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto">
+        <HorizontalScroller className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto">
             {items.map((item, index) => (
                 <ContentBlock
                     key={`landing-content-feed-item-${item.id}`}
@@ -52,6 +51,6 @@ export const LandingContentScroller = ({
                     isAuth={isAuth}
                 />
             ))}
-        </ScrollContainer>
+        </HorizontalScroller>
     )
 }

@@ -1,9 +1,8 @@
 'use client'
 
-import ScrollContainer from 'react-indiana-drag-scroll'
-
 import { ComedianBlock } from '@/components/features/common/comedian-block/comedian-block'
 import { CommonError } from '@/components/ui/common-error'
+import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
 import { Order } from '@/utils/enums/common'
 import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
 import { ComedianSortBy } from '@/utils/redux/services/comedians/comedians.types'
@@ -32,7 +31,7 @@ export const LandingComediansFeed = () => {
     }
 
     return (
-        <ScrollContainer className="grid auto-cols-[minmax(230px,1fr)] grid-flow-col gap-4">
+        <HorizontalScroller className="grid auto-cols-[minmax(230px,1fr)] grid-flow-col gap-4">
             {items.map(item => (
                 <ComedianBlock
                     key={`landing-comedians-feed-item-${item.slug}`}
@@ -43,6 +42,6 @@ export const LandingComediansFeed = () => {
                     isAgent={item.isAgent}
                 />
             ))}
-        </ScrollContainer>
+        </HorizontalScroller>
     )
 }
