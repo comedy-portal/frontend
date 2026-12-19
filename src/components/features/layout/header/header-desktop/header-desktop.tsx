@@ -58,7 +58,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
             <div className="flex h-full items-center justify-center gap-x-4 xl:gap-x-6">
                 <SiteLogo />
 
-                <Search />
+                <Search hasShortcut />
 
                 <nav className="flex items-center justify-center gap-x-3 text-sm xl:gap-x-4">
                     <Link

@@ -4,7 +4,7 @@ import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { Rating } from '@/components/ui/rating'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { formatDate } from '@/utils/helpers/dates'
-import { buildContentUrl, buildUserUrl } from '@/utils/helpers/urls'
+import { buildContentReviewsUrl, buildContentUrl, buildUserUrl } from '@/utils/helpers/urls'
 import { ReviewEntity } from '@/utils/types/review'
 
 type LandingReviewsFeedItemProps = {
@@ -14,6 +14,8 @@ type LandingReviewsFeedItemProps = {
 export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) => {
     const author = getAuthorDisplayNameForContent(review.content)
     const contentUrl = buildContentUrl(review.content.type, review.content.id)
+    // The text leads to the reviews of the content, where this one is among the others
+    const reviewsUrl = buildContentReviewsUrl(review.content.type, review.content.id)
 
     return (
         <article className="flex h-full flex-col gap-y-4 rounded-lg bg-white p-4">
@@ -29,7 +31,9 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
                 </div>
             </div>
 
-            <p className="line-clamp-5 flex-1 text-sm whitespace-pre-line text-gray-700">{review.text}</p>
+            <Link href={reviewsUrl} className="flex-1 text-sm text-gray-700 hover:text-gray-950">
+                <p className="line-clamp-5 whitespace-pre-line">{review.text}</p>
+            </Link>
 
             <Link
                 href={contentUrl}

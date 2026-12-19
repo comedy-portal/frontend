@@ -37,6 +37,16 @@ export const CURSOR_PAGINATION = {
     },
 }
 
+// Ranked lists (search) page by the count of loaded items
+export const OFFSET_PAGINATION = {
+    initialPageParam: 0,
+    getNextPageParam: <T>(lastPage: PaginatedResponse<T>, allPages: PaginatedResponse<T>[]) => {
+        const loadedQty = allPages.reduce((qty, page) => qty + page.items.length, 0)
+
+        return loadedQty < lastPage.total ? loadedQty : undefined
+    },
+}
+
 export const buildCursorParam = (pageParam: number) => {
     return pageParam === 0 ? undefined : pageParam
 }
@@ -54,6 +64,7 @@ export const getContentUserDataTags = (contentId: number) => {
         { type: 'Content', id: 'TOP' },
         { type: 'Content', id: 'TRENDS' },
         { type: 'Content', id: 'RELATED' },
+        { type: 'Content', id: 'SEARCH' },
         { type: 'Content', id: contentId },
         { type: 'Comedians' },
         { type: 'Groups' },

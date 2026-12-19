@@ -12,6 +12,7 @@ import 'react-indiana-drag-scroll/dist/style.css'
 export type LayoutNavItem = {
     label: string
     href: string
+    count?: number
 }
 
 type LayoutNavProps = {
@@ -31,7 +32,7 @@ export const LayoutNav = ({ items, query = '' }: LayoutNavProps) => {
                     hideScrollbars={false}
                     className="scrollbar-hidden relative flex gap-x-4 pb-5 shadow-[inset_0_-1px_0_0_var(--color-gray-300)]"
                 >
-                    {items.map(({ label, href }) => {
+                    {items.map(({ label, href, count }) => {
                         const target = href.toLowerCase()
                         const isActive = getLastSegment(pathname) === getLastSegment(target)
                         const shouldAppendQuery = query !== '' && currentRoot === getFirstSegment(target)
@@ -50,6 +51,9 @@ export const LayoutNav = ({ items, query = '' }: LayoutNavProps) => {
                                 )}
                             >
                                 {label}
+                                {count === undefined ? null : (
+                                    <span className="ml-1.5 text-sm text-gray-400">{count}</span>
+                                )}
                             </Link>
                         )
                     })}

@@ -10,7 +10,7 @@ import { LinksBlock } from '@/components/ui/links-block'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getContentTypeBackLabel } from '@/utils/helpers/content-types'
-import { buildAbsoluteUrl, buildContentTypeUrl, buildContentUrl } from '@/utils/helpers/urls'
+import { CONTENT_REVIEWS_ANCHOR, buildAbsoluteUrl, buildContentTypeUrl, buildContentUrl } from '@/utils/helpers/urls'
 import { contentAPI } from '@/utils/redux/services/content/content.api'
 import { ContentEntity } from '@/utils/types/content'
 
@@ -64,7 +64,7 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
 
                     <FactsSection facts={facts} />
 
-                    <section className="relative space-y-6">
+                    <section id={CONTENT_REVIEWS_ANCHOR} className="relative space-y-6">
                         <h2 className="text-2xl font-semibold">Рецензии</h2>
                         <ContentReviewsFeed contentId={content.id} activeUserId={activeUserId} isAuth={isAuth} />
                     </section>

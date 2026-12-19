@@ -17,6 +17,12 @@ export const buildContentUrl = (type: ContentType | string, id: number): string 
     return `${buildContentTypeUrl(type)}/${id}`
 }
 
+export const CONTENT_REVIEWS_ANCHOR = 'reviews'
+
+export const buildContentReviewsUrl = (type: ContentType | string, id: number): string => {
+    return `${buildContentUrl(type, id)}#${CONTENT_REVIEWS_ANCHOR}`
+}
+
 // Authors
 
 export const buildComedianUrl = (slug: string): string => {
@@ -36,6 +42,16 @@ export const buildArticleUrl = (slug: string): string => {
 // Users
 
 export const NOTIFICATIONS_URL = '/me/notifications'
+
+export type SearchTab = 'content' | 'comedians' | 'groups'
+
+export const buildSearchTabPath = (tab?: SearchTab): string => {
+    return tab ? `/search/${tab}` : '/search'
+}
+
+export const buildSearchUrl = (query: string, tab?: SearchTab): string => {
+    return `${buildSearchTabPath(tab)}?${new URLSearchParams({ query }).toString()}`
+}
 
 export const buildUserUrl = (username: string): string => {
     return `/users/${username}`
