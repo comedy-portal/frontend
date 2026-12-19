@@ -13,7 +13,10 @@ export const ReviewUpdateSkeleton = () => {
                     <RatingBarSkeleton />
 
                     <div className="flex flex-col gap-y-2">
-                        <TextSkeleton variant="card" className="w-20" />
+                        <div className="flex items-center justify-between gap-x-4">
+                            <TextSkeleton variant="card" className="w-20" />
+                            <TextSkeleton size="sm" variant="card" className="w-28" />
+                        </div>
                         {/* Six rows of the `text-sm` textarea with its padding and border */}
                         <div className="h-36.5 rounded-lg bg-gray-100" />
                     </div>

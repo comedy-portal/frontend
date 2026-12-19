@@ -17,7 +17,8 @@ export type SettingsEntity = {
         username: LengthLimits
         about: { maxLength: number }
         socialUsername: { maxLength: number }
-        review: { mark: RangeLimits; text: LengthLimits }
+        // A mark up to `text.requiredMaxMark` (the red zone) needs a text
+        review: { mark: RangeLimits; text: LengthLimits & { requiredMaxMark: number } }
         complaint: { text: LengthLimits }
         rating: RangeLimits
         searchQuery: LengthLimits

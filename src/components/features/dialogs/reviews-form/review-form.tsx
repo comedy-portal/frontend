@@ -22,8 +22,21 @@ const buildValidationSchema = ({ mark, text }: SettingsEntity['validation']['rev
             .string()
             .trim()
             .min(text.minLength, `Минимальная длина текста отзыва ${formatCharactersCount(text.minLength)}`)
-            .max(text.maxLength, `Максимальная длина текста отзыва ${formatCharactersCount(text.maxLength)}`),
+            .max(text.maxLength, `Максимальная длина текста отзыва ${formatCharactersCount(text.maxLength)}`)
+            .when('mark', {
+                is: (value: number) => isReviewTextRequired(value, text.requiredMaxMark),
+                then: schema => schema.required(buildRequiredTextMessage(text.requiredMaxMark)),
+            }),
     })
+}
+
+// A low mark (the red zone of the rating) needs a text that explains it, the backend checks the same
+const isReviewTextRequired = (mark: number, requiredMaxMark: number) => {
+    return mark >= 1 && mark <= requiredMaxMark
+}
+
+const buildRequiredTextMessage = (requiredMaxMark: number) => {
+    return `Для оценки от 1 до ${requiredMaxMark} отзыв обязателен`
 }
 
 type ReviewFormProps = {
@@ -46,6 +59,8 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
         onSubmit,
     })
 
+    const isTextRequired = isReviewTextRequired(formik.values.mark, review.text.requiredMaxMark)
+
     const handleChangeMark = (mark: number) => {
         void formik.setFieldValue('mark', mark)
     }
@@ -62,14 +77,22 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
                 />
 
                 <div className="flex flex-col gap-y-2">
-                    <label htmlFor="review-text" className="font-bold">
-                        Отзыв
-                    </label>
+                    <div className="flex items-baseline justify-between gap-x-4">
+                        <label htmlFor="review-text" className="font-bold">
+                            Отзыв
+                        </label>
+                        <span className="text-sm text-gray-500">
+                            {isTextRequired
+                                ? `Обязателен для оценки от 1 до ${review.text.requiredMaxMark}`
+                                : 'Необязательно'}
+                        </span>
+                    </div>
                     <Textarea
                         id="review-text"
                         name="text"
                         autoFocus
-                        placeholder="Введите текст ..."
+                        placeholder={`Что понравилось и что нет, от ${formatCharactersCount(review.text.minLength)}`}
+                        aria-required={isTextRequired}
                         rows={6}
                         maxLength={review.text.maxLength}
                         value={formik.values.text}
