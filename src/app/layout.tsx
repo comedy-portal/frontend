@@ -1,13 +1,12 @@
 import classNames from 'classnames'
 import type { Metadata, Viewport } from 'next'
 
-import { GoogleAnalytics } from '@next/third-parties/google'
 import { Roboto } from 'next/font/google'
 
-import { YandexMetrika } from '@/components/features/common/yandex-metrika'
+import { Analytics } from '@/components/features/common/analytics'
 import { TailwindIndicator } from '@/components/ui/tailwind-indicator'
 import { getSettings } from '@/services/settings/settings'
-import { GA_MEASUREMENT_ID, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, WEBSITE_DOMAIN } from '@/utils/constants'
+import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, WEBSITE_DOMAIN } from '@/utils/constants'
 
 import './globals.css'
 
@@ -73,10 +72,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     return (
         <html lang="ru" className={classNames('h-full', roboto.className)}>
             <body className="h-full antialiased">
-                <Providers settings={settings}>{children}</Providers>
+                <Providers settings={settings}>
+                    {children}
+                    <Analytics />
+                </Providers>
                 <TailwindIndicator />
-                {GA_MEASUREMENT_ID ? <GoogleAnalytics gaId={GA_MEASUREMENT_ID} /> : null}
-                <YandexMetrika />
             </body>
         </html>
     )

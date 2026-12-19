@@ -10,9 +10,10 @@ export type ChangeUserNameInputsResponse = {
     status: 'OK' | 'USERNAME_ALREADY_EXISTS_ERROR'
 }
 
-export type UpdateProfileInputs = {
+export type UpdateSettingsInputs = {
     about: string
     social: SocialLinks
+    isNewsletterSubscribed: boolean
 }
 
 export type ChangeUserEmailInputs = {

@@ -90,7 +90,7 @@ export const Footer = ({ settings, isAuth }: FooterProps) => {
                     <ul className="flex flex-wrap gap-x-6 gap-y-2">
                         <li>
                             <Link href="/legal/terms-of-use" className={LINK_CLASS_NAME}>
-                                Правила использования
+                                Пользовательское соглашение
                             </Link>
                         </li>
                         <li>

@@ -25,6 +25,7 @@ export type CurrentUser = {
     metaInfo: Record<string, unknown> | null
     about: string | null
     social: SocialLinks
+    isNewsletterSubscribed: boolean
     createdAt: string
     lastEventId: number | null
 }

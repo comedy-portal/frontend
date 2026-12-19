@@ -28,6 +28,11 @@ export const SettingsSkeleton = () => {
                     </div>
                 </div>
 
+                <div className="flex flex-col gap-y-2">
+                    <TextSkeleton size="sm" className="w-20" />
+                    <TextSkeleton size="sm" className="w-72" />
+                </div>
+
                 <div className="h-10 w-full rounded-lg bg-gray-200 sm:w-48" />
             </div>
 

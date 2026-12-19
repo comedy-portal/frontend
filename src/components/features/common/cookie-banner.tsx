@@ -29,7 +29,8 @@ export const CookieBanner = () => {
                 <div className="flex gap-x-3 text-sm">
                     <CookieIcon className="hidden shrink-0 sm:block" />
                     <p>
-                        Мы&nbsp;обрабатываем cookies, чтобы сделать наш сайт удобнее. Подробнее в&nbsp;
+                        Мы&nbsp;используем cookies для входа и&nbsp;аналитику, чтобы сделать сайт удобнее. Аналитика
+                        включится, только если вы&nbsp;примете cookies. Подробнее в&nbsp;
                         <Link href="/legal/privacy-policy" className="text-blue-300 hover:text-blue-400">
                             политике конфиденциальности
                         </Link>

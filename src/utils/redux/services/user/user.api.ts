@@ -11,7 +11,7 @@ import {
     GetUserDataResponse,
     RestoreUserInputs,
     RestoreUserResponse,
-    UpdateProfileInputs,
+    UpdateSettingsInputs,
 } from './user.types'
 
 export const userAPI = api.injectEndpoints({
@@ -30,9 +30,9 @@ export const userAPI = api.injectEndpoints({
             }),
             invalidatesTags: result => (result?.status === 'OK' ? ['User'] : []),
         }),
-        updateProfile: build.mutation<void, UpdateProfileInputs>({
+        updateSettings: build.mutation<void, UpdateSettingsInputs>({
             query: body => ({
-                url: 'user/profile',
+                url: 'user/settings',
                 method: 'PATCH',
                 body,
             }),

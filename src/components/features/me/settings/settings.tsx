@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useSettings } from '@/components/providers/settings-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
+import { Checkbox } from '@/components/ui/forms/checkbox'
 import { Input } from '@/components/ui/forms/input'
 import { Textarea } from '@/components/ui/forms/textarea'
 import { messages } from '@/messages'
@@ -26,6 +27,7 @@ type SettingsFormValues = {
     username: string
     about: string
     social: SocialLinks
+    isNewsletterSubscribed: boolean
 }
 
 type SettingsProps = {
@@ -38,20 +40,24 @@ export const Settings = ({ user }: SettingsProps) => {
     const toast = useToast()
     const { saveUsername, isLoading: isSavingUsername } = useSaveUsername()
 
-    const [updateProfile, { isLoading: isSavingProfile }] = userAPI.useUpdateProfileMutation()
+    const [updateSettings, { isLoading: isSavingSettings }] = userAPI.useUpdateSettingsMutation()
 
-    const isLoading = isSavingUsername || isSavingProfile
+    const isLoading = isSavingUsername || isSavingSettings
     const validationSchema = buildSettingsFormSchema(settings.validation)
 
     const handleSaveSettings = async (inputs: SettingsFormValues) => {
         const values = normalizeSettingsFormValues(inputs)
         const isUsernameChanged = values.username.toLowerCase() !== user.username.toLowerCase()
 
-        // The profile goes first: after a failed username the profile is saved, the page keeps its address
+        // The settings go first: after a failed username they are saved, and the page keeps its address
         try {
-            await updateProfile({ about: values.about, social: values.social }).unwrap()
+            await updateSettings({
+                about: values.about,
+                social: values.social,
+                isNewsletterSubscribed: values.isNewsletterSubscribed,
+            }).unwrap()
         } catch (error) {
-            console.error('Failed to update the profile', error)
+            console.error('Failed to update the settings', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
             return
         }
@@ -77,7 +83,12 @@ export const Settings = ({ user }: SettingsProps) => {
     }
 
     const formik = useFormik<SettingsFormValues>({
-        initialValues: { username: user.username, about: user.about ?? '', social: user.social },
+        initialValues: {
+            username: user.username,
+            about: user.about ?? '',
+            social: user.social,
+            isNewsletterSubscribed: user.isNewsletterSubscribed,
+        },
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
@@ -132,6 +143,17 @@ export const Settings = ({ user }: SettingsProps) => {
                     />
                 </div>
 
+                <div className="flex flex-col gap-y-2">
+                    <div className="text-sm font-semibold text-gray-700">Рассылка</div>
+                    <Checkbox
+                        name="isNewsletterSubscribed"
+                        label="Получать письма о новостях Камеди Портал"
+                        checked={formik.values.isNewsletterSubscribed}
+                        disabled={isLoading}
+                        onChange={formik.handleChange}
+                    />
+                </div>
+
                 <div>
                     <Button type="submit" disabled={!formik.dirty} isLoading={isLoading} className="w-full sm:w-auto">
                         Сохранить настройки
@@ -150,10 +172,20 @@ export const Settings = ({ user }: SettingsProps) => {
 }
 
 // The backend saves social usernames without "@" and drops empty ones, the form shows what is saved
-const normalizeSettingsFormValues = ({ username, about, social }: SettingsFormValues): SettingsFormValues => {
+const normalizeSettingsFormValues = ({
+    username,
+    about,
+    social,
+    isNewsletterSubscribed,
+}: SettingsFormValues): SettingsFormValues => {
     const socialLinks = Object.entries(social)
         .map(([app, appUsername]) => [app, appUsername.trim().replace(/^@/, '')])
         .filter(([, appUsername]) => appUsername !== '')
 
-    return { username: username.trim(), about: about.trim(), social: Object.fromEntries(socialLinks) }
+    return {
+        username: username.trim(),
+        about: about.trim(),
+        social: Object.fromEntries(socialLinks),
+        isNewsletterSubscribed,
+    }
 }
