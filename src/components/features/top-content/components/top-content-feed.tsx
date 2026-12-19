@@ -1,35 +1,29 @@
 'use client'
 
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
-import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { ContentType } from '@/utils/enums/common'
-import { getAuthorDisplayNameForContent } from '@/utils/helpers/common'
+import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { contentAPI } from '@/utils/redux/services/content/content.api'
-import { GetTopContentTake } from '@/utils/redux/services/content/content.types'
+import { GetTopContentResponse, GetTopContentTake } from '@/utils/redux/services/content/content.types'
 
-import { TopContentFeedSkeleton } from './top-content-feed-skeleton'
 import { TopContentWatchedProgress } from './top-content-watched-progress'
+import { TopContentWatchedProgressSkeleton } from './top-content-watched-progress-skeleton'
 
 type TopContentFeedProps = {
     type: ContentType
     year?: number
     take: GetTopContentTake
+    initialData: GetTopContentResponse
     isAuth: boolean
 }
 
-export const TopContentFeed = ({ type, year, take, isAuth }: TopContentFeedProps) => {
-    const { data, isSuccess, isError } = contentAPI.useGetTopContentQuery({
-        type,
-        ...(year ? { year } : {}),
-        take,
-    })
+export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopContentFeedProps) => {
+    const { data: queryData } = contentAPI.useGetTopContentQuery({ type, year, take })
 
-    if (isError) {
-        return <CommonError />
-    }
+    const topContent = queryData ?? initialData
 
-    if (isSuccess && data.items.length === 0) {
+    if (topContent.items.length === 0) {
         return (
             <EmptyMessage>
                 Контент в этом топе пока отсутствует.
@@ -39,35 +33,24 @@ export const TopContentFeed = ({ type, year, take, isAuth }: TopContentFeedProps
         )
     }
 
-    if (!isSuccess) {
-        return <TopContentFeedSkeleton />
-    }
-
     return (
         <div className="space-y-6">
-            <TopContentWatchedProgress total={data.total} watchedCount={data.watchedCount} />
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:block lg:space-y-3">
-                {data.items.map((item, index) => (
-                    <ContentBlockRow
-                        key={`top-content-feed-item-${item.id}`}
-                        id={item.id}
-                        name={item.name}
-                        description={item.metaInfo?.description}
-                        type={item.type}
-                        year={item.year}
-                        duration={item.duration}
-                        avgRating={item.rating.avgRating}
-                        myRating={item.reviews?.[0]?.mark}
-                        myReviewId={item.reviews?.[0]?.id}
-                        contentUrl={`/content/${item.type.toLowerCase()}/${item.id}`}
-                        imageUrl={item.contentImages[0]?.url}
-                        position={index + 1}
-                        author={getAuthorDisplayNameForContent(item)}
-                        isInWatchlist={(item.watchlists?.length ?? 0) > 0}
-                        isAuth={isAuth}
-                    />
+            {isAuth && queryData ? (
+                <TopContentWatchedProgress total={queryData.total} watchedCount={queryData.watchedCount} />
+            ) : null}
+            {isAuth && !queryData ? <TopContentWatchedProgressSkeleton /> : null}
+            <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:block lg:space-y-3">
+                {topContent.items.map((item, index) => (
+                    <li key={`top-content-feed-item-${item.id}`}>
+                        <ContentBlockRow
+                            content={item}
+                            position={index + 1}
+                            author={getAuthorDisplayNameForContent(item)}
+                            isAuth={isAuth}
+                        />
+                    </li>
                 ))}
-            </div>
+            </ol>
         </div>
     )
 }

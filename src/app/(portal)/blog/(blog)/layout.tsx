@@ -19,7 +19,6 @@ export const metadata: Metadata = createMetadata({
         'новый контент',
         'улучшения',
     ],
-    type: 'website',
 })
 
 export default function BlogLayout(props: { children: React.ReactNode }) {

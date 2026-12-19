@@ -1,10 +1,13 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 import { Article } from '@/components/features/article/article'
+import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { getArticle } from '@/utils/helpers/blog'
 import { createMetadata } from '@/utils/helpers/metadata'
+import { buildArticleSchema, buildBreadcrumbSchema } from '@/utils/helpers/schema-org'
+import { buildArticleUrl } from '@/utils/helpers/urls'
 
 type Params = Promise<{ slug: string }>
 
@@ -13,23 +16,17 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
     const article = getArticle(params.slug)
 
     if (!article) {
-        redirect('/404')
+        notFound()
     }
 
     return createMetadata({
         title: article.metadata.title,
         description: article.metadata.description,
-        path: `/blog/${article.slug}`,
+        path: buildArticleUrl(article.slug),
         image: article.preview.image,
         type: 'article',
         keywords: article.metadata.keywords,
         publishedTime: article.date,
-        authors: [
-            {
-                name: 'Камеди Портал',
-                url: `${process.env.NEXT_PUBLIC_WEBSITE_DOMAIN}/about`,
-            },
-        ],
     })
 }
 
@@ -38,8 +35,21 @@ export default async function BlogArticlePage(props: { params: Params }) {
     const article = getArticle(params.slug)
 
     if (!article) {
-        redirect('/404')
+        notFound()
     }
 
-    return <Article slug={article.slug} date={article.date} title={article.title} content={article.content} />
+    return (
+        <>
+            <JsonLd
+                data={[
+                    buildArticleSchema(article),
+                    buildBreadcrumbSchema([
+                        { name: 'Блог', path: '/blog' },
+                        { name: article.metadata.title, path: buildArticleUrl(article.slug) },
+                    ]),
+                ]}
+            />
+            <Article slug={article.slug} date={article.date} title={article.title} content={article.content} />
+        </>
+    )
 }

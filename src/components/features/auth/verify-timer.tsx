@@ -1,39 +1,36 @@
 import { useEffect, useState } from 'react'
 
+const RESEND_INTERVAL_SECONDS = 60
+
 type VerifyTimerProps = {
-    onResendOtp: () => void
+    onResendCode: () => void
 }
 
-const INTERVAL = 60
-
-export const VerifyTimer = ({ onResendOtp }: VerifyTimerProps) => {
-    const [timeLeft, setTimeLeft] = useState<number>(INTERVAL)
+export const VerifyTimer = ({ onResendCode }: VerifyTimerProps) => {
+    const [secondsLeft, setSecondsLeft] = useState(RESEND_INTERVAL_SECONDS)
 
     useEffect(() => {
-        if (timeLeft === 0) {
+        if (secondsLeft === 0) {
             return
         }
 
-        const intervalId = setInterval(() => {
-            setTimeLeft(timeLeft - 1)
-        }, 1000)
+        const timeoutId = setTimeout(() => setSecondsLeft(seconds => seconds - 1), 1000)
+        return () => clearTimeout(timeoutId)
+    }, [secondsLeft])
 
-        return () => clearInterval(intervalId)
-    }, [timeLeft])
-
-    const handleResendOtp = () => {
-        setTimeLeft(INTERVAL)
-        onResendOtp()
+    const handleResendCode = () => {
+        setSecondsLeft(RESEND_INTERVAL_SECONDS)
+        onResendCode()
     }
 
     return (
         <div className="text-sm text-gray-500">
-            {timeLeft === 0 ? (
-                <div className="cursor-pointer hover:text-gray-600" onClick={handleResendOtp}>
+            {secondsLeft === 0 ? (
+                <button type="button" className="cursor-pointer hover:text-gray-600" onClick={handleResendCode}>
                     Отправить код повторно
-                </div>
+                </button>
             ) : (
-                <span>Новый код через {timeLeft}</span>
+                <span>Новый код через {secondsLeft}</span>
             )}
         </div>
     )

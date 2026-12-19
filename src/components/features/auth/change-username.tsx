@@ -1,78 +1,51 @@
-'use client'
-
 import { useFormik } from 'formik'
-import * as yup from 'yup'
 
 import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { useSettings } from '@/components/providers/settings-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { CommonError } from '@/components/ui/common-error'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
-import { messages } from '@/messages'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useSaveUsername } from '@/utils/hooks/use-save-username'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
+import { buildUsernameFormSchema } from '@/utils/validation'
 
 export const ChangeUsername = () => {
-    const router = useRouter()
     const dialog = useDialog()
+    const router = useRouter()
+    const settings = useSettings()
     const toast = useToast()
-
     const { data, isSuccess, isError } = userAPI.useGetUserDataQuery()
-    const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
+    const { saveUsername, isLoading } = useSaveUsername()
 
-    const initialValues: ChangeUserNameInputs = {
-        username: data?.username || '',
-    }
+    const isDisabled = isLoading || !isSuccess || !data.username
+    const validationSchema = buildUsernameFormSchema(settings.validation.username)
 
-    const validationSchema = yup.object().shape({
-        username: yup
-            .string()
-            .trim()
-            .min(2, 'Минимальная длина имени пользователя 2 символа')
-            .max(25, 'Максимальная длина имени пользователя 25 символов')
-            .matches(
-                /^[a-zA-Z0-9_-]+$/,
-                'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
-            )
-            .required('Имя пользователя обязательно'),
-    })
+    const handleSaveUsername = async (inputs: ChangeUserNameInputs) => {
+        const { isSaved, error } = await saveUsername(inputs.username)
 
-    const handleSubmit = async (inputs: ChangeUserNameInputs) => {
-        try {
-            const trimmedInputs = {
-                username: inputs.username.trim(),
-            }
-            const response = await changeUsername(trimmedInputs).unwrap()
+        if (isSaved) {
+            toast.success('Имя пользователя сохранено')
+            router.refresh()
+            dialog.close()
+        }
 
-            switch (response.status) {
-                case 'OK':
-                    toast.success('Имя пользователя успешно изменено')
-                    router.refresh()
-                    dialog.close()
-                    break
-
-                case 'USERNAME_ALREADY_EXISTS_ERROR':
-                    formik.setErrors({ username: 'Это имя пользователя уже занято' })
-                    break
-
-                default:
-                    toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-                    break
-            }
-        } catch {
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+        if (error) {
+            formik.setErrors({ username: error })
         }
     }
 
-    const formik = useFormik({
-        initialValues,
+    const formik = useFormik<ChangeUserNameInputs>({
+        initialValues: { username: data?.username ?? '' },
         enableReinitialize: true,
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
-        onSubmit: handleSubmit,
+        onSubmit: handleSaveUsername,
     })
 
     if (isError) {
@@ -88,19 +61,26 @@ export const ChangeUsername = () => {
             </p>
 
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-gray-700">Имя пользователя</label>
-                <Input
-                    type="text"
-                    name="username"
-                    autoFocus
-                    value={formik.values.username}
-                    error={formik.errors.username}
-                    disabled={isLoading || !isSuccess || !data.username}
-                    onChange={formik.handleChange}
-                />
+                <label htmlFor="change-username" className="mb-2 block text-sm font-semibold text-gray-700">
+                    Имя пользователя
+                </label>
+                {isSuccess ? (
+                    <Input
+                        id="change-username"
+                        type="text"
+                        name="username"
+                        autoFocus
+                        value={formik.values.username}
+                        disabled={isDisabled}
+                        error={formik.errors.username}
+                        onChange={formik.handleChange}
+                    />
+                ) : (
+                    <Skeleton className="h-10 rounded-lg bg-gray-100" />
+                )}
             </div>
 
-            <Button type="submit" className="mb-4 w-full" disabled={isLoading || !isSuccess || !data.username}>
+            <Button type="submit" disabled={isDisabled} className="mb-4 w-full">
                 Сохранить
             </Button>
         </form>

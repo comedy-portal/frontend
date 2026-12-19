@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 
+import classNames from 'classnames'
 import { ChevronDownIcon } from 'lucide-react'
 
 import { contentTypesDict } from '@/utils/dict/content-types'
@@ -15,64 +16,57 @@ type UserSidebarReviewsWithTypesProps = {
 }
 
 export const UserSidebarReviewsWithTypes = ({ total, reviewsByType }: UserSidebarReviewsWithTypesProps) => {
-    const [open, setOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState(false)
 
-    const reviewsArray = useMemo(() => {
-        if (!reviewsByType) return []
-
-        const array = Object.entries(reviewsByType)
-            .map(([key, value]) => {
-                const contentType = contentTypesDict.find(item => item.slug === key.toLowerCase())
-                return contentType ? { slug: contentType.slug, label: contentType.label, value } : null
-            })
-            .filter(Boolean) as { slug: ContentType; label: string; value: number }[]
-
-        array.sort((a, b) => {
-            const indexA = contentTypesDict.findIndex(item => item.slug === a.slug)
-            const indexB = contentTypesDict.findIndex(item => item.slug === b.slug)
-            return indexA - indexB
-        })
-
-        return array
+    const reviewsByTypeRows = useMemo(() => {
+        return contentTypesDict
+            .filter(contentType => reviewsByType?.[contentType.type] !== undefined)
+            .map(contentType => ({ ...contentType, count: reviewsByType?.[contentType.type] ?? 0 }))
     }, [reviewsByType])
 
-    const hasReviews = reviewsArray.length > 0
+    const hasReviews = reviewsByTypeRows.length > 0
+
+    const handleToggleTypes = () => {
+        setIsOpen(!isOpen)
+    }
 
     return (
         <li className="flex flex-col gap-y-2">
             <div className="flex items-center justify-between gap-x-1 text-left">
                 {hasReviews ? (
-                    <div
+                    <button
+                        type="button"
+                        aria-expanded={isOpen}
                         className="flex cursor-pointer items-center gap-2 whitespace-nowrap"
-                        onClick={() => setOpen(v => !v)}
+                        onClick={handleToggleTypes}
                     >
                         Оценено выступлений
-                        <ChevronDownIcon size={16} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
-                    </div>
+                        <ChevronDownIcon
+                            size={16}
+                            className={classNames('transition-transform', isOpen ? 'rotate-180' : null)}
+                        />
+                    </button>
                 ) : (
                     <div className="whitespace-nowrap">Оценено выступлений</div>
                 )}
 
-                <div
-                    className="grow border-b border-dotted"
-                    style={{
-                        borderBottomColor: 'rgba(0,0,0,0.4)',
-                        borderBottomWidth: '2px',
-                        height: '5px',
-                        marginTop: '4px',
-                    }}
-                />
+                <div className="mt-1 h-1.25 min-w-2 grow border-b-2 border-dotted border-black/40" />
 
-                <div className="text-xl font-bold">{total}</div>
+                <div className="shrink-0 text-xl font-semibold">{total}</div>
             </div>
 
-            {hasReviews && open && (
+            {hasReviews && isOpen ? (
                 <ul className="ml-4 flex flex-col gap-y-1">
-                    {reviewsArray.map(({ slug, label, value }) => (
-                        <UserSidebarStatRow key={slug} label={label} value={value} variant="sub" />
+                    {reviewsByTypeRows.map(row => (
+                        <UserSidebarStatRow
+                            key={`user-sidebar-reviews-type-${row.type}`}
+                            label={row.label}
+                            value={row.count}
+                            variant="sub"
+                        />
                     ))}
                 </ul>
-            )}
+            ) : null}
         </li>
     )
 }

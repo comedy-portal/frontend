@@ -1,62 +1,96 @@
-'use client'
-
 import { useFormik } from 'formik'
-import * as Yup from 'yup'
+import * as yup from 'yup'
 
 import { useDialog } from '@/components/providers/dialog-provider'
+import { useSettings } from '@/components/providers/settings-provider'
 import { ExternalLink } from '@/components/ui/external-link'
 import { Button } from '@/components/ui/forms/button'
 import { Textarea } from '@/components/ui/forms/textarea'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
-import { CreateReviewInputs, UpdateReviewInputs } from '@/utils/redux/services/reviews/reviews.types'
+import { formatCharactersCount } from '@/utils/helpers/plural'
+import { SettingsEntity } from '@/utils/types/settings'
+
+export type ReviewFormValues = {
+    mark: number
+    text: string
+}
+
+const buildValidationSchema = ({ mark, text }: SettingsEntity['validation']['review']) => {
+    return yup.object().shape({
+        mark: yup.number().min(mark.min, 'Рейтинг обязателен').required('Рейтинг обязателен'),
+        text: yup
+            .string()
+            .trim()
+            .min(text.minLength, `Минимальная длина текста отзыва ${formatCharactersCount(text.minLength)}`)
+            .max(text.maxLength, `Максимальная длина текста отзыва ${formatCharactersCount(text.maxLength)}`)
+            .when('mark', {
+                is: (value: number) => isReviewTextRequired(value, text.requiredMaxMark),
+                then: schema => schema.required(buildRequiredTextMessage(text.requiredMaxMark)),
+            }),
+    })
+}
+
+// A low mark (the red zone of the rating) needs a text that explains it, the backend checks the same
+const isReviewTextRequired = (mark: number, requiredMaxMark: number) => {
+    return mark >= 1 && mark <= requiredMaxMark
+}
+
+const buildRequiredTextMessage = (requiredMaxMark: number) => {
+    return `Для оценки от 1 до ${requiredMaxMark} отзыв обязателен`
+}
 
 type ReviewFormProps = {
-    initialValues: CreateReviewInputs | UpdateReviewInputs
+    initialValues: ReviewFormValues
     isLoading: boolean
-    onSubmit: (data: CreateReviewInputs | UpdateReviewInputs) => void
+    onSubmit: (values: ReviewFormValues) => Promise<void>
 }
 
 export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormProps) => {
     const dialog = useDialog()
+    const settings = useSettings()
 
-    const validationSchema = Yup.object().shape({
-        mark: Yup.number().min(1, 'Рейтинг обязателен').required('Рейтинг обязателен'),
-        text: Yup.string()
-            .trim()
-            .min(20, `Минимальная длина текста отзыва 20 символов`)
-            .max(2000, `Максимальная длина текста отзыва 2000 символов`),
-    })
+    const { review } = settings.validation
 
     const formik = useFormik({
         initialValues,
         validateOnBlur: false,
         validateOnChange: false,
-        validationSchema,
+        validationSchema: buildValidationSchema(review),
         onSubmit,
     })
+
+    const isTextRequired = isReviewTextRequired(formik.values.mark, review.text.requiredMaxMark)
+
+    const handleChangeMark = (mark: number) => {
+        void formik.setFieldValue('mark', mark)
+    }
 
     return (
         <form className="flex flex-col gap-y-6" onSubmit={formik.handleSubmit}>
             <div className="flex flex-col gap-y-4">
                 <RatingBar
-                    value={formik.values.mark || 0}
+                    value={formik.values.mark}
                     caption="Рейтинг"
-                    editable
                     error={formik.errors.mark}
-                    onChange={newValue => formik.setFieldValue('mark', newValue)}
+                    isEditable
+                    onChange={handleChangeMark}
                 />
 
                 <div className="flex flex-col gap-y-2">
-                    <label className="font-bold">Отзыв</label>
+                    <label htmlFor="review-text" className="font-semibold">
+                        Отзыв
+                    </label>
                     <Textarea
+                        id="review-text"
                         name="text"
                         autoFocus
-                        placeholder="Введите текст ..."
+                        placeholder={`Что понравилось и что нет, от ${formatCharactersCount(review.text.minLength)}`}
+                        aria-required={isTextRequired}
                         rows={6}
-                        maxLength={2000}
-                        value={formik.values.text || ''}
-                        error={formik.errors.text}
+                        maxLength={review.text.maxLength}
+                        value={formik.values.text}
                         disabled={isLoading}
+                        error={formik.errors.text}
                         onChange={formik.handleChange}
                     />
                 </div>
@@ -71,10 +105,10 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
             </div>
 
             <div className="flex gap-x-2">
-                <Button type="submit" disabled={isLoading}>
+                <Button type="submit" isLoading={isLoading}>
                     Сохранить
                 </Button>
-                <Button variant="outline" disabled={isLoading} onClick={() => dialog.close()}>
+                <Button variant="outline" disabled={isLoading} onClick={dialog.close}>
                     Отменить
                 </Button>
             </div>

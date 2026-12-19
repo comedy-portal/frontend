@@ -5,14 +5,21 @@ import { CookieIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/forms/button'
+import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
 import { getIsCookieAccepted, setCookieAccepted } from '@/utils/redux/features/user-slice'
 import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
 
 export const CookieBanner = () => {
-    const dispatch = useAppDispatch()
-    const isCookieAccepted = useAppSelector(getIsCookieAccepted)
+    const isRehydrated = useIsRehydrated()
 
-    if (isCookieAccepted) {
+    const isCookieAccepted = useAppSelector(getIsCookieAccepted)
+    const dispatch = useAppDispatch()
+
+    const handleAcceptCookies = () => {
+        dispatch(setCookieAccepted())
+    }
+
+    if (!isRehydrated || isCookieAccepted) {
         return null
     }
 
@@ -22,14 +29,15 @@ export const CookieBanner = () => {
                 <div className="flex gap-x-3 text-sm">
                     <CookieIcon className="hidden shrink-0 sm:block" />
                     <p>
-                        Мы&nbsp;обрабатываем cookies, чтобы сделать наш сайт удобнее. Подробнее в&nbsp;
+                        Мы&nbsp;используем cookies для входа и&nbsp;аналитику, чтобы сделать сайт удобнее. Аналитика
+                        включится, только если вы&nbsp;примете cookies. Подробнее в&nbsp;
                         <Link href="/legal/privacy-policy" className="text-blue-300 hover:text-blue-400">
                             политике конфиденциальности
                         </Link>
                         .
                     </p>
                 </div>
-                <Button size="sm" className="w-full sm:w-auto" onClick={() => dispatch(setCookieAccepted())}>
+                <Button size="sm" className="w-full sm:w-auto" onClick={handleAcceptCookies}>
                     Принять
                 </Button>
             </div>

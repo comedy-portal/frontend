@@ -1,0 +1,45 @@
+import { buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
+import { ComedianBase, GroupBase } from '@/utils/types/common'
+
+export type AuthorLink = {
+    name: string
+    url: string
+}
+
+type ContentAuthors = {
+    comedians: ComedianBase[]
+    group: GroupBase | null
+}
+
+// Section: Names
+
+export const formatComedianName = (comedian: Pick<ComedianBase, 'name' | 'surname' | 'isAgent'>): string => {
+    return `${comedian.name} ${comedian.surname}${comedian.isAgent ? '\u00A0*' : ''}`
+}
+
+// Section: Content authors
+
+export const getAuthorDisplayNameForContent = ({ comedians, group }: ContentAuthors): AuthorLink | undefined => {
+    if (group) {
+        return { name: group.name, url: buildGroupUrl(group.slug) }
+    }
+
+    const [first, ...rest] = comedians
+
+    if (!first) {
+        return undefined
+    }
+
+    return {
+        name: rest.length > 0 ? `${formatComedianName(first)}, +${rest.length}` : formatComedianName(first),
+        url: buildComedianUrl(first.slug),
+    }
+}
+
+export const getAuthorsDisplayNamesForContent = ({ comedians, group }: ContentAuthors): AuthorLink[] => {
+    if (group) {
+        return [{ name: group.name, url: buildGroupUrl(group.slug) }]
+    }
+
+    return comedians.map(comedian => ({ name: formatComedianName(comedian), url: buildComedianUrl(comedian.slug) }))
+}

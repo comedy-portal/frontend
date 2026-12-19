@@ -2,56 +2,51 @@
 
 import { useState } from 'react'
 
-import { useRouter } from 'next/navigation'
-
-import { Button } from '@/components/ui/forms/button'
+import { messages } from '@/messages'
 import { useOnMountUnsafe } from '@/utils/hooks/use-on-mount-unsafe'
 import { userAPI } from '@/utils/redux/services/user/user.api'
+import { RestoreUserResponse } from '@/utils/redux/services/user/user.types'
+
+import { TokenActionResult } from './token-action-result'
+
+// prettier-ignore
+const MESSAGES: Record<RestoreUserResponse['status'], string> = {
+    OK: 'Ваш аккаунт успешно восстановлен. Вы можете войти, используя свои прежние учётные данные.',
+    INVALID_TOKEN_ERROR: 'Похоже, что ссылка для восстановления аккаунта недействительна или истекла. Пожалуйста, попробуйте снова запросить восстановление аккаунта.',
+}
 
 type RestoreProps = {
     token: string
 }
 
 export const Restore = ({ token }: RestoreProps) => {
-    const router = useRouter()
-    const [status, setStatus] = useState<string>()
+    const [status, setStatus] = useState<RestoreUserResponse['status']>()
+    const [isFailed, setIsFailed] = useState(false)
 
     const [restoreUser, { isLoading }] = userAPI.useRestoreUserMutation()
 
+    const isPending = !status && !isFailed
+
     useOnMountUnsafe(() => {
-        const handleConfirmDeletion = async () => {
+        const restoreAccount = async () => {
             try {
                 const response = await restoreUser({ token }).unwrap()
                 setStatus(response.status)
-            } catch (err) {
-                console.error(err)
+            } catch (error) {
+                console.error('Failed to restore the account', error)
+                setIsFailed(true)
             }
         }
-        handleConfirmDeletion()
+
+        void restoreAccount()
     })
 
-    if (!status) {
-        return <p className="text-center text-sm">Пожалуйста подождите, мы восстанавливаем Ваш аккаунт...</p>
-    }
-
     return (
-        <div className="space-y-4">
-            {status === 'INVALID_TOKEN_ERROR' && (
-                <p className="text-center text-sm">
-                    Похоже, что ссылка для восстановления аккаунта недействительна или истекла. Пожалуйста, попробуйте
-                    снова запросить восстановление аккаунта.
-                </p>
-            )}
-
-            {status === 'OK' && (
-                <p className="text-center text-sm">
-                    Ваш аккаунт успешно восстановлен. Вы можете войти, используя свои прежние учетные данные.
-                </p>
-            )}
-
-            <Button variant="outline" className="w-full" disabled={isLoading} onClick={() => router.replace('/')}>
-                На главную
-            </Button>
-        </div>
+        <TokenActionResult
+            pendingMessage="Пожалуйста, подождите, мы восстанавливаем Ваш аккаунт..."
+            message={status ? MESSAGES[status] : messages.COMMON_ERROR_MESSAGE}
+            isPending={isPending}
+            isDisabled={isLoading}
+        />
     )
 }

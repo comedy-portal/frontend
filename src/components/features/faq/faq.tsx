@@ -38,7 +38,7 @@ export const Faq = () => {
                             использования, словно это&nbsp;настоящее приложение.
                         </p>
                         <p>
-                            <Link href="/blog/pwa" className="text-blue-500 hover:text-blue-700">
+                            <Link href="/blog/pwa" className="link">
                                 Подробная инструкция по установке
                             </Link>
                              на&nbsp;разные устройства и&nbsp;платформы доступна в&nbsp;нашем блоге.
@@ -54,7 +54,7 @@ export const Faq = () => {
                         Просто заполните форму с ссылкой на&nbsp;видео и&nbsp;кратким описанием.
                     </p>
                     <p>
-                        <Link href="/blog/content-submit" className="text-blue-500 hover:text-blue-700">
+                        <Link href="/blog/content-submit" className="link">
                             Подробная инструкция по&nbsp;заполнению формы
                         </Link>{' '}
                         доступна в&nbsp;нашем блоге.

@@ -1,8 +1,10 @@
 import { cookies } from 'next/headers'
 
+import { API_URL } from '@/utils/constants'
+
 const SILENT_AUTH_STATUSES = new Set([401, 403, 404])
 
-export async function authFetch<T>(url: string, init?: RequestInit): Promise<T | null> {
+export const authFetch = async <T>(path: string): Promise<T | null> => {
     const cookieStore = await cookies()
     const accessToken = cookieStore.get('sAccessToken')?.value
 
@@ -10,23 +12,21 @@ export async function authFetch<T>(url: string, init?: RequestInit): Promise<T |
         return null
     }
 
-    const res = await fetch(url, {
-        ...init,
-        cache: 'no-cache',
+    const response = await fetch(`${API_URL}${path}`, {
+        cache: 'no-store',
         headers: {
-            ...init?.headers,
             Authorization: `Bearer ${accessToken}`,
         },
     })
 
-    if (SILENT_AUTH_STATUSES.has(res.status)) {
+    if (SILENT_AUTH_STATUSES.has(response.status)) {
         return null
     }
 
-    if (!res.ok) {
-        console.error('[authFetch] unexpected error', res.status, await res.text())
+    if (!response.ok) {
+        console.error('Failed to fetch user data', response.status, await response.text())
         return null
     }
 
-    return res.json()
+    return response.json()
 }

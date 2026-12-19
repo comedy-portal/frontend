@@ -1,116 +1,111 @@
 'use client'
 
 import classNames from 'classnames'
-import { CircleArrowLeftIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
+import { AuthorContent } from '@/components/features/common/author-content'
+import { FactsSection } from '@/components/features/common/facts-section'
 import { Share } from '@/components/features/common/share'
 import { SubscribeButton } from '@/components/features/common/subscribe-button'
+import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
-import { GlobalLoading } from '@/components/ui/global-loading'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
-import { messages } from '@/messages'
+import { Skeleton } from '@/components/ui/skeleton'
+import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { groupsAPI } from '@/utils/redux/services/groups/groups.api'
-import { SubscriptionType } from '@/utils/redux/services/subscriptions/subscriptions.types'
-
-import { GroupContent } from './component/group-content'
-import { GroupFacts } from './component/group-facts'
+import { GroupEntity } from '@/utils/types/group'
 
 type GroupProps = {
     slug: string
+    initialData: GroupEntity
     isAuth: boolean
 }
 
-export const Group = ({ slug, isAuth }: GroupProps) => {
-    const { data, isSuccess, error } = groupsAPI.useGetGroupsBySlugQuery(slug)
+export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
+    const { data: queryData } = groupsAPI.useGetGroupsBySlugQuery(slug)
 
-    if (!isSuccess) {
-        return <GlobalLoading />
-    }
-
-    if (error) {
-        return <div>{messages.COMMON_ERROR_MESSAGE}</div>
-    }
+    const group = queryData ?? initialData
+    const facts = group.metaInfo?.facts ?? []
+    const isUserDataLoading = isAuth && !queryData
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
-            <Link href="/comedians/groups" className="inline-flex items-center gap-x-2 hover:text-black">
-                <CircleArrowLeftIcon size={24} className="text-inherit" />
-                Все группы
-            </Link>
+            <BackLink href="/comedians/groups">Все группы</BackLink>
 
             <div className="flex flex-col-reverse gap-12 lg:flex-row">
                 <div className="flex flex-1 flex-col gap-y-12">
-                    {data.metaInfo?.facts && data.metaInfo.facts.length > 0 && (
-                        <section className="space-y-6">
-                            <h2 className="text-2xl font-bold">Факты</h2>
-                            <GroupFacts facts={data.metaInfo.facts} />
-                        </section>
-                    )}
+                    <FactsSection facts={facts} />
 
                     <section className="flex-1 space-y-6">
-                        <h2
-                            className={classNames('text-2xl font-bold', {
-                                'block lg:hidden': !data.metaInfo?.facts || data.metaInfo.facts.length === 0,
-                            })}
-                        >
+                        <h2 className={classNames('text-2xl font-semibold', facts.length === 0 ? 'lg:hidden' : null)}>
                             Все видео
                         </h2>
-                        <div className="flex flex-col gap-y-12">
-                            <GroupContent content={data.content} isAuth={isAuth} />
-                        </div>
+                        <AuthorContent
+                            content={group.content}
+                            emptyMessage={
+                                <>
+                                    У этой группы пока нет контента.
+                                    <br />
+                                    Зайдите позже, возможно, он скоро появится.
+                                </>
+                            }
+                            isAuth={isAuth}
+                        />
                     </section>
                 </div>
 
                 <div className="flex shrink-0 flex-col gap-y-12 md:flex-row md:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
                     <ImageWithFallback
-                        src={assetsUrlBuilder('groups', `${slug}.jpg`)}
-                        alt={`${data.name}`}
-                        width={100}
-                        height={100}
+                        src={assetsUrlBuilder('groups', `${group.slug}.jpg`)}
+                        alt={group.name}
+                        width={368}
+                        height={368}
+                        preload
                         className="aspect-square w-full rounded-lg md:size-75 lg:size-auto"
                     />
 
                     <div className="flex flex-col gap-y-6">
-                        {data.metaInfo?.description && (
-                            <section className="space-y-6">
-                                <h1 className="text-4xl font-bold">{data.name}</h1>
-                                <DescriptionBlock text={data.metaInfo.description} limit={200} />
-                            </section>
-                        )}
+                        <section className="space-y-6">
+                            <h1 className="text-4xl font-semibold">{group.name}</h1>
+                            {group.metaInfo?.description ? (
+                                <DescriptionBlock text={group.metaInfo.description} limit={200} />
+                            ) : null}
+                        </section>
 
                         <div className="flex flex-col gap-y-6 md:flex-row md:gap-x-12 lg:flex-col lg:gap-x-0">
                             <section className="space-y-2">
-                                <h3 className="font-bold">Участники</h3>
-                                {data.comedians.map(comedian => (
-                                    <div key={`group-author-${comedian.id}`}>
-                                        <Link
-                                            href={`/comedians/${comedian.slug.toLowerCase()}`}
-                                            className="text-blue-500 hover:text-blue-700"
-                                        >
+                                <h2 className="font-semibold">Участники</h2>
+                                {group.comedians.map(comedian => (
+                                    <div key={`group-member-${comedian.id}`}>
+                                        <Link href={buildComedianUrl(comedian.slug.toLowerCase())} className="link">
                                             {comedian.name} {comedian.surname}
                                         </Link>
                                     </div>
                                 ))}
                             </section>
 
-                            <LinksBlock caption="Ссылки" links={data.metaInfo?.links || []} />
+                            <LinksBlock caption="Ссылки" links={group.metaInfo?.links ?? []} />
 
                             <div className="flex flex-col gap-y-6">
-                                <SubscribeButton
-                                    id={data.id}
-                                    type={SubscriptionType.GROUP}
-                                    isActive={(data.groupSubscriptions?.length ?? 0) > 0}
-                                    isAuth={isAuth}
-                                />
+                                {isUserDataLoading ? (
+                                    <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                                ) : (
+                                    <SubscribeButton
+                                        id={group.id}
+                                        type={SubscriptionType.GROUP}
+                                        isActive={(group.groupSubscriptions?.length ?? 0) > 0}
+                                        isAuth={isAuth}
+                                    />
+                                )}
 
                                 <Share
-                                    title={data.name}
-                                    text={data.metaInfo?.description}
-                                    url={`${process.env.NEXT_PUBLIC_WEBSITE_DOMAIN}/comedians/groups/${data.slug}`}
+                                    title={group.name}
+                                    text={group.metaInfo?.description}
+                                    url={buildAbsoluteUrl(buildGroupUrl(group.slug))}
                                 />
                             </div>
                         </div>

@@ -1,7 +1,5 @@
-'use client'
-
 import { useFormik } from 'formik'
-import * as Yup from 'yup'
+import * as yup from 'yup'
 
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
@@ -10,6 +8,11 @@ import { Input } from '@/components/ui/forms/input'
 import { messages } from '@/messages'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 import { ChangeUserEmailInputs } from '@/utils/redux/services/user/user.types'
+import { emailSchema } from '@/utils/validation'
+
+const validationSchema = yup.object().shape({
+    newEmail: emailSchema,
+})
 
 export const ChangeEmail = () => {
     const dialog = useDialog()
@@ -17,26 +20,9 @@ export const ChangeEmail = () => {
 
     const [changeUserEmail, { isLoading }] = userAPI.useChangeUserEmailMutation()
 
-    const initialValues = {
-        newEmail: '',
-    }
-
-    const validationSchema = Yup.object().shape({
-        newEmail: Yup.string()
-            .trim()
-            .required('Введите почту')
-            .matches(
-                /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/g,
-                'Введите почту',
-            ),
-    })
-
-    const handleSubmit = async (inputs: ChangeUserEmailInputs) => {
+    const handleChangeEmail = async (inputs: ChangeUserEmailInputs) => {
         try {
-            const trimmedInputs = {
-                newEmail: inputs.newEmail.trim(),
-            }
-            const response = await changeUserEmail(trimmedInputs).unwrap()
+            const response = await changeUserEmail({ newEmail: inputs.newEmail.trim() }).unwrap()
 
             switch (response.status) {
                 case 'OK':
@@ -59,17 +45,18 @@ export const ChangeEmail = () => {
                     toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
                     break
             }
-        } catch {
+        } catch (error) {
+            console.error('Failed to change the email', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
         }
     }
 
-    const formik = useFormik({
-        initialValues,
+    const formik = useFormik<ChangeUserEmailInputs>({
+        initialValues: { newEmail: '' },
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
-        onSubmit: handleSubmit,
+        onSubmit: handleChangeEmail,
     })
 
     return (
@@ -81,19 +68,24 @@ export const ChangeEmail = () => {
             </p>
 
             <div className="mb-4">
-                <label className="mb-2 block text-sm font-semibold text-gray-700">Электронная почта</label>
+                <label htmlFor="change-email" className="mb-2 block text-sm font-semibold text-gray-700">
+                    Электронная почта
+                </label>
                 <Input
+                    id="change-email"
                     type="text"
+                    inputMode="email"
                     name="newEmail"
+                    autoComplete="email"
                     autoFocus
                     value={formik.values.newEmail}
-                    error={formik.errors.newEmail}
                     disabled={isLoading}
+                    error={formik.errors.newEmail}
                     onChange={formik.handleChange}
                 />
             </div>
 
-            <Button type="submit" className="mb-4 w-full" disabled={isLoading}>
+            <Button type="submit" isLoading={isLoading} className="mb-4 w-full">
                 Продолжить
             </Button>
         </form>

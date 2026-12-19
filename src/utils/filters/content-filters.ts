@@ -1,4 +1,7 @@
-import { parseRating, parseWithText, parseYear } from '@/utils/helpers/filters'
+import { MAX_RATING, MIN_RATING } from '@/utils/constants'
+import { Order } from '@/utils/enums/common'
+import { parseBoolean, parseEnumValue, parseRating, parseYear } from '@/utils/helpers/filters'
+import { ContentSortBy } from '@/utils/redux/services/content/content.types'
 
 export enum ContentUrlSortBy {
     DATE_DESC = 'date_desc',
@@ -7,7 +10,7 @@ export enum ContentUrlSortBy {
     RATING_ASC = 'rating_asc',
 }
 
-export interface ContentFiltersState {
+export type ContentFiltersState = {
     sort: ContentUrlSortBy
     min_rating: number
     max_rating: number
@@ -18,44 +21,71 @@ export interface ContentFiltersState {
 
 export const DEFAULT_CONTENT_FILTERS: ContentFiltersState = {
     sort: ContentUrlSortBy.DATE_DESC,
-    min_rating: 0,
-    max_rating: 10,
+    min_rating: MIN_RATING,
+    max_rating: MAX_RATING,
     min_year: undefined,
     max_year: undefined,
     not_watched: false,
 }
 
-const VALID_CONTENT_SORTS = new Set<ContentUrlSortBy>([
-    ContentUrlSortBy.DATE_DESC,
-    ContentUrlSortBy.DATE_ASC,
-    ContentUrlSortBy.RATING_DESC,
-    ContentUrlSortBy.RATING_ASC,
-])
+const CONTENT_SORT_PARAMS: Record<ContentUrlSortBy, { sortBy: ContentSortBy; order: Order }> = {
+    [ContentUrlSortBy.DATE_DESC]: { sortBy: ContentSortBy.DATE, order: Order.DESC },
+    [ContentUrlSortBy.DATE_ASC]: { sortBy: ContentSortBy.DATE, order: Order.ASC },
+    [ContentUrlSortBy.RATING_DESC]: { sortBy: ContentSortBy.RATING, order: Order.DESC },
+    [ContentUrlSortBy.RATING_ASC]: { sortBy: ContentSortBy.RATING, order: Order.ASC },
+}
 
-export function parseContentFiltersFromSearchParams(params: URLSearchParams): ContentFiltersState {
-    const sortParam = params.get('sort') as ContentUrlSortBy | null
-    const sort = sortParam && VALID_CONTENT_SORTS.has(sortParam) ? sortParam : DEFAULT_CONTENT_FILTERS.sort
+export const getContentSortParams = (sort: ContentUrlSortBy) => {
+    return CONTENT_SORT_PARAMS[sort]
+}
 
+export const isContentFiltered = (filters: ContentFiltersState): boolean => {
+    return (
+        filters.min_year !== DEFAULT_CONTENT_FILTERS.min_year ||
+        filters.max_year !== DEFAULT_CONTENT_FILTERS.max_year ||
+        filters.min_rating !== DEFAULT_CONTENT_FILTERS.min_rating ||
+        filters.max_rating !== DEFAULT_CONTENT_FILTERS.max_rating ||
+        filters.not_watched !== DEFAULT_CONTENT_FILTERS.not_watched
+    )
+}
+
+export const parseContentFiltersFromSearchParams = (params: URLSearchParams): ContentFiltersState => {
     return {
-        sort,
+        sort: parseEnumValue(params.get('sort'), ContentUrlSortBy, DEFAULT_CONTENT_FILTERS.sort),
         min_rating: parseRating(params.get('min_rating'), DEFAULT_CONTENT_FILTERS.min_rating),
         max_rating: parseRating(params.get('max_rating'), DEFAULT_CONTENT_FILTERS.max_rating),
-        min_year: parseYear(params.get('min_year'), DEFAULT_CONTENT_FILTERS.min_year, 1900),
-        max_year: parseYear(params.get('max_year'), DEFAULT_CONTENT_FILTERS.max_year, 1900),
-        not_watched: parseWithText(params.get('not_watched'), DEFAULT_CONTENT_FILTERS.not_watched),
+        min_year: parseYear(params.get('min_year'), DEFAULT_CONTENT_FILTERS.min_year),
+        max_year: parseYear(params.get('max_year'), DEFAULT_CONTENT_FILTERS.max_year),
+        not_watched: parseBoolean(params.get('not_watched'), DEFAULT_CONTENT_FILTERS.not_watched),
     }
 }
 
-export function buildContentFiltersQueryString(filters: ContentFiltersState): string {
+export const buildContentFiltersQueryString = (filters: ContentFiltersState): string => {
     const params = new URLSearchParams()
 
-    if (filters.sort !== DEFAULT_CONTENT_FILTERS.sort) params.set('sort', filters.sort)
-    if (filters.min_rating !== DEFAULT_CONTENT_FILTERS.min_rating) params.set('min_rating', String(filters.min_rating))
-    if (filters.max_rating !== DEFAULT_CONTENT_FILTERS.max_rating) params.set('max_rating', String(filters.max_rating))
-    if (filters.min_year !== DEFAULT_CONTENT_FILTERS.min_year) params.set('min_year', String(filters.min_year))
-    if (filters.max_year !== DEFAULT_CONTENT_FILTERS.max_year) params.set('max_year', String(filters.max_year))
-    if (filters.not_watched !== DEFAULT_CONTENT_FILTERS.not_watched)
+    if (filters.sort !== DEFAULT_CONTENT_FILTERS.sort) {
+        params.set('sort', filters.sort)
+    }
+
+    if (filters.min_rating !== DEFAULT_CONTENT_FILTERS.min_rating) {
+        params.set('min_rating', String(filters.min_rating))
+    }
+
+    if (filters.max_rating !== DEFAULT_CONTENT_FILTERS.max_rating) {
+        params.set('max_rating', String(filters.max_rating))
+    }
+
+    if (filters.min_year !== DEFAULT_CONTENT_FILTERS.min_year) {
+        params.set('min_year', String(filters.min_year))
+    }
+
+    if (filters.max_year !== DEFAULT_CONTENT_FILTERS.max_year) {
+        params.set('max_year', String(filters.max_year))
+    }
+
+    if (filters.not_watched !== DEFAULT_CONTENT_FILTERS.not_watched) {
         params.set('not_watched', String(filters.not_watched))
+    }
 
     return params.toString()
 }

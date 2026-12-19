@@ -1,12 +1,12 @@
 import { ReactNode } from 'react'
 
-export type BlogArticleMetadata = {
+type BlogArticleMetadata = {
     title: string
     description: string
     keywords?: string[]
 }
 
-export type BlogArticlePreview = {
+type BlogArticlePreview = {
     image: string
     title: string
     description: string

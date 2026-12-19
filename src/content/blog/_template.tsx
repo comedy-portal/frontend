@@ -1,7 +1,7 @@
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const templateArticle: BlogArticle = {
     slug: '',
     date: '2026-01-01',
 
@@ -27,5 +27,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

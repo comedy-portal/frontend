@@ -1,13 +1,18 @@
-import { useEffect } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 
 import { Keys } from '@/utils/enums/common'
 
-export function useKeypress(key: Keys, action: () => void) {
-    useEffect(() => {
-        function onKeyup(e: KeyboardEvent) {
-            if (e.key === key) action()
+export const useKeypress = (key: Keys, action: () => void) => {
+    const onKeyup = useEffectEvent((event: KeyboardEvent) => {
+        if (event.key === key) {
+            action()
         }
-        window.addEventListener('keyup', onKeyup)
-        return () => window.removeEventListener('keyup', onKeyup)
-    }, [action, key])
+    })
+
+    useEffect(() => {
+        const handleRunAction = (event: KeyboardEvent) => onKeyup(event)
+
+        window.addEventListener('keyup', handleRunAction)
+        return () => window.removeEventListener('keyup', handleRunAction)
+    }, [])
 }

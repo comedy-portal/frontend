@@ -1,7 +1,6 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 
 import { useDialog } from '@/components/providers/dialog-provider'
-import { Button } from '@/components/ui/forms/button'
 import { ContentType } from '@/utils/enums/common'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
@@ -14,6 +13,7 @@ import {
 import { FilterByDate } from '../components/filter-by-date'
 import { FilterByRating } from '../components/filter-by-rating'
 import { FilterByTypes } from '../components/filter-by-types'
+import { FilterDialog } from '../components/filter-dialog'
 
 type WatchlistsFilterProps = {
     currentYear: number
@@ -21,7 +21,6 @@ type WatchlistsFilterProps = {
 
 export const WatchlistsFilter = ({ currentYear }: WatchlistsFilterProps) => {
     const dialog = useDialog()
-
     const [initialFilters, setFiltersToUrl] = useQueryFilters(
         parseWatchlistsFiltersFromSearchParams,
         buildWatchlistsFiltersQueryString,
@@ -29,73 +28,45 @@ export const WatchlistsFilter = ({ currentYear }: WatchlistsFilterProps) => {
 
     const [filters, setFilters] = useState<WatchlistsFiltersState>(initialFilters)
 
-    const handleTypesChange = useCallback((types: ContentType[]) => {
-        setFilters(prev => ({
-            ...prev,
-            types: types,
-        }))
-    }, [])
+    const handleChangeTypes = (types: ContentType[]) => {
+        setFilters(prev => ({ ...prev, types }))
+    }
 
-    const handleDateChange = useCallback((range: [number, number]) => {
-        setFilters(prev => ({
-            ...prev,
-            min_year: range[0],
-            max_year: range[1],
-        }))
-    }, [])
+    const handleChangeYears = ([minYear, maxYear]: [number, number]) => {
+        setFilters(prev => ({ ...prev, min_year: minYear, max_year: maxYear }))
+    }
 
-    const handleRatingChange = useCallback((values: readonly number[]) => {
-        setFilters(prev => ({
-            ...prev,
-            min_rating: values[0],
-            max_rating: values[1],
-        }))
-    }, [])
+    const handleChangeRating = ([minRating, maxRating]: [number, number]) => {
+        setFilters(prev => ({ ...prev, min_rating: minRating, max_rating: maxRating }))
+    }
 
-    const handleApply = useCallback(() => {
+    const handleApplyFilters = () => {
         setFiltersToUrl(filters)
         dialog.close()
-    }, [filters, setFiltersToUrl, dialog])
+    }
 
-    const handleReset = useCallback(() => {
-        setFilters(prev => ({
-            ...DEFAULT_WATCHLISTS_FILTERS,
-            sort: prev.sort,
-        }))
-    }, [])
+    const handleResetFilters = () => {
+        setFilters(prev => ({ ...DEFAULT_WATCHLISTS_FILTERS, sort: prev.sort }))
+    }
 
     return (
-        <div className="w-full space-y-4 sm:w-104">
-            <h1 className="text-lg font-bold">Фильтр</h1>
-            <hr className="border-gray-950" />
+        <FilterDialog onApply={handleApplyFilters} onReset={handleResetFilters}>
+            <FilterByTypes value={filters.types} onChange={handleChangeTypes} />
+            <hr className="border-gray-300" />
 
-            <div className="space-y-8">
-                <div className="space-y-4">
-                    <FilterByTypes value={filters.types} onChange={handleTypesChange} />
-                    <hr className="border-gray-300" />
+            <FilterByDate
+                currentYear={currentYear}
+                value={[filters.min_year, filters.max_year]}
+                onChange={handleChangeYears}
+            />
+            <hr className="border-gray-300" />
 
-                    <FilterByDate
-                        currentYear={currentYear}
-                        value={[filters.min_year, filters.max_year]}
-                        onChange={handleDateChange}
-                    />
-                    <hr className="border-gray-300" />
-
-                    <FilterByRating
-                        minRating={filters.min_rating}
-                        maxRating={filters.max_rating}
-                        onChange={handleRatingChange}
-                    />
-                    <hr className="border-gray-300" />
-                </div>
-
-                <div className="space-x-2">
-                    <Button onClick={handleApply}>Применить</Button>
-                    <Button variant="outline" onClick={handleReset}>
-                        Сбросить
-                    </Button>
-                </div>
-            </div>
-        </div>
+            <FilterByRating
+                minRating={filters.min_rating}
+                maxRating={filters.max_rating}
+                onChange={handleChangeRating}
+            />
+            <hr className="border-gray-300" />
+        </FilterDialog>
     )
 }

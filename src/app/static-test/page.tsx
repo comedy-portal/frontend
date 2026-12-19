@@ -13,7 +13,7 @@ export default function StaticTestPage() {
     return (
         <main className="flex min-h-screen items-center justify-center bg-white px-6 text-gray-950">
             <section className="max-w-xl space-y-4 text-center">
-                <h1 className="text-3xl font-bold">Static Test Page</h1>
+                <h1 className="text-3xl font-semibold">Static Test Page</h1>
                 <p className="text-base text-gray-600">
                     This page is intentionally static and does not read cookies, headers, auth state, or server API
                     data.

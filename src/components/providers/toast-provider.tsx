@@ -1,63 +1,60 @@
-'use client'
+import { ReactNode, createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 
-import { ReactNode, createContext, useContext, useMemo, useState } from 'react'
+import { Toast, ToastContainer, ToastVariant } from '@/components/ui/toast'
 
-import { Toast, ToastContainer } from '@/components/ui/toast'
-
-interface ToastInterface {
+type ToastItem = {
     id: number
-    variant: 'success' | 'error'
+    variant: ToastVariant
     title: string
     message?: string
 }
 
-interface ToastContextInterface {
+type ToastContextValue = {
     success: (title: string, message?: string) => void
     error: (title: string, message?: string) => void
 }
 
-type ToastProviderProps = {
-    children: ReactNode
-}
+const ToastContext = createContext<ToastContextValue | null>(null)
 
-const defaultValues: ToastContextInterface = {
-    success: () => {},
-    error: () => {},
-}
-
-export const ToastContext = createContext(defaultValues)
-
-export function useToast(): ToastContextInterface {
+export const useToast = (): ToastContextValue => {
     const context = useContext(ToastContext)
 
-    if (context === undefined) {
+    if (!context) {
         throw new Error('useToast must be used within a ToastProvider')
     }
 
     return context
 }
 
+type ToastProviderProps = {
+    children: ReactNode
+}
+
 export const ToastProvider = ({ children }: ToastProviderProps) => {
-    const [toasts, setToasts] = useState<ToastInterface[]>([])
+    const nextIdRef = useRef(0)
 
-    const success = (title: string, message?: string) => {
-        const id = Date.now()
-        const variant = 'success'
-        setToasts(currentToasts => [...currentToasts, { id, title, message, variant }])
+    const [toasts, setToasts] = useState<ToastItem[]>([])
+
+    const show = useCallback((variant: ToastVariant, title: string, message?: string) => {
+        nextIdRef.current += 1
+        const id = nextIdRef.current
+        setToasts(currentToasts => [...currentToasts, { id, variant, title, message }])
+    }, [])
+
+    const value = useMemo(
+        () => ({
+            success: (title: string, message?: string) => show('success', title, message),
+            error: (title: string, message?: string) => show('error', title, message),
+        }),
+        [show],
+    )
+
+    const handleCloseToast = (id: number) => {
+        setToasts(currentToasts => currentToasts.filter(toast => toast.id !== id))
     }
-
-    const error = (title: string, message?: string) => {
-        const id = Date.now()
-        const variant = 'error'
-        setToasts(currentToasts => [...currentToasts, { id, title, message, variant }])
-    }
-
-    const close = (id: number) => setToasts(currentToasts => currentToasts.filter(toast => toast.id !== id))
-
-    const contextValue = useMemo(() => ({ success, error }), [])
 
     return (
-        <ToastContext.Provider value={contextValue}>
+        <ToastContext.Provider value={value}>
             {children}
             <ToastContainer>
                 {toasts.map(toast => (
@@ -66,7 +63,7 @@ export const ToastProvider = ({ children }: ToastProviderProps) => {
                         variant={toast.variant}
                         title={toast.title}
                         message={toast.message}
-                        onClose={() => close(toast.id)}
+                        onClose={() => handleCloseToast(toast.id)}
                     />
                 ))}
             </ToastContainer>

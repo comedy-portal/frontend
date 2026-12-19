@@ -1,101 +1,161 @@
 'use client'
 
 import { useFormik } from 'formik'
-import * as yup from 'yup'
 
 import { useRouter } from 'next/navigation'
 
+import { useSettings } from '@/components/providers/settings-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
+import { Checkbox } from '@/components/ui/forms/checkbox'
 import { Input } from '@/components/ui/forms/input'
+import { Textarea } from '@/components/ui/forms/textarea'
 import { messages } from '@/messages'
+import { buildUserSettingsUrl } from '@/utils/helpers/urls'
+import { useSaveUsername } from '@/utils/hooks/use-save-username'
 import { userAPI } from '@/utils/redux/services/user/user.api'
-import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
+import { CurrentUser, SocialLinks } from '@/utils/types/user'
+import { buildSettingsFormSchema } from '@/utils/validation'
 
 import { SettingsBlockChangeEmail } from './components/settings-block-change-email'
 import { SettingsRequestDeleteAccount } from './components/settings-request-delete-account'
 import { SettingsRequestPersonalData } from './components/settings-request-personal-data'
 import { SettingsRevokeSessions } from './components/settings-revoke-sessions'
+import { SettingsSocialLinks } from './components/settings-social-links'
 
-type SettingsProps = {
+type SettingsFormValues = {
     username: string
+    about: string
+    social: SocialLinks
+    isNewsletterSubscribed: boolean
 }
 
-export const Settings = ({ username }: SettingsProps) => {
-    const toast = useToast()
+type SettingsProps = {
+    user: CurrentUser
+}
+
+export const Settings = ({ user }: SettingsProps) => {
     const router = useRouter()
+    const settings = useSettings()
+    const toast = useToast()
+    const { saveUsername, isLoading: isSavingUsername } = useSaveUsername()
 
-    const [changeUsername, { isLoading }] = userAPI.useChangeUsernameMutation()
+    const [updateSettings, { isLoading: isSavingSettings }] = userAPI.useUpdateSettingsMutation()
 
-    const validationSchema = yup.object().shape({
-        username: yup
-            .string()
-            .trim()
-            .min(2, 'Минимальная длина имени пользователя 2 символа')
-            .max(25, 'Максимальная длина имени пользователя 25 символов')
-            .matches(
-                /^[a-zA-Z0-9_-]+$/,
-                'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
-            )
-            .required('Имя пользователя обязательно'),
-    })
+    const isLoading = isSavingUsername || isSavingSettings
+    const validationSchema = buildSettingsFormSchema(settings.validation)
 
-    const initialValues: ChangeUserNameInputs = {
-        username: username || '',
-    }
+    const handleSaveSettings = async (inputs: SettingsFormValues) => {
+        const values = normalizeSettingsFormValues(inputs)
+        const isUsernameChanged = values.username.toLowerCase() !== user.username.toLowerCase()
 
-    const handleSubmit = async (inputs: ChangeUserNameInputs) => {
+        // The settings go first: after a failed username they are saved, and the page keeps its address
         try {
-            const trimmedInputs = {
-                username: inputs.username.trim(),
-            }
-            const response = await changeUsername(trimmedInputs).unwrap()
-
-            switch (response.status) {
-                case 'OK':
-                    formik.resetForm({ values: trimmedInputs })
-                    router.refresh()
-                    toast.success('Имя пользователя успешно изменено')
-                    break
-
-                case 'USERNAME_ALREADY_EXISTS_ERROR':
-                    formik.setErrors({ username: 'Это имя пользователя уже занято' })
-                    break
-
-                default:
-                    toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-                    break
-            }
-        } catch {
+            await updateSettings({
+                about: values.about,
+                social: values.social,
+                isNewsletterSubscribed: values.isNewsletterSubscribed,
+            }).unwrap()
+        } catch (error) {
+            console.error('Failed to update the settings', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
+            return
         }
+
+        if (isUsernameChanged) {
+            const { isSaved, error } = await saveUsername(values.username)
+
+            if (!isSaved) {
+                formik.setErrors({ username: error })
+                return
+            }
+        }
+
+        formik.resetForm({ values })
+        toast.success('Настройки сохранены')
+
+        // The settings live at the profile address, which changes with the username
+        if (isUsernameChanged) {
+            router.replace(buildUserSettingsUrl(values.username.toLowerCase()))
+        }
+
+        router.refresh()
     }
 
-    const formik = useFormik({
-        initialValues,
+    const formik = useFormik<SettingsFormValues>({
+        initialValues: {
+            username: user.username,
+            about: user.about ?? '',
+            social: user.social,
+            isNewsletterSubscribed: user.isNewsletterSubscribed,
+        },
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
-        onSubmit: handleSubmit,
+        onSubmit: handleSaveSettings,
     })
+
+    const handleChangeSocialLinks = (social: SocialLinks) => {
+        void formik.setFieldValue('social', social)
+    }
 
     return (
         <div className="flex flex-col gap-y-8">
-            <form className="flex flex-col gap-y-8 sm:w-1/2" onSubmit={formik.handleSubmit}>
-                <div className="flex flex-col gap-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Имя пользователя</label>
+            <form className="flex flex-col gap-y-8" onSubmit={formik.handleSubmit}>
+                <div className="flex flex-col gap-y-2 sm:w-1/2">
+                    <label htmlFor="settings-username" className="text-sm font-semibold text-gray-700">
+                        Имя пользователя
+                    </label>
                     <Input
+                        id="settings-username"
                         name="username"
-                        autoFocus
                         value={formik.values.username}
+                        disabled={isLoading}
                         error={formik.errors.username}
+                        onChange={formik.handleChange}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-y-2">
+                    <label htmlFor="settings-about" className="text-sm font-semibold text-gray-700">
+                        О себе
+                    </label>
+                    <Textarea
+                        id="settings-about"
+                        name="about"
+                        rows={5}
+                        value={formik.values.about}
+                        placeholder="Какой юмор вам нравится, кого из комиков советуете"
+                        maxLength={settings.validation.about.maxLength}
+                        disabled={isLoading}
+                        error={formik.errors.about}
+                        onChange={formik.handleChange}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-y-2 sm:w-1/2">
+                    <div className="text-sm font-semibold text-gray-700">Соцсети</div>
+                    <SettingsSocialLinks
+                        value={formik.values.social}
+                        errors={formik.errors.social}
+                        isDisabled={isLoading}
+                        onChange={handleChangeSocialLinks}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-y-2">
+                    <div className="text-sm font-semibold text-gray-700">Рассылка</div>
+                    <Checkbox
+                        name="isNewsletterSubscribed"
+                        label="Получать письма о новостях Камеди Портал"
+                        checked={formik.values.isNewsletterSubscribed}
                         disabled={isLoading}
                         onChange={formik.handleChange}
                     />
                 </div>
 
-                <div className="flex gap-x-2">
-                    <Button type="submit" className="w-full sm:w-auto" disabled={isLoading || !formik.dirty}>
+                <div>
+                    <Button type="submit" disabled={!formik.dirty} isLoading={isLoading} className="w-full sm:w-auto">
                         Сохранить настройки
                     </Button>
                 </div>
@@ -109,4 +169,23 @@ export const Settings = ({ username }: SettingsProps) => {
             </div>
         </div>
     )
+}
+
+// The backend saves social usernames without "@" and drops empty ones, the form shows what is saved
+const normalizeSettingsFormValues = ({
+    username,
+    about,
+    social,
+    isNewsletterSubscribed,
+}: SettingsFormValues): SettingsFormValues => {
+    const socialLinks = Object.entries(social)
+        .map(([app, appUsername]) => [app, appUsername.trim().replace(/^@/, '')])
+        .filter(([, appUsername]) => appUsername !== '')
+
+    return {
+        username: username.trim(),
+        about: about.trim(),
+        social: Object.fromEntries(socialLinks),
+        isNewsletterSubscribed,
+    }
 }

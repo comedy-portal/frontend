@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 
+// Hidden from the landing for now and kept on purpose to bring it back later: cleanups must not delete it
+// or its image (`public/images/promo/comedy-portal.jpg`)
 type LandingHeroProps = {
     isAuth: boolean
 }
@@ -12,7 +14,7 @@ type LandingHeroProps = {
 export const LandingHero = ({ isAuth }: LandingHeroProps) => {
     const dialog = useDialog()
 
-    const handleClick = () => {
+    const handleOpenSignUpDialog = () => {
         dialog.open(<SignUp />)
     }
 
@@ -29,22 +31,23 @@ export const LandingHero = ({ isAuth }: LandingHeroProps) => {
 
             <div className="absolute inset-0 m-auto flex h-130.5 w-full items-center justify-start px-8 text-center md:max-w-360 md:px-12.5 md:text-left lg:px-25 xl:px-50">
                 <section className="text-white md:w-150">
-                    <h1 className="mb-6 text-4xl font-bold md:text-6xl">Лучшие стендапы и&nbsp;популярные шоу</h1>
+                    <h1 className="mb-6 text-4xl font-semibold md:text-6xl">Лучшие стендапы и&nbsp;популярные шоу</h1>
                     <p className="mb-12 text-lg">
                         С&nbsp;оценками, рецензиями и&nbsp;Вашей персональной историей просмотров.
                     </p>
                     <div className="flex flex-col justify-center gap-4 sm:flex-row md:justify-start" data-nosnippet>
-                        {!isAuth && (
+                        {isAuth ? null : (
                             <button
-                                className="h-12 cursor-pointer rounded-lg bg-white px-6 font-bold text-gray-950 focus:outline-none"
-                                onClick={handleClick}
+                                type="button"
+                                className="h-12 cursor-pointer rounded-lg bg-white px-6 font-semibold text-gray-950 focus:outline-none"
+                                onClick={handleOpenSignUpDialog}
                             >
                                 Присоединиться
                             </button>
                         )}
                         <Link
-                            href="/welcome"
-                            className="flex h-12 cursor-pointer items-center justify-center rounded-lg border border-white px-6 font-bold text-nowrap text-white"
+                            href="/about"
+                            className="flex h-12 cursor-pointer items-center justify-center rounded-lg border border-white px-6 font-semibold text-nowrap text-white"
                         >
                             Узнать больше
                         </Link>

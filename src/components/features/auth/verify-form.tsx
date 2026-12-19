@@ -1,158 +1,150 @@
-'use client'
-
-import { useRef, useState } from 'react'
+import { ClipboardEvent, FormEvent, KeyboardEvent, useRef, useState } from 'react'
 
 import classNames from 'classnames'
 import { ArrowLeftIcon } from 'lucide-react'
-import * as yup from 'yup'
 
-import { VerifyTimer } from '@/components/features/auth/verify-timer'
 import { Button } from '@/components/ui/forms/button'
+import { messages } from '@/messages'
+
+import { VerifyTimer } from './verify-timer'
 
 const CODE_LENGTH = 6
+const CODE_REGEX = /^\d{6}$/
 
-const validationSchema = yup.object().shape({
-    otp: yup
-        .string()
-        .trim()
-        .matches(/^\d{6}$/, 'Введите корректный код подтверждения'),
-})
-
+// prettier-ignore
 const STATUS_MESSAGES: Record<string, string> = {
     EXPIRED_USER_INPUT_CODE_ERROR: 'Код подтверждения устарел',
     INCORRECT_USER_INPUT_CODE_ERROR: 'Неверный код подтверждения',
     RESTART_FLOW_ERROR: 'Ошибка подтверждения. Пожалуйста, попробуйте снова.',
     SIGN_IN_UP_NOT_ALLOWED: 'Ошибка подтверждения. Пожалуйста, попробуйте снова.',
-    USER_DEACTIVATED:
-        'Ваш аккаунт находится в процессе удаления. Мы отправили на Вашу почту письмо с инструкциями, как восстановить аккаунт, если Вы передумали. Пожалуйста, следуйте указаниям в письме для восстановления доступа.',
-    GENERAL_ERROR: 'Произошла ошибка. Пожалуйста, попробуйте еще раз.',
+    USER_DEACTIVATED: 'Ваш аккаунт находится в процессе удаления. Мы отправили на Вашу почту письмо с инструкциями, как восстановить аккаунт, если Вы передумали. Пожалуйста, следуйте указаниям в письме для восстановления доступа.',
 }
 
 type VerifyFormProps = {
     email: string
     status?: string
     isLoading: boolean
-    onVerifyOtp: (formData: FormData) => void
-    onResendOtp: () => void
+    onSubmit: (code: string) => void
+    onResendCode: () => void
     onBack: () => void
 }
 
-export const VerifyForm = ({ email, status, isLoading, onVerifyOtp, onResendOtp, onBack }: VerifyFormProps) => {
-    const [otpValues, setOtpValues] = useState<string[]>(Array(CODE_LENGTH).fill(''))
-    const [errors, setErrors] = useState<{ otp?: string }>({})
+export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, onBack }: VerifyFormProps) => {
     const inputsRef = useRef<(HTMLInputElement | null)[]>([])
 
-    const focusInput = (index: number) => inputsRef.current[index]?.focus()
+    const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(''))
+    const [codeError, setCodeError] = useState<string>()
 
-    const handleChange = (index: number, value: string) => {
-        if (!/^\d?$/.test(value)) return
-
-        const newOtp = [...otpValues]
-        newOtp[index] = value
-        setOtpValues(newOtp)
-
-        if (value && index < CODE_LENGTH - 1) focusInput(index + 1)
+    const registerInput = (index: number) => (element: HTMLInputElement | null) => {
+        inputsRef.current[index] = element
     }
 
-    const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
-        e.preventDefault()
-
-        const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, CODE_LENGTH)
-
-        if (!pasted) return
-
-        const newOtp = Array(CODE_LENGTH).fill('')
-        pasted.split('').forEach((char, i) => {
-            newOtp[i] = char
-        })
-
-        setOtpValues(newOtp)
-
-        const nextIndex = pasted.length < CODE_LENGTH ? pasted.length : CODE_LENGTH - 1
-        focusInput(nextIndex)
+    const focusInput = (index: number) => {
+        inputsRef.current[index]?.focus()
     }
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-        if (e.key === 'Backspace' && !otpValues[index] && index > 0) focusInput(index - 1)
-    }
+    const handleChangeDigit = (index: number, value: string) => {
+        if (!/^\d?$/.test(value)) {
+            return
+        }
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        const otp = otpValues.join('')
+        setDigits(currentDigits => currentDigits.map((digit, digitIndex) => (digitIndex === index ? value : digit)))
 
-        try {
-            await validationSchema.validate({ otp }, { abortEarly: false })
-            setErrors({})
-            const form = new FormData()
-            form.append('otp', otp)
-            onVerifyOtp(form)
-        } catch (err: unknown) {
-            if (err instanceof yup.ValidationError) {
-                const formErrors: { [key: string]: string } = {}
-                err.inner.forEach(e => {
-                    if (e.path) formErrors[e.path] = e.message
-                })
-                setErrors(formErrors)
-            }
+        if (value && index < CODE_LENGTH - 1) {
+            focusInput(index + 1)
         }
     }
 
+    const handlePasteCode = (event: ClipboardEvent<HTMLDivElement>) => {
+        event.preventDefault()
+
+        const pasted = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, CODE_LENGTH)
+
+        if (!pasted) {
+            return
+        }
+
+        setDigits(Array.from({ length: CODE_LENGTH }, (_, index) => pasted[index] ?? ''))
+        focusInput(Math.min(pasted.length, CODE_LENGTH - 1))
+    }
+
+    const handleFocusPreviousDigit = (event: KeyboardEvent<HTMLInputElement>, index: number) => {
+        if (event.key === 'Backspace' && !digits[index] && index > 0) {
+            focusInput(index - 1)
+        }
+    }
+
+    const handleConfirmCode = (event: FormEvent) => {
+        event.preventDefault()
+
+        const code = digits.join('')
+
+        if (!CODE_REGEX.test(code)) {
+            setCodeError('Введите корректный код подтверждения')
+            return
+        }
+
+        setCodeError(undefined)
+        onSubmit(code)
+    }
+
     return (
-        <form className="sm:w-96" onSubmit={handleSubmit}>
+        <form className="sm:w-96" onSubmit={handleConfirmCode}>
             <h1 className="mb-2 text-center text-lg font-semibold">Код подтверждения</h1>
             <p className="m-auto mb-8 text-center text-sm text-gray-500 sm:w-5/6">
                 Мы отправили письмо с кодом подтверждения на <strong>{email}</strong>
             </p>
 
-            {status && status !== 'OK' && (
+            {status && status !== 'OK' ? (
                 <div className="mb-4 rounded-lg border border-red-100 bg-red-50 p-4 text-center text-sm text-red-500">
-                    {STATUS_MESSAGES[status] || 'Произошла ошибка. Пожалуйста, попробуйте еще раз.'}
+                    {STATUS_MESSAGES[status] ?? messages.COMMON_ERROR_MESSAGE}
                 </div>
-            )}
+            ) : null}
 
             <div className="mb-4">
                 <div className="mb-2 flex items-center justify-between">
-                    <label className="block text-sm font-semibold text-gray-700">Код</label>
-                    <VerifyTimer onResendOtp={onResendOtp} />
+                    <div className="text-sm font-semibold text-gray-700">Код</div>
+                    <VerifyTimer onResendCode={onResendCode} />
                 </div>
 
-                <div className="flex items-center justify-between sm:gap-x-2" onPasteCapture={handlePaste}>
-                    {Array.from({ length: CODE_LENGTH }).map((_, i) => (
+                <div className="flex items-center justify-between sm:gap-x-2" onPasteCapture={handlePasteCode}>
+                    {digits.map((digit, index) => (
                         <input
-                            key={i}
-                            ref={el => {
-                                inputsRef.current[i] = el
-                            }}
+                            key={`verify-code-digit-${index}`}
+                            ref={registerInput(index)}
                             type="text"
                             inputMode="numeric"
+                            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+                            aria-label={`Цифра ${index + 1} из ${CODE_LENGTH}`}
                             maxLength={1}
-                            value={otpValues[i]}
+                            value={digit}
                             disabled={isLoading}
                             className={classNames(
                                 'size-10 rounded-lg border text-center text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none disabled:cursor-no-drop disabled:opacity-30 sm:size-12',
-                                errors.otp
+                                codeError
                                     ? 'border-red-500'
                                     : 'border-gray-300 hover:border-gray-400 focus:border-gray-400',
                             )}
-                            onChange={e => handleChange(i, e.target.value)}
-                            onKeyDown={e => handleKeyDown(e, i)}
+                            onChange={event => handleChangeDigit(index, event.target.value)}
+                            onKeyDown={event => handleFocusPreviousDigit(event, index)}
                         />
                     ))}
                 </div>
-                {errors.otp && <p className="mt-1 text-xs text-red-500">{errors.otp}</p>}
+                {codeError ? <p className="mt-1 text-xs text-red-500">{codeError}</p> : null}
             </div>
 
-            <Button type="submit" className="mb-6 w-full" disabled={isLoading}>
+            <Button type="submit" isLoading={isLoading} className="mb-6 w-full">
                 Подтвердить
             </Button>
 
-            <div
-                className="flex cursor-pointer items-center justify-center gap-x-1 text-sm text-gray-500 hover:text-gray-600"
+            <button
+                type="button"
+                className="flex w-full cursor-pointer items-center justify-center gap-x-1 text-sm text-gray-500 hover:text-gray-600"
                 onClick={onBack}
             >
                 <ArrowLeftIcon size={16} />
                 Изменить email
-            </div>
+            </button>
         </form>
     )
 }

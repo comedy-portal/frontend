@@ -1,32 +1,24 @@
-export enum NotificationType {
-    COMEDIAN = 'comedian',
-    GROUP = 'group',
-    VENUE = 'venue',
-}
+import { ContentType } from '@/utils/enums/common'
 
-export type INotification =
-    | {
-          type: NotificationType.COMEDIAN
-          id: number
-          name: string
-          slug: string
-      }
-    | {
-          type: NotificationType.GROUP
-          id: number
-          name: string
-          slug: string
-      }
-    | {
-          type: NotificationType.VENUE
-          id: number
-          name: string
-          slug: string
-      }
-
-export type INotificationContent = {
+export type NotificationSource = {
+    // Venues are not on the site yet, but the API still sends their events
+    type: 'comedian' | 'group' | 'venue'
     id: number
     name: string
-    type: string
+    slug: string
+}
+
+export type NotificationContent = {
+    id: number
+    name: string
+    type: ContentType
     contentImages: { url: string }[]
+}
+
+export type NotificationEntity = {
+    id: number
+    type: 'CONTENT_CREATED'
+    entity: NotificationSource | null
+    content: NotificationContent | null
+    createdAt: string
 }

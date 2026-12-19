@@ -1,12 +1,8 @@
-import { GetSettingsResponse } from './settings.types'
+import { apiFetch } from '@/services/api-fetch'
+import { SettingsEntity } from '@/utils/types/settings'
 
-export async function getSettings(): Promise<GetSettingsResponse> {
-    const url = process.env.NEXT_PUBLIC_API_URL + '/settings'
-    const res = await fetch(url)
+const SETTINGS_REVALIDATE_SECONDS = 300
 
-    if (!res.ok) {
-        throw new Error(res.statusText)
-    }
-
-    return res.json()
+export const getSettings = (): Promise<SettingsEntity> => {
+    return apiFetch<SettingsEntity>('/settings', { revalidate: SETTINGS_REVALIDATE_SECONDS })
 }

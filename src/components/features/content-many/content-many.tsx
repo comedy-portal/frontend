@@ -1,19 +1,32 @@
+import { Suspense } from 'react'
+
+import { ListControlsSkeleton } from '@/components/features/common/list-controls-skeleton'
 import { ContentType } from '@/utils/enums/common'
 
 import { ContentManyControls } from './components/content-many-controls/content-many-controls'
 import { ContentManyFeed } from './components/content-many-feed'
+import { ContentManyFeedSkeleton } from './components/content-many-feed-skeleton'
 
 type ContentManyProps = {
     currentYear: number
-    slug?: ContentType
+    type?: ContentType
     isAuth: boolean
 }
 
-export const ContentMany = ({ currentYear, slug, isAuth }: ContentManyProps) => {
+export const ContentMany = ({ currentYear, type, isAuth }: ContentManyProps) => {
     return (
-        <div className="space-y-6">
-            <ContentManyControls currentYear={currentYear} isAuth={isAuth} />
-            <ContentManyFeed type={slug} isAuth={isAuth} />
-        </div>
+        <Suspense
+            fallback={
+                <div className="space-y-6">
+                    <ListControlsSkeleton />
+                    <ContentManyFeedSkeleton />
+                </div>
+            }
+        >
+            <div className="space-y-6">
+                <ContentManyControls currentYear={currentYear} />
+                <ContentManyFeed type={type} isAuth={isAuth} />
+            </div>
+        </Suspense>
     )
 }

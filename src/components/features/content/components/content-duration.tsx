@@ -1,17 +1,13 @@
-import { formatDuration } from '@/utils/helpers/common'
+import { formatDuration } from '@/utils/helpers/dates'
 
 type ContentDurationProps = {
-    duration: number | null
+    duration: number
 }
 
 export const ContentDuration = ({ duration }: ContentDurationProps) => {
-    if (duration === null) {
-        return null
-    }
-
     return (
         <section className="space-y-2">
-            <h3 className="font-bold">Продолжительность</h3>
+            <h2 className="font-semibold">Продолжительность</h2>
             <p>{formatDuration(duration)}</p>
         </section>
     )
