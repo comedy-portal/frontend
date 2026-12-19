@@ -8,14 +8,16 @@ import Link from 'next/link'
 type ExternalLinkProps = {
     children: ReactNode
     href: string
+    rel?: string
     className?: string
 }
 
-export const ExternalLink = ({ children, href, className }: ExternalLinkProps) => {
+export const ExternalLink = ({ children, href, rel, className }: ExternalLinkProps) => {
     return (
         <Link
             href={href}
             target="_blank"
+            rel={rel}
             className={classNames('inline-flex items-center justify-center gap-x-0.5', className)}
         >
             {children}

@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import InstallPWAButton from '@/components/features/common/install-pwa-button'
+import { InstallPWAButton } from '@/components/features/common/install-pwa-button'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const pwaArticle: BlogArticle = {
     slug: 'pwa',
     date: '2026-01-17',
 
@@ -45,19 +45,18 @@ const article: BlogArticle = {
             
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Что такое PWA?</h2>
-                <p><strong>PWA (Progressive Web App)</strong>&nbsp;&mdash; это сайт, который ведет себя как приложение.</p>
+                <p><strong>PWA (Progressive Web App)</strong>&nbsp;&mdash; это сайт, который ведёт себя как приложение.</p>
                 <p>С PWA вы получаете:</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
                     <li>отдельное окно без адресной строки;</li>
-                    <li>быстрый доступ и&nbsp;экономию трафика;</li>
-                    <li>возможность получать уведомления.</li>
+                    <li>быстрый доступ и&nbsp;экономию трафика.</li>
                 </ul>
                 <p>И&nbsp;всё это <strong>без необходимости скачивать приложение из&nbsp;Google Play или App Store</strong>&nbsp;&mdash; достаточно один раз открыть сайт в&nbsp;браузере.</p>
             </section>
 
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Быстрая установка через кнопку в&nbsp;подвале сайта</h2>
-                <p>На&nbsp;всех страницах <strong>Камеди Портал</strong> внизу сайта есть специальная кнопка &laquo;Установить приложение&raquo;, которая позволяет мгновенно добавить <strong>PWA</strong> на&nbsp;Ваше устройство.</p>
+                <p>Если Ваш браузер поддерживает установку, внизу каждой страницы <strong>Камеди Портал</strong> появляется кнопка &laquo;Установить приложение&raquo;, которая позволяет мгновенно добавить <strong>PWA</strong> на&nbsp;Ваше устройство.</p>
                 <InstallPWAButton width={200} height={60} />
             </section>
 
@@ -76,7 +75,7 @@ const article: BlogArticle = {
                     </div>
 
                     <div>
-                        <h4 className="mb-2 font-bold">Для устройств Apple (iPhone/iPad) с браузером Safari:</h4>
+                        <h4 className="mb-2 font-semibold">Для устройств Apple (iPhone/iPad) с браузером Safari:</h4>
                         <ol className="mb-4 list-decimal space-y-2 sm:pl-12 pl-8">
                             <li>Откройте наш сайт в браузере Safari.</li>
                             <li>Нажмите на кнопку «Поделиться» (квадрат со стрелкой вверх) в нижней части экрана.</li>
@@ -87,7 +86,7 @@ const article: BlogArticle = {
                             </li>
                         </ol>
 
-                        <h4 className="mb-2 font-bold">Для устройств Android с браузером Chrome:</h4>
+                        <h4 className="mb-2 font-semibold">Для устройств Android с браузером Chrome:</h4>
                         <ol className="list-decimal space-y-2 sm:pl-12 pl-8">
                             <li>Откройте наш сайт в браузере Chrome.</li>
                             <li>Нажмите на кнопку меню (три точки) в правом верхнем углу экрана.</li>
@@ -108,14 +107,11 @@ const article: BlogArticle = {
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
                     <li>быстрый доступ с&nbsp;домашнего экрана или рабочего стола;</li>
                     <li>удобный интерфейс без лишних вкладок браузера;</li>
-                    <li>возможность сохранять прогресс в&nbsp;просмотре контента;</li>
-                    <li>поддержка всех устройств: Android, iOS, Windows, Mac;</li>
+                    <li>поддержка всех устройств: Android, iOS, Windows, Mac.</li>
                 </ul>
             </section>
 
-            <p>Устанавливайте <strong>Камеди портал</strong> как приложение и&nbsp;наслаждайтесь контентом быстрее и&nbsp;удобнее, где&nbsp;бы вы&nbsp;ни&nbsp;были! А&nbsp;если есть идеи или пожелания по&nbsp;функционалу PWA&nbsp;&mdash; <Link href="mailto:comedyportal.team@gmail.com" className="text-blue-500 hover:text-blue-700">пишите нам</Link>.</p>
+            <p>Устанавливайте <strong>Камеди Портал</strong> как приложение и&nbsp;наслаждайтесь контентом быстрее и&nbsp;удобнее, где&nbsp;бы вы&nbsp;ни&nbsp;были! А&nbsp;если есть идеи или пожелания по&nbsp;функционалу PWA&nbsp;&mdash; <Link href="mailto:comedyportal.team@gmail.com" className="link">пишите нам</Link>.</p>
         </>
     ),
 }
-
-export default article

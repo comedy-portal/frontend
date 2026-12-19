@@ -1,4 +1,5 @@
 import { api } from '@/utils/redux/services/api'
+import { USER_PROFILE_TAG } from '@/utils/redux/services/cache'
 
 import {
     ChangeUserEmailInputs,
@@ -10,6 +11,7 @@ import {
     GetUserDataResponse,
     RestoreUserInputs,
     RestoreUserResponse,
+    UpdateSettingsInputs,
 } from './user.types'
 
 export const userAPI = api.injectEndpoints({
@@ -18,6 +20,7 @@ export const userAPI = api.injectEndpoints({
             query: () => ({
                 url: 'user',
             }),
+            providesTags: ['User'],
         }),
         changeUsername: build.mutation<ChangeUserNameInputsResponse, ChangeUserNameInputs>({
             query: body => ({
@@ -25,6 +28,15 @@ export const userAPI = api.injectEndpoints({
                 method: 'PATCH',
                 body,
             }),
+            invalidatesTags: result => (result?.status === 'OK' ? ['User'] : []),
+        }),
+        updateSettings: build.mutation<void, UpdateSettingsInputs>({
+            query: body => ({
+                url: 'user/settings',
+                method: 'PATCH',
+                body,
+            }),
+            invalidatesTags: ['User', USER_PROFILE_TAG],
         }),
         changeUserEmail: build.mutation<ChangeUserEmailResponse, ChangeUserEmailInputs>({
             query: inputs => ({

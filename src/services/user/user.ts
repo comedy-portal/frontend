@@ -1,6 +1,13 @@
-import { authFetch } from '../auth-fetch'
-import { GetUserDataResponse } from './user.types'
+import { authFetch } from '@/services/auth-fetch'
+import { getUserByName } from '@/services/users/users'
+import { CurrentUser, UserEntity } from '@/utils/types/user'
 
-export function getUserData() {
-    return authFetch<GetUserDataResponse>(process.env.NEXT_PUBLIC_API_URL + '/user')
+export const getUserData = (): Promise<CurrentUser | null> => {
+    return authFetch<CurrentUser>('/user')
+}
+
+export const getCurrentUserProfile = async (): Promise<UserEntity | null> => {
+    const userData = await getUserData()
+
+    return userData ? getUserByName(userData.username) : null
 }

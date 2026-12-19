@@ -1,18 +1,6 @@
-import { redirect } from 'next/navigation'
+import { apiFetch } from '@/services/api-fetch'
+import { UserEntity } from '@/utils/types/user'
 
-import { GetUserByNameResponse } from './users.types'
-
-export async function getUserByName(username: string): GetUserByNameResponse {
-    const url = process.env.NEXT_PUBLIC_API_URL + '/users/' + username
-    const res = await fetch(url)
-
-    if (!res.ok) {
-        if (res.status === 404) {
-            redirect('/404')
-        }
-
-        throw new Error(res.statusText)
-    }
-
-    return res.json()
+export const getUserByName = (username: string): Promise<UserEntity> => {
+    return apiFetch<UserEntity>(`/users/${encodeURIComponent(username)}`)
 }

@@ -1,5 +1,8 @@
+import { Suspense } from 'react'
+
 import { UserReviewsControls } from './components/user-reviews-controls/user-reviews-controls'
 import { UserReviewsFeed } from './components/user-reviews-feed'
+import { UserReviewsSkeleton } from './user-reviews-skeleton'
 
 type UserReviewsProps = {
     userId: number
@@ -10,9 +13,11 @@ type UserReviewsProps = {
 
 export const UserReviews = ({ userId, activeUserId, currentYear, isAuth }: UserReviewsProps) => {
     return (
-        <div className="space-y-6">
-            <UserReviewsControls currentYear={currentYear} />
-            <UserReviewsFeed userId={userId} activeUserId={activeUserId} isAuth={isAuth} />
-        </div>
+        <Suspense fallback={<UserReviewsSkeleton />}>
+            <div className="space-y-6">
+                <UserReviewsControls currentYear={currentYear} />
+                <UserReviewsFeed userId={userId} activeUserId={activeUserId} isAuth={isAuth} />
+            </div>
+        </Suspense>
     )
 }

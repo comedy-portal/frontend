@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const profileArticle: BlogArticle = {
     slug: 'profile',
     date: '2026-02-04',
 
@@ -46,6 +46,7 @@ const article: BlogArticle = {
                     <li>подробную <strong>статистику</strong> Вашего профиля;</li>
                     <li>гибкую систему фильтров и&nbsp;сортировки для анализа своих оценок и&nbsp;формирования <strong>рекомендаций</strong>.</li>
                 </ul>
+                <p>В&nbsp;настройках профиля можно рассказать <strong>о&nbsp;себе</strong> и&nbsp;добавить ссылки на&nbsp;свои <strong>соцсети</strong>: они появятся на&nbsp;странице профиля рядом со&nbsp;статистикой.</p>
                 <p>Это отличный способ вспомнить, что&nbsp;Вы уже смотрели, и&nbsp;показать другим пользователям <strong>Камеди Портал</strong>, какой юмор Вам близок.</p>
             </section>
 
@@ -110,7 +111,7 @@ const article: BlogArticle = {
                     <li>отправлять её&nbsp;друзьям;</li>
                     <li>использовать профиль как подборку лучших рекомендаций.</li>
                 </ul>
-                <p className="font-bold">Пусть другие узнают, что действительно стоит посмотреть</p>
+                <p className="font-semibold">Пусть другие узнают, что действительно стоит посмотреть</p>
                 <div className="sm:hidden">
                     <Image
                         src="/images/screenshots/mobile/profile.png"
@@ -123,5 +124,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

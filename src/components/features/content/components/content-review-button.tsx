@@ -1,5 +1,3 @@
-'use client'
-
 import { StarIcon } from 'lucide-react'
 
 import { SignUp } from '@/components/features/auth/sign-up'
@@ -7,65 +5,29 @@ import { ReviewCreate } from '@/components/features/dialogs/reviews-form/review-
 import { ReviewUpdate } from '@/components/features/dialogs/reviews-form/review-update'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { Button } from '@/components/ui/forms/button'
+import { OwnReview } from '@/utils/types/common'
 
 type ContentReviewButtonProps = {
     contentId: number
-    review?: {
-        id: number
-        mark: number
-        text?: string
-    }
+    review?: OwnReview
     isAuth: boolean
 }
 
 export const ContentReviewButton = ({ contentId, review, isAuth }: ContentReviewButtonProps) => {
     const dialog = useDialog()
 
-    const handleCreateClick = () => {
+    const handleOpenReviewDialog = () => {
         if (!isAuth) {
             dialog.open(<SignUp />)
             return
         }
 
-        dialog.open(<ReviewCreate contentId={contentId} />)
-    }
-
-    const handleUpdateClick = (reviewId: number) => {
-        if (!isAuth) {
-            dialog.open(<SignUp />)
-            return
-        }
-
-        dialog.open(<ReviewUpdate id={reviewId} />)
-    }
-
-    if (review && !review.text) {
-        return (
-            <Button
-                size="lg"
-                className="flex items-center justify-center gap-x-2"
-                onClick={() => handleUpdateClick(review.id)}
-            >
-                <StarIcon size={24} /> Оставить рецензию
-            </Button>
-        )
-    }
-
-    if (review && review.text) {
-        return (
-            <Button
-                size="lg"
-                className="flex items-center justify-center gap-x-2"
-                onClick={() => handleUpdateClick(review.id)}
-            >
-                <StarIcon size={24} /> Изменить рецензию
-            </Button>
-        )
+        dialog.open(review ? <ReviewUpdate id={review.id} /> : <ReviewCreate contentId={contentId} />)
     }
 
     return (
-        <Button size="lg" className="flex items-center justify-center gap-x-2" onClick={handleCreateClick}>
-            <StarIcon size={24} /> Оставить рецензию
+        <Button size="lg" className="flex items-center justify-center gap-x-2" onClick={handleOpenReviewDialog}>
+            <StarIcon size={24} /> {review?.text ? 'Изменить рецензию' : 'Оставить рецензию'}
         </Button>
     )
 }

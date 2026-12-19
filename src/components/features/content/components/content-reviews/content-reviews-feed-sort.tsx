@@ -1,6 +1,4 @@
-'use client'
-
-import { Dropdown } from '@/components/ui/dropdown'
+import { SortDropdown } from '@/components/features/common/sort-dropdown'
 import { ReviewsUrlSortBy } from '@/utils/filters/reviews-filters'
 
 const SORT_OPTIONS = [
@@ -12,21 +10,13 @@ const SORT_OPTIONS = [
 
 type ContentReviewsFeedSortProps = {
     sort: ReviewsUrlSortBy
-    setSort: (sort: ReviewsUrlSortBy) => void
+    onSortChange: (sort: ReviewsUrlSortBy) => void
 }
 
-export const ContentReviewsFeedSort = ({ sort, setSort }: ContentReviewsFeedSortProps) => {
-    const activeSortOption = SORT_OPTIONS.find(option => option.value === sort) ?? SORT_OPTIONS[0]
-
+export const ContentReviewsFeedSort = ({ sort, onSortChange }: ContentReviewsFeedSortProps) => {
     return (
         <div className="absolute top-1.75 right-0">
-            <Dropdown
-                activeOption={activeSortOption.label}
-                items={SORT_OPTIONS.map(option => ({
-                    label: option.label,
-                    onClick: () => setSort(option.value),
-                }))}
-            />
+            <SortDropdown options={SORT_OPTIONS} value={sort} onChange={onSortChange} />
         </div>
     )
 }

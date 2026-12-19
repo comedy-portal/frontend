@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const contentSubmitArticle: BlogArticle = {
     slug: 'content-submit',
     date: '2026-01-13',
 
@@ -26,7 +26,7 @@ const article: BlogArticle = {
             <p>Мы&nbsp;ценим вклад нашей аудитории и&nbsp;комиков. Если у&nbsp;Вас есть идея для нового контента&nbsp;&mdash; будь&nbsp;то спешл, юмористический подкаст или шоу, Вы&nbsp;можете легко предложить его для добавления в&nbsp;сервис.</p>
             <div className="space-y-4">
                 <h2 className="text-lg font-semibold">Важно</h2>
-                <p>Мы&nbsp;добавляем только контент, который соответствует нашим типам и&nbsp;описанию форматов. Подробности о&nbsp;подходящем контенте можно посмотреть <Link href="/blog/content-formats" className="text-blue-500 hover:text-blue-700">здесь</Link>.</p>
+                <p>Мы&nbsp;добавляем только контент, который соответствует нашим типам и&nbsp;описанию форматов. Подробности о&nbsp;подходящем контенте можно посмотреть <Link href="/blog/content-formats" className="link">здесь</Link>.</p>
             </div>
 
             <section className="space-y-4">
@@ -37,7 +37,10 @@ const article: BlogArticle = {
                         на&nbsp;большом экране: это кнопка &laquo;+&raquo;, она всегда видна в&nbsp;верхней части страницы;
                     </li>
                     <li>
-                        на&nbsp;мобильных устройствах: нажмите на&nbsp;меню в&nbsp;правом верхнем углу, там найдёте кнопку &laquo;Предложить контент&raquo;. Просто нажмите&nbsp;её, и&nbsp;откроется удобная форма для предложений.
+                        на&nbsp;мобильных устройствах: нажмите на&nbsp;меню в&nbsp;правом верхнем углу, там найдёте кнопку &laquo;Предложить контент&raquo;. Просто нажмите&nbsp;её, и&nbsp;откроется удобная форма для предложений;
+                    </li>
+                    <li>
+                        на&nbsp;любом экране: внизу каждой страницы есть блок &laquo;Знаете выступление, которого здесь нет?&raquo; с&nbsp;той&nbsp;же кнопкой.
                     </li>
                 </ul>
             </section>
@@ -92,5 +95,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

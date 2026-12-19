@@ -1,27 +1,13 @@
-import { ClockIcon } from 'lucide-react'
+import { formatDuration } from '@/utils/helpers/dates'
 
 type ContentBlockDurationProps = {
-    duration: number | null
+    duration: number
 }
 
-const formatDuration = (duration: number): string => {
-    const hours = Math.floor(duration / 60)
-    const minutes = duration % 60
-
-    const formattedHours = hours.toString().padStart(2, '0')
-    const formattedMinutes = minutes.toString().padStart(2, '0')
-
-    return `${formattedHours}:${formattedMinutes}`
-}
-
+// Units in words instead of a clock: «00:40» read as forty seconds
 export const ContentBlockDuration = ({ duration }: ContentBlockDurationProps) => {
-    if (duration === null) {
-        return null
-    }
-
     return (
-        <div className="flex items-center gap-x-1 text-xs text-nowrap text-gray-500">
-            <ClockIcon size={20} />
+        <div title="Продолжительность" className="text-xs text-nowrap text-gray-500">
             {formatDuration(duration)}
         </div>
     )

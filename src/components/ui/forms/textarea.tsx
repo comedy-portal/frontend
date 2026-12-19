@@ -1,5 +1,3 @@
-'use client'
-
 import { Ref, TextareaHTMLAttributes } from 'react'
 
 import classNames from 'classnames'
@@ -7,37 +5,32 @@ import classNames from 'classnames'
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
     ref?: Ref<HTMLTextAreaElement | null>
     error?: string
-    className?: string
 }
 
-export const Textarea = (props: TextareaProps) => {
-    const { ref, error, className, value, maxLength, ...rest } = props
-    const characterCount = typeof value === 'string' ? value.trim().length : 0
+export const Textarea = ({ ref, error, className, ...textareaProps }: TextareaProps) => {
+    const characterCount = typeof textareaProps.value === 'string' ? textareaProps.value.trim().length : 0
 
     return (
         <div className={className}>
             <div className="relative">
-                {maxLength && (
+                {textareaProps.maxLength ? (
                     <div className="absolute -top-7 right-0 text-xs text-gray-500">
-                        {characterCount} / {maxLength}
+                        {characterCount} / {textareaProps.maxLength}
                     </div>
-                )}
+                ) : null}
 
                 <textarea
-                    {...rest}
+                    {...textareaProps}
                     ref={ref}
-                    value={value}
+                    aria-invalid={error ? true : undefined}
                     className={classNames(
-                        'w-full resize-none rounded-lg border border-gray-300 bg-white p-3 align-top focus:outline-none disabled:cursor-no-drop disabled:opacity-30',
-                        {
-                            'hover:border-gray-400 focus:border-gray-400': !error,
-                            'border-red-500': error,
-                        },
+                        'w-full resize-none rounded-lg border border-gray-300 bg-white p-3 align-top text-sm focus:outline-none disabled:cursor-no-drop disabled:opacity-30',
+                        error ? 'border-red-500' : 'hover:border-gray-400 focus:border-gray-400',
                     )}
                 />
             </div>
 
-            {error && <div className="mt-1 text-xs text-red-500">{error}</div>}
+            {error ? <div className="mt-1 text-xs text-red-500">{error}</div> : null}
         </div>
     )
 }

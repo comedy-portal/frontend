@@ -1,0 +1,54 @@
+import { BackLinkSkeleton } from '@/components/ui/back-link-skeleton'
+import { LinksBlockSkeleton } from '@/components/ui/links-block-skeleton'
+import { RatingBarSkeleton } from '@/components/ui/rating-bar/rating-bar-skeleton'
+import { SectionSkeleton } from '@/components/ui/section-skeleton'
+import { Skeleton } from '@/components/ui/skeleton'
+import { TextSkeleton } from '@/components/ui/text-skeleton'
+
+import { ContentReviewsFeedSkeleton } from './components/content-reviews/content-reviews-feed-skeleton'
+import { ContentUserDataSkeleton } from './components/content-user-data-skeleton'
+
+const DESCRIPTION_LINES_QTY = 4
+
+export const ContentSkeleton = () => {
+    return (
+        <Skeleton className="wrapper space-y-12 pt-12 pb-24">
+            <BackLinkSkeleton />
+
+            <div className="flex flex-col-reverse gap-12 sm:flex-row">
+                <div className="flex flex-1 flex-col gap-y-12">
+                    <div className="aspect-video w-full rounded-lg bg-gray-200" />
+
+                    <div className="space-y-6">
+                        <TextSkeleton size="2xl" className="w-40" />
+                        <div>
+                            {Array.from({ length: DESCRIPTION_LINES_QTY }).map((_, index) => (
+                                <TextSkeleton
+                                    key={`content-skeleton-description-${index}`}
+                                    className={index === DESCRIPTION_LINES_QTY - 1 ? 'w-2/3' : 'w-full'}
+                                />
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="space-y-6">
+                        <TextSkeleton size="2xl" className="w-36" />
+                        <ContentReviewsFeedSkeleton />
+                    </div>
+                </div>
+
+                <div className="flex shrink-0 flex-col gap-y-6 sm:w-92">
+                    <TextSkeleton size="4xl" className="w-3/4" />
+                    <RatingBarSkeleton variant="page" />
+                    <ContentUserDataSkeleton />
+                    <SectionSkeleton />
+                    <SectionSkeleton />
+                    <SectionSkeleton />
+                    <SectionSkeleton />
+                    <LinksBlockSkeleton />
+                    <div className="h-12 rounded-lg bg-gray-200" />
+                </div>
+            </div>
+        </Skeleton>
+    )
+}

@@ -1,4 +1,12 @@
 import { api } from '@/utils/redux/services/api'
+import {
+    CURSOR_PAGINATION,
+    USER_PROFILE_TAG,
+    buildCursorParam,
+    getContentUserDataTags,
+    patchContentUserData,
+    patchReviewLists,
+} from '@/utils/redux/services/cache'
 
 import {
     CreateReviewInputs,
@@ -13,82 +21,33 @@ import {
 
 export const reviewsAPI = api.injectEndpoints({
     endpoints: build => ({
-        getReviews: build.query<GetReviewsResponse, GetReviewsParams>({
-            query: ({ types, ...rest }) => {
+        getReviews: build.infiniteQuery<GetReviewsResponse, GetReviewsParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg: { types, ...params }, pageParam }) => {
                 const searchParams = new URLSearchParams()
 
-                Object.entries(rest).forEach(([key, value]) => {
+                Object.entries({ ...params, cursor: buildCursorParam(pageParam) }).forEach(([key, value]) => {
                     if (value !== undefined) {
                         searchParams.append(key, String(value))
                     }
                 })
 
-                if (types?.length) {
-                    types.forEach(t => searchParams.append('types', t))
-                }
+                types?.forEach(type => searchParams.append('types', type))
 
                 return {
                     url: `reviews?${searchParams.toString()}`,
                     method: 'GET',
                 }
             },
-            serializeQueryArgs: ({ queryArgs }) => {
-                return JSON.stringify({
-                    order: queryArgs.order,
-                    sort_by: queryArgs.sort_by,
-                    with_text: queryArgs.with_text,
-                    types: queryArgs.types,
-                })
-            },
-            merge: (currentCache, newResponse, { arg }) => {
-                if (arg.cursor === undefined) {
-                    return newResponse
-                }
-
-                if (currentCache) {
-                    return {
-                        ...newResponse,
-                        items: [...currentCache.items, ...newResponse.items],
-                    }
-                }
-
-                return newResponse
-            },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
             providesTags: [{ type: 'Reviews', id: 'LIST' }],
         }),
-        getReviewsByContent: build.query<GetReviewsResponse, GetReviewsParams>({
-            query: params => ({
+        getReviewsByContent: build.infiniteQuery<GetReviewsResponse, GetReviewsParams, number>({
+            infiniteQueryOptions: CURSOR_PAGINATION,
+            query: ({ queryArg, pageParam }) => ({
                 url: 'reviews',
                 method: 'GET',
-                params,
+                params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
-            serializeQueryArgs: ({ queryArgs }) => {
-                return JSON.stringify({
-                    order: queryArgs.order,
-                    sort_by: queryArgs.sort_by,
-                    with_text: queryArgs.with_text,
-                })
-            },
-            merge: (currentCache, newResponse, { arg }) => {
-                if (arg.cursor === undefined) {
-                    return newResponse
-                }
-
-                if (currentCache) {
-                    return {
-                        ...newResponse,
-                        items: [...currentCache.items, ...newResponse.items],
-                    }
-                }
-
-                return newResponse
-            },
-            forceRefetch({ currentArg, previousArg }) {
-                return JSON.stringify(currentArg) !== JSON.stringify(previousArg)
-            },
             providesTags: (result, error, params) => [{ type: 'ReviewsByContent', id: params.content_id }],
         }),
         getReviewById: build.query<GetReviewByIdResponse, { id: number }>({
@@ -107,53 +66,42 @@ export const reviewsAPI = api.injectEndpoints({
             invalidatesTags: (result, error, inputs) => [
                 { type: 'Reviews', id: 'LIST' },
                 { type: 'ReviewsByContent', id: inputs.contentId },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: inputs.contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-                { type: 'Watchlist', id: 'LIST' },
+                ...getContentUserDataTags(inputs.contentId),
+                USER_PROFILE_TAG,
             ],
         }),
         updateReview: build.mutation<void, UpdateReviewInputs>({
-            query: ({ id, ...inputs }) => ({
+            query: ({ id, mark, text }) => ({
                 url: `reviews/${id}`,
                 method: 'PATCH',
-                body: inputs,
+                body: { mark, text },
             }),
-            async onQueryStarted({ id, ...inputs }, { dispatch, getState, queryFulfilled }) {
-                // Get all active cached queries for 'getReviews' that might contain this review
-                const activeQueries = reviewsAPI.util
-                    .selectInvalidatedBy(getState(), [{ type: 'Reviews', id: 'LIST' }])
-                    .filter(entry => entry.endpointName === 'getReviews')
-
-                let shouldInvalidateAll = false
-
-                // Apply optimistic update to each cached query
-                const patches = activeQueries.map(entry =>
-                    dispatch(
-                        reviewsAPI.util.updateQueryData(
-                            'getReviews',
-                            entry.originalArgs, // Use the actual query arguments
-                            draft => {
-                                const index = draft.items.findIndex(r => r.id === id)
-                                if (index !== -1) {
-                                    draft.items[index] = {
-                                        ...draft.items[index],
-                                        ...inputs,
-                                    }
-                                }
-                            },
-                        ),
+            onQueryStarted: async ({ id, contentId, mark, text }, { dispatch, queryFulfilled }) => {
+                const patches = [
+                    ...dispatch(
+                        patchContentUserData(contentId, content => {
+                            content.reviews?.forEach(review => {
+                                review.mark = mark
+                                review.text = text ?? undefined
+                            })
+                        }),
                     ),
-                )
+                    ...dispatch(
+                        patchReviewLists(contentId, pages => {
+                            pages.forEach(page => {
+                                page.items.forEach(review => {
+                                    if (review.id === id) {
+                                        review.mark = mark
+                                        review.text = text
+                                    }
+                                })
+                            })
+                        }),
+                    ),
+                ]
 
                 try {
                     await queryFulfilled
-                    if (shouldInvalidateAll) {
-                        dispatch(reviewsAPI.util.invalidateTags([{ type: 'Reviews', id: 'LIST' }]))
-                    }
                 } catch {
                     patches.forEach(patch => patch.undo())
                 }
@@ -161,13 +109,8 @@ export const reviewsAPI = api.injectEndpoints({
             invalidatesTags: (result, error, inputs) => [
                 { type: 'Reviews', id: inputs.id },
                 { type: 'ReviewsByContent', id: inputs.contentId },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: inputs.contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-                { type: 'Watchlist', id: 'LIST' },
+                ...getContentUserDataTags(inputs.contentId),
+                USER_PROFILE_TAG,
             ],
         }),
 
@@ -176,22 +119,28 @@ export const reviewsAPI = api.injectEndpoints({
                 url: `reviews/${params.id}`,
                 method: 'DELETE',
             }),
-            async onQueryStarted(params, { dispatch, getState, queryFulfilled }) {
-                const activeQueries = reviewsAPI.util
-                    .selectInvalidatedBy(getState(), [{ type: 'Reviews', id: 'LIST' }])
-                    .filter(entry => entry.endpointName === 'getReviews')
-
-                const patches = activeQueries.map(entry =>
-                    dispatch(
-                        reviewsAPI.util.updateQueryData('getReviews', entry.originalArgs, draft => {
-                            const before = draft.items.length
-                            draft.items = draft.items.filter(r => r.id !== params.id)
-                            if (draft.items.length < before) {
-                                draft.total -= 1
-                            }
+            onQueryStarted: async ({ id, contentId }, { dispatch, queryFulfilled }) => {
+                const patches = [
+                    ...dispatch(
+                        patchContentUserData(contentId, content => {
+                            content.reviews = []
                         }),
                     ),
-                )
+                    ...dispatch(
+                        patchReviewLists(contentId, pages => {
+                            const page = pages.find(item => item.items.some(review => review.id === id))
+
+                            if (!page) {
+                                return
+                            }
+
+                            page.items = page.items.filter(review => review.id !== id)
+                            pages.forEach(item => {
+                                item.total -= 1
+                            })
+                        }),
+                    ),
+                ]
 
                 try {
                     await queryFulfilled
@@ -202,18 +151,13 @@ export const reviewsAPI = api.injectEndpoints({
             invalidatesTags: (result, error, params) => [
                 { type: 'Reviews', id: params.id },
                 { type: 'ReviewsByContent', id: params.contentId },
-                { type: 'Content', id: 'LIST' },
-                { type: 'Content', id: 'TOP' },
-                { type: 'Content', id: 'TRENDS' },
-                { type: 'Content', id: params.contentId },
-                { type: 'Comedians' },
-                { type: 'Groups' },
-                { type: 'Watchlist', id: 'LIST' },
+                ...getContentUserDataTags(params.contentId),
+                USER_PROFILE_TAG,
             ],
         }),
         createReviewComplaint: build.mutation<void, ReviewComplaintInputs>({
-            query: inputs => ({
-                url: `reviews/${inputs.reviewId}/complaints`,
+            query: ({ reviewId, ...inputs }) => ({
+                url: `reviews/${reviewId}/complaints`,
                 method: 'POST',
                 body: inputs,
             }),

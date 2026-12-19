@@ -1,26 +1,32 @@
 import classNames from 'classnames'
 
 type SwitcherProps = {
-    checked: boolean
+    label: string
+    isChecked: boolean
     isDisabled?: boolean
     onChange: () => void
 }
 
-export const Switcher = ({ checked, isDisabled, onChange }: SwitcherProps) => {
+export const Switcher = ({ label, isChecked, isDisabled, onChange }: SwitcherProps) => {
     return (
-        <div
-            className={classNames('relative h-5 w-7 flex-none cursor-pointer rounded-full', {
-                'bg-gray-300': !checked,
-                'bg-gray-500': checked,
-                'cursor-no-drop opacity-30': isDisabled,
-            })}
-            onClick={isDisabled ? undefined : onChange}
+        <button
+            type="button"
+            role="switch"
+            aria-checked={isChecked}
+            aria-label={label}
+            disabled={isDisabled}
+            className={classNames(
+                'relative h-5 w-7 flex-none cursor-pointer rounded-full disabled:cursor-no-drop disabled:opacity-30',
+                isChecked ? 'bg-gray-500' : 'bg-gray-300',
+            )}
+            onClick={onChange}
         >
             <div
-                className={classNames('absolute top-0.5 left-0.5 size-4 rounded-full bg-white transition-transform', {
-                    'translate-x-2': checked,
-                })}
+                className={classNames(
+                    'absolute top-0.5 left-0.5 size-4 rounded-full bg-white transition-transform',
+                    isChecked ? 'translate-x-2' : null,
+                )}
             />
-        </div>
+        </button>
     )
 }

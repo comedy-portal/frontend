@@ -1,7 +1,7 @@
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
-const article: BlogArticle = {
+export const contentFormatsArticle: BlogArticle = {
     slug: 'content-formats',
     date: '2026-01-17',
 
@@ -143,5 +143,3 @@ const article: BlogArticle = {
         </>
     ),
 }
-
-export default article

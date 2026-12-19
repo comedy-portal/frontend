@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 
 import { createCode } from 'supertokens-web-js/recipe/passwordless'
@@ -8,31 +6,32 @@ import { SignUpForm } from './sign-up-form'
 import { Verify } from './verify'
 
 export const SignUp = () => {
-    const [email, setEmail] = useState<string>('')
+    const [email, setEmail] = useState('')
     const [status, setStatus] = useState<string>()
-    const [isLoading, setIsLoading] = useState<boolean>(false)
+    const [isLoading, setIsLoading] = useState(false)
 
-    const handleSignUp = async (formData: FormData) => {
+    const handleSendCode = async (nextEmail: string) => {
         setIsLoading(true)
+
         try {
-            const email = formData.get('email') as string
-            const response = await createCode({ email })
-            setEmail(email)
+            const response = await createCode({ email: nextEmail })
+            setEmail(nextEmail)
             setStatus(response.status)
-        } catch {
+        } catch (error) {
+            console.error('Failed to send the sign-in code', error)
             setStatus('GENERAL_ERROR')
         } finally {
             setIsLoading(false)
         }
     }
 
-    const handleBack = () => {
+    const handleChangeEmail = () => {
         setStatus(undefined)
     }
 
     if (status === 'OK') {
-        return <Verify email={email} onBack={handleBack} />
+        return <Verify email={email} onBack={handleChangeEmail} />
     }
 
-    return <SignUpForm status={status} isLoading={isLoading} onSignUp={handleSignUp} />
+    return <SignUpForm status={status} isLoading={isLoading} onSubmit={handleSendCode} />
 }

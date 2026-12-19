@@ -1,18 +1,20 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
-import { redirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 import { ContentMany } from '@/components/features/content-many/content-many'
 import { getSettings } from '@/services/settings/settings'
-import { contentTypesDict } from '@/utils/dict/content-types'
 import { ContentType } from '@/utils/enums/common'
+import { getContentTypeLabel } from '@/utils/helpers/content-types'
 import { createMetadata } from '@/utils/helpers/metadata'
+import { buildContentTypeUrl } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
+import { isContentType } from '@/utils/validation'
 
-type Params = Promise<{ slug: ContentType }>
+type Params = Promise<{ slug: string }>
 
 // prettier-ignore
-const descriptions: Record<string, string> = {
+const DESCRIPTIONS: Record<ContentType, string> = {
     [ContentType.SPECIAL]: 'Лучшие стендап-спешлы от известных комиков. Смотрите сольные выступления и открывайте новые имена в мире комедии.',
     [ContentType.STANDUP]: 'Комедийные стендап-шоу с несколькими выступающими. Разные стили, свежие шутки и живые реакции зала — весь дух настоящего стендапа.',
     [ContentType.BLOG]: 'Комики делятся мыслями, рассказывают закулисные истории и обсуждают всё, что вызывает смех. Узнайте комедию изнутри.',
@@ -26,31 +28,36 @@ const descriptions: Record<string, string> = {
     [ContentType.TEAM_SHOW]: 'Командные шоу, где выступают несколько комиков. Смотрите весёлые и неожиданные выступления, полные юмора и импровизации.',
 }
 
-// prettier-ignore
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
     const params = await props.params
-    const typeName = contentTypesDict.find(contentType => contentType.slug === params.slug)
-    const title = typeName?.label ? typeName.label : 'Камеди Портал'
-    const description = descriptions[params.slug] || 'Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей просмотров.'
+    const type = params.slug.toUpperCase()
+
+    if (!isContentType(type)) {
+        notFound()
+    }
 
     return createMetadata({
-        title,
-        description,
-        path: `/content/${params.slug}`,
-        type: 'website',
+        title: getContentTypeLabel(type),
+        description: DESCRIPTIONS[type],
+        path: buildContentTypeUrl(type),
     })
 }
 
 export default async function ContentManyBySlugPage(props: { params: Params }) {
     const params = await props.params
-    const settings = await getSettings()
+    const type = params.slug.toUpperCase()
 
-    // Check if the slug is included in the ContentType enum
-    if (!Object.values(ContentType).includes(params.slug.toLocaleLowerCase() as ContentType)) {
-        redirect('/404')
+    if (!isContentType(type)) {
+        notFound()
     }
 
+    if (params.slug !== type.toLowerCase()) {
+        permanentRedirect(buildContentTypeUrl(type))
+    }
+
+    const settings = await getSettings()
+
     return withAuth({
-        render: ({ isAuth }) => <ContentMany currentYear={settings.currentYear} slug={params.slug} isAuth={isAuth} />,
+        render: ({ isAuth }) => <ContentMany currentYear={settings.currentYear} type={type} isAuth={isAuth} />,
     })
 }

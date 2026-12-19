@@ -1,146 +1,135 @@
+import { MailIcon } from 'lucide-react'
+
 import Link from 'next/link'
 
-import InstallPWAButton from '../../common/install-pwa-button'
-import { FooterSubmitContent } from './footer-content-submit'
+import { InstallPWAButton } from '@/components/features/common/install-pwa-button'
+import { SiteLogo } from '@/components/features/common/site-logo'
+import { SITE_NAME } from '@/utils/constants'
+import { buildTopSpecialUrl } from '@/utils/helpers/urls'
+import { SettingsEntity } from '@/utils/types/settings'
+
+import { FooterSocialLinks } from './footer-social-links'
+import { FooterSubmitContent } from './footer-submit-content'
+
+const LINK_CLASS_NAME =
+    'text-sm text-gray-400 transition-colors hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline-none'
+
+type FooterLink = {
+    label: string
+    href: string
+}
+
+type FooterSection = {
+    title: string
+    links: FooterLink[]
+}
 
 type FooterProps = {
-    currentYear: number
+    settings: SettingsEntity
     isAuth: boolean
 }
 
-export const Footer = async ({ currentYear, isAuth }: FooterProps) => {
+export const Footer = ({ settings, isAuth }: FooterProps) => {
+    const sections = buildFooterSections(settings.topSpecials.years)
+
     return (
-        <footer className="bg-gray-950 text-gray-300" data-nosnippet>
-            <div className="wrapper flex flex-col justify-between gap-x-12 gap-y-6 py-10 lg:flex-row">
-                <section className="space-y-6">
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-x-2">
-                            <h6 className="text-white">
-                                &copy;&nbsp;2025&nbsp;-&nbsp;{currentYear}&nbsp;Камеди&nbsp;Портал
-                            </h6>
-                            <div className="text-sm text-gray-500">18+</div>
+        <footer className="bg-gray-950 text-gray-400" data-nosnippet>
+            <FooterSubmitContent isAuth={isAuth} />
+
+            <div className="wrapper py-10 lg:py-14">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12">
+                    <div className="col-span-2 space-y-5 lg:col-span-1">
+                        {/* The logo fills its parent's height, as in the header */}
+                        <div className="h-7">
+                            <SiteLogo iconSize={28} />
                         </div>
-                        <div className="text-sm">
-                            <p>Лучшие стендапы и популярные шоу.</p>
-                            <p>С оценками, рецензиями и Вашей персональной историей просмотров.</p>
-                        </div>
-                        <div className="text-xs lg:text-left">
-                            * Министерством юстиции РФ признан иностранным агентом
-                        </div>
+                        <p className="max-w-80 text-sm leading-relaxed">
+                            Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей
+                            просмотров.
+                        </p>
+                        <a
+                            href={`mailto:${settings.supportEmail}`}
+                            className={`${LINK_CLASS_NAME} flex w-fit items-center gap-x-2`}
+                        >
+                            <MailIcon size={16} aria-hidden />
+                            {settings.supportEmail}
+                        </a>
+                        <FooterSocialLinks />
+                        <InstallPWAButton width={135} height={40} />
                     </div>
-                    <InstallPWAButton width={135} height={40} />
-                </section>
-                <div className="flex flex-col gap-x-12 gap-y-6 md:flex-row">
-                    <section className="space-y-2">
-                        <h6 className="font-bold text-white">О проекте</h6>
-                        <ul>
-                            <li>
-                                <Link href="/about" className="text-sm hover:text-white">
-                                    Кто мы?
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/blog/content-formats" className="text-sm hover:text-white">
-                                    Разбираемся в форматах
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/faq" className="text-sm hover:text-white">
-                                    Вопросы и ответы
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/blog" className="text-sm hover:text-white">
-                                    Блог
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/legal/terms-of-use" className="text-sm hover:text-white">
-                                    Правила и политики
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="mailto:comedyportal.team@gmail.com" className="text-sm hover:text-white">
-                                    Свяжитесь с нами
-                                </Link>
-                            </li>
-                        </ul>
-                    </section>
-                    <section className="space-y-2">
-                        <h6 className="font-bold text-white">Контент</h6>
-                        <ul>
-                            <li>
-                                <Link href="/content" className="text-sm hover:text-white">
-                                    Все выступления
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/top-special/2026" className="text-sm hover:text-white">
-                                    Топ спешлов за 2026 год
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/top-special/2025" className="text-sm hover:text-white">
-                                    Топ спешлов за 2025 год
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/top-special" className="text-sm hover:text-white">
-                                    Топ спешлов за всё время
-                                </Link>
-                            </li>
-                            <li>
-                                <FooterSubmitContent isAuth={isAuth} />
-                            </li>
-                        </ul>
-                    </section>
-                    <section className="space-y-2">
-                        <h6 className="font-bold text-white">Комики</h6>
-                        <ul>
-                            <li>
-                                <Link href="/comedians" className="text-sm hover:text-white">
-                                    Все комики
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/comedians/groups" className="text-sm hover:text-white">
-                                    Группы комиков
-                                </Link>
-                            </li>
-                        </ul>
-                    </section>
-                    <section className="space-y-2">
-                        <h6 className="font-bold text-white">Площадки</h6>
-                        <ul>
-                            <li>
-                                <Link href="/venues" className="text-sm hover:text-white">
-                                    Все площадки
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/venues?city=Москва" className="text-sm hover:text-white">
-                                    Москва
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/venues?city=Ереван" className="text-sm hover:text-white">
-                                    Ереван
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/venues?city=Алматы" className="text-sm hover:text-white">
-                                    Алматы
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/venues?city=Варшава" className="text-sm hover:text-white">
-                                    Варшава
-                                </Link>
-                            </li>
-                        </ul>
-                    </section>
+
+                    {sections.map(section => (
+                        <nav key={`footer-section-${section.title}`} aria-label={section.title} className="space-y-4">
+                            <h2 className="text-sm font-semibold text-white">{section.title}</h2>
+                            <ul className="space-y-3">
+                                {section.links.map(link => (
+                                    <li key={`footer-link-${link.href}`}>
+                                        <Link href={link.href} className={LINK_CLASS_NAME}>
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    ))}
+                </div>
+
+                <div className="mt-12 flex flex-col gap-y-4 border-t border-gray-800 pt-6 text-xs text-gray-500 lg:mt-14 lg:flex-row lg:items-start lg:justify-between lg:gap-x-12">
+                    <div className="space-y-2">
+                        <div className="flex items-center gap-x-3 text-sm text-gray-400">
+                            <span>
+                                &copy;&nbsp;2025–{settings.currentYear} {SITE_NAME}
+                            </span>
+                            <span className="rounded border border-gray-700 px-1.5 py-0.5 text-xs leading-none text-gray-400">
+                                18+
+                            </span>
+                        </div>
+                        <p>* Министерством юстиции РФ признан иностранным агентом</p>
+                    </div>
+
+                    <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                        <li>
+                            <Link href="/legal/terms-of-use" className={LINK_CLASS_NAME}>
+                                Пользовательское соглашение
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href="/legal/privacy-policy" className={LINK_CLASS_NAME}>
+                                Политика конфиденциальности
+                            </Link>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </footer>
     )
+}
+
+const buildFooterSections = (topSpecialYears: number[]): FooterSection[] => {
+    return [
+        {
+            title: 'Контент',
+            links: [
+                { label: 'Все выступления', href: '/content' },
+                ...topSpecialYears.map(year => ({ label: `Топ спешлов ${year}`, href: buildTopSpecialUrl(year) })),
+                { label: 'Топ за всё время', href: buildTopSpecialUrl() },
+            ],
+        },
+        {
+            title: 'Комики',
+            links: [
+                { label: 'Все комики', href: '/comedians' },
+                { label: 'Группы комиков', href: '/comedians/groups' },
+            ],
+        },
+        {
+            title: 'О проекте',
+            links: [
+                { label: 'Кто мы', href: '/about' },
+                { label: 'Форматы контента', href: '/blog/content-formats' },
+                { label: 'Вопросы и ответы', href: '/faq' },
+                { label: 'Блог', href: '/blog' },
+            ],
+        },
+    ]
 }

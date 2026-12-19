@@ -1,5 +1,5 @@
-import validateEnv from './validate-env'
+import { validateEnv } from './validate-env'
 
-export function register() {
+export const register = () => {
     validateEnv()
 }
