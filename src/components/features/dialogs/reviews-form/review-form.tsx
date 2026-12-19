@@ -77,16 +77,9 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
                 />
 
                 <div className="flex flex-col gap-y-2">
-                    <div className="flex items-baseline justify-between gap-x-4">
-                        <label htmlFor="review-text" className="font-bold">
-                            Отзыв
-                        </label>
-                        <span className="text-sm text-gray-500">
-                            {isTextRequired
-                                ? `Обязателен для оценки от 1 до ${review.text.requiredMaxMark}`
-                                : 'Необязательно'}
-                        </span>
-                    </div>
+                    <label htmlFor="review-text" className="font-bold">
+                        Отзыв
+                    </label>
                     <Textarea
                         id="review-text"
                         name="text"

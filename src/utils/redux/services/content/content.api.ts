@@ -5,6 +5,7 @@ import {
     GetContentByIdResponse,
     GetContentManyParams,
     GetContentManyResponse,
+    GetRelatedContentResponse,
     GetTopContentParams,
     GetTopContentResponse,
     GetTrendsContentResponse,
@@ -27,6 +28,13 @@ export const contentAPI = api.injectEndpoints({
                 method: 'GET',
             }),
             providesTags: () => [{ type: 'Content', id: 'TRENDS' }],
+        }),
+        getRelatedContent: build.query<GetRelatedContentResponse, number>({
+            query: id => ({
+                url: `content/${id}/related`,
+                method: 'GET',
+            }),
+            providesTags: () => [{ type: 'Content', id: 'RELATED' }],
         }),
         getTopContent: build.query<GetTopContentResponse, GetTopContentParams>({
             query: params => ({

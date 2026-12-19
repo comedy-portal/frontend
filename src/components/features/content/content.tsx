@@ -19,6 +19,7 @@ import { ContentAuthors } from './components/content-authors'
 import { ContentDate } from './components/content-date'
 import { ContentDuration } from './components/content-duration'
 import { ContentMyRating } from './components/content-my-rating'
+import { ContentRelated } from './components/content-related'
 import { ContentReviewButton } from './components/content-review-button'
 import { ContentReviewsFeed } from './components/content-reviews/content-reviews-feed'
 import { ContentTypeLink } from './components/content-type-link'
@@ -111,6 +112,8 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
                     )}
                 </div>
             </div>
+
+            <ContentRelated content={content} isAuth={isAuth} />
         </div>
     )
 }

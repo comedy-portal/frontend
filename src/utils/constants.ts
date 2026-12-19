@@ -24,3 +24,8 @@ export const MIN_CONTENT_YEAR = 2010
 // The rating scale of the data model; the backend validates the same scale (`validation.rating`, `validation.review.mark` in the settings)
 export const MIN_RATING = 0
 export const MAX_RATING = 10
+
+// Landing
+
+// Items in every feed of the landing
+export const LANDING_FEED_SIZE = 10

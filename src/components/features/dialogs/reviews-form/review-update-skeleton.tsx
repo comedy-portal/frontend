@@ -15,7 +15,7 @@ export const ReviewUpdateSkeleton = () => {
                     <div className="flex flex-col gap-y-2">
                         <div className="flex items-center justify-between gap-x-4">
                             <TextSkeleton variant="card" className="w-20" />
-                            <TextSkeleton size="sm" variant="card" className="w-28" />
+                            <TextSkeleton size="xs" variant="card" className="w-14" />
                         </div>
                         {/* Six rows of the `text-sm` textarea with its padding and border */}
                         <div className="h-36.5 rounded-lg bg-gray-100" />

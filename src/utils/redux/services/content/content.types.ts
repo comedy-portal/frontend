@@ -35,5 +35,6 @@ export type GetTopContentParams = {
 
 export type GetContentManyResponse = PaginatedResponse<ContentEntity>
 export type GetTrendsContentResponse = ContentEntity[]
+export type GetRelatedContentResponse = ContentEntity[]
 export type GetTopContentResponse = PaginatedResponse<ContentEntity> & { watchedCount: number }
 export type GetContentByIdResponse = ContentEntity

@@ -53,6 +53,7 @@ export const getContentUserDataTags = (contentId: number) => {
         { type: 'Content', id: 'LIST' },
         { type: 'Content', id: 'TOP' },
         { type: 'Content', id: 'TRENDS' },
+        { type: 'Content', id: 'RELATED' },
         { type: 'Content', id: contentId },
         { type: 'Comedians' },
         { type: 'Groups' },

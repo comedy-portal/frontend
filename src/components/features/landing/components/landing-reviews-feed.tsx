@@ -3,6 +3,7 @@
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
+import { LANDING_FEED_SIZE } from '@/utils/constants'
 import { Order } from '@/utils/enums/common'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 import { ReviewSortBy } from '@/utils/redux/services/reviews/reviews.types'
@@ -10,14 +11,12 @@ import { ReviewSortBy } from '@/utils/redux/services/reviews/reviews.types'
 import { LandingReviewsFeedItem } from './landing-reviews-feed-item'
 import { LandingReviewsFeedSkeleton } from './landing-reviews-feed-skeleton'
 
-const LANDING_REVIEWS_SIZE = 10
-
 export const LandingReviewsFeed = () => {
     const { data, isSuccess, isError } = reviewsAPI.useGetReviewsInfiniteQuery({
         sort_by: ReviewSortBy.DATE,
         order: Order.DESC,
         with_text: true,
-        take: LANDING_REVIEWS_SIZE,
+        take: LANDING_FEED_SIZE,
     })
 
     if (isError) {
