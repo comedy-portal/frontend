@@ -249,6 +249,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Reply in Russian. Report briefly: what changed, what was kept on purpose and why, what the owner must do, exact check results.
 - The owner values careful, context-aware work across the whole affected feature, especially for naming. Make reasonable decisions and finish reversible work without asking for routine confirmation; ask only when information or approval is really missing.
 - Do not expand a request into unrelated refactoring.
+- For features and layout the owner often looks at Metacritic (https://www.metacritic.com), a similar catalog with scores and reviews, and Tripadvancer (`../tripadvancer`). Use them as references when a decision is open, adapted to this site's design.
 - Plans of both projects are in `ROADMAP.md` of the frontend. Read a feature's entry before working on it, add the decisions made on the way and remove the entry once the feature ships.
 - Do not commit or push unless asked. Preserve local edits; focused changes over rewrites.
 - After a change run `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build`. The build fetches `/settings` from the API while prerendering, so it needs a reachable API (or a local mock).
@@ -264,7 +265,7 @@ A cleanup always checks the code against every rule in this file, not only the i
 - Every dependency is imported in code, referenced by configuration (`next.config.ts`, `eslint.config.mjs`, `.prettierrc`, `postcss.config.mjs`, scripts), a required peer of a package we use, or a build/type tool. Remove the rest with `npm uninstall`. Anything the code imports directly is declared; packages that only come in transitively are not.
 - `dependencies` hold what the app needs at runtime, including what `next.config.ts` imports (`next-pwa`); build, lint, format and type tools go to `devDependencies`.
 - Kept on purpose: `supertokens-node` and `supertokens-web-js` (pinned to the SuperTokens core, not updated), `@types/*`, `typescript`, Prettier plugins, `@tailwindcss/postcss`.
-- `npx knip` helps to find unused files, exports and dependencies (it is not a project dependency); `content/blog/_template.tsx` is kept as a template.
+- `npx knip` helps to find unused files, exports and dependencies (it is not a project dependency); `content/blog/_template.tsx` is kept as a template. `features/landing/landing-hero.tsx` and `public/images/promo/comedy-portal.jpg` are kept on purpose: the hero is hidden from the landing for now and will come back, so cleanups must not delete them although nothing imports the component.
 
 **Code**
 

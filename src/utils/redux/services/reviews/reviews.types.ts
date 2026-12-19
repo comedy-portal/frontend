@@ -17,6 +17,7 @@ export type GetReviewsParams = {
     types?: ContentType[]
     content_min_year?: number
     content_max_year?: number
+    take?: number
 }
 
 export type GetReviewsResponse = PaginatedResponse<ReviewEntity>

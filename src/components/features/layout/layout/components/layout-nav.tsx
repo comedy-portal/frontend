@@ -27,7 +27,10 @@ export const LayoutNav = ({ items, query = '' }: LayoutNavProps) => {
     return (
         <div className="flex items-center gap-x-6">
             <nav className="min-w-0 flex-1">
-                <ScrollContainer className="relative flex gap-x-4 pb-5 shadow-[inset_0_-1px_0_0_var(--color-gray-300)]">
+                <ScrollContainer
+                    hideScrollbars={false}
+                    className="scrollbar-hidden relative flex gap-x-4 pb-5 shadow-[inset_0_-1px_0_0_var(--color-gray-300)]"
+                >
                     {items.map(({ label, href }) => {
                         const target = href.toLowerCase()
                         const isActive = getLastSegment(pathname) === getLastSegment(target)

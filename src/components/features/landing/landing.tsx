@@ -5,9 +5,9 @@ import { LandingBlock } from './components/landing-block'
 import { LandingBlogFeed } from './components/landing-blog-feed'
 import { LandingComediansFeed } from './components/landing-comedians-feed'
 import { LandingContentFeed } from './components/landing-content-feed'
+import { LandingReviewsFeed } from './components/landing-reviews-feed'
 import { LandingTopEntryPoint } from './components/landing-top-entry-point'
 import { LandingTrendsFeed } from './components/landing-trends-feed'
-import { LandingHero } from './landing-hero'
 
 type LandingProps = {
     topSpecialYear: number
@@ -17,7 +17,7 @@ type LandingProps = {
 export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
     return (
         <div>
-            <LandingHero isAuth={isAuth} />
+            <h1 className="sr-only">Лучшие стендапы и популярные шоу с оценками и рецензиями</h1>
 
             <div className="wrapper py-8 sm:py-16" data-nosnippet>
                 <div className="flex flex-col gap-y-6 sm:gap-y-12">
@@ -31,6 +31,11 @@ export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
                     <LandingBlock title="Последние релизы" moreTitle="Посмотреть все" url="/content?sort=date_desc">
                         <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
+
+                    <section className="flex flex-col gap-y-6">
+                        <h2 className="text-2xl font-semibold">Свежие рецензии</h2>
+                        <LandingReviewsFeed />
+                    </section>
 
                     <LandingBlock
                         title="Смотрите также"

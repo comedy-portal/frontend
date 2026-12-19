@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 
+// Hidden from the landing for now and kept on purpose to bring it back later: cleanups must not delete it
+// or its image (`public/images/promo/comedy-portal.jpg`)
 type LandingHeroProps = {
     isAuth: boolean
 }
@@ -44,7 +46,7 @@ export const LandingHero = ({ isAuth }: LandingHeroProps) => {
                             </button>
                         )}
                         <Link
-                            href="/welcome"
+                            href="/about"
                             className="flex h-12 cursor-pointer items-center justify-center rounded-lg border border-white px-6 font-bold text-nowrap text-white"
                         >
                             Узнать больше

@@ -7,6 +7,15 @@
     --color-tripadvancer: #1890ff;
 }
 
+/* The drag-scroll package hides scrollbars with overflow: hidden, which also stops wheel and trackpad scrolling */
+@utility scrollbar-hidden {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 html {
     color: var(--color-gray-950);
     scroll-padding-top: 146px;

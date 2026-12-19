@@ -14,7 +14,7 @@ type HorizontalScrollerProps = {
     className?: string
 }
 
-// A row that scrolls by dragging, swiping or the arrows; the arrows move it by one item and show only
+// A row that scrolls by dragging, swiping, the wheel or the arrows; the arrows move it by one item and show only
 // with a mouse, at the sides where there is something to scroll to
 export const HorizontalScroller = ({ children, className }: HorizontalScrollerProps) => {
     const scrollRef = useRef<HTMLElement>(null)
@@ -41,7 +41,8 @@ export const HorizontalScroller = ({ children, className }: HorizontalScrollerPr
         scrollByItem(scrollRef.current, 1)
     }
 
-    // The observer reports the size once it starts, so the arrows appear without a scroll
+    // The observer reports the size once it starts, so the arrows appear without a scroll. Scrolling is tracked
+    // natively: the package's onScroll skips the first event of every scroll, so a single wheel step was missed
     useEffect(() => {
         const element = scrollRef.current
 
@@ -51,13 +52,21 @@ export const HorizontalScroller = ({ children, className }: HorizontalScrollerPr
 
         const observer = new ResizeObserver(handleTrackScrollPosition)
         observer.observe(element)
+        element.addEventListener('scroll', handleTrackScrollPosition, { passive: true })
 
-        return () => observer.disconnect()
+        return () => {
+            observer.disconnect()
+            element.removeEventListener('scroll', handleTrackScrollPosition)
+        }
     }, [])
 
     return (
         <div className="relative">
-            <ScrollContainer innerRef={scrollRef} className={className} onScroll={handleTrackScrollPosition}>
+            <ScrollContainer
+                innerRef={scrollRef}
+                hideScrollbars={false}
+                className={classNames('scrollbar-hidden', className)}
+            >
                 {children}
             </ScrollContainer>
 
