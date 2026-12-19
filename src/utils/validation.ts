@@ -30,7 +30,7 @@ const buildUsernameSchema = ({ minLength, maxLength }: SettingsEntity['validatio
         .max(maxLength, `Максимальная длина имени пользователя ${formatCharactersCount(maxLength)}`)
         .matches(
             /^[a-zA-Z0-9_-]+$/,
-            'Имя пользователя может содержать только латинские буквы, цифры и символы подчеркивания и дефиса',
+            'Имя пользователя может содержать только латинские буквы, цифры и символы подчёркивания и дефиса',
         )
         .required('Имя пользователя обязательно')
 }

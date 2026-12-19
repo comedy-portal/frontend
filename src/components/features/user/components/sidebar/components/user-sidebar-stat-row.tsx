@@ -22,7 +22,7 @@ export const UserSidebarStatRow = ({ label, value, variant = 'main' }: UserSideb
                 )}
             />
 
-            <div className={classNames('shrink-0 font-bold', isMain ? 'text-xl' : null)}>{value}</div>
+            <div className={classNames('shrink-0 font-semibold', isMain ? 'text-xl' : null)}>{value}</div>
         </li>
     )
 }

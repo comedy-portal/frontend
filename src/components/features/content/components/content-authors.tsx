@@ -11,7 +11,7 @@ type ContentAuthorsProps = {
 export const ContentAuthors = ({ comedians, group }: ContentAuthorsProps) => {
     return (
         <section className="space-y-2">
-            <h2 className="font-bold">Авторы</h2>
+            <h2 className="font-semibold">Авторы</h2>
             {group ? (
                 <Link href={buildGroupUrl(group.slug.toLowerCase())} className="link">
                     {group.name}

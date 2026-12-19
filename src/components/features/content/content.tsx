@@ -57,7 +57,7 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
 
                     {content.metaInfo?.description ? (
                         <section className="space-y-6">
-                            <h2 className="text-2xl font-bold">Описание</h2>
+                            <h2 className="text-2xl font-semibold">Описание</h2>
                             <DescriptionBlock text={content.metaInfo.description} limit={1000} />
                         </section>
                     ) : null}
@@ -65,13 +65,13 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
                     <FactsSection facts={facts} />
 
                     <section className="relative space-y-6">
-                        <h2 className="text-2xl font-bold">Рецензии</h2>
+                        <h2 className="text-2xl font-semibold">Рецензии</h2>
                         <ContentReviewsFeed contentId={content.id} activeUserId={activeUserId} isAuth={isAuth} />
                     </section>
                 </div>
 
                 <div className="flex shrink-0 flex-col gap-y-6 sm:w-92">
-                    <h1 className="text-4xl font-bold">{content.name}</h1>
+                    <h1 className="text-4xl font-semibold">{content.name}</h1>
 
                     <RatingBar value={content.rating?.avgRating ?? 0} caption="Общий рейтинг" />
 

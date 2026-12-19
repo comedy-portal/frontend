@@ -77,7 +77,7 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
                 />
 
                 <div className="flex flex-col gap-y-2">
-                    <label htmlFor="review-text" className="font-bold">
+                    <label htmlFor="review-text" className="font-semibold">
                         Отзыв
                     </label>
                     <Textarea

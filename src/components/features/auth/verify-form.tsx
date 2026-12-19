@@ -4,6 +4,7 @@ import classNames from 'classnames'
 import { ArrowLeftIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/forms/button'
+import { messages } from '@/messages'
 
 import { VerifyTimer } from './verify-timer'
 
@@ -17,7 +18,6 @@ const STATUS_MESSAGES: Record<string, string> = {
     RESTART_FLOW_ERROR: 'Ошибка подтверждения. Пожалуйста, попробуйте снова.',
     SIGN_IN_UP_NOT_ALLOWED: 'Ошибка подтверждения. Пожалуйста, попробуйте снова.',
     USER_DEACTIVATED: 'Ваш аккаунт находится в процессе удаления. Мы отправили на Вашу почту письмо с инструкциями, как восстановить аккаунт, если Вы передумали. Пожалуйста, следуйте указаниям в письме для восстановления доступа.',
-    GENERAL_ERROR: 'Произошла ошибка. Пожалуйста, попробуйте еще раз.',
 }
 
 type VerifyFormProps = {
@@ -97,7 +97,7 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
 
             {status && status !== 'OK' ? (
                 <div className="mb-4 rounded-lg border border-red-100 bg-red-50 p-4 text-center text-sm text-red-500">
-                    {STATUS_MESSAGES[status] ?? STATUS_MESSAGES.GENERAL_ERROR}
+                    {STATUS_MESSAGES[status] ?? messages.COMMON_ERROR_MESSAGE}
                 </div>
             ) : null}
 

@@ -111,7 +111,7 @@ export const profileArticle: BlogArticle = {
                     <li>отправлять её&nbsp;друзьям;</li>
                     <li>использовать профиль как подборку лучших рекомендаций.</li>
                 </ul>
-                <p className="font-bold">Пусть другие узнают, что действительно стоит посмотреть</p>
+                <p className="font-semibold">Пусть другие узнают, что действительно стоит посмотреть</p>
                 <div className="sm:hidden">
                     <Image
                         src="/images/screenshots/mobile/profile.png"

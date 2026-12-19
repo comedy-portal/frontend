@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes } from 'react'
 import classNames from 'classnames'
 import { LoaderCircleIcon } from 'lucide-react'
 
-const BASE_CLASSES = 'cursor-pointer rounded-lg font-bold focus:outline-none disabled:cursor-no-drop'
+const BASE_CLASSES = 'cursor-pointer rounded-lg font-semibold focus:outline-none disabled:cursor-no-drop'
 
 const SIZE_CLASSES = {
     sm: 'h-8 px-4 text-xs',

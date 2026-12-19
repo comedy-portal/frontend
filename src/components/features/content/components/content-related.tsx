@@ -19,7 +19,7 @@ export const ContentRelated = ({ content, isAuth }: ContentRelatedProps) => {
 
     return (
         <section className="flex flex-col gap-y-6">
-            <h2 className="text-2xl font-bold">Другие выступления</h2>
+            <h2 className="text-2xl font-semibold">Другие выступления</h2>
 
             <HorizontalScroller className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto">
                 {data.map(item => (

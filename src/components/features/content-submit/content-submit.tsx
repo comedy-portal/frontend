@@ -61,7 +61,7 @@ export const ContentSubmit = () => {
                 <p className="text-gray-600">Ваше предложение было успешно отправлено на рассмотрение.</p>
                 <div className="mt-4">
                     <Button size="sm" onClick={handleStartNewProposal}>
-                        Отправить еще одно предложение
+                        Отправить ещё одно предложение
                     </Button>
                 </div>
             </div>

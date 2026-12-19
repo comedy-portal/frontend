@@ -54,7 +54,7 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                             <Link
                                 href={contentUrl}
                                 title={content.name}
-                                className="line-clamp-1 text-base font-bold lg:text-lg"
+                                className="line-clamp-1 text-base font-semibold lg:text-lg"
                                 target="_blank"
                             >
                                 {position ? `${position}. ${content.name}` : content.name}
@@ -73,7 +73,6 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                     <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
 
                     <ContentBlockBookmark
-                        name={content.name}
                         contentId={content.id}
                         isAuth={isAuth}
                         isInWatchlist={(content.watchlists?.length ?? 0) > 0}

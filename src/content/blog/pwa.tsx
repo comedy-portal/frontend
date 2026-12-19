@@ -45,7 +45,7 @@ export const pwaArticle: BlogArticle = {
             
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Что такое PWA?</h2>
-                <p><strong>PWA (Progressive Web App)</strong>&nbsp;&mdash; это сайт, который ведет себя как приложение.</p>
+                <p><strong>PWA (Progressive Web App)</strong>&nbsp;&mdash; это сайт, который ведёт себя как приложение.</p>
                 <p>С PWA вы получаете:</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
                     <li>отдельное окно без адресной строки;</li>
@@ -75,7 +75,7 @@ export const pwaArticle: BlogArticle = {
                     </div>
 
                     <div>
-                        <h4 className="mb-2 font-bold">Для устройств Apple (iPhone/iPad) с браузером Safari:</h4>
+                        <h4 className="mb-2 font-semibold">Для устройств Apple (iPhone/iPad) с браузером Safari:</h4>
                         <ol className="mb-4 list-decimal space-y-2 sm:pl-12 pl-8">
                             <li>Откройте наш сайт в браузере Safari.</li>
                             <li>Нажмите на кнопку «Поделиться» (квадрат со стрелкой вверх) в нижней части экрана.</li>
@@ -86,7 +86,7 @@ export const pwaArticle: BlogArticle = {
                             </li>
                         </ol>
 
-                        <h4 className="mb-2 font-bold">Для устройств Android с браузером Chrome:</h4>
+                        <h4 className="mb-2 font-semibold">Для устройств Android с браузером Chrome:</h4>
                         <ol className="list-decimal space-y-2 sm:pl-12 pl-8">
                             <li>Откройте наш сайт в браузере Chrome.</li>
                             <li>Нажмите на кнопку меню (три точки) в правом верхнем углу экрана.</li>

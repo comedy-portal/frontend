@@ -1,4 +1,4 @@
-// A review with two lines of text: the header (mark, date, name) and the text block
+// A review with two lines of text: the header (mark, name, date) and the text block
 export const ContentReviewsFeedItemSkeleton = () => {
     return (
         <div className="space-y-4 rounded-lg bg-gray-200 p-6">

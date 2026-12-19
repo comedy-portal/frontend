@@ -38,7 +38,7 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
                 <div className="flex flex-col items-center space-y-4">
                     <CircleUserIcon size={100} />
                     <div className="text-center">
-                        <div className="text-2xl font-bold">{username}</div>
+                        <div className="text-2xl font-semibold">{username}</div>
                         <div>На сайте {formatRegistrationDuration(daysSinceRegistration)}</div>
                     </div>
                 </div>

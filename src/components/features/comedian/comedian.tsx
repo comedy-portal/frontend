@@ -43,7 +43,7 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
                     <FactsSection facts={facts} />
 
                     <section className="flex-1 space-y-6">
-                        <h2 className={classNames('text-2xl font-bold', facts.length === 0 ? 'lg:hidden' : null)}>
+                        <h2 className={classNames('text-2xl font-semibold', facts.length === 0 ? 'lg:hidden' : null)}>
                             Все видео
                         </h2>
                         <AuthorContent
@@ -72,7 +72,7 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
 
                     <div className="flex flex-col gap-y-6">
                         <section className="space-y-6">
-                            <h1 className="text-4xl font-bold">
+                            <h1 className="text-4xl font-semibold">
                                 {fullName}
                                 {comedian.isAgent ? '\u00A0*' : null}
                             </h1>
@@ -83,14 +83,14 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
 
                         {comedian.birthDay ? (
                             <section className="space-y-2">
-                                <h2 className="font-bold">Дата рождения</h2>
+                                <h2 className="font-semibold">Дата рождения</h2>
                                 <p>{formatDate(comedian.birthDay)}</p>
                             </section>
                         ) : null}
 
                         {comedian.groups.length > 0 ? (
                             <section className="space-y-2">
-                                <h2 className="font-bold">Группы</h2>
+                                <h2 className="font-semibold">Группы</h2>
                                 {comedian.groups.map(group => (
                                     <div key={`comedian-group-${group.slug}`}>
                                         <Link href={buildGroupUrl(group.slug)} className="link">

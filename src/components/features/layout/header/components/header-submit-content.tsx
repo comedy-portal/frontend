@@ -19,7 +19,7 @@ export const HeaderSubmitContent = ({ isAuth, onNavigate }: HeaderSubmitContentP
         <button
             type="button"
             aria-label="Предложить контент"
-            className="cursor-pointer px-2 text-left font-bold text-gray-300 hover:text-white lg:flex-none lg:px-0"
+            className="cursor-pointer px-2 text-left font-semibold text-gray-300 hover:text-white lg:flex-none lg:px-0"
             onClick={handleOpenContentSubmit}
         >
             <span className="flex items-center justify-between lg:hidden">

@@ -52,7 +52,7 @@ export const UserSidebarReviewsWithTypes = ({ total, reviewsByType }: UserSideba
 
                 <div className="mt-1 h-1.25 min-w-2 grow border-b-2 border-dotted border-black/40" />
 
-                <div className="shrink-0 text-xl font-bold">{total}</div>
+                <div className="shrink-0 text-xl font-semibold">{total}</div>
             </div>
 
             {hasReviews && isOpen ? (

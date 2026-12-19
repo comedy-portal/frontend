@@ -51,7 +51,7 @@ export const ReviewUpdate = ({ id }: ReviewUpdateProps) => {
 
     return (
         <div className="w-full space-y-4 sm:w-104">
-            <h1 className="text-lg font-bold">Моя рецензия</h1>
+            <h1 className="text-lg font-semibold">Моя рецензия</h1>
             <hr className="border-gray-950" />
             <ReviewForm
                 initialValues={{ mark: data.mark, text: data.text ?? '' }}

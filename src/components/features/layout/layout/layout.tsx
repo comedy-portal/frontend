@@ -22,7 +22,7 @@ export const Layout = ({ children, title, size, nav, sidebar, shouldPreserveQuer
         <div className="wrapper flex gap-x-12 pt-12 pb-24">
             <div className={classNames('flex-1 shrink-0', size === 'sm' ? 'inner-wrapper-sm' : 'inner-wrapper-lg')}>
                 <div className="mb-6 space-y-6">
-                    <h1 className="text-4xl font-bold sm:text-3xl">{title}</h1>
+                    <h1 className="text-4xl font-semibold sm:text-3xl">{title}</h1>
                     {sidebar?.showOnMobile ? <div className="mb-12 block lg:hidden">{sidebar.component}</div> : null}
                     {nav && nav.length > 0 && shouldPreserveQuery ? (
                         <Suspense fallback={<LayoutNav items={nav} />}>

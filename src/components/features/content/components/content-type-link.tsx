@@ -11,7 +11,7 @@ type ContentTypeLinkProps = {
 export const ContentTypeLink = ({ type }: ContentTypeLinkProps) => {
     return (
         <section className="space-y-2">
-            <h2 className="font-bold">Жанр</h2>
+            <h2 className="font-semibold">Жанр</h2>
             <Link href={buildContentTypeUrl(type)} className="link">
                 {getContentTypeLabel(type)}
             </Link>

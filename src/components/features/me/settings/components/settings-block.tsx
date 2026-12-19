@@ -14,7 +14,7 @@ export const SettingsBlock = ({ children, title, actionLabel, isDanger, onAction
     return (
         <div className="flex flex-col gap-y-4 border-t border-gray-200 py-8 last:border-b">
             <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold">{title}</h2>
+                <h2 className="text-lg font-semibold">{title}</h2>
                 <button
                     type="button"
                     className={classNames(

@@ -41,7 +41,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                     <FactsSection facts={facts} />
 
                     <section className="flex-1 space-y-6">
-                        <h2 className={classNames('text-2xl font-bold', facts.length === 0 ? 'lg:hidden' : null)}>
+                        <h2 className={classNames('text-2xl font-semibold', facts.length === 0 ? 'lg:hidden' : null)}>
                             Все видео
                         </h2>
                         <AuthorContent
@@ -70,7 +70,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
 
                     <div className="flex flex-col gap-y-6">
                         <section className="space-y-6">
-                            <h1 className="text-4xl font-bold">{group.name}</h1>
+                            <h1 className="text-4xl font-semibold">{group.name}</h1>
                             {group.metaInfo?.description ? (
                                 <DescriptionBlock text={group.metaInfo.description} limit={200} />
                             ) : null}
@@ -78,7 +78,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
 
                         <div className="flex flex-col gap-y-6 md:flex-row md:gap-x-12 lg:flex-col lg:gap-x-0">
                             <section className="space-y-2">
-                                <h2 className="font-bold">Участники</h2>
+                                <h2 className="font-semibold">Участники</h2>
                                 {group.comedians.map(comedian => (
                                     <div key={`group-member-${comedian.id}`}>
                                         <Link href={buildComedianUrl(comedian.slug.toLowerCase())} className="link">

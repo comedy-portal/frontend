@@ -29,7 +29,7 @@ export const ChangeUsername = () => {
         const { isSaved, error } = await saveUsername(inputs.username)
 
         if (isSaved) {
-            toast.success('Имя пользователя успешно изменено')
+            toast.success('Имя пользователя сохранено')
             router.refresh()
             dialog.close()
         }

@@ -60,7 +60,7 @@ export const Footer = ({ settings, isAuth }: FooterProps) => {
 
                     {sections.map(section => (
                         <nav key={`footer-section-${section.title}`} aria-label={section.title} className="space-y-4">
-                            <h2 className="text-sm font-bold text-white">{section.title}</h2>
+                            <h2 className="text-sm font-semibold text-white">{section.title}</h2>
                             <ul className="space-y-3">
                                 {section.links.map(link => (
                                     <li key={`footer-link-${link.href}`}>

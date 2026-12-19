@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { verifyEmail } from 'supertokens-web-js/recipe/emailverification'
 
+import { messages } from '@/messages'
 import { useOnMountUnsafe } from '@/utils/hooks/use-on-mount-unsafe'
 
 import { TokenActionResult } from './token-action-result'
@@ -18,6 +19,9 @@ const MESSAGES: Partial<Record<VerifyEmailStatus, string>> = {
 
 export const VerifyEmail = () => {
     const [status, setStatus] = useState<VerifyEmailStatus>()
+    const [isFailed, setIsFailed] = useState(false)
+
+    const isPending = !status && !isFailed
 
     useOnMountUnsafe(() => {
         const confirmEmail = async () => {
@@ -26,6 +30,7 @@ export const VerifyEmail = () => {
                 setStatus(response.status)
             } catch (error) {
                 console.error('Failed to verify the email', error)
+                setIsFailed(true)
             }
         }
 
@@ -35,8 +40,8 @@ export const VerifyEmail = () => {
     return (
         <TokenActionResult
             pendingMessage="Проверка электронной почты..."
-            message={status ? MESSAGES[status] : null}
-            isPending={!status}
+            message={(status && MESSAGES[status]) ?? messages.COMMON_ERROR_MESSAGE}
+            isPending={isPending}
         />
     )
 }

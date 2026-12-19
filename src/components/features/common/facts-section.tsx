@@ -9,7 +9,7 @@ export const FactsSection = ({ facts }: FactsSectionProps) => {
 
     return (
         <section className="space-y-6">
-            <h2 className="text-2xl font-bold">Факты</h2>
+            <h2 className="text-2xl font-semibold">Факты</h2>
             <ul className="list-disc space-y-2 pl-6">
                 {facts.map((fact, index) => (
                     <li key={`fact-${index}`} dangerouslySetInnerHTML={{ __html: fact }} />

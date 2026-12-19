@@ -32,7 +32,7 @@ export const Toast = ({ variant, title, message, onClose }: ToastProps) => {
                     <IconComponent />
                 </div>
                 <div className="space-y-1 text-sm">
-                    <div className="font-bold">{title}</div>
+                    <div className="font-semibold">{title}</div>
                     {message ? <div className="text-gray-500">{message}</div> : null}
                 </div>
             </div>

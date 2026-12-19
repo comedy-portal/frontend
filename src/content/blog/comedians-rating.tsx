@@ -181,7 +181,7 @@ export const comediansRatingArticle: BlogArticle = {
                                             className="mb-2 h-36 w-36 rounded-lg object-cover"
                                         />
                                         <p className="text-sm leading-tight whitespace-nowrap">{comedian.name}</p>
-                                        {comedian.percent ? <p className="text-xs font-bold">{comedian.percent}</p> : null}
+                                        {comedian.percent ? <p className="text-xs font-semibold">{comedian.percent}</p> : null}
                                     </Link>
                                 </div>
                             ))}

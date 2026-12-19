@@ -67,7 +67,7 @@ export const SubscriptionsFeedItem = ({ id, slug, name, type }: SubscriptionsFee
                 />
             </Link>
             <div className="sm:flex sm:flex-1 sm:items-center sm:justify-between">
-                <Link href={href} className="mt-1 mb-2 inline-block align-top text-lg font-bold sm:mb-0">
+                <Link href={href} className="mt-1 mb-2 inline-block align-top text-lg font-semibold sm:mb-0">
                     {name}
                 </Link>
                 <Button

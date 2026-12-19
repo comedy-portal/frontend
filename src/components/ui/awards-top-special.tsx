@@ -40,7 +40,7 @@ export const AwardsTopSpecial = ({ name }: AwardsTopSpecialProps) => {
                 <Medal place={config.place} />
             </div>
 
-            <p className="flex-1 text-base leading-snug font-bold text-balance [text-shadow:0_1px_2px_rgb(0_0_0/0.15)]">
+            <p className="flex-1 text-base leading-snug font-semibold text-balance [text-shadow:0_1px_2px_rgb(0_0_0/0.15)]">
                 {config.text}
             </p>
 

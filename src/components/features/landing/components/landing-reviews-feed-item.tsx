@@ -19,8 +19,8 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
         <article className="flex h-full flex-col gap-y-4 rounded-lg bg-white p-4">
             <div className="flex items-center gap-x-3">
                 <Rating value={review.mark} isHighlight className="size-11 shrink-0" />
-                <div className="min-w-0">
-                    <Link href={buildUserUrl(review.user.username)} className="line-clamp-1 font-bold">
+                <div className="flex min-w-0 flex-col">
+                    <Link href={buildUserUrl(review.user.username)} className="line-clamp-1 max-h-6 font-semibold">
                         {review.user.username}
                     </Link>
                     <time dateTime={review.createdAt} className="text-sm text-gray-500">
@@ -44,7 +44,7 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
                 />
                 <div className="min-w-0 text-sm">
                     {author ? <div className="line-clamp-1 text-gray-500">{author.name}</div> : null}
-                    <div className="line-clamp-1 font-bold">
+                    <div className="line-clamp-1 font-semibold">
                         {review.content.name}
                         {review.content.year ? ` (${review.content.year})` : null}
                     </div>

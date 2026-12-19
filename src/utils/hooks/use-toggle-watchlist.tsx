@@ -12,10 +12,9 @@ type UseToggleWatchlistOptions = {
     contentId: number
     isAuth: boolean
     isInWatchlist: boolean
-    onSuccess?: (isInWatchlist: boolean) => void
 }
 
-export const useToggleWatchlist = ({ contentId, isAuth, isInWatchlist, onSuccess }: UseToggleWatchlistOptions) => {
+export const useToggleWatchlist = ({ contentId, isAuth, isInWatchlist }: UseToggleWatchlistOptions) => {
     const dialog = useDialog()
     const router = useRouter()
     const toast = useToast()
@@ -45,7 +44,6 @@ export const useToggleWatchlist = ({ contentId, isAuth, isInWatchlist, onSuccess
             }
 
             router.refresh()
-            onSuccess?.(!isInWatchlist)
         } catch (error) {
             console.error('Failed to toggle the watchlist', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)

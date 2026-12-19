@@ -43,7 +43,7 @@ export const NotFound = ({ topSpecialYear }: NotFoundProps) => {
 
                 <div className="space-y-4">
                     <p className="text-sm text-gray-500 italic">*звук сверчков*</p>
-                    <h1 className="text-3xl font-bold sm:text-4xl">Пауза затянулась</h1>
+                    <h1 className="text-3xl font-semibold sm:text-4xl">Пауза затянулась</h1>
                     <p className="max-w-md text-gray-300">
                         Страницы с&nbsp;таким адресом нет. Похоже, этот номер вырезали при&nbsp;монтаже, или
                         в&nbsp;адрес закралась опечатка.
@@ -53,13 +53,13 @@ export const NotFound = ({ topSpecialYear }: NotFoundProps) => {
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <Link
                         href="/"
-                        className="flex h-12 items-center justify-center rounded-lg bg-white px-8 font-bold text-gray-950 hover:bg-gray-200"
+                        className="flex h-12 items-center justify-center rounded-lg bg-white px-8 font-semibold text-gray-950 hover:bg-gray-200"
                     >
                         На главную
                     </Link>
                     <Link
                         href={buildTopSpecialUrl(topSpecialYear)}
-                        className="flex h-12 items-center justify-center rounded-lg bg-top px-8 font-bold text-white hover:opacity-90"
+                        className="flex h-12 items-center justify-center rounded-lg bg-top px-8 font-semibold text-white hover:opacity-90"
                     >
                         Топ спешлов {topSpecialYear}
                     </Link>

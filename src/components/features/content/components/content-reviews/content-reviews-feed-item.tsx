@@ -28,13 +28,13 @@ export const ContentReviewsFeedItem = ({
         <article className="space-y-4 rounded-lg bg-white p-6">
             <div className="flex items-center gap-x-4">
                 <Rating value={mark} isHighlight className="size-11 shrink-0" />
-                <div>
+                <div className="flex min-w-0 flex-col">
+                    <Link href={buildUserUrl(username)} className="line-clamp-1 max-h-6 font-semibold" target="_blank">
+                        {username}
+                    </Link>
                     <time dateTime={createdAt} className="text-sm text-gray-500">
                         {formatDate(createdAt)}
                     </time>
-                    <Link href={buildUserUrl(username)} className="line-clamp-1 max-h-6 font-bold" target="_blank">
-                        {username}
-                    </Link>
                 </div>
             </div>
 

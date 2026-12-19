@@ -83,7 +83,7 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
                     <div className="flex flex-col gap-y-4 text-sm text-gray-300">
                         <HeaderSubmitContent isAuth={isAuth} onNavigate={onClose} />
                         <HeaderSignoutButton
-                            className="flex items-center justify-between px-2 font-bold"
+                            className="flex items-center justify-between px-2 font-semibold"
                             onSignOut={onClose}
                         >
                             Выйти

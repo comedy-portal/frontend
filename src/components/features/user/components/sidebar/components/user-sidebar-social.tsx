@@ -31,7 +31,7 @@ export const UserSidebarSocial = ({ social }: UserSidebarSocialProps) => {
     // so search engines do not follow them
     return (
         <section className="space-y-4">
-            <h2 className="font-bold">Ссылки</h2>
+            <h2 className="font-semibold">Ссылки</h2>
             <div className="space-y-2">
                 {links.map(link => (
                     <div key={`user-sidebar-social-${link.app}`}>

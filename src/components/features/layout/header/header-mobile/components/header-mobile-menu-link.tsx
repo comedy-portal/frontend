@@ -30,7 +30,7 @@ export const HeaderMobileMenuLink = ({
             href={href}
             scroll={shouldScroll}
             className={classNames(
-                'flex items-center justify-between font-bold',
+                'flex items-center justify-between font-semibold',
                 isHighlighted
                     ? 'rounded bg-[linear-gradient(rgba(70,206,98,.75),rgba(70,206,98,.4)),url("/images/top-entry-point-bg.png")] bg-cover bg-top bg-no-repeat p-2 text-white'
                     : 'px-2',

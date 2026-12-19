@@ -8,7 +8,7 @@ type LoadMoreProps = {
 export const LoadMore = ({ isLoading, onClick }: LoadMoreProps) => {
     return (
         <Button variant="outline" className="w-full" disabled={isLoading} onClick={onClick}>
-            {isLoading ? 'Загрузка...' : 'Показать еще'}
+            {isLoading ? 'Загрузка...' : 'Показать ещё'}
         </Button>
     )
 }

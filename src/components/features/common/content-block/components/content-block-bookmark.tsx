@@ -1,29 +1,16 @@
 import classNames from 'classnames'
 import { BookmarkIcon } from 'lucide-react'
 
-import { useToast } from '@/components/providers/toast-provider'
 import { useToggleWatchlist } from '@/utils/hooks/use-toggle-watchlist'
 
 type ContentBlockBookmarkProps = {
-    name: string
     contentId: number
     isAuth: boolean
     isInWatchlist: boolean
 }
 
-export const ContentBlockBookmark = ({ name, contentId, isAuth, isInWatchlist }: ContentBlockBookmarkProps) => {
-    const toast = useToast()
-
-    const handleShowWatchlistToast = (isAdded: boolean) => {
-        toast.success(name, isAdded ? 'Добавлен в список просмотра' : 'Удален из списка просмотра')
-    }
-
-    const { toggleWatchlist, isToggling } = useToggleWatchlist({
-        contentId,
-        isAuth,
-        isInWatchlist,
-        onSuccess: handleShowWatchlistToast,
-    })
+export const ContentBlockBookmark = ({ contentId, isAuth, isInWatchlist }: ContentBlockBookmarkProps) => {
+    const { toggleWatchlist, isToggling } = useToggleWatchlist({ contentId, isAuth, isInWatchlist })
 
     return (
         <button

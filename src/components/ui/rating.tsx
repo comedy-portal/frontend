@@ -29,7 +29,7 @@ export const Rating = ({ value, isHighlight, className, onClick }: RatingProps) 
     return (
         <div
             className={classNames(
-                'flex size-10 items-center justify-center rounded-lg text-lg font-bold transition-colors duration-200',
+                'flex size-10 items-center justify-center rounded-lg text-lg font-semibold transition-colors duration-200',
                 isHighlight ? ['border-2 bg-white', BORDER_CLASSES[color]] : ['text-white', BACKGROUND_CLASSES[color]],
                 className,
             )}

@@ -29,7 +29,7 @@ export const NotificationsFeedItem = ({ entity, content, createdAt }: Notificati
                 <div className="text-sm text-gray-500">
                     {entity?.name} ({getTimeAgo(createdAt)})
                 </div>
-                <div className="line-clamp-1 max-h-6 font-bold">{content.name}</div>
+                <div className="line-clamp-1 max-h-6 font-semibold">{content.name}</div>
             </div>
         </Link>
     )

@@ -44,7 +44,7 @@ export const ContentBlock = ({ content, position, author, isAuth }: ContentBlock
             <div className="flex flex-col">
                 {author ? <ContentBlockAuthor author={author} /> : null}
 
-                <Link href={contentUrl} title={title} className="line-clamp-1 max-h-6 font-bold" target="_blank">
+                <Link href={contentUrl} title={title} className="line-clamp-1 max-h-6 font-semibold" target="_blank">
                     {title}
                 </Link>
             </div>
@@ -53,7 +53,6 @@ export const ContentBlock = ({ content, position, author, isAuth }: ContentBlock
                 <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
 
                 <ContentBlockBookmark
-                    name={content.name}
                     contentId={content.id}
                     isAuth={isAuth}
                     isInWatchlist={(content.watchlists?.length ?? 0) > 0}

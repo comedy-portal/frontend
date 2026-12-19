@@ -42,13 +42,13 @@ export const UserReviewsFeedItem = ({ review, isMyReview }: UserReviewsFeedItemP
                         />
                     </Link>
 
-                    <div>
+                    <div className="flex min-w-0 flex-col">
                         {author ? (
                             <Link href={author.url} className="text-sm text-gray-500 hover:text-gray-950">
                                 {author.name}
                             </Link>
                         ) : null}
-                        <Link href={contentUrl} className="line-clamp-2 max-h-12 font-bold" target="_blank">
+                        <Link href={contentUrl} className="line-clamp-2 max-h-12 font-semibold" target="_blank">
                             {review.content.name}
                             {review.content.year ? ` (${review.content.year})` : null}
                         </Link>

@@ -23,7 +23,7 @@ export const Article = ({ slug, date, title, content }: ArticleProps) => {
 
             <div className="space-y-8 lg:w-2/3">
                 <header className="space-y-8">
-                    <h1 className="text-4xl font-bold" dangerouslySetInnerHTML={{ __html: title }} />
+                    <h1 className="text-4xl font-semibold" dangerouslySetInnerHTML={{ __html: title }} />
                     <div className="flex items-center gap-x-2 text-sm text-gray-500">
                         <CalendarIcon size={16} />
                         <time dateTime={date}>{formatDate(date)}</time>

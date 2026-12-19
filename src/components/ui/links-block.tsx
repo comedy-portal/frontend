@@ -35,7 +35,7 @@ export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
 
     return (
         <section className="space-y-4">
-            <h3 className="font-bold">{caption}</h3>
+            <h3 className="font-semibold">{caption}</h3>
             <div className="space-y-2">
                 {visibleLinks.map(link => {
                     const platformData = getPlatformUrl(link)

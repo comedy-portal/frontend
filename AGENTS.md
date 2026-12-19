@@ -236,6 +236,8 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Russian typography: non-breaking spaces after short words (`&nbsp;` in JSX), «ёлочки», `&mdash;`. The asterisk after a comedian's name marks a foreign agent (explained in the footer); `formatComedianName` adds it.
 - The project name «Камеди Портал» is not declined: «на Камеди Портал», «зрителей Камеди Портал», never «на Камеди Портале», «Камеди Портала».
 - Texts for people read as written by a person.
+- Toasts only where the result of an action is not visible on the screen: a request that goes on by email (data copy, account deletion, email change), saved settings, a sent complaint. An action whose result shows by itself (a toggled bookmark or subscription, a removed row, a closed dialog with the updated rating, a success screen) gets no success toast.
+- Every action reports a failure with the same text, `messages.COMMON_ERROR` / `messages.COMMON_ERROR_MESSAGE` (in a toast, or inline where the form shows errors). A specific text only when it changes what the user does next: a field error, a wrong or expired code, an invalid link, an account being deleted.
 
 ## Packages
 

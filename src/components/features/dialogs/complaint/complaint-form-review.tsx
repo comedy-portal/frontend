@@ -26,6 +26,7 @@ export const ComplaintFormReview = ({ reviewId }: ComplaintFormReviewProps) => {
     const handleSendComplaint = async (inputs: ReviewComplaintInputs) => {
         try {
             await createReviewComplaint({ ...inputs, text: inputs.text.trim() }).unwrap()
+            toast.success('Жалоба отправлена', 'Мы проверим рецензию и примем меры, если она нарушает правила.')
             dialog.close()
         } catch (error) {
             console.error('Failed to send the complaint', error)
@@ -35,7 +36,7 @@ export const ComplaintFormReview = ({ reviewId }: ComplaintFormReviewProps) => {
 
     return (
         <div className="w-full space-y-4 sm:w-104">
-            <h1 className="text-lg font-bold">Пожаловаться на рецензию</h1>
+            <h1 className="text-lg font-semibold">Пожаловаться на рецензию</h1>
             <hr className="border-gray-950" />
             <ComplaintForm initialValues={initialValues} isLoading={isLoading} onSubmit={handleSendComplaint} />
         </div>

@@ -41,7 +41,7 @@ export const Medal = ({ place }: MedalProps) => {
     return (
         <div className="relative mb-2">
             <div
-                className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-[0.2em] text-xl font-bold text-white"
+                className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-[0.2em] text-xl font-semibold text-white"
                 style={styles}
             >
                 {place}

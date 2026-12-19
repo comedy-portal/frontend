@@ -45,13 +45,14 @@ export const getTimeAgo = (date: Date): string => {
 
 // Section: Durations
 
+// Units without periods and joined by no-break spaces, so «1 ч 25 мин» never wraps
 export const formatDuration = (duration: number): string => {
     const hours = Math.floor(duration / 60)
     const minutes = duration % 60
 
     if (hours > 0) {
-        return `${hours} ч${minutes > 0 ? ` ${minutes} мин.` : ''}`
+        return `${hours}\u00A0ч${minutes > 0 ? `\u00A0${minutes}\u00A0мин` : ''}`
     }
 
-    return `${minutes} мин.`
+    return `${minutes}\u00A0мин`
 }

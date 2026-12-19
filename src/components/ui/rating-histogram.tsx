@@ -20,7 +20,7 @@ export const RatingHistogram = ({ ratings }: RatingHistogramProps) => {
 
     return (
         <section className="space-y-4">
-            <h2 className="font-bold">Распределение оценок</h2>
+            <h2 className="font-semibold">Распределение оценок</h2>
             <div className="flex h-36 w-full gap-1">
                 {ratings.map((count, index) => {
                     const mark = index + 1

@@ -60,7 +60,7 @@ export const RatingBar = ({ value, caption, error, isEditable, isHighlight, onCh
             <div className="flex items-center gap-x-4">
                 <div className="flex w-full flex-col gap-y-2">
                     <div className="flex items-center justify-between text-gray-700">
-                        <div className="font-bold">{caption}</div>
+                        <div className="font-semibold">{caption}</div>
 
                         {onClick ? (
                             <button

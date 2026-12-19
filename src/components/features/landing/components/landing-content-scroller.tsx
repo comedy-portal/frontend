@@ -41,7 +41,7 @@ export const LandingContentScroller = ({
     }
 
     return (
-        <HorizontalScroller className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto">
+        <HorizontalScroller className="grid auto-cols-75 grid-flow-col gap-3 overflow-x-auto">
             {items.map((item, index) => (
                 <ContentBlock
                     key={`landing-content-feed-item-${item.id}`}

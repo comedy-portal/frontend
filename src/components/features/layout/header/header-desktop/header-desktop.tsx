@@ -63,17 +63,17 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
                 <nav className="flex items-center justify-center gap-x-3 text-sm xl:gap-x-4">
                     <Link
                         href={buildTopSpecialUrl(topSpecialYear)}
-                        className="rounded bg-[linear-gradient(rgba(70,206,98,.75),rgba(70,206,98,.4)),url('/images/top-entry-point-bg.png')] bg-cover bg-top bg-no-repeat px-2 py-1 font-bold text-nowrap text-white hover:text-white"
+                        className="rounded bg-[linear-gradient(rgba(70,206,98,.75),rgba(70,206,98,.4)),url('/images/top-entry-point-bg.png')] bg-cover bg-top bg-no-repeat px-2 py-1 font-semibold text-nowrap text-white hover:text-white"
                     >
                         Топ спешлов
                     </Link>
-                    <Link href="/content" className="font-bold text-nowrap text-gray-300 hover:text-white">
+                    <Link href="/content" className="font-semibold text-nowrap text-gray-300 hover:text-white">
                         Контент
                     </Link>
-                    <Link href="/comedians" className="font-bold text-nowrap text-gray-300 hover:text-white">
+                    <Link href="/comedians" className="font-semibold text-nowrap text-gray-300 hover:text-white">
                         Комики
                     </Link>
-                    <Link href="/blog" className="font-bold text-nowrap text-gray-300 hover:text-white">
+                    <Link href="/blog" className="font-semibold text-nowrap text-gray-300 hover:text-white">
                         Блог
                     </Link>
                 </nav>
