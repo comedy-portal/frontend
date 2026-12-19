@@ -1,10 +1,11 @@
 import { buildSearchOptionId } from '../utils/search-options'
 import { SearchDropdownRecentItem } from './search-dropdown-recent-item'
-import { SEARCH_LISTBOX_ID, SEARCH_PANEL_CLASS_NAME } from './search-input'
+import { SEARCH_LISTBOX_ID } from './search-input'
 
 type SearchDropdownRecentProps = {
     searches: string[]
     activeOptionId?: string
+    panelClassName: string
     onSelect: () => void
     onRemove: (search: string) => void
     onClear: () => void
@@ -14,12 +15,13 @@ type SearchDropdownRecentProps = {
 export const SearchDropdownRecent = ({
     searches,
     activeOptionId,
+    panelClassName,
     onSelect,
     onRemove,
     onClear,
 }: SearchDropdownRecentProps) => {
     return (
-        <div className={SEARCH_PANEL_CLASS_NAME}>
+        <div className={panelClassName}>
             <div className="flex items-baseline justify-between gap-x-2 p-2 text-sm text-gray-500">
                 <span>Недавние запросы</span>
                 <button type="button" className="cursor-pointer text-xs hover:text-gray-950" onClick={onClear}>

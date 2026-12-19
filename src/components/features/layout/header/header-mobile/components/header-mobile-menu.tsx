@@ -50,7 +50,7 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
 
     return (
         <div className="wrapper absolute top-full right-0 left-0 flex h-screen flex-col gap-y-6 bg-gray-950 py-3">
-            <Search onSelect={onClose} />
+            <Search size="lg" onSelect={onClose} />
 
             <nav className="flex flex-col gap-y-4 text-sm text-gray-300">
                 {mainNav.map(item => (

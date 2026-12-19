@@ -5,13 +5,30 @@ import { SearchIcon, XIcon } from 'lucide-react'
 
 export const SEARCH_LISTBOX_ID = 'search-listbox'
 
-// The dropdown panels sit under the field and wrap it, so the field looks part of them
-export const SEARCH_PANEL_CLASS_NAME = 'absolute top-0 right-0 left-0 z-0 rounded-lg bg-white p-1 pt-10 shadow'
+export type SearchSize = 'md' | 'lg'
+
+// The dropdown panels sit under the field and wrap it, so the field looks part of them; the top padding is the field
+export const SEARCH_PANEL_CLASS_NAMES: Record<SearchSize, string> = {
+    md: 'absolute top-0 right-0 left-0 z-0 rounded-lg bg-white p-1 pt-10 shadow',
+    lg: 'absolute top-0 right-0 left-0 z-0 rounded-lg bg-white p-1 pt-12.5 shadow',
+}
+
+// The large field of the mobile menu uses 16px text, which also keeps iOS from zooming in on focus
+const INPUT_SIZE_CLASSES: Record<SearchSize, string> = {
+    md: 'h-8.5 px-9 text-sm',
+    lg: 'h-11 px-10 text-base',
+}
+
+const ICON_OFFSET_CLASSES: Record<SearchSize, { left: string; right: string }> = {
+    md: { left: 'left-2', right: 'right-2' },
+    lg: { left: 'left-3', right: 'right-3' },
+}
 
 type SearchInputProps = {
     ref: Ref<HTMLInputElement>
     searchTerm: string
     activeOptionId?: string
+    size: SearchSize
     isResultVisible: boolean
     onChange: (value: string) => void
     onFocus: () => void
@@ -23,6 +40,7 @@ export const SearchInput = ({
     ref,
     searchTerm,
     activeOptionId,
+    size,
     isResultVisible,
     onChange,
     onFocus,
@@ -35,7 +53,12 @@ export const SearchInput = ({
 
     return (
         <div className="relative z-40">
-            <div className="absolute top-1/2 left-2 -translate-y-1/2 transform text-gray-300">
+            <div
+                className={classNames(
+                    'absolute top-1/2 -translate-y-1/2 transform text-gray-300',
+                    ICON_OFFSET_CLASSES[size].left,
+                )}
+            >
                 <SearchIcon size={20} />
             </div>
 
@@ -52,7 +75,8 @@ export const SearchInput = ({
                 aria-controls={SEARCH_LISTBOX_ID}
                 aria-activedescendant={activeOptionId}
                 className={classNames(
-                    'h-8.5 w-full rounded-lg bg-gray-700 px-9 text-sm text-gray-300 placeholder:text-gray-300 focus:bg-white focus:text-gray-950 focus:outline-none focus:placeholder:text-gray-950 [&::-webkit-search-cancel-button]:hidden',
+                    'w-full rounded-lg bg-gray-700 text-gray-300 placeholder:text-gray-300 focus:bg-white focus:text-gray-950 focus:outline-none focus:placeholder:text-gray-950 [&::-webkit-search-cancel-button]:hidden',
+                    INPUT_SIZE_CLASSES[size],
                     isResultVisible ? 'bg-white text-gray-950 placeholder:text-gray-950' : null,
                 )}
                 onChange={handleChangeSearchTerm}
@@ -65,7 +89,10 @@ export const SearchInput = ({
                 <button
                     type="button"
                     aria-label="Очистить поиск"
-                    className="absolute top-1/2 right-2 -translate-y-1/2 transform cursor-pointer text-gray-300"
+                    className={classNames(
+                        'absolute top-1/2 -translate-y-1/2 transform cursor-pointer text-gray-300',
+                        ICON_OFFSET_CLASSES[size].right,
+                    )}
                     onClick={onClear}
                 >
                     <XIcon size={20} />

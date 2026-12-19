@@ -19,17 +19,18 @@ import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
 
 import { SearchDropdown } from './components/search-dropdown'
 import { SearchDropdownRecent } from './components/search-dropdown-recent'
-import { SearchInput } from './components/search-input'
+import { SEARCH_PANEL_CLASS_NAMES, SearchInput, SearchSize } from './components/search-input'
 import { useSearchPreview } from './hooks/use-search-preview'
 import { useSearchShortcut } from './hooks/use-search-shortcut'
 import { buildRecentSearchOptions, buildSearchOptions } from './utils/search-options'
 
 type SearchProps = {
+    size?: SearchSize
     hasShortcut?: boolean
     onSelect?: () => void
 }
 
-export const Search = ({ hasShortcut = false, onSelect }: SearchProps) => {
+export const Search = ({ size = 'md', hasShortcut = false, onSelect }: SearchProps) => {
     const settings = useSettings()
     const dispatch = useAppDispatch()
     const isRehydrated = useIsRehydrated()
@@ -142,6 +143,7 @@ export const Search = ({ hasShortcut = false, onSelect }: SearchProps) => {
                 ref={inputRef}
                 searchTerm={searchTerm}
                 activeOptionId={activeOptionId}
+                size={size}
                 isResultVisible={isDropdownVisible || isRecentVisible}
                 onChange={handleChangeSearchTerm}
                 onFocus={handleShowResults}
@@ -153,6 +155,7 @@ export const Search = ({ hasShortcut = false, onSelect }: SearchProps) => {
                 <SearchDropdownRecent
                     searches={recentSearches}
                     activeOptionId={activeOptionId}
+                    panelClassName={SEARCH_PANEL_CLASS_NAMES[size]}
                     onSelect={handleSelectResult}
                     onRemove={handleRemoveRecentSearch}
                     onClear={handleClearRecentSearches}
@@ -164,6 +167,7 @@ export const Search = ({ hasShortcut = false, onSelect }: SearchProps) => {
                     query={query}
                     result={data}
                     activeOptionId={activeOptionId}
+                    panelClassName={SEARCH_PANEL_CLASS_NAMES[size]}
                     isError={isError}
                     onSelect={handleSelectResult}
                 />
