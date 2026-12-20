@@ -15,7 +15,7 @@ export const FilterByTypes = ({ value, onChange }: FilterByTypesProps) => {
 
     return (
         <div className="flex flex-col gap-y-2">
-            <div className="text-sm font-semibold">По типу контента:</div>
+            <div className="text-sm font-semibold">По типу контента</div>
             <div className="flex flex-wrap gap-2">
                 {contentTypesDict.map(contentType => {
                     const isActive = value.includes(contentType.type)

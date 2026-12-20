@@ -7,7 +7,7 @@ import { createMetadata } from '@/utils/helpers/metadata'
 // prettier-ignore
 export const metadata: Metadata = createMetadata({
     title: 'Пользовательское соглашение',
-    description: 'Ознакомьтесь с правилами использования Камеди Портал: права и обязанности пользователей, условия публикации контента и использования сервиса.',
+    description: 'Ознакомьтесь с правилами использования Камеди Портал. Права и обязанности пользователей, условия публикации контента и использования сервиса.',
     path: '/legal/terms-of-use',
 })
 

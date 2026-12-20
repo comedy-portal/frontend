@@ -13,7 +13,7 @@ type FilterByRatingProps = {
 export const FilterByRating = ({ minRating, maxRating, onChange }: FilterByRatingProps) => {
     return (
         <div className="flex flex-col gap-y-2">
-            <div className="text-sm font-semibold">По рейтингу:</div>
+            <div className="text-sm font-semibold">По рейтингу</div>
             <div className="flex items-center justify-between gap-x-4">
                 <div>{minRating}</div>
                 <RangeSlider

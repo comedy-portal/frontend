@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
         name: SITE_NAME,
         short_name: SITE_NAME,
         lang: 'ru',
-        description: 'Камеди Портал – Лучшие стендапы и популярные шоу!',
+        description: 'Лучшие стендапы и популярные шоу на Камеди Портал',
 
         start_url: '/',
         scope: '/',

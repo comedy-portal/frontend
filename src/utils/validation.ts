@@ -49,7 +49,7 @@ export const buildSettingsFormSchema = (validation: SettingsEntity['validation']
             `Максимальная длина ${formatCharactersCount(validation.socialUsername.maxLength)}`,
         )
         .matches(SOCIAL_USERNAME_REGEX, {
-            message: 'Только имя пользователя: латинские буквы, цифры и символы . _ -',
+            message: 'Укажите только имя пользователя из латинских букв, цифр и символов . _ -',
             excludeEmptyString: true,
         })
 

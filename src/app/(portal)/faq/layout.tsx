@@ -6,7 +6,7 @@ import { createMetadata } from '@/utils/helpers/metadata'
 // prettier-ignore
 export const metadata: Metadata = createMetadata({
     title: 'Вопросы и ответы',
-    description: 'Ответы на частые вопросы о Камеди Портал: как пользоваться сайтом, ставить оценки, предлагать контент и устанавливать сайт на устройство.',
+    description: 'Ответы на частые вопросы о Камеди Портал. Как пользоваться сайтом, ставить оценки, предлагать контент и устанавливать сайт на устройство.',
     path: '/faq',
     keywords: [
         'Камеди Портал',

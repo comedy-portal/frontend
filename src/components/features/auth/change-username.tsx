@@ -56,7 +56,7 @@ export const ChangeUsername = () => {
         <form className="sm:w-104" onSubmit={formik.handleSubmit}>
             <h1 className="mb-2 text-center text-lg font-semibold">Выберите имя для профиля</h1>
             <p className="m-auto mb-8 text-center text-sm text-gray-500 sm:w-3/4">
-                Мы&nbsp;выдали Вам имя по&nbsp;умолчанию. Измените его на&nbsp;уникальное&nbsp;&mdash; профиль будет
+                Мы&nbsp;выдали Вам имя по&nbsp;умолчанию. Измените его на&nbsp;уникальное, и&nbsp;профиль будет
                 выглядеть лучше и&nbsp;станет заметнее для других пользователей.
             </p>
 

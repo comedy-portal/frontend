@@ -12,13 +12,14 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                 <p>
                     Настоящая Политика конфиденциальности объясняет, какие данные мы&nbsp;собираем,
                     как&nbsp;мы&nbsp;их&nbsp;используем и&nbsp;какие права вы&nbsp;имеете как&nbsp;пользователь сервиса
-                    Камеди Портал (далее&nbsp;&mdash; &laquo;Сервис&raquo;, &laquo;мы&raquo;, &laquo;наш&raquo;).
+                    Камеди Портал (далее &laquo;Сервис&raquo;, &laquo;мы&raquo;, &laquo;наш&raquo;).
                 </p>
             </div>
             <section className="space-y-4">
                 <h2 className="text-xl font-semibold">1. Какие данные мы&nbsp;собираем</h2>
                 <p>
-                    Для&nbsp;просмотра каталога регистрация не&nbsp;нужна. Если вы&nbsp;регистрируетесь, мы&nbsp;храним:
+                    Для&nbsp;просмотра каталога регистрация не&nbsp;нужна. Если вы&nbsp;регистрируетесь, мы&nbsp;храним
+                    следующие данные.
                 </p>
                 <ul className="list-disc pl-12">
                     <li>адрес электронной почты, по&nbsp;которому вы&nbsp;входите в&nbsp;Сервис;</li>
@@ -27,12 +28,12 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                         в&nbsp;настройках;
                     </li>
                     <li>
-                        то, что&nbsp;вы&nbsp;добавляете сами: оценки, рецензии, избранное, подписки на&nbsp;комиков
-                        и&nbsp;группы, текст &laquo;О&nbsp;себе&raquo;, имена пользователей в&nbsp;соцсетях, предложения
-                        контента и&nbsp;жалобы на&nbsp;рецензии.
+                        то, что&nbsp;вы&nbsp;добавляете сами, то&nbsp;есть оценки, рецензии, избранное, подписки
+                        на&nbsp;комиков и&nbsp;группы, текст &laquo;О&nbsp;себе&raquo;, имена пользователей
+                        в&nbsp;соцсетях, предложения контента и&nbsp;жалобы на&nbsp;рецензии.
                     </li>
                 </ul>
-                <p>Кроме того, Сервис обрабатывает технические данные:</p>
+                <p>Кроме того, Сервис обрабатывает следующие технические данные.</p>
                 <ul className="list-disc pl-12">
                     <li>cookies, которые хранят сессию входа;</li>
                     <li>
@@ -115,7 +116,7 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                 <h2 className="text-xl font-semibold">5. Кто обрабатывает данные вместе с&nbsp;нами</h2>
                 <p>
                     Для&nbsp;работы Сервиса мы&nbsp;пользуемся внешними сервисами, которые обрабатывают данные
-                    по&nbsp;нашему поручению:
+                    по&nbsp;нашему поручению.
                 </p>
                 <ul className="list-disc pl-12">
                     <li>SuperTokens обеспечивает вход в&nbsp;Сервис и&nbsp;хранит сессии;</li>
@@ -170,7 +171,7 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
             <section className="space-y-4">
                 <h2 className="text-xl font-semibold">10. Безопасность и&nbsp;юрисдикция</h2>
                 <p>
-                    Мы&nbsp;защищаем данные техническими мерами: соединение с&nbsp;Сервисом шифруется, а&nbsp;доступ
+                    Мы&nbsp;защищаем данные техническими мерами. Соединение с&nbsp;Сервисом шифруется, а&nbsp;доступ
                     к&nbsp;данным есть только у&nbsp;тех, кому он нужен для&nbsp;работы.
                 </p>
                 <p>
