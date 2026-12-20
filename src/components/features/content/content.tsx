@@ -66,7 +66,12 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
 
                     <section id={CONTENT_REVIEWS_ANCHOR} className="relative space-y-6">
                         <h2 className="text-2xl font-semibold">Рецензии</h2>
-                        <ContentReviewsFeed contentId={content.id} activeUserId={activeUserId} isAuth={isAuth} />
+                        <ContentReviewsFeed
+                            contentId={content.id}
+                            activeUserId={activeUserId}
+                            myReview={myReview}
+                            isAuth={isAuth}
+                        />
                     </section>
                 </div>
 

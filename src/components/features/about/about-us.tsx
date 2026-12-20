@@ -38,7 +38,7 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
             </div>
 
             <p>
-                Ответы на самые частые вопросы о работе сервиса — Вы можете найти в разделе{' '}
+                Ответы на самые частые вопросы о работе сервиса Вы можете найти в разделе{' '}
                 <Link href="/faq" className="link">
                     FAQ
                 </Link>

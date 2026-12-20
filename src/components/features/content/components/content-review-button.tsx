@@ -1,11 +1,9 @@
 import { StarIcon } from 'lucide-react'
 
-import { SignUp } from '@/components/features/auth/sign-up'
-import { ReviewCreate } from '@/components/features/dialogs/reviews-form/review-create'
-import { ReviewUpdate } from '@/components/features/dialogs/reviews-form/review-update'
-import { useDialog } from '@/components/providers/dialog-provider'
 import { Button } from '@/components/ui/forms/button'
 import { OwnReview } from '@/utils/types/common'
+
+import { useOpenReviewDialog } from '../hooks/use-open-review-dialog'
 
 type ContentReviewButtonProps = {
     contentId: number
@@ -14,16 +12,7 @@ type ContentReviewButtonProps = {
 }
 
 export const ContentReviewButton = ({ contentId, review, isAuth }: ContentReviewButtonProps) => {
-    const dialog = useDialog()
-
-    const handleOpenReviewDialog = () => {
-        if (!isAuth) {
-            dialog.open(<SignUp />)
-            return
-        }
-
-        dialog.open(review ? <ReviewUpdate id={review.id} /> : <ReviewCreate contentId={contentId} />)
-    }
+    const handleOpenReviewDialog = useOpenReviewDialog(contentId, review, isAuth)
 
     return (
         <Button size="lg" className="flex items-center justify-center gap-x-2" onClick={handleOpenReviewDialog}>
