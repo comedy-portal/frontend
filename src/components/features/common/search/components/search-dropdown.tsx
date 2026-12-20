@@ -12,20 +12,28 @@ import { SearchDropdownAuthorItem } from './search-dropdown-author-item'
 import { SearchDropdownContentItem } from './search-dropdown-content-item'
 import { SearchDropdownSection } from './search-dropdown-section'
 import { SearchDropdownSkeleton } from './search-dropdown-skeleton'
-import { SEARCH_LISTBOX_ID, SEARCH_PANEL_CLASS_NAME } from './search-input'
+import { SEARCH_LISTBOX_ID } from './search-input'
 
 type SearchDropdownProps = {
     query: string
     result: SearchResult | undefined
     activeOptionId?: string
+    panelClassName: string
     isError: boolean
     onSelect: () => void
 }
 
-export const SearchDropdown = ({ query, result, activeOptionId, isError, onSelect }: SearchDropdownProps) => {
+export const SearchDropdown = ({
+    query,
+    result,
+    activeOptionId,
+    panelClassName,
+    isError,
+    onSelect,
+}: SearchDropdownProps) => {
     if (isError) {
         return (
-            <div className={classNames(SEARCH_PANEL_CLASS_NAME, 'px-3 pb-3 text-sm text-red-500')}>
+            <div className={classNames(panelClassName, 'px-3 pb-3 text-sm text-red-500')}>
                 {messages.COMMON_ERROR_MESSAGE}
             </div>
         )
@@ -33,7 +41,7 @@ export const SearchDropdown = ({ query, result, activeOptionId, isError, onSelec
 
     if (!result) {
         return (
-            <div className={SEARCH_PANEL_CLASS_NAME}>
+            <div className={panelClassName}>
                 <SearchDropdownSkeleton />
             </div>
         )
@@ -43,14 +51,14 @@ export const SearchDropdown = ({ query, result, activeOptionId, isError, onSelec
 
     if (content.total === 0 && comedians.total === 0 && groups.total === 0) {
         return (
-            <div className={classNames(SEARCH_PANEL_CLASS_NAME, 'px-3 pb-3 text-center text-sm text-gray-500')}>
+            <div className={classNames(panelClassName, 'px-3 pb-3 text-center text-sm text-gray-500')}>
                 Ничего не найдено
             </div>
         )
     }
 
     return (
-        <div id={SEARCH_LISTBOX_ID} role="listbox" aria-label="Результаты поиска" className={SEARCH_PANEL_CLASS_NAME}>
+        <div id={SEARCH_LISTBOX_ID} role="listbox" aria-label="Результаты поиска" className={panelClassName}>
             {content.total > 0 ? (
                 <SearchDropdownSection title="Контент" total={content.total}>
                     {content.items.map(item => (

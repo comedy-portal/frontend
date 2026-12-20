@@ -4,9 +4,13 @@ import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
 import { ReviewsUrlSortBy, getReviewsSortParams } from '@/utils/filters/reviews-filters'
+import { CONTENT_REVIEWS_ANCHOR } from '@/utils/helpers/urls'
+import { useKeepHashTargetInView } from '@/utils/hooks/use-keep-hash-target-in-view'
 import { getLoadedItems } from '@/utils/redux/services/cache'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
+import { OwnReview } from '@/utils/types/common'
 
+import { useOpenReviewDialog } from '../../hooks/use-open-review-dialog'
 import { ContentReviewsFeedItem } from './content-reviews-feed-item'
 import { ContentReviewsFeedSkeleton } from './content-reviews-feed-skeleton'
 import { ContentReviewsFeedSort } from './content-reviews-feed-sort'
@@ -14,10 +18,11 @@ import { ContentReviewsFeedSort } from './content-reviews-feed-sort'
 type ContentReviewsFeedProps = {
     contentId: number
     activeUserId: number | null
+    myReview?: OwnReview
     isAuth: boolean
 }
 
-export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentReviewsFeedProps) => {
+export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }: ContentReviewsFeedProps) => {
     const [sort, setSort] = useState(ReviewsUrlSortBy.DATE_DESC)
 
     const { sortBy, order } = getReviewsSortParams(sort)
@@ -31,6 +36,10 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentR
         })
 
     const items = getLoadedItems(currentData)
+
+    const handleOpenReviewDialog = useOpenReviewDialog(contentId, myReview, isAuth)
+
+    useKeepHashTargetInView(CONTENT_REVIEWS_ANCHOR)
 
     const handleChangeSort = (nextSort: ReviewsUrlSortBy) => {
         setSort(nextSort)
@@ -53,7 +62,10 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, isAuth }: ContentR
             <EmptyMessage>
                 Здесь пока нет рецензий.
                 <br />
-                Оставьте первую — поделитесь своим мнением.
+                <button type="button" className="link cursor-pointer" onClick={handleOpenReviewDialog}>
+                    Оставьте первую
+                </button>
+                , поделитесь своим мнением.
             </EmptyMessage>
         )
     }
