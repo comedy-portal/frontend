@@ -62,10 +62,13 @@ export const HorizontalScroller = ({ children, className }: HorizontalScrollerPr
 
     return (
         <div className="relative">
+            {/* The package scrolls both axes by default, so a row a pixel taller than its items moved and bounced
+                up and down while dragged. Its own styles are not in a layer, so the override is important */}
             <ScrollContainer
                 innerRef={scrollRef}
+                vertical={false}
                 hideScrollbars={false}
-                className={classNames('scrollbar-hidden', className)}
+                className={classNames('scrollbar-hidden overflow-y-hidden!', className)}
             >
                 {children}
             </ScrollContainer>
