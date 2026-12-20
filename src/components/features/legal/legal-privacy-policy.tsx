@@ -8,7 +8,7 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
     return (
         <div className="flex flex-col gap-y-8">
             <div className="space-y-4">
-                <p className="text-gray-500">Дата последнего обновления: 19 декабря 2026 года.</p>
+                <p className="text-gray-500">Дата последнего обновления: 20 декабря 2026 года.</p>
                 <p>
                     Настоящая Политика конфиденциальности объясняет, какие данные мы&nbsp;собираем,
                     как&nbsp;мы&nbsp;их&nbsp;используем и&nbsp;какие права вы&nbsp;имеете как&nbsp;пользователь сервиса
@@ -139,9 +139,10 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                 <h2 className="text-xl font-semibold">7. Ваши права</h2>
                 <ul className="list-disc pl-12">
                     <li>
-                        получить копию всех данных о&nbsp;себе кнопкой &laquo;Запросить&raquo; в&nbsp;настройках
-                        профиля. На&nbsp;вашу почту придёт файл с&nbsp;профилем, оценками, рецензиями, избранным,
-                        подписками, предложениями контента и&nbsp;жалобами;
+                        получить копию своих персональных данных кнопкой &laquo;Запросить&raquo; в&nbsp;настройках
+                        профиля. На&nbsp;вашу почту придут файлы CSV со&nbsp;всеми данными, которые связаны с&nbsp;вашим
+                        аккаунтом. Это&nbsp;профиль, оценки и&nbsp;рецензии, список &laquo;Смотреть позже&raquo;,
+                        подписки, жалобы, предложенные выступления и&nbsp;рассылки, которые мы&nbsp;вам&nbsp;отправляли;
                     </li>
                     <li>
                         исправить имя пользователя, адрес электронной почты, текст &laquo;О&nbsp;себе&raquo;
