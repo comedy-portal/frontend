@@ -64,7 +64,9 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
 
                     <FactsSection facts={facts} />
 
-                    <section id={CONTENT_REVIEWS_ANCHOR} className="relative space-y-6">
+                    {/* The offset is on the anchor, as a page-wide scroll padding also covers the search in the sticky header
+                        and makes the browser scroll the page on every keystroke there */}
+                    <section id={CONTENT_REVIEWS_ANCHOR} className="relative scroll-mt-36.5 space-y-6">
                         <h2 className="text-2xl font-semibold">Рецензии</h2>
                         <ContentReviewsFeed
                             contentId={content.id}
