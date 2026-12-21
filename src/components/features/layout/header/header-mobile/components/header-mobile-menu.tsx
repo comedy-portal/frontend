@@ -1,21 +1,21 @@
-import { BookmarkIcon, CircleUserIcon, LogOutIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
-import { useScrollLock } from 'usehooks-ts'
+import classNames from 'classnames'
+import { LogOutIcon, PlusIcon, XIcon } from 'lucide-react'
 
-import { Search } from '@/components/features/common/search/search'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+import { SiteLogo } from '@/components/features/common/site-logo'
 import { useSettings } from '@/components/providers/settings-provider'
-import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
-import {
-    buildTopSpecialUrl,
-    buildUserSettingsUrl,
-    buildUserSubscriptionsUrl,
-    buildUserUrl,
-    buildUserWatchlistsUrl,
-} from '@/utils/helpers/urls'
+import { useOpenContentSubmit } from '@/utils/hooks/use-open-content-submit'
 
 import { HeaderLogin } from '../../components/header-login'
 import { HeaderSignoutButton } from '../../components/header-signout-button'
-import { HeaderSubmitContent } from '../../components/header-submit-content'
-import { HeaderMobileMenuLink, HeaderMobileMenuLinkItem } from './header-mobile-menu-link'
+import { HeaderUserAvatar } from '../../components/header-user-avatar'
+import { buildHeaderNav, buildHeaderUserNav, isHeaderNavItemActive } from '../../utils/header-nav'
+import { HeaderMobilePanel } from './header-mobile-panel'
+
+// The negative margin keeps the icons on the line of the logo while the active row has its padding
+const ITEM_CLASS_NAME = '-mx-3 flex h-11 cursor-pointer items-center gap-x-3 rounded-lg px-3 font-semibold'
 
 type HeaderMobileMenuProps = {
     username: string | null
@@ -24,76 +24,97 @@ type HeaderMobileMenuProps = {
 }
 
 export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenuProps) => {
+    const openContentSubmit = useOpenContentSubmit(isAuth)
+    const pathname = usePathname()
     const settings = useSettings()
 
-    const mainNav: HeaderMobileMenuLinkItem[] = [
-        {
-            href: buildTopSpecialUrl(getCurrentTopSpecialYear(settings.topSpecials.years)),
-            label: 'Топ спешлов',
-            isHighlighted: true,
-        },
-        { href: '/content', label: 'Контент' },
-        { href: '/comedians', label: 'Комики' },
-        { href: '/blog', label: 'Блог' },
-    ]
-    const userNav: HeaderMobileMenuLinkItem[] = username
-        ? [
-              { href: buildUserUrl(username), label: username, IconComponent: CircleUserIcon, shouldScroll: false },
-              { href: buildUserUrl(username), label: 'Оценки', IconComponent: StarIcon },
-              { href: buildUserWatchlistsUrl(username), label: 'Избранное', IconComponent: BookmarkIcon },
-              { href: buildUserSubscriptionsUrl(username), label: 'Подписки', IconComponent: UsersIcon },
-              { href: buildUserSettingsUrl(username), label: 'Настройки', IconComponent: SettingsIcon },
-          ]
-        : []
-
-    useScrollLock()
+    const handleOpenContentSubmit = () => {
+        onClose()
+        openContentSubmit()
+    }
 
     return (
-        <div className="wrapper absolute top-full right-0 left-0 flex h-screen flex-col gap-y-6 bg-gray-950 py-3">
-            <Search size="lg" onSelect={onClose} />
+        <HeaderMobilePanel label="Меню" onClose={onClose}>
+            <div className="wrapper pb-6 text-white">
+                <div className="flex h-14 items-center justify-between">
+                    <SiteLogo iconSize={28} onNavigate={onClose} />
 
-            <nav className="flex flex-col gap-y-4 text-sm text-gray-300">
-                {mainNav.map(item => (
-                    <HeaderMobileMenuLink {...item} key={`header-mobile-main-nav-${item.href}`} onNavigate={onClose} />
-                ))}
-            </nav>
+                    <button
+                        type="button"
+                        aria-label="Закрыть меню"
+                        className="-mr-1.5 flex size-9 cursor-pointer items-center justify-center rounded-lg text-gray-300"
+                        onClick={onClose}
+                    >
+                        <XIcon />
+                    </button>
+                </div>
 
-            <hr className="border-gray-700" />
+                <nav aria-label="Разделы сайта" className="flex flex-col gap-y-1 pt-2">
+                    {buildHeaderNav(settings.topSpecials.years).map(
+                        ({ label, href, IconComponent, isHighlighted = false }) => {
+                            const isActive = isHeaderNavItemActive(href, pathname)
 
-            <nav className="flex flex-col gap-y-4 text-sm text-gray-300">
+                            return (
+                                <Link
+                                    key={`header-mobile-nav-${href}`}
+                                    href={href}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    className={classNames(
+                                        ITEM_CLASS_NAME,
+                                        isActive ? 'bg-gray-800' : null,
+                                        isHighlighted ? 'text-top' : null,
+                                    )}
+                                    onClick={onClose}
+                                >
+                                    <IconComponent
+                                        size={20}
+                                        className={isHighlighted ? undefined : 'text-gray-400'}
+                                        aria-hidden
+                                    />
+                                    {label}
+                                </Link>
+                            )
+                        },
+                    )}
+
+                    <button type="button" className={ITEM_CLASS_NAME} onClick={handleOpenContentSubmit}>
+                        <PlusIcon size={20} className="text-gray-400" aria-hidden />
+                        Предложить контент
+                    </button>
+                </nav>
+
+                <hr className="my-4 border-gray-800" />
+
                 {isAuth && username ? (
-                    userNav.map(item => (
-                        <HeaderMobileMenuLink
-                            {...item}
-                            key={`header-mobile-user-nav-${item.label}`}
-                            onNavigate={onClose}
-                        />
-                    ))
-                ) : (
-                    <div className="flex flex-col gap-y-6">
-                        <HeaderSubmitContent isAuth={isAuth} onNavigate={onClose} />
-                        <HeaderLogin onOpen={onClose} />
-                    </div>
-                )}
-            </nav>
+                    <>
+                        <div className="flex items-center gap-x-3 pb-2">
+                            <HeaderUserAvatar username={username} />
+                            <span className="min-w-0 truncate font-semibold">{username}</span>
+                        </div>
 
-            {isAuth ? (
-                <>
-                    <hr className="border-gray-700" />
-                    <div className="flex flex-col gap-y-4 text-sm text-gray-300">
-                        <HeaderSubmitContent isAuth={isAuth} onNavigate={onClose} />
-                        <HeaderSignoutButton
-                            className="flex items-center justify-between px-2 font-semibold"
-                            onSignOut={onClose}
-                        >
-                            Выйти
-                            <span className="text-gray-700">
-                                <LogOutIcon size={20} />
-                            </span>
-                        </HeaderSignoutButton>
-                    </div>
-                </>
-            ) : null}
-        </div>
+                        <nav aria-label="Профиль" className="flex flex-col gap-y-1">
+                            {buildHeaderUserNav(username).map(({ label, href, IconComponent }) => (
+                                <Link
+                                    key={`header-mobile-user-nav-${href}`}
+                                    href={href}
+                                    className={ITEM_CLASS_NAME}
+                                    onClick={onClose}
+                                >
+                                    <IconComponent size={20} className="text-gray-400" aria-hidden />
+                                    {label}
+                                </Link>
+                            ))}
+
+                            <HeaderSignoutButton className={ITEM_CLASS_NAME} onClose={onClose}>
+                                <LogOutIcon size={20} className="text-gray-400" aria-hidden />
+                                Выйти
+                            </HeaderSignoutButton>
+                        </nav>
+                    </>
+                ) : (
+                    <HeaderLogin className="h-12 w-full" onOpen={onClose} />
+                )}
+            </div>
+        </HeaderMobilePanel>
     )
 }

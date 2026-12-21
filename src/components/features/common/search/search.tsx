@@ -138,12 +138,13 @@ export const Search = ({ size = 'md', hasShortcut = false, onSelect }: SearchPro
     useOnClickOutside(rootRef as RefObject<HTMLDivElement>, handleHideResults)
 
     return (
-        <div ref={rootRef} className="relative w-full lg:w-60 xl:w-100">
+        <div ref={rootRef} className="relative w-full">
             <SearchInput
                 ref={inputRef}
                 searchTerm={searchTerm}
                 activeOptionId={activeOptionId}
                 size={size}
+                hasShortcut={hasShortcut}
                 isResultVisible={isDropdownVisible || isRecentVisible}
                 onChange={handleChangeSearchTerm}
                 onFocus={handleShowResults}

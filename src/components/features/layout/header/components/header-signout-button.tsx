@@ -10,17 +10,19 @@ import { messages } from '@/messages'
 type HeaderSignoutButtonProps = {
     children: ReactNode
     className: string
-    onSignOut: () => void
+    onClose: () => void
 }
 
-export const HeaderSignoutButton = ({ children, className, onSignOut }: HeaderSignoutButtonProps) => {
+export const HeaderSignoutButton = ({ children, className, onClose }: HeaderSignoutButtonProps) => {
     const router = useRouter()
     const toast = useToast()
 
     const handleSignOut = async () => {
+        // The menu closes first: a second click cannot repeat the request, and the error toast is not under the mobile menu
+        onClose()
+
         try {
             await Session.signOut()
-            onSignOut()
             router.push('/')
             router.refresh()
         } catch (error) {
