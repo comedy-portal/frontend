@@ -27,6 +27,16 @@ export type GetContentManyParams = {
     not_watched?: boolean
 }
 
+export type GetRandomContentParams = Pick<
+    GetContentManyParams,
+    'type' | 'min_rating' | 'max_rating' | 'min_year' | 'max_year' | 'not_watched'
+> & {
+    types?: ContentType[]
+    watchlist_username?: string
+    high_rated?: boolean
+    exclude_id?: number
+}
+
 export type GetTopContentParams = {
     type: ContentType
     year?: number
@@ -34,6 +44,7 @@ export type GetTopContentParams = {
 }
 
 export type GetContentManyResponse = PaginatedResponse<ContentEntity>
+export type GetRandomContentResponse = ContentEntity
 export type GetTrendsContentResponse = ContentEntity[]
 export type GetRelatedContentResponse = ContentEntity[]
 export type GetTopContentResponse = PaginatedResponse<ContentEntity> & { watchedCount: number }

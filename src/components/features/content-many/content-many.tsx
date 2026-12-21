@@ -24,7 +24,7 @@ export const ContentMany = ({ currentYear, type, isAuth }: ContentManyProps) => 
             }
         >
             <div className="space-y-6">
-                <ContentManyControls currentYear={currentYear} />
+                <ContentManyControls currentYear={currentYear} type={type} />
                 <ContentManyFeed type={type} isAuth={isAuth} />
             </div>
         </Suspense>

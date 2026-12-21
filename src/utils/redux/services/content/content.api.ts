@@ -1,10 +1,13 @@
 import { api } from '@/utils/redux/services/api'
 import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
+import { buildSearchParams } from '@/utils/redux/services/search-params'
 
 import {
     GetContentByIdResponse,
     GetContentManyParams,
     GetContentManyResponse,
+    GetRandomContentParams,
+    GetRandomContentResponse,
     GetRelatedContentResponse,
     GetTopContentParams,
     GetTopContentResponse,
@@ -21,6 +24,14 @@ export const contentAPI = api.injectEndpoints({
                 params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
             providesTags: () => [{ type: 'Content', id: 'LIST' }],
+        }),
+        // Not cached and without tags: every request is a new pick, and a rating or a bookmark must not replace it
+        getRandomContent: build.query<GetRandomContentResponse, GetRandomContentParams>({
+            query: params => ({
+                url: `content/random?${buildSearchParams(params)}`,
+                method: 'GET',
+            }),
+            keepUnusedDataFor: 0,
         }),
         getTrends: build.query<GetTrendsContentResponse, void>({
             query: () => ({
