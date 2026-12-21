@@ -10,7 +10,6 @@ import { useOpenContentSubmit } from '@/utils/hooks/use-open-content-submit'
 
 import { HeaderLogin } from '../../components/header-login'
 import { HeaderSignoutButton } from '../../components/header-signout-button'
-import { HeaderUserAvatar } from '../../components/header-user-avatar'
 import { buildHeaderNav, buildHeaderUserNav, isHeaderNavItemActive } from '../../utils/header-nav'
 import { HeaderMobilePanel } from './header-mobile-panel'
 
@@ -87,9 +86,14 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
 
                 {isAuth && username ? (
                     <>
-                        <div className="flex items-center gap-x-3 pb-2">
-                            <HeaderUserAvatar username={username} />
-                            <span className="min-w-0 truncate font-semibold">{username}</span>
+                        <div className="flex items-center gap-x-3 pb-2 font-semibold">
+                            <span
+                                aria-hidden
+                                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gray-700 text-sm uppercase"
+                            >
+                                {username.charAt(0)}
+                            </span>
+                            <span className="min-w-0 truncate">{username}</span>
                         </div>
 
                         <nav aria-label="Профиль" className="flex flex-col gap-y-1">

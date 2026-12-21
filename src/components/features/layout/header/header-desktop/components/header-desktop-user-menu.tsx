@@ -1,7 +1,7 @@
 import { FocusEvent, RefObject, useRef, useState } from 'react'
 
 import classNames from 'classnames'
-import { ChevronDownIcon, LogOutIcon } from 'lucide-react'
+import { CircleUserIcon, LogOutIcon } from 'lucide-react'
 import { useOnClickOutside } from 'usehooks-ts'
 
 import Link from 'next/link'
@@ -10,7 +10,6 @@ import { Keys } from '@/utils/enums/common'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
 import { HeaderSignoutButton } from '../../components/header-signout-button'
-import { HeaderUserAvatar } from '../../components/header-user-avatar'
 import { buildHeaderUserNav } from '../../utils/header-nav'
 
 const ITEM_CLASS_NAME =
@@ -44,27 +43,22 @@ export const HeaderDesktopUserMenu = ({ username }: HeaderDesktopUserMenuProps) 
     useKeypress(Keys.ESCAPE, handleCloseMenu)
 
     return (
-        <div ref={rootRef} className="relative" onBlur={handleCloseMenuOnLeave}>
+        <div ref={rootRef} className="relative -mr-1.5" onBlur={handleCloseMenuOnLeave}>
             <button
                 type="button"
                 aria-label="Меню профиля"
                 aria-expanded={isOpen}
                 className={classNames(
-                    'flex h-9 cursor-pointer items-center gap-x-1 rounded-lg px-1 text-gray-300 transition-colors hover:bg-gray-800 hover:text-white',
-                    isOpen ? 'bg-gray-800' : null,
+                    'flex size-9 cursor-pointer items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-gray-800 hover:text-white',
+                    isOpen ? 'bg-gray-800 text-white' : null,
                 )}
                 onClick={handleToggleMenu}
             >
-                <HeaderUserAvatar username={username} />
-                <ChevronDownIcon
-                    size={16}
-                    className={classNames('transition-transform', isOpen ? 'rotate-180' : null)}
-                    aria-hidden
-                />
+                <CircleUserIcon />
             </button>
 
             {isOpen ? (
-                <div className="absolute top-full right-0 z-20 mt-2 w-56 rounded-lg bg-white p-1 shadow-lg">
+                <div className="absolute top-full right-1.5 z-20 mt-2 w-56 rounded-lg bg-white p-1 shadow-lg">
                     <div className="truncate px-3 py-2 text-sm font-semibold">{username}</div>
 
                     <hr className="mx-3 my-1 border-gray-100" />
