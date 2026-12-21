@@ -1,17 +1,8 @@
-import {
-    BookmarkIcon,
-    ClapperboardIcon,
-    LucideIcon,
-    MicVocalIcon,
-    NewspaperIcon,
-    SettingsIcon,
-    StarIcon,
-    TrophyIcon,
-    UsersIcon,
-} from 'lucide-react'
+import { BookmarkIcon, LucideIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
 
 import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
 import {
+    CONTENT_SUBMIT_URL,
     buildTopSpecialUrl,
     buildUserSettingsUrl,
     buildUserSubscriptionsUrl,
@@ -19,11 +10,16 @@ import {
     buildUserWatchlistsUrl,
 } from '@/utils/helpers/urls'
 
-export type HeaderNavItem = {
+type HeaderNavItem = {
+    label: string
+    href: string
+    isHighlighted?: boolean
+}
+
+type HeaderUserNavItem = {
     label: string
     href: string
     IconComponent: LucideIcon
-    isHighlighted?: boolean
 }
 
 export const buildHeaderNav = (topSpecialYears: number[]): HeaderNavItem[] => {
@@ -31,16 +27,15 @@ export const buildHeaderNav = (topSpecialYears: number[]): HeaderNavItem[] => {
         {
             label: 'Топ спешлов',
             href: buildTopSpecialUrl(getCurrentTopSpecialYear(topSpecialYears)),
-            IconComponent: TrophyIcon,
             isHighlighted: true,
         },
-        { label: 'Контент', href: '/content', IconComponent: ClapperboardIcon },
-        { label: 'Комики', href: '/comedians', IconComponent: MicVocalIcon },
-        { label: 'Блог', href: '/blog', IconComponent: NewspaperIcon },
+        { label: 'Контент', href: '/content' },
+        { label: 'Комики', href: '/comedians' },
+        { label: 'Блог', href: '/blog' },
     ]
 }
 
-export const buildHeaderUserNav = (username: string): HeaderNavItem[] => {
+export const buildHeaderUserNav = (username: string): HeaderUserNavItem[] => {
     return [
         { label: 'Оценки', href: buildUserUrl(username), IconComponent: StarIcon },
         { label: 'Избранное', href: buildUserWatchlistsUrl(username), IconComponent: BookmarkIcon },
@@ -52,7 +47,7 @@ export const buildHeaderUserNav = (username: string): HeaderNavItem[] => {
 // A section stays marked on its inner pages: the top of any year, a page of one comedian
 export const isHeaderNavItemActive = (href: string, pathname: string): boolean => {
     // The form is opened by its own button and is not a part of the catalog
-    if (pathname === '/content/submit') {
+    if (pathname === CONTENT_SUBMIT_URL) {
         return false
     }
 

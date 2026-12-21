@@ -49,8 +49,8 @@ export const HeaderDesktopUserMenu = ({ username }: HeaderDesktopUserMenuProps) 
                 aria-label="Меню профиля"
                 aria-expanded={isOpen}
                 className={classNames(
-                    'flex size-9 cursor-pointer items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-gray-800 hover:text-white',
-                    isOpen ? 'bg-gray-800 text-white' : null,
+                    'flex size-9 cursor-pointer items-center justify-center rounded-lg text-gray-300 transition-colors hover:text-white',
+                    isOpen ? 'text-white' : null,
                 )}
                 onClick={handleToggleMenu}
             >

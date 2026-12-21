@@ -9,6 +9,8 @@ export const buildAbsoluteUrl = (path: string): string => {
 
 // Content
 
+export const CONTENT_SUBMIT_URL = '/content/submit'
+
 export const buildContentTypeUrl = (type: ContentType | string): string => {
     return `/content/${type.toLowerCase()}`
 }
