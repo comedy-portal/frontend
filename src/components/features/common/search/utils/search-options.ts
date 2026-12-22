@@ -1,7 +1,7 @@
 import { buildComedianUrl, buildContentUrl, buildGroupUrl, buildSearchUrl } from '@/utils/helpers/urls'
 import { SearchResult } from '@/utils/types/search'
 
-export type SearchOption = {
+type SearchOption = {
     id: string
     href: string
 }

@@ -31,18 +31,18 @@ type SearchProps = {
 }
 
 export const Search = ({ size = 'md', hasShortcut = false, onSelect }: SearchProps) => {
-    const settings = useSettings()
-    const dispatch = useAppDispatch()
     const isRehydrated = useIsRehydrated()
-    const router = useRouter()
     const inputRef = useRef<HTMLInputElement>(null)
     const rootRef = useRef<HTMLDivElement>(null)
+    const router = useRouter()
+    const settings = useSettings()
 
     const [searchTerm, setSearchTerm] = useState('')
     const [activeIndex, setActiveIndex] = useState(-1)
     const [isResultVisible, setIsResultVisible] = useState(false)
 
     const recentSearches = useAppSelector(getRecentSearches)
+    const dispatch = useAppDispatch()
 
     const { query, data, isError } = useSearchPreview(searchTerm)
 

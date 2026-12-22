@@ -42,10 +42,10 @@ export const SettingsSocialLinks = ({ value, errors, isDisabled, onChange }: Set
                 // The empty space under the remove buttons keeps it as wide as the inputs
                 <div className="flex gap-x-2">
                     <Select
-                        value=""
-                        placeholder="Добавить соцсеть"
-                        aria-label="Добавить соцсеть"
                         options={availableApps.map(item => ({ value: item.app, label: item.label }))}
+                        placeholder="Добавить соцсеть"
+                        value=""
+                        aria-label="Добавить соцсеть"
                         disabled={isDisabled}
                         className="flex-1"
                         onChange={handleAddLink}

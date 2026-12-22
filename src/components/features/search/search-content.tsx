@@ -23,9 +23,9 @@ export const SearchContent = ({ isAuth }: SearchContentProps) => {
             query={query}
             result={content}
             skeleton={<SearchSkeleton type="content" qty={8} />}
+            renderItems={renderContentItems}
             isQueryValid={isQueryValid}
             isAuth={isAuth}
-            renderItems={renderContentItems}
         />
     )
 }

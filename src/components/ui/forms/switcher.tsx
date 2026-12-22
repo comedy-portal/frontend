@@ -3,20 +3,18 @@ import classNames from 'classnames'
 type SwitcherProps = {
     label: string
     isChecked: boolean
-    isDisabled?: boolean
     onChange: () => void
 }
 
-export const Switcher = ({ label, isChecked, isDisabled, onChange }: SwitcherProps) => {
+export const Switcher = ({ label, isChecked, onChange }: SwitcherProps) => {
     return (
         <button
             type="button"
             role="switch"
             aria-checked={isChecked}
             aria-label={label}
-            disabled={isDisabled}
             className={classNames(
-                'relative h-5 w-7 flex-none cursor-pointer rounded-full disabled:cursor-no-drop disabled:opacity-30',
+                'relative h-5 w-7 flex-none cursor-pointer rounded-full',
                 isChecked ? 'bg-gray-500' : 'bg-gray-300',
             )}
             onClick={onChange}

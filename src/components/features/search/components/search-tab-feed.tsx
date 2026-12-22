@@ -20,9 +20,9 @@ type SearchTabFeedProps<T> = {
     query: string
     result: SearchTabResult<T>
     skeleton: ReactNode
+    renderItems: (items: T[]) => ReactNode
     isQueryValid: boolean
     isAuth: boolean
-    renderItems: (items: T[]) => ReactNode
 }
 
 // One type of results on its tab, with «Показать ещё»
@@ -30,9 +30,9 @@ export const SearchTabFeed = <T,>({
     query,
     result,
     skeleton,
+    renderItems,
     isQueryValid,
     isAuth,
-    renderItems,
 }: SearchTabFeedProps<T>) => {
     const items = getLoadedItems(result.currentData)
 

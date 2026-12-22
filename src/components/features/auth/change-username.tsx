@@ -15,12 +15,13 @@ import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
 import { buildUsernameFormSchema } from '@/utils/validation'
 
 export const ChangeUsername = () => {
+    const { saveUsername, isLoading } = useSaveUsername()
     const dialog = useDialog()
     const router = useRouter()
     const settings = useSettings()
     const toast = useToast()
+
     const { data, isSuccess, isError } = userAPI.useGetUserDataQuery()
-    const { saveUsername, isLoading } = useSaveUsername()
 
     const isDisabled = isLoading || !isSuccess || !data.username
     const validationSchema = buildUsernameFormSchema(settings.validation.username)
