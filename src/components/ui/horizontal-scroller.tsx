@@ -15,7 +15,8 @@ type HorizontalScrollerProps = {
 }
 
 // A row that scrolls by dragging, swiping, the wheel or the arrows; the arrows move it by one item and show only
-// with a mouse, at the sides where there is something to scroll to
+// with a mouse, at the sides where there is something to scroll to. Below `sm` they reach out only as far as the page
+// padding, otherwise they widen the page
 export const HorizontalScroller = ({ children, className }: HorizontalScrollerProps) => {
     const scrollRef = useRef<HTMLElement>(null)
 
@@ -79,7 +80,7 @@ export const HorizontalScroller = ({ children, className }: HorizontalScrollerPr
                 tabIndex={canScrollBack ? 0 : -1}
                 className={classNames(
                     ARROW_CLASS_NAME,
-                    'left-0 -translate-x-1/2',
+                    'left-0 -translate-x-4 sm:-translate-x-1/2',
                     canScrollBack ? null : 'pointer-events-none opacity-0',
                 )}
                 onClick={handleScrollBack}
@@ -93,7 +94,7 @@ export const HorizontalScroller = ({ children, className }: HorizontalScrollerPr
                 tabIndex={canScrollForward ? 0 : -1}
                 className={classNames(
                     ARROW_CLASS_NAME,
-                    'right-0 translate-x-1/2',
+                    'right-0 translate-x-4 sm:translate-x-1/2',
                     canScrollForward ? null : 'pointer-events-none opacity-0',
                 )}
                 onClick={handleScrollForward}

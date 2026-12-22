@@ -70,6 +70,8 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
                         key={`user-reviews-feed-item-${item.id}`}
                         review={item}
                         isMyReview={isOwnProfile ? item.user.id === activeUserId : false}
+                        // A mark without a text has nothing to complain about
+                        canComplain={isAuth && item.text ? item.user.id !== activeUserId : false}
                     />
                 ))}
             </div>

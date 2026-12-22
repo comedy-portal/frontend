@@ -57,7 +57,7 @@ export const NotificationsFeed = () => {
                         key={`notifications-feed-item-${notification.id}`}
                         entity={notification.entity}
                         content={notification.content}
-                        createdAt={new Date(notification.createdAt)}
+                        createdAt={notification.createdAt}
                     />
                 ) : null,
             )}
