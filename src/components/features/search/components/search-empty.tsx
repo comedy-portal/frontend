@@ -3,7 +3,7 @@
 import { useSettings } from '@/components/providers/settings-provider'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { Button } from '@/components/ui/forms/button'
-import { useOpenContentSubmit } from '@/utils/hooks/use-open-content-submit'
+import { useOpenContentSubmitDialog } from '@/utils/hooks/use-open-content-submit-dialog'
 
 type SearchEmptyProps = {
     query: string
@@ -13,8 +13,8 @@ type SearchEmptyProps = {
 
 // A missing query asks for one; a query without results offers to propose the content
 export const SearchEmpty = ({ query, isQueryValid, isAuth }: SearchEmptyProps) => {
+    const openContentSubmitDialog = useOpenContentSubmitDialog()
     const settings = useSettings()
-    const openContentSubmit = useOpenContentSubmit(isAuth)
 
     const { minLength, maxLength } = settings.validation.searchQuery
 
@@ -32,7 +32,7 @@ export const SearchEmpty = ({ query, isQueryValid, isAuth }: SearchEmptyProps) =
                 По&nbsp;запросу &laquo;{query}&raquo; ничего не&nbsp;найдено. Если выступления нет в&nbsp;каталоге,
                 предложите его.
             </EmptyMessage>
-            <Button variant="outline" onClick={openContentSubmit}>
+            <Button variant="outline" onClick={() => openContentSubmitDialog(isAuth)}>
                 Предложить контент
             </Button>
         </div>

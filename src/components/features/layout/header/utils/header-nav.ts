@@ -2,7 +2,6 @@ import { BookmarkIcon, LucideIcon, SettingsIcon, StarIcon, UsersIcon } from 'luc
 
 import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
 import {
-    CONTENT_SUBMIT_URL,
     buildTopSpecialUrl,
     buildUserSettingsUrl,
     buildUserSubscriptionsUrl,
@@ -46,11 +45,6 @@ export const buildHeaderUserNav = (username: string): HeaderUserNavItem[] => {
 
 // A section stays marked on its inner pages: the top of any year, a page of one comedian
 export const isHeaderNavItemActive = (href: string, pathname: string): boolean => {
-    // The form is opened by its own button and is not a part of the catalog
-    if (pathname === CONTENT_SUBMIT_URL) {
-        return false
-    }
-
     return getSection(href) === getSection(pathname)
 }
 

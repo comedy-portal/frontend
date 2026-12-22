@@ -2,14 +2,14 @@
 
 import { PlusCircleIcon } from 'lucide-react'
 
-import { useOpenContentSubmit } from '@/utils/hooks/use-open-content-submit'
+import { useOpenContentSubmitDialog } from '@/utils/hooks/use-open-content-submit-dialog'
 
 type FooterSubmitContentProps = {
     isAuth: boolean
 }
 
 export const FooterSubmitContent = ({ isAuth }: FooterSubmitContentProps) => {
-    const openContentSubmit = useOpenContentSubmit(isAuth)
+    const openContentSubmitDialog = useOpenContentSubmitDialog()
 
     return (
         <section className="bg-gray-800 py-10">
@@ -27,7 +27,7 @@ export const FooterSubmitContent = ({ isAuth }: FooterSubmitContentProps) => {
                     <button
                         type="button"
                         className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-x-2 rounded-lg border border-gray-100 bg-white px-6 text-sm font-semibold text-nowrap text-gray-950 hover:border-white hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
-                        onClick={openContentSubmit}
+                        onClick={() => openContentSubmitDialog(isAuth)}
                     >
                         <PlusCircleIcon size={18} strokeWidth={2} aria-hidden />
                         Предложить контент

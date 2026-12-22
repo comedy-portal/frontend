@@ -1,6 +1,6 @@
 import { PlusCircleIcon } from 'lucide-react'
 
-import { useOpenContentSubmit } from '@/utils/hooks/use-open-content-submit'
+import { useOpenContentSubmitDialog } from '@/utils/hooks/use-open-content-submit-dialog'
 
 type HeaderMobileMenuSubmitContentProps = {
     isAuth: boolean
@@ -8,18 +8,18 @@ type HeaderMobileMenuSubmitContentProps = {
 }
 
 export const HeaderMobileMenuSubmitContent = ({ isAuth, onClose }: HeaderMobileMenuSubmitContentProps) => {
-    const openContentSubmit = useOpenContentSubmit(isAuth)
+    const openContentSubmitDialog = useOpenContentSubmitDialog()
 
-    const handleOpenContentSubmit = () => {
+    const handleOpenContentSubmitDialog = () => {
         onClose()
-        openContentSubmit()
+        openContentSubmitDialog(isAuth)
     }
 
     return (
         <button
             type="button"
             className="flex cursor-pointer items-center justify-between px-2 font-semibold hover:text-white"
-            onClick={handleOpenContentSubmit}
+            onClick={handleOpenContentSubmitDialog}
         >
             Предложить контент
             <span className="text-gray-700">

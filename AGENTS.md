@@ -45,7 +45,7 @@ src/
     ui/                   domain-agnostic primitives (Button, Input, Dropdown, Rating, Dialog, ...)
     features/<area>/      one folder per screen area, entry component named after the folder
     features/common/      domain-aware parts used by several areas (content blocks, search, share, seo/JsonLd)
-    features/dialogs/     dialogs: filters, review form, complaint
+    features/dialogs/     dialogs: filters, review form, complaint, content proposal
     providers/            Redux, toasts, dialogs
   content/blog/           blog articles as data (`BlogArticle`), listed in `index.ts`; `_template.tsx` is the template
   services/               server-side fetches for server components (`apiFetch`, `authFetch`)
@@ -201,7 +201,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 
 - `components/features/<area>/` — one folder per screen or screen area; the entry component is named after the folder; route files only render it. Feature-only parts go in the feature's `components/` and `hooks/`.
 - `components/features/common/` — domain-aware components used by more than one feature (content blocks, search, share, banners, `seo/JsonLd`). A component used by one feature stays in it.
-- `components/features/dialogs/` — one folder per dialog kind (filters, review form, complaint). Dialogs open through `useDialog().open(<X />)`; every opening gets a new `key`, so a dialog never keeps state from an earlier one, and everything it starts with comes in props.
+- `components/features/dialogs/` — one folder per dialog kind (filters, review form, complaint, content proposal). Dialogs open through `useDialog().open(<X />)`; every opening gets a new `key`, so a dialog never keeps state from an earlier one, and everything it starts with comes in props.
 - `components/providers/` — React context providers. Each exposes a `use…` hook that throws outside its provider and memoizes its context value.
 - Submit and toggle buttons are disabled while their request runs (`isLoading` from the mutation or local `is…ing` state), so a double click does not send twice.
 - A component that needs store data only inside a handler reads it there (`store.getState()` through a thunk or the mutation result) instead of subscribing.
@@ -234,6 +234,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 
 - The site is Russian only, there is no i18n library: user-facing texts are written inline in components (shared ones in `src/messages.ts`). Code, identifiers and comments are in English.
 - Russian typography: non-breaking spaces after short words (`&nbsp;` in JSX), «ёлочки», `&mdash;`. The asterisk after a comedian's name marks a foreign agent (explained in the footer); `formatComedianName` adds it.
+- A link or bold text inside a sentence never sticks to the words around it. JSX drops a line break next to an element together with the space, so when the text and the element are on different lines, the line ends with `{' '}` (or `&nbsp;` after a short word). ESLint (`no-restricted-syntax`) checks `strong`, `em`, `a` and every `…Link`; for other elements inside a sentence check it yourself, also after replacing a link or moving lines.
 - The project name «Камеди Портал» is not declined: «на Камеди Портал», «зрителей Камеди Портал», never «на Камеди Портале», «Камеди Портала».
 - Texts for people read as written by a person.
 - No colons or dashes (`—`, `&mdash;`) in texts for people, blog articles and emails included, except where Russian spelling and punctuation require them. No "**term**: explanation" lists; write plain sentences instead.
