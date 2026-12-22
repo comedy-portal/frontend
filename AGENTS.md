@@ -45,7 +45,7 @@ src/
     ui/                   domain-agnostic primitives (Button, Input, Dropdown, Rating, Dialog, ...)
     features/<area>/      one folder per screen area, entry component named after the folder
     features/common/      domain-aware parts used by several areas (content blocks, search, share, seo/JsonLd)
-    features/dialogs/     dialogs: filters, review form, complaint, content proposal
+    features/dialogs/     dialogs: filters, review form, complaint, content proposal, video sources
     providers/            Redux, toasts, dialogs
   content/blog/           blog articles as data (`BlogArticle`), listed in `index.ts`; `_template.tsx` is the template
   services/               server-side fetches for server components (`apiFetch`, `authFetch`)
@@ -80,6 +80,9 @@ src/
 - Personal, service and thin pages pass `noindex: true` (follow stays on): `/me/*`, the private profile tabs, user watchlists, users without reviews. `/auth/*` is `noindex, nofollow`.
 - The profile (`/users/[username]`) has public tabs (reviews, watchlist) and the owner's tabs (`/subscriptions`, `/settings`, built by `buildUserNav(username, isOwner)`); an owner's tab returns 404 for anyone else. The notifications page (`/me/notifications`) stands alone, without tabs. The profile shows the user's "about" text and social links (`dict/social-apps.ts`: the link is the app's address followed by the username; Facebook, Instagram and Threads are hidden for visitors from Russia, `useAreMetaLinksAllowed`), saved together with the username on the settings tab.
 - Structured data: `<JsonLd data={...} />` in the route file with builders from `utils/helpers/schema-org.ts` (Movie/TVSeries/PodcastSeries for content, Person, PerformingGroup, BlogPosting, ItemList for tops, BreadcrumbList, FAQPage, WebSite + Organization on the home page). `serializeJsonLd` escapes `<`. Empty fields are dropped by `compact`.
+- The cover of a content page (`ContentCover`) does the first thing the links allow (`getContentPlayback` in `services/content`): plays the YouTube video or playlist in its place, plays the VK video, opens the only other link in a new tab, or opens the `ContentSources` dialog when there are several. With nothing to open it has no button. VK playlists, channels and YouTube videos with embedding turned off are links; private and deleted YouTube videos are not offered. The player loads only after a click.
+- Whether a YouTube video is available is checked on the server through oEmbed (`services/youtube`) and cached for all visitors with `unstable_cache`: a week for an available video, a day for an unavailable one. When YouTube does not answer, the video counts as available and nothing is cached. VK videos are not checked.
+- The metadata of every content page uses «смотреть онлайн» and «бесплатно» (the owner's decision: each page links to the source of the video); only pages with the player say that the video plays on Камеди Портал, the others say where to watch it.
 - URLs are built with `utils/helpers/urls.ts`; the content type in `/content/<type>/<id>` is canonicalized with a 308 redirect, `/content/SPECIAL` redirects to `/content/special`.
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
 - Content that must be indexed is rendered on the server and stays in the DOM (FAQ uses `<details>`, not conditional rendering).
@@ -202,7 +205,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 
 - `components/features/<area>/` — one folder per screen or screen area; the entry component is named after the folder; route files only render it. Feature-only parts go in the feature's `components/` and `hooks/`.
 - `components/features/common/` — domain-aware components used by more than one feature (content blocks, search, share, banners, `seo/JsonLd`). A component used by one feature stays in it.
-- `components/features/dialogs/` — one folder per dialog kind (filters, review form, complaint, content proposal). Dialogs open through `useDialog().open(<X />)`; every opening gets a new `key`, so a dialog never keeps state from an earlier one, and everything it starts with comes in props.
+- `components/features/dialogs/` — one folder per dialog kind (filters, review form, complaint, content proposal, video sources). Dialogs open through `useDialog().open(<X />)`; every opening gets a new `key`, so a dialog never keeps state from an earlier one, and everything it starts with comes in props.
 - `components/providers/` — React context providers. Each exposes a `use…` hook that throws outside its provider and memoizes its context value.
 - Submit and toggle buttons are disabled while their request runs (`isLoading` from the mutation or local `is…ing` state), so a double click does not send twice.
 - A component that needs store data only inside a handler reads it there (`store.getState()` through a thunk or the mutation result) instead of subscribing.
