@@ -43,7 +43,7 @@ export default function manifest(): MetadataRoute.Manifest {
         screenshots: [
             ...SCREENSHOTS.map(name => ({
                 src: `/images/screenshots/desktop/${name}.jpg`,
-                sizes: '2560x2462',
+                sizes: '1640x1577',
                 type: 'image/jpeg',
                 form_factor: 'wide' as const,
             })),
