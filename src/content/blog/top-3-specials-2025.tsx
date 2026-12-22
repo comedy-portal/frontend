@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { BlogArticle } from '@/utils/types/blog'
@@ -9,7 +8,6 @@ export const topSpecials2025Article: BlogArticle = {
     date: '2026-01-01',
 
     preview: {
-        image: '/images/articles/top-3-specials-2025.jpg',
         title: 'Топ спешлов 2025&nbsp;года',
         description: 'Итоги года в&nbsp;русскоязычной комедии. Лучший стендап-спешл 2025&nbsp;года, победители рейтинга, рекомендации к&nbsp;просмотру и&nbsp;главные комедийные концерты года.',
     },
@@ -38,13 +36,6 @@ export const topSpecials2025Article: BlogArticle = {
                 интересным и насыщенным для русскоязычной комедии. Новые имена, громкие возвращения, эксперименты
                 с&nbsp;форматом и десятки сильных стендап-спешлов сделали выбор лучшего концерта непростым.
             </p>
-            <Image
-                src="/images/articles/top-3-specials-2025.jpg"
-                width={700}
-                height={467}
-                className="w-full"
-                alt="Топ спешлов 2025 года и итоги года в русскоязычной комедии"
-            />
             <p>
                 Тем не&nbsp;менее, в&nbsp;напряжённой борьбе за&nbsp;первое место уверенную победу одержал спешл
                 &laquo;

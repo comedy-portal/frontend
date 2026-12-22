@@ -8,7 +8,6 @@ export const subscriptionsArticle: BlogArticle = {
     date: '2025-12-04',
 
     preview: {
-        image: '/images/articles/subscriptions.jpg',
         title: 'Подписка на комиков и группы',
         description: 'Подписывайтесь на комиков и группы, чтобы первыми узнавать о новых стендапах, шоу и спешлах. Получайте уведомления на Камеди Портал и не пропускайте новый контент.',
     },

@@ -11,7 +11,6 @@ export const newSearchAndProfileArticle: BlogArticle = {
     date: '2026-12-21',
 
     preview: {
-        image: '/images/articles/profile.jpg',
         title: 'Новый поиск и обновлённый профиль на Камеди Портал',
         description: 'На Камеди Портал новый поиск по выступлениям, комикам и группам, а в профиле теперь можно рассказать о себе и добавить ссылки на соцсети.',
     },
