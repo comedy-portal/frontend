@@ -15,10 +15,22 @@ export const ContentSkeleton = () => {
         <Skeleton className="wrapper space-y-12 pt-12 pb-24">
             <BackLinkSkeleton />
 
-            <div className="flex flex-col-reverse gap-12 sm:flex-row">
-                <div className="flex flex-1 flex-col gap-y-12">
-                    <div className="aspect-video w-full rounded-lg bg-gray-200" />
+            <div className="grid gap-x-12 gap-y-6 sm:grid-cols-[minmax(0,1fr)_--spacing(92)] sm:grid-rows-[auto_1fr] sm:gap-y-12">
+                <div className="aspect-video w-full rounded-lg bg-gray-200" />
 
+                <div className="flex min-w-0 flex-col gap-y-6 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+                    <TextSkeleton size="4xl" className="w-3/4" />
+                    <RatingBarSkeleton variant="page" />
+                    <ContentUserDataSkeleton />
+                    <SectionSkeleton />
+                    <SectionSkeleton />
+                    <SectionSkeleton />
+                    <SectionSkeleton />
+                    <LinksBlockSkeleton />
+                    <div className="h-12 rounded-lg bg-gray-200" />
+                </div>
+
+                <div className="mt-6 flex min-w-0 flex-col gap-y-12 sm:col-start-1 sm:row-start-2 sm:mt-0">
                     <div className="space-y-6">
                         <TextSkeleton size="2xl" className="w-40" />
                         <div>
@@ -35,18 +47,6 @@ export const ContentSkeleton = () => {
                         <TextSkeleton size="2xl" className="w-36" />
                         <ContentReviewsFeedSkeleton />
                     </div>
-                </div>
-
-                <div className="flex shrink-0 flex-col gap-y-6 sm:w-92">
-                    <TextSkeleton size="4xl" className="w-3/4" />
-                    <RatingBarSkeleton variant="page" />
-                    <ContentUserDataSkeleton />
-                    <SectionSkeleton />
-                    <SectionSkeleton />
-                    <SectionSkeleton />
-                    <SectionSkeleton />
-                    <LinksBlockSkeleton />
-                    <div className="h-12 rounded-lg bg-gray-200" />
                 </div>
             </div>
         </Skeleton>

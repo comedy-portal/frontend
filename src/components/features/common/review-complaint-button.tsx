@@ -3,11 +3,11 @@ import { MessageCircleWarningIcon } from 'lucide-react'
 import { ComplaintFormReview } from '@/components/features/dialogs/complaint/complaint-form-review'
 import { useDialog } from '@/components/providers/dialog-provider'
 
-type ContentReviewsFeedItemComplaintProps = {
+type ReviewComplaintButtonProps = {
     reviewId: number
 }
 
-export const ContentReviewsFeedItemComplaint = ({ reviewId }: ContentReviewsFeedItemComplaintProps) => {
+export const ReviewComplaintButton = ({ reviewId }: ReviewComplaintButtonProps) => {
     const dialog = useDialog()
 
     const handleOpenComplaintDialog = () => {

@@ -104,9 +104,10 @@ export const SearchInput = ({
             {hasShortcut && searchTerm.length === 0 ? (
                 <kbd
                     aria-hidden
-                    className="pointer-events-none absolute top-1/2 right-2 flex size-5 -translate-y-1/2 items-center justify-center rounded border border-gray-500 font-sans text-xs text-gray-300 peer-focus:hidden pointer-coarse:hidden"
+                    className="pointer-events-none absolute top-1/2 right-2 flex size-5 -translate-y-1/2 items-center justify-center rounded border border-gray-500 peer-focus:hidden pointer-coarse:hidden"
                 >
-                    /
+                    {/* The «/» is drawn: as a character it sits off the center, differently in every font */}
+                    <span className="h-2.5 w-px rotate-20 rounded-full bg-gray-300" />
                 </kbd>
             ) : null}
         </div>

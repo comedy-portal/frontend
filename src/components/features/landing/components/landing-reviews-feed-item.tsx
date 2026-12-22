@@ -42,13 +42,13 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
                 <ImageWithFallback
                     src={review.content.contentImages[0]?.url ?? ''}
                     alt={review.content.name}
-                    width={76}
-                    height={43}
-                    className="aspect-video h-10.5 w-auto shrink-0 rounded-md object-cover"
+                    width={71}
+                    height={40}
+                    className="aspect-video h-10 w-auto shrink-0 rounded-md object-cover"
                 />
                 <div className="min-w-0 text-sm">
-                    {author ? <div className="line-clamp-1 text-gray-500">{author.name}</div> : null}
-                    <div className="line-clamp-1 font-semibold">
+                    {author ? <div className="line-clamp-1 break-all text-gray-500">{author.name}</div> : null}
+                    <div className="line-clamp-1 font-semibold break-all">
                         {review.content.name}
                         {review.content.year ? ` (${review.content.year})` : null}
                     </div>

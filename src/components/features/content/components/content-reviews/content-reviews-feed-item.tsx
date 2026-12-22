@@ -1,11 +1,10 @@
 import Link from 'next/link'
 
+import { ReviewComplaintButton } from '@/components/features/common/review-complaint-button'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { Rating } from '@/components/ui/rating'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildUserUrl } from '@/utils/helpers/urls'
-
-import { ContentReviewsFeedItemComplaint } from './content-reviews-feed-item-complaint'
 
 type ContentReviewsFeedItemProps = {
     id: number
@@ -44,7 +43,7 @@ export const ContentReviewsFeedItem = ({
                 </div>
             ) : null}
 
-            {canComplain ? <ContentReviewsFeedItemComplaint reviewId={id} /> : null}
+            {canComplain ? <ReviewComplaintButton reviewId={id} /> : null}
         </article>
     )
 }

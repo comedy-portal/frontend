@@ -22,7 +22,7 @@ export const formatDate = (date: string | Date, locale: string = 'ru-RU'): strin
     return value.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
 
-export const getTimeAgo = (date: Date): string => {
+export const getTimeAgo = (date: string): string => {
     const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000)
     const minutes = Math.floor(seconds / 60)
     const hours = Math.floor(minutes / 60)
