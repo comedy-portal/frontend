@@ -8,7 +8,7 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
     return (
         <div className="flex flex-col gap-y-8">
             <div className="space-y-4">
-                <p className="text-gray-500">Дата последнего обновления: 20 декабря 2026 года.</p>
+                <p className="text-gray-500">Дата последнего обновления: 22 декабря 2026 года.</p>
                 <p>
                     Настоящая Политика конфиденциальности объясняет, какие данные мы&nbsp;собираем,
                     как&nbsp;мы&nbsp;их&nbsp;используем и&nbsp;какие права вы&nbsp;имеете как&nbsp;пользователь сервиса
@@ -108,6 +108,12 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                     и&nbsp;недавние запросы.
                 </p>
                 <p>
+                    На&nbsp;страницах выступлений можно посмотреть видео в&nbsp;плеере YouTube или VK.
+                    Он&nbsp;загружается, только когда вы&nbsp;нажимаете на&nbsp;обложку. После этого YouTube (компания
+                    Google) или VK получает ваш IP-адрес, данные о&nbsp;браузере и&nbsp;просмотре и&nbsp;обрабатывает
+                    их&nbsp;по&nbsp;своей политике конфиденциальности.
+                </p>
+                <p>
                     Вы&nbsp;можете запретить cookies в&nbsp;настройках браузера, но&nbsp;тогда вход в&nbsp;Сервис
                     работать не&nbsp;будет.
                 </p>
@@ -120,9 +126,13 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                 </p>
                 <ul className="list-disc pl-12">
                     <li>SuperTokens обеспечивает вход в&nbsp;Сервис и&nbsp;хранит сессии;</li>
-                    <li>Google отправляет письма (Gmail) и&nbsp;собирает статистику посещений (Google Analytics);</li>
+                    <li>
+                        Google отправляет письма (Gmail), собирает статистику посещений (Google Analytics)
+                        и&nbsp;показывает видео (YouTube);
+                    </li>
                     <li>Vercel размещает сайт;</li>
-                    <li>Яндекс собирает статистику посещений (Яндекс Метрика).</li>
+                    <li>Яндекс собирает статистику посещений (Яндекс Метрика);</li>
+                    <li>VK показывает часть видео.</li>
                 </ul>
             </section>
             <section className="space-y-4">

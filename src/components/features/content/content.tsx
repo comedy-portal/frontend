@@ -5,17 +5,17 @@ import { Share } from '@/components/features/common/share'
 import { AwardsTopSpecial } from '@/components/ui/awards-top-special'
 import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
-import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getContentTypeBackLabel } from '@/utils/helpers/content-types'
 import { CONTENT_REVIEWS_ANCHOR, buildAbsoluteUrl, buildContentTypeUrl, buildContentUrl } from '@/utils/helpers/urls'
 import { contentAPI } from '@/utils/redux/services/content/content.api'
-import { ContentEntity } from '@/utils/types/content'
+import { ContentEntity, ContentPlayback } from '@/utils/types/content'
 
 import { ContentAddToWatchList } from './components/content-add-to-watch-list'
 import { ContentAuthors } from './components/content-authors'
+import { ContentCover } from './components/content-cover'
 import { ContentDate } from './components/content-date'
 import { ContentDuration } from './components/content-duration'
 import { ContentMyRating } from './components/content-my-rating'
@@ -28,11 +28,12 @@ import { ContentUserDataSkeleton } from './components/content-user-data-skeleton
 type ContentProps = {
     contentId: number
     initialData: ContentEntity
+    playback: ContentPlayback
     activeUserId: number | null
     isAuth: boolean
 }
 
-export const Content = ({ contentId, initialData, activeUserId, isAuth }: ContentProps) => {
+export const Content = ({ contentId, initialData, playback, activeUserId, isAuth }: ContentProps) => {
     const { data: queryData } = contentAPI.useGetContentByIdQuery(contentId)
 
     const content = queryData ?? initialData
@@ -46,14 +47,7 @@ export const Content = ({ contentId, initialData, activeUserId, isAuth }: Conten
 
             {/* Phones show the image, the side column and the texts one under another; from `sm` the side column stands on the right */}
             <div className="grid gap-x-12 gap-y-6 sm:grid-cols-[minmax(0,1fr)_--spacing(92)] sm:grid-rows-[auto_1fr] sm:gap-y-12">
-                <ImageWithFallback
-                    src={content.contentImages[0]?.url ?? ''}
-                    alt={content.name}
-                    width={800}
-                    height={450}
-                    preload
-                    className="aspect-video w-full rounded-lg object-cover"
-                />
+                <ContentCover name={content.name} image={content.contentImages[0]?.url ?? ''} playback={playback} />
 
                 <div className="flex min-w-0 flex-col gap-y-6 sm:col-start-2 sm:row-span-2 sm:row-start-1">
                     <h1 className="text-4xl font-semibold">{content.name}</h1>

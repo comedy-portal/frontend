@@ -5,6 +5,7 @@ import { permanentRedirect } from 'next/navigation'
 import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Content } from '@/components/features/content/content'
 import { getContentById } from '@/services/content/content'
+import { getContentPlayback } from '@/services/content/content-playback'
 import { getUserData } from '@/services/user/user'
 import { getAuthorsDisplayNamesForContent } from '@/utils/helpers/authors'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -19,16 +20,28 @@ type Params = Promise<{ slug: string; id: string }>
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
     const params = await props.params
     const content = await getContentById(Number(params.id))
+    const playback = await getContentPlayback(content.metaInfo?.links)
     const authors = getAuthorsDisplayNamesForContent(content).map(author => stripAgentMark(author.name))
     const typeLabel = getContentTypeLabel(content.type)
+    const title = authors.length > 0 ? `${content.name} — ${authors.join(', ')}` : content.name
 
     return createMetadata({
-        title: authors.length > 0 ? `${content.name} — ${authors.join(', ')}` : content.name,
-        description: content.metaInfo?.description || buildContentDescription(content, authors, typeLabel),
+        title: `${title}, смотреть онлайн`,
+        description: buildContentDescription(content, authors, typeLabel, playback.type === 'player'),
         path: buildContentUrl(content.type, content.id),
         image: content.contentImages[0]?.url,
         type: 'video.movie',
-        keywords: [...authors, content.name, typeLabel, 'стендап', 'русский стендап', 'смотреть стендап'],
+        keywords: [
+            ...authors,
+            content.name,
+            typeLabel,
+            'стендап',
+            'русский стендап',
+            `${content.name} смотреть онлайн`,
+            'смотреть стендап',
+            'смотреть онлайн',
+            'смотреть бесплатно',
+        ],
     })
 }
 
@@ -40,6 +53,8 @@ export default async function ContentPage(props: { params: Params }) {
     if (params.slug !== content.type.toLowerCase()) {
         permanentRedirect(canonicalPath)
     }
+
+    const playback = await getContentPlayback(content.metaInfo?.links)
 
     return (
         <>
@@ -53,6 +68,7 @@ export default async function ContentPage(props: { params: Params }) {
                     <Content
                         contentId={content.id}
                         initialData={content}
+                        playback={playback}
                         activeUserId={data?.activeUserId ?? null}
                         isAuth={isAuth}
                     />
@@ -62,11 +78,29 @@ export default async function ContentPage(props: { params: Params }) {
     )
 }
 
-const buildContentDescription = (content: ContentEntity, authors: string[], typeLabel: string): string => {
+// Without the player the page only links to the source, so the text does not say the video plays here
+const buildContentDescription = (
+    content: ContentEntity,
+    authors: string[],
+    typeLabel: string,
+    hasPlayer: boolean,
+): string => {
+    if (content.metaInfo?.description) {
+        const offer = hasPlayer
+            ? `Смотрите «${content.name}» онлайн бесплатно на Камеди Портал.`
+            : `Где смотреть «${content.name}» онлайн бесплатно, оценки и рецензии на Камеди Портал.`
+
+        return `${offer} ${content.metaInfo.description}`
+    }
+
     const credits = [...authors, String(content.year)].join(', ')
     const rating = content.rating?.reviewsCount
         ? ` Рейтинг ${content.rating.avgRating.toFixed(1)} из 10 по оценкам зрителей.`
         : ''
 
-    return `${typeLabel} «${content.name}» (${credits}).${rating} Оценки, рецензии и где посмотреть на Камеди Портал.`
+    const offer = hasPlayer
+        ? 'Смотрите онлайн бесплатно на Камеди Портал, читайте рецензии и ставьте оценки.'
+        : 'Где смотреть онлайн бесплатно, оценки и рецензии на Камеди Портал.'
+
+    return `${typeLabel} «${content.name}» (${credits}).${rating} ${offer}`
 }
