@@ -31,7 +31,7 @@ export const getPlatformUrl = ({ platform, identifier }: PlatformLink) => {
         case Platform.SPOTIFY:
             return { href: `https://open.spotify.com/show/${identifier}`, label: 'Spotify' }
         case Platform.OTHER:
-            return { href: identifier, label: 'Ссылка' }
+            return { href: identifier, label: getSiteName(identifier) }
         default:
             return null
     }
@@ -64,4 +64,9 @@ export const getVkEmbedUrl = ({ platform, identifier }: PlatformLink): string | 
     const match = platform === Platform.VK ? identifier.match(VK_VIDEO_REGEX) : null
 
     return match ? `${VK_EMBED_URL}?oid=${match[1]}&id=${match[2]}&hd=2&autoplay=1` : null
+}
+
+// `soundstream.media` for `https://www.soundstream.media/playlist/1`. Not `new URL()`: it turns Cyrillic domains into Punycode
+const getSiteName = (url: string): string => {
+    return url.replace(/^https?:\/\/(www\.)?/i, '').split(/[/?#]/)[0]
 }
