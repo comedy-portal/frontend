@@ -10,10 +10,7 @@ type ContentBlockTypeProps = {
 
 export const ContentBlockType = ({ type }: ContentBlockTypeProps) => {
     return (
-        <Link
-            href={buildContentTypeUrl(type)}
-            className="inline-block rounded bg-gray-200 px-3 py-1 text-xs text-gray-500 hover:bg-gray-500 hover:text-white"
-        >
+        <Link href={buildContentTypeUrl(type)} className="truncate py-0.5 hover:text-gray-950">
             {getContentTypeLabel(type)}
         </Link>
     )

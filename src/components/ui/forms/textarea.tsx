@@ -1,13 +1,12 @@
-import { Ref, TextareaHTMLAttributes } from 'react'
+import { TextareaHTMLAttributes } from 'react'
 
 import classNames from 'classnames'
 
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-    ref?: Ref<HTMLTextAreaElement | null>
     error?: string
 }
 
-export const Textarea = ({ ref, error, className, ...textareaProps }: TextareaProps) => {
+export const Textarea = ({ error, className, ...textareaProps }: TextareaProps) => {
     const characterCount = typeof textareaProps.value === 'string' ? textareaProps.value.trim().length : 0
 
     return (
@@ -21,7 +20,6 @@ export const Textarea = ({ ref, error, className, ...textareaProps }: TextareaPr
 
                 <textarea
                     {...textareaProps}
-                    ref={ref}
                     aria-invalid={error ? true : undefined}
                     className={classNames(
                         'w-full resize-none rounded-lg border border-gray-300 bg-white p-3 align-top text-sm focus:outline-none disabled:cursor-no-drop disabled:opacity-30',

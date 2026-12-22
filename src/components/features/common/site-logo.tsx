@@ -1,7 +1,6 @@
-import { MicIcon } from 'lucide-react'
-
 import Link from 'next/link'
 
+import { LogoIcon } from '@/components/ui/logo-icon'
 import { SITE_NAME } from '@/utils/constants'
 
 type SiteLogoProps = {
@@ -16,7 +15,7 @@ export const SiteLogo = ({ iconSize = 32, onNavigate }: SiteLogoProps) => {
             className="relative flex h-full items-center gap-x-2 whitespace-nowrap text-white"
             onClick={onNavigate}
         >
-            <MicIcon size={iconSize} strokeWidth={2} />
+            <LogoIcon size={iconSize} />
             <div className="text-xl leading-none font-extrabold uppercase">{SITE_NAME}</div>
         </Link>
     )

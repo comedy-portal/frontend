@@ -31,18 +31,18 @@ type SearchProps = {
 }
 
 export const Search = ({ size = 'md', hasShortcut = false, onSelect }: SearchProps) => {
-    const settings = useSettings()
-    const dispatch = useAppDispatch()
     const isRehydrated = useIsRehydrated()
-    const router = useRouter()
     const inputRef = useRef<HTMLInputElement>(null)
     const rootRef = useRef<HTMLDivElement>(null)
+    const router = useRouter()
+    const settings = useSettings()
 
     const [searchTerm, setSearchTerm] = useState('')
     const [activeIndex, setActiveIndex] = useState(-1)
     const [isResultVisible, setIsResultVisible] = useState(false)
 
     const recentSearches = useAppSelector(getRecentSearches)
+    const dispatch = useAppDispatch()
 
     const { query, data, isError } = useSearchPreview(searchTerm)
 
@@ -138,12 +138,13 @@ export const Search = ({ size = 'md', hasShortcut = false, onSelect }: SearchPro
     useOnClickOutside(rootRef as RefObject<HTMLDivElement>, handleHideResults)
 
     return (
-        <div ref={rootRef} className="relative w-full lg:w-60 xl:w-100">
+        <div ref={rootRef} className="relative w-full">
             <SearchInput
                 ref={inputRef}
                 searchTerm={searchTerm}
                 activeOptionId={activeOptionId}
                 size={size}
+                hasShortcut={hasShortcut}
                 isResultVisible={isDropdownVisible || isRecentVisible}
                 onChange={handleChangeSearchTerm}
                 onFocus={handleShowResults}

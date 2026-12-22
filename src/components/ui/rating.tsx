@@ -2,14 +2,14 @@ import classNames from 'classnames'
 
 import { RatingColor, getRatingColor } from '@/utils/helpers/rating'
 
-const BACKGROUND_CLASSES: Record<RatingColor, string> = {
-    gray: 'bg-gray-200',
-    red: 'bg-red-400',
-    yellow: 'bg-yellow-400',
-    green: 'bg-green-400',
+const FILLED_CLASSES: Record<RatingColor, string> = {
+    gray: 'bg-gray-200 text-gray-500',
+    red: 'bg-red-400 text-gray-950',
+    yellow: 'bg-yellow-400 text-gray-950',
+    green: 'bg-green-400 text-gray-950',
 }
 
-const BORDER_CLASSES: Record<RatingColor, string> = {
+const OUTLINED_CLASSES: Record<RatingColor, string> = {
     gray: 'border-gray-300 text-gray-500',
     red: 'border-red-400 text-red-500',
     yellow: 'border-yellow-400 text-yellow-500',
@@ -30,7 +30,7 @@ export const Rating = ({ value, isHighlight, className, onClick }: RatingProps) 
         <div
             className={classNames(
                 'flex size-10 items-center justify-center rounded-lg text-lg font-semibold transition-colors duration-200',
-                isHighlight ? ['border-2 bg-white', BORDER_CLASSES[color]] : ['text-white', BACKGROUND_CLASSES[color]],
+                isHighlight ? ['border-2 bg-white', OUTLINED_CLASSES[color]] : FILLED_CLASSES[color],
                 className,
             )}
             onClick={onClick}

@@ -1,6 +1,5 @@
 import { RefObject, useRef, useState } from 'react'
 
-import classNames from 'classnames'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { useOnClickOutside } from 'usehooks-ts'
 
@@ -12,10 +11,9 @@ type DropdownItem = {
 type DropdownProps = {
     activeOption: string
     items: DropdownItem[]
-    className?: string
 }
 
-export const Dropdown = ({ activeOption, items, className }: DropdownProps) => {
+export const Dropdown = ({ activeOption, items }: DropdownProps) => {
     const rootRef = useRef<HTMLDivElement>(null)
 
     const [isOpen, setIsOpen] = useState(false)
@@ -35,7 +33,7 @@ export const Dropdown = ({ activeOption, items, className }: DropdownProps) => {
     }
 
     return (
-        <div ref={rootRef} className={classNames('relative', className)}>
+        <div ref={rootRef} className="relative">
             <button
                 type="button"
                 aria-expanded={isOpen}

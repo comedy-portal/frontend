@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { ContentSubmitLink } from '@/components/features/common/content-submit-link'
 import { ExternalLink } from '@/components/ui/external-link'
 import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { BlogArticle } from '@/utils/types/blog'
@@ -64,7 +65,7 @@ export const newSearchAndProfileArticle: BlogArticle = {
                 </p>
                 <p>
                     Если по&nbsp;запросу ничего не&nbsp;нашлось, скорее всего, этого выступления ещё нет
-                    в&nbsp;каталоге. Его можно <Link href="/blog/content-submit" className="link">предложить</Link>{' '}
+                    в&nbsp;каталоге. Его можно <ContentSubmitLink>предложить</ContentSubmitLink>{' '}
                     прямо со&nbsp;страницы поиска, и&nbsp;мы&nbsp;его добавим.
                 </p>
             </section>

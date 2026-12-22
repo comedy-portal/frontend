@@ -8,11 +8,11 @@ import { SuperTokensInit } from '@/utils/supertokens/supertokens-init'
 import { SettingsEntity } from '@/utils/types/settings'
 
 type ProvidersProps = {
-    settings: SettingsEntity
     children: React.ReactNode
+    settings: SettingsEntity
 }
 
-export function Providers({ settings, children }: ProvidersProps) {
+export function Providers({ children, settings }: ProvidersProps) {
     return (
         <SettingsProvider settings={settings}>
             <ReduxProvider>
