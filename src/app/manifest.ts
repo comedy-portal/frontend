@@ -2,17 +2,7 @@ import type { MetadataRoute } from 'next'
 
 import { SITE_NAME } from '@/utils/constants'
 
-const DESKTOP_SCREENSHOTS = [
-    { name: 'content-many', sizes: '1280x1231' },
-    { name: 'top', sizes: '1280x1231' },
-    { name: 'review', sizes: '1280x1231' },
-    { name: 'reviews', sizes: '1280x1231' },
-    { name: 'watchlists', sizes: '1280x1231' },
-    { name: 'subscriptions', sizes: '1280x1231' },
-    { name: 'content-submit', sizes: '2560x2462' },
-]
-
-const MOBILE_SCREENSHOTS = ['content-many', 'top', 'review', 'reviews', 'watchlists', 'subscriptions', 'content-submit']
+const SCREENSHOTS = ['content-many', 'top', 'review', 'reviews', 'watchlists', 'subscriptions', 'content-submit']
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
@@ -51,13 +41,13 @@ export default function manifest(): MetadataRoute.Manifest {
         ],
 
         screenshots: [
-            ...DESKTOP_SCREENSHOTS.map(({ name, sizes }) => ({
+            ...SCREENSHOTS.map(name => ({
                 src: `/images/screenshots/desktop/${name}.jpg`,
-                sizes,
+                sizes: '2560x2462',
                 type: 'image/jpeg',
                 form_factor: 'wide' as const,
             })),
-            ...MOBILE_SCREENSHOTS.map(name => ({
+            ...SCREENSHOTS.map(name => ({
                 src: `/images/screenshots/mobile/${name}.png`,
                 sizes: '800x1576',
                 type: 'image/png',
