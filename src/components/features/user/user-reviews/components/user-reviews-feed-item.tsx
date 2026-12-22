@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { ReviewComplaintButton } from '@/components/features/common/review-complaint-button'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { Rating } from '@/components/ui/rating'
@@ -13,47 +14,48 @@ import { UserReviewsFeedItemControls } from './user-reviews-feed-item-controls'
 type UserReviewsFeedItemProps = {
     review: ReviewEntity
     isMyReview: boolean
+    canComplain: boolean
 }
 
-export const UserReviewsFeedItem = ({ review, isMyReview }: UserReviewsFeedItemProps) => {
+export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserReviewsFeedItemProps) => {
     const author = getAuthorDisplayNameForContent(review.content)
     const contentUrl = buildContentUrl(review.content.type, review.content.id)
 
     return (
-        <article className="relative space-y-4 rounded-lg bg-white p-4">
-            <div className="flex flex-row-reverse items-center justify-between">
-                <div className="absolute top-4 right-4 flex items-center gap-x-4 rounded-bl-lg bg-white pb-1 pl-1 md:static md:top-auto md:right-auto">
-                    {isMyReview ? (
-                        <div className="hidden md:block">
-                            <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
-                        </div>
-                    ) : null}
-                    <Rating value={review.mark} isHighlight className="size-12" />
-                </div>
+        <article className="space-y-4 rounded-lg bg-white p-4">
+            <div className="flex items-center gap-x-3 md:gap-x-4">
+                {/* The cover and the mark are as high as the two lines of text between them */}
+                <Link href={contentUrl} className="shrink-0">
+                    <ImageWithFallback
+                        src={review.content.contentImages[0]?.url ?? ''}
+                        alt={review.content.name}
+                        width={78}
+                        height={44}
+                        className="aspect-video h-11 w-auto rounded-md object-cover"
+                    />
+                </Link>
 
-                <div className="flex w-full flex-col gap-4 md:flex-row md:items-center">
-                    <Link href={contentUrl}>
-                        <ImageWithFallback
-                            src={review.content.contentImages[0]?.url ?? ''}
-                            alt={review.content.name}
-                            width={76}
-                            height={48}
-                            className="aspect-video w-full rounded-lg align-top md:h-12 md:w-auto"
-                        />
-                    </Link>
-
-                    <div className="flex min-w-0 flex-col">
-                        {author ? (
-                            <Link href={author.url} className="text-sm text-gray-500 hover:text-gray-950">
-                                {author.name}
-                            </Link>
-                        ) : null}
-                        <Link href={contentUrl} className="line-clamp-2 max-h-12 font-semibold" target="_blank">
-                            {review.content.name}
-                            {review.content.year ? ` (${review.content.year})` : null}
+                <div className="flex min-w-0 flex-1 flex-col items-start">
+                    {author ? (
+                        <Link
+                            href={author.url}
+                            className="line-clamp-1 text-sm break-all text-gray-500 hover:text-gray-950"
+                        >
+                            {author.name}
                         </Link>
-                    </div>
+                    ) : null}
+                    <Link href={contentUrl} className="line-clamp-1 max-h-6 font-semibold break-all" target="_blank">
+                        {review.content.name}
+                        {review.content.year ? ` (${review.content.year})` : null}
+                    </Link>
                 </div>
+
+                {isMyReview ? (
+                    <div className="hidden shrink-0 md:block">
+                        <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
+                    </div>
+                ) : null}
+                <Rating value={review.mark} isHighlight className="size-11 shrink-0" />
             </div>
 
             {review.text ? (
@@ -68,10 +70,11 @@ export const UserReviewsFeedItem = ({ review, isMyReview }: UserReviewsFeedItemP
                 </time>
 
                 {isMyReview ? (
-                    <div className="block md:hidden">
+                    <div className="md:hidden">
                         <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
                     </div>
                 ) : null}
+                {canComplain ? <ReviewComplaintButton reviewId={review.id} /> : null}
             </div>
         </article>
     )

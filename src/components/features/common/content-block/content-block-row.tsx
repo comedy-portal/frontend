@@ -1,5 +1,3 @@
-import classNames from 'classnames'
-
 import Link from 'next/link'
 
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
@@ -25,8 +23,8 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
     const description = content.metaInfo?.description
 
     return (
-        <div className="relative flex flex-col gap-4 rounded-lg bg-white p-4 lg:flex-row">
-            <div className="absolute top-4 right-4 lg:hidden">
+        <div className="relative flex flex-col rounded-lg bg-white lg:flex-row lg:gap-x-4 lg:p-4">
+            <div className="absolute top-2 right-2 lg:hidden">
                 <ContentBlockRatings avgRating={content.rating?.avgRating ?? 0} myRating={myRating} isOverlay />
             </div>
 
@@ -36,16 +34,11 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                     alt={content.name}
                     width={288}
                     height={180}
-                    className="aspect-video h-auto w-full rounded-lg align-top lg:h-45 lg:w-72"
+                    className="aspect-video h-auto w-full rounded-t-lg align-top lg:h-45 lg:w-72 lg:rounded-lg"
                 />
             </Link>
 
-            <div
-                className={classNames(
-                    'flex flex-col gap-y-4 rounded-tl-none rounded-tr-none rounded-br-lg rounded-bl-lg',
-                    'lg:grow lg:justify-between lg:gap-y-0 lg:rounded-tl-none lg:rounded-tr-lg lg:rounded-br-lg lg:rounded-bl-none',
-                )}
-            >
+            <div className="flex flex-col gap-y-3 p-4 pt-3 lg:grow lg:justify-between lg:gap-y-0 lg:p-0">
                 <div className="flex flex-col gap-y-2">
                     <div className="flex justify-between">
                         <div className="flex flex-col">
