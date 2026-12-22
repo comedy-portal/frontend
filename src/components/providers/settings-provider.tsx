@@ -16,10 +16,10 @@ export const useSettings = (): SettingsEntity => {
 }
 
 type SettingsProviderProps = {
-    settings: SettingsEntity
     children: ReactNode
+    settings: SettingsEntity
 }
 
-export const SettingsProvider = ({ settings, children }: SettingsProviderProps) => {
+export const SettingsProvider = ({ children, settings }: SettingsProviderProps) => {
     return <SettingsContext.Provider value={settings}>{children}</SettingsContext.Provider>
 }

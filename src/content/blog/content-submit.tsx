@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { ContentSubmitLink } from '@/components/features/common/content-submit-link'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
@@ -32,12 +33,12 @@ export const contentSubmitArticle: BlogArticle = {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Как это работает</h2>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
-                    <li>найдите кнопку &laquo;Предложить контент&raquo;;</li>
+                    <li>нажмите <ContentSubmitLink>&laquo;Предложить контент&raquo;</ContentSubmitLink> прямо здесь или найдите такую&nbsp;же кнопку на&nbsp;сайте;</li>
                     <li>
-                        на&nbsp;большом экране это кнопка &laquo;+&raquo;, она всегда видна в&nbsp;верхней части страницы;
+                        на&nbsp;большом экране это кнопка с&nbsp;плюсом, она всегда видна в&nbsp;верхней части страницы;
                     </li>
                     <li>
-                        на&nbsp;мобильных устройствах нажмите на&nbsp;меню в&nbsp;правом верхнем углу, там найдёте кнопку &laquo;Предложить контент&raquo;. Просто нажмите&nbsp;её, и&nbsp;откроется удобная форма для предложений;
+                        на&nbsp;мобильных устройствах нажмите на&nbsp;меню в&nbsp;правом верхнем углу, там найдёте кнопку &laquo;Предложить контент&raquo;. Просто нажмите&nbsp;её, и&nbsp;поверх страницы откроется окно с&nbsp;формой;
                     </li>
                     <li>
                         на&nbsp;любом экране внизу каждой страницы есть блок &laquo;Знаете выступление, которого здесь нет?&raquo; с&nbsp;той&nbsp;же кнопкой.
@@ -49,7 +50,7 @@ export const contentSubmitArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Заполните форму</h2>
                 <p>В&nbsp;форме есть два основных поля.</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
-                    <li><strong>Ссылка на&nbsp;видео.</strong> Укажите прямую ссылку на&nbsp;контент, который хотите предложить;</li>
+                    <li><strong>Ссылка на&nbsp;видео или комика.</strong> Укажите прямую ссылку на&nbsp;контент, который хотите предложить;</li>
                     <li><strong>описание видео для страницы контента (если описания нет на самой площадке, где оно выложено).</strong> Кратко расскажите, о&nbsp;чём видео, чтобы мы&nbsp;понимали, что это за&nbsp;материал и&nbsp;зачем его добавлять.</li>
                 </ul>
             </section>

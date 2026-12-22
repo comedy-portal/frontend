@@ -9,13 +9,13 @@ export type SearchSize = 'md' | 'lg'
 
 // The dropdown panels sit under the field and wrap it, so the field looks part of them; the top padding is the field
 export const SEARCH_PANEL_CLASS_NAMES: Record<SearchSize, string> = {
-    md: 'absolute top-0 right-0 left-0 z-0 rounded-lg bg-white p-1 pt-10 shadow',
+    md: 'absolute top-0 right-0 left-0 z-0 rounded-lg bg-white p-1 pt-10.5 shadow',
     lg: 'absolute top-0 right-0 left-0 z-0 rounded-lg bg-white p-1 pt-12.5 shadow',
 }
 
 // The large field of the mobile menu uses 16px text, which also keeps iOS from zooming in on focus
 const INPUT_SIZE_CLASSES: Record<SearchSize, string> = {
-    md: 'h-8.5 px-9 text-sm',
+    md: 'h-9 px-9 text-sm',
     lg: 'h-11 px-10 text-base',
 }
 
@@ -29,6 +29,7 @@ type SearchInputProps = {
     searchTerm: string
     activeOptionId?: string
     size: SearchSize
+    hasShortcut: boolean
     isResultVisible: boolean
     onChange: (value: string) => void
     onFocus: () => void
@@ -41,6 +42,7 @@ export const SearchInput = ({
     searchTerm,
     activeOptionId,
     size,
+    hasShortcut,
     isResultVisible,
     onChange,
     onFocus,
@@ -75,7 +77,7 @@ export const SearchInput = ({
                 aria-controls={SEARCH_LISTBOX_ID}
                 aria-activedescendant={activeOptionId}
                 className={classNames(
-                    'w-full rounded-lg bg-gray-700 text-gray-300 placeholder:text-gray-300 focus:bg-white focus:text-gray-950 focus:outline-none focus:placeholder:text-gray-950 [&::-webkit-search-cancel-button]:hidden',
+                    'peer w-full rounded-lg bg-gray-700 text-gray-300 placeholder:text-gray-300 focus:bg-white focus:text-gray-950 focus:outline-none focus:placeholder:text-gray-950 [&::-webkit-search-cancel-button]:hidden',
                     INPUT_SIZE_CLASSES[size],
                     isResultVisible ? 'bg-white text-gray-950 placeholder:text-gray-950' : null,
                 )}
@@ -97,6 +99,15 @@ export const SearchInput = ({
                 >
                     <XIcon size={20} />
                 </button>
+            ) : null}
+
+            {hasShortcut && searchTerm.length === 0 ? (
+                <kbd
+                    aria-hidden
+                    className="pointer-events-none absolute top-1/2 right-2 flex size-5 -translate-y-1/2 items-center justify-center rounded border border-gray-500 font-sans text-xs text-gray-300 peer-focus:hidden pointer-coarse:hidden"
+                >
+                    /
+                </kbd>
             ) : null}
         </div>
     )

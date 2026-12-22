@@ -36,7 +36,7 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                     alt={content.name}
                     width={288}
                     height={180}
-                    className="aspect-video h-auto w-full rounded-lg align-top lg:h-45 lg:w-[288px]"
+                    className="aspect-video h-auto w-full rounded-lg align-top lg:h-45 lg:w-72"
                 />
             </Link>
 

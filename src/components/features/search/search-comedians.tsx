@@ -23,9 +23,9 @@ export const SearchComedians = ({ isAuth }: SearchComediansProps) => {
             query={query}
             result={comedians}
             skeleton={<SearchSkeleton type="authors" qty={10} />}
+            renderItems={renderComedianItems}
             isQueryValid={isQueryValid}
             isAuth={isAuth}
-            renderItems={renderComedianItems}
         />
     )
 }

@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { ContentSubmitLink } from '@/components/features/common/content-submit-link'
+
 import { FaqExpander } from './components/faq-expander'
 
 export const Faq = () => {
@@ -40,8 +42,8 @@ export const Faq = () => {
                         <p>
                             <Link href="/blog/pwa" className="link">
                                 Подробная инструкция по установке
-                            </Link>
-                             на&nbsp;разные устройства и&nbsp;платформы доступна в&nbsp;нашем блоге.
+                            </Link>{' '}
+                            на&nbsp;разные устройства и&nbsp;платформы доступна в&nbsp;нашем блоге.
                         </p>
                     </div>
                 </div>
@@ -50,8 +52,9 @@ export const Faq = () => {
             <FaqExpander title="Как предложить контент для Камеди Портал?">
                 <div className="space-y-4">
                     <p>
-                        Вы&nbsp;можете легко предложить новый контент, будь&nbsp;то спешл, подкаст или шоу. Просто
-                        заполните форму с ссылкой на&nbsp;видео и&nbsp;кратким описанием.
+                        Вы&nbsp;можете легко предложить новый контент, будь&nbsp;то спешл, подкаст или шоу. Просто{' '}
+                        <ContentSubmitLink>заполните форму</ContentSubmitLink> со&nbsp;ссылкой на&nbsp;видео
+                        и&nbsp;кратким описанием.
                     </p>
                     <p>
                         <Link href="/blog/content-submit" className="link">

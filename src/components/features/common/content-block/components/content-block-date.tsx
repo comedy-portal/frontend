@@ -12,7 +12,7 @@ export const ContentBlockDate = ({ type, year }: ContentBlockDateProps) => {
     return (
         <Link
             href={`${buildContentTypeUrl(type)}?min_year=${year}&max_year=${year}`}
-            className="inline-block rounded bg-gray-200 px-3 py-1 text-xs text-gray-500 hover:bg-gray-500 hover:text-white"
+            className="py-0.5 hover:text-gray-950"
         >
             {year}
         </Link>

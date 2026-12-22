@@ -23,9 +23,9 @@ export const SearchGroups = ({ isAuth }: SearchGroupsProps) => {
             query={query}
             result={groups}
             skeleton={<SearchSkeleton type="authors" qty={10} />}
+            renderItems={renderGroupItems}
             isQueryValid={isQueryValid}
             isAuth={isAuth}
-            renderItems={renderGroupItems}
         />
     )
 }
