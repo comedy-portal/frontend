@@ -12,13 +12,17 @@ type ContentBlockMetaProps = {
 
 export const ContentBlockMeta = ({ type, year, duration }: ContentBlockMetaProps) => {
     return (
-        <div className="flex items-center gap-x-2">
-            <div className="flex items-center gap-x-1">
-                <ContentBlockType type={type} />
-                <ContentBlockDate type={type} year={year} />
-            </div>
+        <div className="flex min-w-0 items-center gap-x-1 text-sm text-gray-500">
+            <ContentBlockType type={type} />
+            <span aria-hidden="true">·</span>
+            <ContentBlockDate type={type} year={year} />
 
-            {duration ? <ContentBlockDuration duration={duration} /> : null}
+            {duration ? (
+                <>
+                    <span aria-hidden="true">·</span>
+                    <ContentBlockDuration duration={duration} />
+                </>
+            ) : null}
         </div>
     )
 }

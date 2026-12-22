@@ -7,7 +7,7 @@ type ContentBlockDurationProps = {
 // Units in words instead of a clock: «00:40» read as forty seconds
 export const ContentBlockDuration = ({ duration }: ContentBlockDurationProps) => {
     return (
-        <div title="Продолжительность" className="text-xs text-nowrap text-gray-500">
+        <div title="Продолжительность" className="text-nowrap">
             {formatDuration(duration)}
         </div>
     )
