@@ -10,7 +10,6 @@ export const contentSubmitArticle: BlogArticle = {
     date: '2026-01-13',
 
     preview: {
-        image: '/images/articles/content-submit.jpg',
         title: 'Как предложить контент для Камеди Портал',
         description: 'Не нашёл любимое шоу или новый стендап? Предложи видео для Камеди Портал! Удобная форма для ссылок, описаний и информации о комиках.',
     },

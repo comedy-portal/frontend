@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL, THREADS_URL } from '@/utils/constants'
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL, THREADS_URL } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -180,7 +180,7 @@ export const buildArticleSchema = (article: BlogArticle): JsonLdData => {
         mainEntityOfPage: url,
         headline: article.metadata.title,
         description: article.metadata.description,
-        image: buildAbsoluteUrl(article.preview.image),
+        image: buildAbsoluteUrl(DEFAULT_OG_IMAGE),
         datePublished: article.date,
         inLanguage: 'ru',
         keywords: article.metadata.keywords?.join(', '),

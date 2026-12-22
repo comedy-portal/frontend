@@ -85,7 +85,6 @@ export const comediansRatingArticle: BlogArticle = {
     date: '2025-12-12',
 
     preview: {
-        image: '/images/articles/comedians-rating.jpg',
         title: 'Тирлист от Давида Квахаджелидзе',
         description: 'Комик Давид Квахаджелидзе провёл в своём Telegram-канале серию опросов, в которых подписчики распределили различных комиков по тирлисту, основываясь лишь на личных ощущениях.',
     },
