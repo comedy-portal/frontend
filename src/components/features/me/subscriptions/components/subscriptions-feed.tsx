@@ -43,10 +43,7 @@ export const SubscriptionsFeed = () => {
             {data.map(subscription => (
                 <SubscriptionsFeedItem
                     key={`subscription-feed-item-${subscription.type}-${subscription.entity.id}`}
-                    id={subscription.entity.id}
-                    slug={subscription.entity.slug}
-                    name={subscription.entity.name}
-                    type={subscription.type}
+                    subscription={subscription}
                 />
             ))}
         </div>

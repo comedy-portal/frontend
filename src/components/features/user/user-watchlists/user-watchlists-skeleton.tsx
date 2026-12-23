@@ -5,7 +5,7 @@ import { UserWatchlistsFeedSkeleton } from './components/user-watchlists-feed-sk
 export const UserWatchlistsSkeleton = () => {
     return (
         <div className="space-y-6">
-            <ListControlsSkeleton />
+            <ListControlsSkeleton hasRandomPick />
             <UserWatchlistsFeedSkeleton />
         </div>
     )

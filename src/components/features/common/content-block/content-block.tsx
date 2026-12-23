@@ -48,7 +48,7 @@ export const ContentBlock = ({ content, position, author, isAuth }: ContentBlock
                     <Link
                         href={contentUrl}
                         title={title}
-                        className="line-clamp-1 max-h-6 font-semibold"
+                        className="line-clamp-1 max-h-6 font-semibold text-gray-700 hover:text-gray-950"
                         target="_blank"
                     >
                         {title}

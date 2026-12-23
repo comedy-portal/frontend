@@ -11,14 +11,15 @@ import { useQueryFilters } from '@/utils/filters/use-query-filters'
 
 type ContentManyControlsFilterProps = {
     currentYear: number
+    isAuth: boolean
 }
 
-export const ContentManyControlsFilter = ({ currentYear }: ContentManyControlsFilterProps) => {
+export const ContentManyControlsFilter = ({ currentYear, isAuth }: ContentManyControlsFilterProps) => {
     const [filters] = useQueryFilters(parseContentFiltersFromSearchParams, buildContentFiltersQueryString)
 
     return (
         <FilterButton
-            filterComponent={<ContentFilter currentYear={currentYear} />}
+            filterComponent={<ContentFilter currentYear={currentYear} isAuth={isAuth} />}
             isActive={isContentFiltered(filters)}
         />
     )

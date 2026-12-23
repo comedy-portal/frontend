@@ -64,7 +64,7 @@ export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
                     </LandingBlock>
 
                     <LandingBlock title="Комики" moreTitle="Все комики" url="/comedians">
-                        <LandingComediansFeed />
+                        <LandingComediansFeed isAuth={isAuth} />
                     </LandingBlock>
 
                     <LandingBlock title="Блог" moreTitle="Все статьи" url="/blog">

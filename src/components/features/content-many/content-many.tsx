@@ -18,13 +18,13 @@ export const ContentMany = ({ currentYear, type, isAuth }: ContentManyProps) => 
         <Suspense
             fallback={
                 <div className="space-y-6">
-                    <ListControlsSkeleton />
+                    <ListControlsSkeleton hasRandomPick />
                     <ContentManyFeedSkeleton />
                 </div>
             }
         >
             <div className="space-y-6">
-                <ContentManyControls currentYear={currentYear} type={type} />
+                <ContentManyControls currentYear={currentYear} type={type} isAuth={isAuth} />
                 <ContentManyFeed type={type} isAuth={isAuth} />
             </div>
         </Suspense>

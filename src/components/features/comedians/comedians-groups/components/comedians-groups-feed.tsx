@@ -9,7 +9,11 @@ import { groupsAPI } from '@/utils/redux/services/groups/groups.api'
 
 import { ComediansGroupsFeedSkeleton } from './comedians-groups-feed-skeleton'
 
-export const ComediansGroupsFeed = () => {
+type ComediansGroupsFeedProps = {
+    isAuth: boolean
+}
+
+export const ComediansGroupsFeed = ({ isAuth }: ComediansGroupsFeedProps) => {
     const { currentData, hasNextPage, isFetchingNextPage, isError, fetchNextPage } =
         groupsAPI.useGetGroupsInfiniteQuery({})
 
@@ -43,9 +47,12 @@ export const ComediansGroupsFeed = () => {
                 {items.map(item => (
                     <ComedianBlock
                         key={`comedians-groups-feed-item-${item.slug}`}
+                        id={item.id}
                         slug={item.slug}
                         name={item.name}
                         type="groups"
+                        isAuth={isAuth}
+                        isSubscribed={(item.groupSubscriptions?.length ?? 0) > 0}
                     />
                 ))}
             </div>

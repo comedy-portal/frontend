@@ -16,9 +16,12 @@ type ContentUserData = {
 }
 
 type AuthorUserData = {
+    id: number
     comedianSubscriptions?: OwnDateMark[]
     groupSubscriptions?: OwnDateMark[]
 }
+
+type AuthorPages = { pages: PaginatedResponse<AuthorUserData>[] }
 
 const SUBSCRIPTION_TAG_TYPES = {
     [SubscriptionType.COMEDIAN]: 'Comedians',
@@ -90,7 +93,10 @@ export const patchContentUserData = (
     contentId: number,
     recipe: (content: ContentUserData) => void,
 ): CacheThunk<PatchResult[]> => {
-    return patchCachedQueries(getContentUserDataTags(contentId), draft => {
+    // Notifications show the bookmark, but a rating does not change them, so they are patched and not invalidated
+    const tags = [...getContentUserDataTags(contentId), { type: 'Notifications', id: 'LIST' } as const]
+
+    return patchCachedQueries(tags, draft => {
         visitContent(draft, contentId, recipe)
     })
 }
@@ -111,12 +117,18 @@ export const patchReviewLists = (
     )
 }
 
+// The page of the author, the lists and the search results are patched and not refetched, like the watchlist in lists
 export const patchSubscription = (type: SubscriptionType, id: number, isActive: boolean): CacheThunk<PatchResult[]> => {
     const marks = isActive ? [{ createdAt: new Date().toISOString() }] : []
 
     return (dispatch, getState) => {
-        const authorPatches = patchCachedQueries([{ type: SUBSCRIPTION_TAG_TYPES[type], id }], draft => {
-            const author = draft as AuthorUserData
+        const authorTags = [id, 'LIST', 'SEARCH'].map(tagId => ({ type: SUBSCRIPTION_TAG_TYPES[type], id: tagId }))
+        const authorPatches = patchCachedQueries(authorTags, draft => {
+            const author = findAuthor(draft as AuthorUserData | AuthorPages, id)
+
+            if (!author) {
+                return
+            }
 
             if (type === SubscriptionType.COMEDIAN) {
                 author.comedianSubscriptions = marks
@@ -159,6 +171,13 @@ const patchCachedQueries = (tags: readonly Tag[], recipe: (draft: unknown) => vo
     }
 }
 
+// A cached query holds either the page of one author or the loaded pages of a list
+const findAuthor = (data: AuthorUserData | AuthorPages, id: number): AuthorUserData | undefined => {
+    const authors = 'pages' in data ? data.pages.flatMap(page => page.items) : [data]
+
+    return authors.find(author => author.id === id)
+}
+
 // Content objects are found wherever a query nests them (lists, pages, comedians, groups, watchlists)
 const visitContent = (node: unknown, contentId: number, recipe: (content: ContentUserData) => void): void => {
     if (Array.isArray(node)) {
@@ -170,7 +189,7 @@ const visitContent = (node: unknown, contentId: number, recipe: (content: Conten
         return
     }
 
-    if ('id' in node && node.id === contentId && 'rating' in node && 'contentImages' in node) {
+    if ('id' in node && node.id === contentId && 'contentImages' in node) {
         recipe(node as ContentUserData)
         return
     }

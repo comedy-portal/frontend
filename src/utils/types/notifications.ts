@@ -1,4 +1,5 @@
 import { ContentType } from '@/utils/enums/common'
+import { OwnDateMark } from '@/utils/types/common'
 
 export type NotificationSource = {
     // Venues are not on the site yet, but the API still sends their events
@@ -6,6 +7,7 @@ export type NotificationSource = {
     id: number
     name: string
     slug: string
+    isAgent: boolean
 }
 
 export type NotificationContent = {
@@ -13,6 +15,7 @@ export type NotificationContent = {
     name: string
     type: ContentType
     contentImages: { url: string }[]
+    watchlists?: OwnDateMark[]
 }
 
 export type NotificationEntity = {

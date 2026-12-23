@@ -28,7 +28,14 @@ export const UserSidebarSkeleton = () => {
                 <div className="absolute -bottom-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
             </div>
 
-            <div className="hidden h-40 rounded-lg bg-gray-200 sm:block lg:hidden" />
+            {/* The histogram of the marks and the share button, which only phones show */}
+            <div className="flex min-w-0 flex-col gap-y-6">
+                <div className="space-y-4">
+                    <TextSkeleton className="w-44" />
+                    <div className="h-36 rounded-lg bg-gray-200" />
+                </div>
+                <div className="h-12 rounded-lg bg-gray-200 sm:hidden" />
+            </div>
         </Skeleton>
     )
 }

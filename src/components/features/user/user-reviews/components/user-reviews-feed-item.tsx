@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { ReviewComplaintButton } from '@/components/features/common/review-complaint-button'
-import { ReviewOwnControls } from '@/components/features/common/review-own-controls'
+import { ReviewOwnMenu } from '@/components/features/common/review-own-menu'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { Rating } from '@/components/ui/rating'
@@ -12,11 +12,12 @@ import { ReviewEntity } from '@/utils/types/review'
 
 type UserReviewsFeedItemProps = {
     review: ReviewEntity
+    isAuth: boolean
     isMyReview: boolean
     canComplain: boolean
 }
 
-export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserReviewsFeedItemProps) => {
+export const UserReviewsFeedItem = ({ review, isAuth, isMyReview, canComplain }: UserReviewsFeedItemProps) => {
     const author = getAuthorDisplayNameForContent(review.content)
     const contentUrl = buildContentUrl(review.content.type, review.content.id)
 
@@ -43,7 +44,11 @@ export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserRev
                             {author.name}
                         </Link>
                     ) : null}
-                    <Link href={contentUrl} className="line-clamp-1 max-h-6 font-semibold break-all" target="_blank">
+                    <Link
+                        href={contentUrl}
+                        className="line-clamp-1 max-h-6 font-semibold break-all text-gray-700 hover:text-gray-950"
+                        target="_blank"
+                    >
                         {review.content.name}
                         {review.content.year ? ` (${review.content.year})` : null}
                     </Link>
@@ -63,8 +68,8 @@ export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserRev
                     {formatDate(review.createdAt)}
                 </time>
 
-                {isMyReview ? <ReviewOwnControls id={review.id} contentId={review.content.id} /> : null}
-                {canComplain ? <ReviewComplaintButton reviewId={review.id} /> : null}
+                {isMyReview ? <ReviewOwnMenu id={review.id} contentId={review.content.id} /> : null}
+                {canComplain ? <ReviewComplaintButton reviewId={review.id} isAuth={isAuth} /> : null}
             </div>
         </article>
     )

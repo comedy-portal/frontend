@@ -7,13 +7,14 @@ import { ContentManyControlsSort } from './content-many-controls-sort'
 type ContentManyControlsProps = {
     currentYear: number
     type?: ContentType
+    isAuth: boolean
 }
 
-export const ContentManyControls = ({ currentYear, type }: ContentManyControlsProps) => {
+export const ContentManyControls = ({ currentYear, type, isAuth }: ContentManyControlsProps) => {
     return (
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-x-4 sm:gap-x-6">
-                <ContentManyControlsFilter currentYear={currentYear} />
+                <ContentManyControlsFilter currentYear={currentYear} isAuth={isAuth} />
                 <ContentManyControlsRandomPick type={type} />
             </div>
             <ContentManyControlsSort />

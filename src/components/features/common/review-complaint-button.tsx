@@ -1,17 +1,20 @@
 import { MessageCircleWarningIcon } from 'lucide-react'
 
+import { SignUp } from '@/components/features/auth/sign-up'
 import { ComplaintFormReview } from '@/components/features/dialogs/complaint/complaint-form-review'
 import { useDialog } from '@/components/providers/dialog-provider'
 
 type ReviewComplaintButtonProps = {
     reviewId: number
+    isAuth: boolean
 }
 
-export const ReviewComplaintButton = ({ reviewId }: ReviewComplaintButtonProps) => {
+// Only users can complain, so a guest is asked to sign in first
+export const ReviewComplaintButton = ({ reviewId, isAuth }: ReviewComplaintButtonProps) => {
     const dialog = useDialog()
 
     const handleOpenComplaintDialog = () => {
-        dialog.open(<ComplaintFormReview reviewId={reviewId} />)
+        dialog.open(isAuth ? <ComplaintFormReview reviewId={reviewId} /> : <SignUp />)
     }
 
     return (

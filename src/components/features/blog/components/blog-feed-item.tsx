@@ -16,7 +16,7 @@ export const BlogFeedItem = ({ article }: BlogFeedItemProps) => {
             <div className="flex items-center gap-x-2 text-sm text-gray-500">{formatDate(article.date)}</div>
             <Link
                 href={articleUrl}
-                className="line-clamp-2 max-h-12 font-semibold"
+                className="line-clamp-2 max-h-12 font-semibold text-gray-700 hover:text-gray-950"
                 dangerouslySetInnerHTML={{ __html: article.preview.title }}
             />
             <div className="text-sm" dangerouslySetInnerHTML={{ __html: article.preview.description }} />

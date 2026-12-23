@@ -121,7 +121,7 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
                             href={contentUrl}
                             title={content.name}
                             className={classNames(
-                                'line-clamp-1 text-lg font-semibold',
+                                'line-clamp-1 text-lg font-semibold text-gray-700 hover:text-gray-950',
                                 isCard ? 'lg:text-2xl xl:line-clamp-2' : null,
                             )}
                             target="_blank"

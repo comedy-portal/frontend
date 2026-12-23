@@ -6,6 +6,7 @@ export type ComedianEntity = ComedianBase & {
     metaInfo: (EntityMetaInfo & { bio: string | null }) | null
     groups: GroupBase[]
     comedianImages: ImageEntity[]
+    comedianSubscriptions?: OwnDateMark[]
     createdAt: string
     updatedAt: string
 }
@@ -14,5 +15,4 @@ export type ComedianEntity = ComedianBase & {
 export type ComedianDetailsEntity = Omit<ComedianEntity, 'groups'> & {
     groups: (GroupBase & { groupImages: ImageEntity[] })[]
     content: ContentPreview[]
-    comedianSubscriptions?: OwnDateMark[]
 }
