@@ -33,7 +33,6 @@ export type ContentEntity = ContentPreview & {
     group: GroupBase | null
     comedians: ComedianBase[]
     awards: { name: string }[]
-    _count?: { reviews: number }
     createdAt: string
     updatedAt: string
 }

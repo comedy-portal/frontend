@@ -9,6 +9,7 @@ import { usePathname } from 'next/navigation'
 import { Search } from '@/components/features/common/search/search'
 import { SiteLogo } from '@/components/features/common/site-logo'
 import { useSettings } from '@/components/providers/settings-provider'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useOpenContentSubmitDialog } from '@/utils/hooks/use-open-content-submit-dialog'
 
 import { HeaderLogin } from '../components/header-login'
@@ -19,9 +20,10 @@ import { HeaderDesktopUserMenu } from './components/header-desktop-user-menu'
 type HeaderDesktopProps = {
     username: string | null
     isAuth: boolean
+    isUserLoading: boolean
 }
 
-export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
+export const HeaderDesktop = ({ username, isAuth, isUserLoading }: HeaderDesktopProps) => {
     const openContentSubmitDialog = useOpenContentSubmitDialog()
     const pathname = usePathname()
     const settings = useSettings()
@@ -31,7 +33,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
             <SiteLogo />
 
             <nav aria-label="Разделы сайта" className="flex items-center gap-x-0.5 xl:gap-x-1">
-                {buildHeaderNav(settings.topSpecials.years).map(({ label, href, isHighlighted = false }) => {
+                {buildHeaderNav(settings.topSpecials.featuredYear).map(({ label, href, isHighlighted = false }) => {
                     const isActive = isHeaderNavItemActive(href, pathname)
 
                     return (
@@ -73,9 +75,20 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
                         <HeaderNotificationsBell />
                         <HeaderDesktopUserMenu username={username} />
                     </>
-                ) : (
-                    <HeaderLogin />
-                )}
+                ) : null}
+
+                {isUserLoading ? (
+                    <Skeleton className="-mr-1.5 flex items-center gap-x-1 xl:gap-x-2">
+                        <div className="flex size-9 items-center justify-center">
+                            <div className="size-5.5 rounded-full bg-gray-800" />
+                        </div>
+                        <div className="flex size-9 items-center justify-center">
+                            <div className="size-6 rounded-full bg-gray-800" />
+                        </div>
+                    </Skeleton>
+                ) : null}
+
+                {!username && !isUserLoading ? <HeaderLogin /> : null}
             </div>
         </div>
     )

@@ -1,3 +1,4 @@
+import { INTERNAL_API_URL } from '@/utils/constants'
 import { api } from '@/utils/redux/services/api'
 import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
 import { buildSearchParams } from '@/utils/redux/services/search-params'
@@ -38,7 +39,7 @@ export const contentAPI = api.injectEndpoints({
         getContentPlayback: build.query<ContentPlayback, number>({
             queryFn: async contentId => {
                 try {
-                    const response = await fetch(`/api/content/${contentId}/playback`)
+                    const response = await fetch(`${INTERNAL_API_URL}/content/${contentId}/playback`)
 
                     if (!response.ok) {
                         return { error: { status: response.status, data: null } }

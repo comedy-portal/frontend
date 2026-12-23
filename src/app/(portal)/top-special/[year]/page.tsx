@@ -9,6 +9,7 @@ import { TopContent } from '@/components/features/top-content/top-content'
 import { getTopContent } from '@/services/content/content'
 import { getSettings } from '@/services/settings/settings'
 import { ContentType } from '@/utils/enums/common'
+import { getTopSpecialArticleUrl } from '@/utils/helpers/blog'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildBreadcrumbSchema, buildContentListSchema } from '@/utils/helpers/schema-org'
 import { buildTopSpecialNav, getCurrentTopSpecialYear, isTopSpecialYear } from '@/utils/helpers/top-specials'
@@ -26,6 +27,8 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
         notFound()
     }
 
+    const topContent = await getTopContent({ type: ContentType.SPECIAL, year, take: GetTopContentTake.FIFTY })
+
     return createMetadata({
         title: `Топ стендап-спешлов ${year} года`,
         description: `Лучшие русскоязычные стендап-спешлы ${year} года. Рейтинг по оценкам зрителей Камеди Портал, рецензии и где посмотреть.`,
@@ -36,6 +39,8 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
             `лучшие стендап концерты ${year}`,
             `стендап рейтинг ${year}`,
         ],
+        // A new top is empty until its first specials get enough ratings
+        noindex: topContent.items.length === 0,
     })
 }
 
@@ -49,6 +54,7 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
 
     const topContent = await getTopContent({ type: ContentType.SPECIAL, year, take: GetTopContentTake.FIFTY })
     const isCurrentYear = year === getCurrentTopSpecialYear(settings.topSpecials.years)
+    const articleUrl = getTopSpecialArticleUrl(year)
     const title = `Топ стендап-спешлов ${year} года`
 
     return (
@@ -92,9 +98,13 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                                     </p>
                                     <p>
                                         Победители уже{' '}
-                                        <Link href="/blog/top-3-specials-2025" className="link" target="_blank">
-                                            определены
-                                        </Link>
+                                        {articleUrl ? (
+                                            <Link href={articleUrl} className="link" target="_blank">
+                                                определены
+                                            </Link>
+                                        ) : (
+                                            'определены'
+                                        )}
                                         , награды вручены. При этом рейтинг может обновляться, не&nbsp;влияя
                                         на&nbsp;итоги года.
                                     </p>

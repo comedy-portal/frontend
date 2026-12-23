@@ -6,11 +6,12 @@ import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Content } from '@/components/features/content/content'
 import { getContentById } from '@/services/content/content'
 import { getContentPlayback } from '@/services/content/content-playback'
-import { getUserData } from '@/services/user/user'
 import { getAuthorsDisplayNamesForContent } from '@/utils/helpers/authors'
+import { getTopSpecialArticleUrl } from '@/utils/helpers/blog'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
 import { createMetadata, stripAgentMark } from '@/utils/helpers/metadata'
 import { buildBreadcrumbSchema, buildContentBreadcrumbs, buildContentSchema } from '@/utils/helpers/schema-org'
+import { parseTopSpecialAward } from '@/utils/helpers/top-specials'
 import { buildContentUrl } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
 import { ContentEntity } from '@/utils/types/content'
@@ -55,21 +56,20 @@ export default async function ContentPage(props: { params: Params }) {
     }
 
     const playback = await getContentPlayback(content.metaInfo?.links)
+    const award = parseTopSpecialAward(content.awards[0]?.name ?? '')
 
     return (
         <>
             <JsonLd data={[buildContentSchema(content), buildBreadcrumbSchema(buildContentBreadcrumbs(content))]} />
             {await withAuth({
-                getAuthData: async () => {
-                    const userData = await getUserData()
-                    return userData ? { activeUserId: userData.id } : null
-                },
-                render: ({ isAuth, data }) => (
+                render: ({ userId, isAuth }) => (
                     <Content
                         contentId={content.id}
                         initialData={content}
                         playback={playback}
-                        activeUserId={data?.activeUserId ?? null}
+                        award={award}
+                        awardArticleUrl={award ? getTopSpecialArticleUrl(award.year) : null}
+                        activeUserId={userId}
                         isAuth={isAuth}
                     />
                 ),
@@ -94,7 +94,7 @@ const buildContentDescription = (
     }
 
     const credits = [...authors, String(content.year)].join(', ')
-    const rating = content.rating?.reviewsCount
+    const rating = content.rating?.avgRating
         ? ` Рейтинг ${content.rating.avgRating.toFixed(1)} из 10 по оценкам зрителей.`
         : ''
 

@@ -55,9 +55,7 @@ export const buildArticleUrl = (slug: string): string => {
     return `/blog/${slug}`
 }
 
-// Users
-
-export const NOTIFICATIONS_URL = '/me/notifications'
+// Search
 
 export type SearchTab = 'content' | 'comedians' | 'groups'
 
@@ -68,6 +66,10 @@ export const buildSearchTabPath = (tab?: SearchTab): string => {
 export const buildSearchUrl = (query: string, tab?: SearchTab): string => {
     return `${buildSearchTabPath(tab)}?${new URLSearchParams({ query }).toString()}`
 }
+
+// Users
+
+export const NOTIFICATIONS_URL = '/me/notifications'
 
 export const buildUserUrl = (username: string): string => {
     return `/users/${username}`
@@ -101,6 +103,11 @@ export const buildUserNav = (username: string, isOwner: boolean) => {
         { label: 'Подписки', href: buildUserSubscriptionsUrl(username) },
         { label: 'Настройки', href: buildUserSettingsUrl(username) },
     ]
+}
+
+// The pages that only the signed-in user sees: the notifications and the owner's tabs of the profile
+export const isPersonalPage = (pathname: string): boolean => {
+    return pathname === NOTIFICATIONS_URL || /^\/users\/[^/]+\/(subscriptions|settings)$/.test(pathname)
 }
 
 // Top specials

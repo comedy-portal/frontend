@@ -15,6 +15,7 @@ import { LinksBlock } from '@/components/ui/links-block'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { formatComedianName } from '@/utils/helpers/authors'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { groupsAPI } from '@/utils/redux/services/groups/groups.api'
 import { GroupEntity } from '@/utils/types/group'
@@ -82,7 +83,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                                 {group.comedians.map(comedian => (
                                     <div key={`group-member-${comedian.id}`}>
                                         <Link href={buildComedianUrl(comedian.slug.toLowerCase())} className="link">
-                                            {comedian.name} {comedian.surname}
+                                            {formatComedianName(comedian)}
                                         </Link>
                                     </div>
                                 ))}

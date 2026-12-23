@@ -9,14 +9,22 @@ export const Header = async () => {
         <header className="sticky top-0 z-40 bg-gray-950" data-nosnippet>
             {await withAuth({
                 getAuthData: getUserData,
-                render: ({ isAuth, data }) => (
+                render: ({ data, isAuth, isRefreshing }) => (
                     <>
                         <div className="wrapper h-14 lg:hidden">
-                            <HeaderMobile username={data?.username ?? null} isAuth={isAuth} />
+                            <HeaderMobile
+                                username={data?.username ?? null}
+                                isAuth={isAuth}
+                                isUserLoading={isRefreshing}
+                            />
                         </div>
 
                         <div className="wrapper hidden h-16 lg:block">
-                            <HeaderDesktop username={data?.username ?? null} isAuth={isAuth} />
+                            <HeaderDesktop
+                                username={data?.username ?? null}
+                                isAuth={isAuth}
+                                isUserLoading={isRefreshing}
+                            />
                         </div>
                     </>
                 ),

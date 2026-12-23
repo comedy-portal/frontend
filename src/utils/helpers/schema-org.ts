@@ -80,6 +80,7 @@ export const buildBreadcrumbSchema = (items: BreadcrumbItem[]): JsonLdData => {
 
 // Section: Content
 
+// No `aggregateRating`: it is valid only with the number of ratings, which is not public
 export const buildContentSchema = (content: ContentEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildContentUrl(content.type, content.id))
     const creators = buildCreators(content.comedians, content.group)
@@ -99,9 +100,6 @@ export const buildContentSchema = (content: ContentEntity): JsonLdData => {
         creator: creators,
         actor: content.group ? undefined : creators,
         sameAs: buildSameAs(content.metaInfo?.links),
-        aggregateRating: content.rating
-            ? buildAggregateRating(content.rating.avgRating, content.rating.reviewsCount)
-            : undefined,
     })
 }
 
@@ -213,20 +211,6 @@ const getContentSchemaType = (type: ContentType | string): string => {
             return 'PodcastSeries'
         default:
             return 'Movie'
-    }
-}
-
-const buildAggregateRating = (avgRating: number, ratingCount: number): JsonLdData | undefined => {
-    if (ratingCount <= 0 || avgRating <= 0) {
-        return undefined
-    }
-
-    return {
-        '@type': 'AggregateRating',
-        ratingValue: Math.round(avgRating * 10) / 10,
-        ratingCount,
-        bestRating: 10,
-        worstRating: 1,
     }
 }
 

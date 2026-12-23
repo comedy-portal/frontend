@@ -12,14 +12,14 @@ export const getMonthNameRu = (monthNumber: number): string => {
     return monthName.charAt(0).toUpperCase() + monthName.slice(1)
 }
 
-export const formatDate = (date: string | Date, locale: string = 'ru-RU'): string => {
-    const value = typeof date === 'string' ? new Date(date) : date
+export const formatDate = (date: string): string => {
+    const value = new Date(date)
 
     if (Number.isNaN(value.getTime())) {
         return ''
     }
 
-    return value.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    return value.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
 
 export const getTimeAgo = (date: string): string => {

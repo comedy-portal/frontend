@@ -33,7 +33,6 @@ export type EntityMetaInfo = {
 
 export type RatingSummary = {
     avgRating: number
-    reviewsCount: number
 }
 
 export type ComedianBase = {
