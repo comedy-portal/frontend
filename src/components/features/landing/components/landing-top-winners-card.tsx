@@ -12,19 +12,18 @@ type LandingTopWinnersCardProps = {
     place: number
 }
 
-// On phones it is a row like a review in the profile, from `sm` a card with the medal and the rating over the image
+// On phones it is a row like a review in the profile with the place before the name, as in the tops, from `sm` a card
+// with the medal and the rating over the image
 export const LandingTopWinnersCard = ({ content, place }: LandingTopWinnersCardProps) => {
     const author = getAuthorDisplayNameForContent(content)
 
     return (
         <Link
             href={buildContentUrl(content.type, content.id)}
-            className="group relative flex h-full items-center gap-x-2 overflow-hidden rounded-lg bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950 sm:flex-col sm:items-stretch sm:p-0"
+            className="group relative flex h-full items-center gap-x-3 overflow-hidden rounded-lg bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950 sm:flex-col sm:items-stretch sm:p-0"
         >
-            <div className="h-11 w-8 shrink-0 sm:absolute sm:top-3 sm:left-3 sm:z-10 sm:size-auto">
-                <div className="origin-top-left scale-75 sm:scale-100">
-                    <Medal place={place} />
-                </div>
+            <div className="absolute top-3 left-3 z-10 hidden sm:block">
+                <Medal place={place} />
             </div>
 
             <ImageWithFallback
@@ -38,6 +37,7 @@ export const LandingTopWinnersCard = ({ content, place }: LandingTopWinnersCardP
             <div className="min-w-0 flex-1 sm:p-4 sm:pt-3">
                 {author ? <div className="line-clamp-1 text-sm break-all text-gray-500">{author.name}</div> : null}
                 <div className="line-clamp-1 font-semibold break-all text-gray-700 group-hover:text-gray-950">
+                    <span className="sm:hidden">{place}. </span>
                     {content.name}
                 </div>
 
