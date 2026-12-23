@@ -103,6 +103,11 @@ export const buildUserNav = (username: string, isOwner: boolean) => {
     ]
 }
 
+// The pages that only the signed-in user sees: the notifications and the owner's tabs of the profile
+export const isPersonalPage = (pathname: string): boolean => {
+    return pathname === NOTIFICATIONS_URL || /^\/users\/[^/]+\/(subscriptions|settings)$/.test(pathname)
+}
+
 // Top specials
 
 export const buildTopSpecialUrl = (year?: number): string => {

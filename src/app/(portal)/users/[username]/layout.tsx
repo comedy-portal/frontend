@@ -1,6 +1,5 @@
 import { Layout } from '@/components/features/layout/layout/layout'
 import { UserSidebar } from '@/components/features/user/components/sidebar/user-sidebar'
-import { getUserData } from '@/services/user/user'
 import { getUserByName } from '@/services/users/users'
 import { buildUserNav } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
@@ -12,12 +11,11 @@ export default async function UsersLayout(props: { children: React.ReactNode; pa
     const user = await getUserByName(params.username)
 
     return withAuth({
-        getAuthData: getUserData,
-        render: ({ data }) => (
+        render: ({ userId }) => (
             <Layout
                 title="Профиль"
                 size="sm"
-                nav={buildUserNav(params.username, data?.id === user.id)}
+                nav={buildUserNav(params.username, userId === user.id)}
                 sidebar={{
                     component: <UserSidebar initialData={user} />,
                     showOnMobile: true,

@@ -6,6 +6,7 @@ import { MenuIcon, XIcon } from 'lucide-react'
 
 import { Search } from '@/components/features/common/search/search'
 import { SiteLogo } from '@/components/features/common/site-logo'
+import { Skeleton } from '@/components/ui/skeleton'
 
 import { HeaderNotificationsBell } from '../components/header-notifications-bell'
 import { HeaderMobileMenu } from './components/header-mobile-menu'
@@ -13,9 +14,10 @@ import { HeaderMobileMenu } from './components/header-mobile-menu'
 type HeaderMobileProps = {
     username: string | null
     isAuth: boolean
+    isUserLoading: boolean
 }
 
-export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
+export const HeaderMobile = ({ username, isAuth, isUserLoading }: HeaderMobileProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
     const handleOpenMenu = () => {
@@ -37,6 +39,7 @@ export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
 
             <div className="flex items-center gap-x-4">
                 {isAuth && username ? <HeaderNotificationsBell onNavigate={handleCloseMenu} /> : null}
+                {isUserLoading ? <Skeleton className="size-6 rounded-full bg-gray-800" /> : null}
 
                 <button
                     type="button"
@@ -48,7 +51,14 @@ export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
                     {isMenuOpen ? <XIcon /> : <MenuIcon />}
                 </button>
 
-                {isMenuOpen ? <HeaderMobileMenu username={username} isAuth={isAuth} onClose={handleCloseMenu} /> : null}
+                {isMenuOpen ? (
+                    <HeaderMobileMenu
+                        username={username}
+                        isAuth={isAuth}
+                        isUserLoading={isUserLoading}
+                        onClose={handleCloseMenu}
+                    />
+                ) : null}
             </div>
         </div>
     )

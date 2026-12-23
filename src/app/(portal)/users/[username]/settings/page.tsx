@@ -8,6 +8,8 @@ import { createMetadata } from '@/utils/helpers/metadata'
 import { buildUserSettingsUrl } from '@/utils/helpers/urls'
 import { withAuth } from '@/utils/supertokens/with-auth'
 
+import UserSettingsLoading from './loading'
+
 type Params = Promise<{ username: string }>
 
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
@@ -26,6 +28,7 @@ export default async function UserSettingsPage(props: { params: Params }) {
 
     return withAuth({
         onUnauth: 'notFound',
+        skeleton: <UserSettingsLoading />,
         getAuthData: getUserData,
         render: ({ data }) => {
             if (!data || data.username.toLowerCase() !== params.username.toLowerCase()) {

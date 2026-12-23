@@ -6,7 +6,6 @@ import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Content } from '@/components/features/content/content'
 import { getContentById } from '@/services/content/content'
 import { getContentPlayback } from '@/services/content/content-playback'
-import { getUserData } from '@/services/user/user'
 import { getAuthorsDisplayNamesForContent } from '@/utils/helpers/authors'
 import { getTopSpecialArticleUrl } from '@/utils/helpers/blog'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -63,18 +62,14 @@ export default async function ContentPage(props: { params: Params }) {
         <>
             <JsonLd data={[buildContentSchema(content), buildBreadcrumbSchema(buildContentBreadcrumbs(content))]} />
             {await withAuth({
-                getAuthData: async () => {
-                    const userData = await getUserData()
-                    return userData ? { activeUserId: userData.id } : null
-                },
-                render: ({ isAuth, data }) => (
+                render: ({ userId, isAuth }) => (
                     <Content
                         contentId={content.id}
                         initialData={content}
                         playback={playback}
                         award={award}
                         awardArticleUrl={award ? getTopSpecialArticleUrl(award.year) : null}
-                        activeUserId={data?.activeUserId ?? null}
+                        activeUserId={userId}
                         isAuth={isAuth}
                     />
                 ),

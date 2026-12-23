@@ -13,10 +13,11 @@ import { HeaderMobileMenuSubmitContent } from './header-mobile-menu-submit-conte
 type HeaderMobileMenuProps = {
     username: string | null
     isAuth: boolean
+    isUserLoading: boolean
     onClose: () => void
 }
 
-export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenuProps) => {
+export const HeaderMobileMenu = ({ username, isAuth, isUserLoading, onClose }: HeaderMobileMenuProps) => {
     const settings = useSettings()
 
     useScrollLock()
@@ -65,7 +66,7 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
             ) : (
                 <div className="flex flex-col gap-y-6 text-sm text-gray-300">
                     <HeaderMobileMenuSubmitContent isAuth={isAuth} onClose={onClose} />
-                    <HeaderLogin className="h-10" onOpen={onClose} />
+                    {isUserLoading ? null : <HeaderLogin className="h-10" onOpen={onClose} />}
                 </div>
             )}
         </div>

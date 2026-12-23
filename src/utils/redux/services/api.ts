@@ -32,11 +32,10 @@ const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQue
     const release = await mutex.acquire()
 
     try {
-        const hasSession = await Session.attemptRefreshingSession()
+        await Session.attemptRefreshingSession()
 
-        if (hasSession) {
-            result = await baseQuery(args, api, extraOptions)
-        }
+        // Without a session the cookies are cleared, and the public data comes as for a guest
+        result = await baseQuery(args, api, extraOptions)
     } catch (error) {
         console.error('Failed to refresh the session', error)
     } finally {
