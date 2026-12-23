@@ -1,6 +1,6 @@
 'use client'
 
-import { GroupBase } from '@/utils/types/common'
+import { SearchGroup } from '@/utils/types/search'
 
 import { SearchAuthorsGrid } from './components/search-authors-grid'
 import { SearchSkeleton } from './components/search-skeleton'
@@ -14,8 +14,8 @@ type SearchGroupsProps = {
 export const SearchGroups = ({ isAuth }: SearchGroupsProps) => {
     const { query, isQueryValid, groups } = useSearchPageQuery()
 
-    const renderGroupItems = (items: GroupBase[]) => {
-        return <SearchAuthorsGrid items={items} type="groups" />
+    const renderGroupItems = (items: SearchGroup[]) => {
+        return <SearchAuthorsGrid items={items} type="groups" isAuth={isAuth} />
     }
 
     return (

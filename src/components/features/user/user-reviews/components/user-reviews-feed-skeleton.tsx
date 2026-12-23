@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { UserReviewsFeedItemSkeleton } from './user-reviews-feed-item-skeleton'
 
-const BLOCK_QTY = 2
+const BLOCK_QTY = 5
 
 export const UserReviewsFeedSkeleton = () => {
     return (

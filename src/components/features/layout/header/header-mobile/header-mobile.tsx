@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { MenuIcon, XIcon } from 'lucide-react'
 
+import { Search } from '@/components/features/common/search/search'
 import { SiteLogo } from '@/components/features/common/site-logo'
 
 import { HeaderNotificationsBell } from '../components/header-notifications-bell'
@@ -26,8 +27,13 @@ export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
     }
 
     return (
-        <div className="flex h-full items-center justify-between">
+        <div className="flex h-full items-center justify-between gap-x-6">
             <SiteLogo iconSize={28} onNavigate={handleCloseMenu} />
+
+            {/* Tablets have room for the search in the header, phones have it in the menu */}
+            <div className="hidden min-w-0 flex-1 sm:block">
+                <Search onSelect={handleCloseMenu} />
+            </div>
 
             <div className="flex items-center gap-x-4">
                 {isAuth && username ? <HeaderNotificationsBell onNavigate={handleCloseMenu} /> : null}
@@ -36,7 +42,7 @@ export const HeaderMobile = ({ username, isAuth }: HeaderMobileProps) => {
                     type="button"
                     aria-label={isMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
                     aria-expanded={isMenuOpen}
-                    className="text-gray-300"
+                    className="touch-area relative cursor-pointer text-gray-300"
                     onClick={isMenuOpen ? handleCloseMenu : handleOpenMenu}
                 >
                     {isMenuOpen ? <XIcon /> : <MenuIcon />}

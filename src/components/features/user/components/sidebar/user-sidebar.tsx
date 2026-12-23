@@ -1,5 +1,6 @@
 'use client'
 
+import classNames from 'classnames'
 import { CircleUserIcon } from 'lucide-react'
 
 import { Share } from '@/components/features/common/share'
@@ -29,10 +30,16 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
 
     const { username, about, social, daysSinceRegistration, _count: counts } = queryData ?? initialData
     const ratings = Array.from({ length: MAX_RATING }, (_, index) => counts.reviewsByMark[index + 1] ?? 0)
+    const hasDetails = Boolean(about) || counts.reviews > 0 || Object.values(social).some(Boolean)
 
     return (
-        <div className="flex flex-col gap-y-12">
-            <div className="relative space-y-6 rounded-2xl bg-white p-12 lg:px-6 xl:px-12">
+        <div
+            className={classNames(
+                'grid grid-cols-1 gap-12',
+                hasDetails ? 'sm:grid-cols-2 sm:items-start lg:grid-cols-1' : null,
+            )}
+        >
+            <div className="relative space-y-6 rounded-2xl bg-white px-6 py-12 xl:px-12">
                 <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
 
                 <div className="flex flex-col items-center space-y-4">
@@ -54,8 +61,8 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
                 <div className="absolute -bottom-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
             </div>
 
-            {/* The same spacing and headings as the sidebar of a comedian or a group */}
-            <div className="flex flex-col gap-y-6">
+            {/* The same spacing and headings as the sidebar of a comedian or a group; tablets show it next to the card */}
+            <div className="flex min-w-0 flex-col gap-y-6">
                 {about ? <UserSidebarAbout about={about} /> : null}
                 {counts.reviews > 0 ? <RatingHistogram ratings={ratings} /> : null}
                 <UserSidebarSocial social={social} />

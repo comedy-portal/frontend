@@ -15,22 +15,33 @@ export const ContentSkeleton = () => {
         <Skeleton className="wrapper space-y-12 pt-12 pb-24">
             <BackLinkSkeleton />
 
-            <div className="grid gap-x-12 gap-y-6 sm:grid-cols-[minmax(0,1fr)_--spacing(92)] sm:grid-rows-[auto_1fr] sm:gap-y-12">
+            <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_--spacing(75)] lg:grid-rows-[auto_1fr] lg:gap-y-12 xl:grid-cols-[minmax(0,1fr)_--spacing(92)]">
                 <div className="aspect-video w-full rounded-lg bg-gray-200" />
 
-                <div className="flex min-w-0 flex-col gap-y-6 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+                <div className="flex min-w-0 flex-col gap-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                     <TextSkeleton size="4xl" className="w-3/4" />
-                    <RatingBarSkeleton variant="page" />
-                    <ContentUserDataSkeleton />
-                    <SectionSkeleton />
-                    <SectionSkeleton />
-                    <SectionSkeleton />
-                    <SectionSkeleton />
-                    <LinksBlockSkeleton />
-                    <div className="h-12 rounded-lg bg-gray-200" />
+
+                    <div className="grid gap-6 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-1">
+                        <div className="flex min-w-0 flex-col gap-y-6">
+                            <RatingBarSkeleton variant="page" />
+                            <ContentUserDataSkeleton />
+                        </div>
+
+                        <div className="flex min-w-0 flex-col gap-y-6">
+                            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+                                <SectionSkeleton />
+                                <SectionSkeleton />
+                                <SectionSkeleton />
+                                <SectionSkeleton />
+                            </div>
+
+                            <LinksBlockSkeleton />
+                            <div className="h-12 rounded-lg bg-gray-200" />
+                        </div>
+                    </div>
                 </div>
 
-                <div className="mt-6 flex min-w-0 flex-col gap-y-12 sm:col-start-1 sm:row-start-2 sm:mt-0">
+                <div className="mt-6 flex min-w-0 flex-col gap-y-12 lg:col-start-1 lg:row-start-2 lg:mt-0">
                     <div className="space-y-6">
                         <TextSkeleton size="2xl" className="w-40" />
                         <div>

@@ -39,7 +39,7 @@ export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopCon
                 <TopContentWatchedProgress total={queryData.total} watchedCount={queryData.watchedCount} />
             ) : null}
             {isAuth && !queryData ? <TopContentWatchedProgressSkeleton /> : null}
-            <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:block lg:space-y-3">
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:block lg:space-y-3">
                 {topContent.items.map((item, index) => (
                     <li key={`top-content-feed-item-${item.id}`}>
                         <ContentBlockRow

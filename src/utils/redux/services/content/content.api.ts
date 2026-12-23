@@ -1,10 +1,14 @@
 import { api } from '@/utils/redux/services/api'
 import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
+import { buildSearchParams } from '@/utils/redux/services/search-params'
+import { ContentPlayback } from '@/utils/types/content'
 
 import {
     GetContentByIdResponse,
     GetContentManyParams,
     GetContentManyResponse,
+    GetRandomContentParams,
+    GetRandomContentResponse,
     GetRelatedContentResponse,
     GetTopContentParams,
     GetTopContentResponse,
@@ -21,6 +25,30 @@ export const contentAPI = api.injectEndpoints({
                 params: { ...queryArg, cursor: buildCursorParam(pageParam) },
             }),
             providesTags: () => [{ type: 'Content', id: 'LIST' }],
+        }),
+        // Not cached and without tags: every request is a new pick, and a rating or a bookmark must not replace it
+        getRandomContent: build.query<GetRandomContentResponse, GetRandomContentParams>({
+            query: params => ({
+                url: `content/random?${buildSearchParams(params)}`,
+                method: 'GET',
+            }),
+            keepUnusedDataFor: 0,
+        }),
+        // Answered by this site, not by the backend: see `app/api/content/[id]/playback`
+        getContentPlayback: build.query<ContentPlayback, number>({
+            queryFn: async contentId => {
+                try {
+                    const response = await fetch(`/api/content/${contentId}/playback`)
+
+                    if (!response.ok) {
+                        return { error: { status: response.status, data: null } }
+                    }
+
+                    return { data: (await response.json()) as ContentPlayback }
+                } catch (error) {
+                    return { error: { status: 'FETCH_ERROR', error: String(error) } }
+                }
+            },
         }),
         getTrends: build.query<GetTrendsContentResponse, void>({
             query: () => ({

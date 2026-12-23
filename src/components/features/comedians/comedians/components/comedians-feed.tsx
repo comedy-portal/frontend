@@ -9,7 +9,11 @@ import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
 
 import { ComediansFeedSkeleton } from './comedians-feed-skeleton'
 
-export const ComediansFeed = () => {
+type ComediansFeedProps = {
+    isAuth: boolean
+}
+
+export const ComediansFeed = ({ isAuth }: ComediansFeedProps) => {
     const { currentData, hasNextPage, isFetchingNextPage, isError, fetchNextPage } =
         comediansAPI.useGetComediansInfiniteQuery({})
 
@@ -43,11 +47,14 @@ export const ComediansFeed = () => {
                 {items.map(item => (
                     <ComedianBlock
                         key={`comedians-feed-item-${item.slug}`}
+                        id={item.id}
                         slug={item.slug}
                         name={item.name}
                         surname={item.surname}
                         type="comedians"
                         isAgent={item.isAgent}
+                        isAuth={isAuth}
+                        isSubscribed={(item.comedianSubscriptions?.length ?? 0) > 0}
                     />
                 ))}
             </div>

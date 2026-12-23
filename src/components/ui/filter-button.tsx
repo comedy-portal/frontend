@@ -19,7 +19,7 @@ export const FilterButton = ({ filterComponent, isActive }: FilterButtonProps) =
     return (
         <button
             type="button"
-            className="flex cursor-pointer items-center gap-x-1.5 text-gray-700 hover:text-gray-950"
+            className="touch-area relative flex cursor-pointer items-center gap-x-1.5 text-gray-700 hover:text-gray-950"
             onClick={handleOpenFilterDialog}
         >
             <div className="relative">

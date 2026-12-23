@@ -10,7 +10,11 @@ import { ComedianSortBy } from '@/utils/redux/services/comedians/comedians.types
 
 import { LandingComediansFeedSkeleton } from './landing-comedians-feed-skeleton'
 
-export const LandingComediansFeed = () => {
+type LandingComediansFeedProps = {
+    isAuth: boolean
+}
+
+export const LandingComediansFeed = ({ isAuth }: LandingComediansFeedProps) => {
     const { data, isSuccess, isError } = comediansAPI.useGetComediansInfiniteQuery({
         sort_by: ComedianSortBy.CREATED_AT,
         order: Order.DESC,
@@ -36,11 +40,14 @@ export const LandingComediansFeed = () => {
             {items.map(item => (
                 <ComedianBlock
                     key={`landing-comedians-feed-item-${item.slug}`}
+                    id={item.id}
                     slug={item.slug}
                     name={item.name}
                     surname={item.surname}
                     type="comedians"
                     isAgent={item.isAgent}
+                    isAuth={isAuth}
+                    isSubscribed={(item.comedianSubscriptions?.length ?? 0) > 0}
                 />
             ))}
         </HorizontalScroller>

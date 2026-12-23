@@ -22,7 +22,10 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
             <div className="flex items-center gap-x-3">
                 <Rating value={review.mark} isHighlight className="size-11 shrink-0" />
                 <div className="flex min-w-0 flex-col">
-                    <Link href={buildUserUrl(review.user.username)} className="line-clamp-1 max-h-6 font-semibold">
+                    <Link
+                        href={buildUserUrl(review.user.username)}
+                        className="line-clamp-1 max-h-6 font-semibold text-gray-700 hover:text-gray-950"
+                    >
                         {review.user.username}
                     </Link>
                     <time dateTime={review.createdAt} className="text-sm text-gray-500">
@@ -37,7 +40,7 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
 
             <Link
                 href={contentUrl}
-                className="flex items-center gap-x-3 rounded-lg border border-gray-200 bg-gray-50 p-2 transition-colors hover:border-gray-300 hover:bg-gray-100"
+                className="group flex items-center gap-x-3 rounded-lg border border-gray-200 bg-gray-50 p-2 transition-colors hover:border-gray-300 hover:bg-gray-100"
             >
                 <ImageWithFallback
                     src={review.content.contentImages[0]?.url ?? ''}
@@ -48,7 +51,7 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
                 />
                 <div className="min-w-0 text-sm">
                     {author ? <div className="line-clamp-1 break-all text-gray-500">{author.name}</div> : null}
-                    <div className="line-clamp-1 font-semibold break-all">
+                    <div className="line-clamp-1 font-semibold break-all text-gray-700 group-hover:text-gray-950">
                         {review.content.name}
                         {review.content.year ? ` (${review.content.year})` : null}
                     </div>

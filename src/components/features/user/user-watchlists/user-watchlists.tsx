@@ -14,7 +14,7 @@ export const UserWatchlists = ({ username, currentYear, isAuth }: UserWatchlists
     return (
         <Suspense fallback={<UserWatchlistsSkeleton />}>
             <div className="space-y-6">
-                <UserWatchlistsControls currentYear={currentYear} />
+                <UserWatchlistsControls username={username} currentYear={currentYear} />
                 <UserWatchlistsFeed username={username} isAuth={isAuth} />
             </div>
         </Suspense>

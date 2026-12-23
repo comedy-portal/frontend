@@ -1,29 +1,16 @@
 import { api } from '@/utils/redux/services/api'
 import { USER_PROFILE_TAG, patchContentUserData } from '@/utils/redux/services/cache'
+import { buildSearchParams } from '@/utils/redux/services/search-params'
 
 import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 
 export const watchlistsAPI = api.injectEndpoints({
     endpoints: build => ({
         getWatchlist: build.query<GetWatchlistResponse, GetWatchlistParams>({
-            query: params => {
-                const searchParams = new URLSearchParams()
-
-                Object.entries(params).forEach(([key, value]) => {
-                    if (value !== undefined && key !== 'types') {
-                        searchParams.append(key, String(value))
-                    }
-                })
-
-                if (params.types?.length) {
-                    params.types.forEach(type => searchParams.append('types', type))
-                }
-
-                return {
-                    url: `watchlists?${searchParams.toString()}`,
-                    method: 'GET',
-                }
-            },
+            query: params => ({
+                url: `watchlists?${buildSearchParams(params)}`,
+                method: 'GET',
+            }),
             providesTags: () => [{ type: 'Watchlist', id: 'LIST' }],
         }),
         addToWatchlist: build.mutation<void, number>({

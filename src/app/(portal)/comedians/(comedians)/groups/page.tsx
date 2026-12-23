@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { ComediansGroups } from '@/components/features/comedians/comedians-groups/comedians-groups'
 import { createMetadata } from '@/utils/helpers/metadata'
+import { withAuth } from '@/utils/supertokens/with-auth'
 
 // prettier-ignore
 export const metadata: Metadata = createMetadata({
@@ -20,6 +21,6 @@ export const metadata: Metadata = createMetadata({
     ],
 })
 
-export default function ComediansGroupsPage() {
-    return <ComediansGroups />
+export default async function ComediansGroupsPage() {
+    return withAuth({ render: ({ isAuth }) => <ComediansGroups isAuth={isAuth} /> })
 }

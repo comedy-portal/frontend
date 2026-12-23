@@ -60,17 +60,17 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
                     </section>
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-y-12 md:flex-row md:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
+                <div className="flex shrink-0 flex-col gap-y-12 sm:flex-row sm:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
                     <ImageWithFallback
                         src={assetsUrlBuilder('comedians', `${comedian.slug}.jpg`)}
                         alt={fullName}
                         width={368}
                         height={368}
                         preload
-                        className="aspect-square w-full rounded-lg md:size-75 lg:size-auto"
+                        className="aspect-square w-full rounded-lg sm:size-60 md:size-75 lg:size-auto"
                     />
 
-                    <div className="flex flex-col gap-y-6">
+                    <div className="flex min-w-0 flex-col gap-y-6 sm:flex-1">
                         <section className="space-y-6">
                             <h1 className="text-4xl font-semibold">
                                 {fullName}

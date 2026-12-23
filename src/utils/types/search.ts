@@ -1,4 +1,4 @@
-import { ComedianBase, GroupBase, PaginatedResponse } from '@/utils/types/common'
+import { ComedianBase, GroupBase, OwnDateMark, PaginatedResponse } from '@/utils/types/common'
 import { ContentEntity } from '@/utils/types/content'
 
 export type SearchContentItem = Pick<
@@ -11,4 +11,13 @@ export type SearchResult = {
     content: PaginatedResponse<SearchContentItem>
     comedians: PaginatedResponse<ComedianBase>
     groups: PaginatedResponse<GroupBase>
+}
+
+// Cards of the search page show whether the signed-in user is subscribed
+export type SearchComedian = ComedianBase & {
+    comedianSubscriptions?: OwnDateMark[]
+}
+
+export type SearchGroup = GroupBase & {
+    groupSubscriptions?: OwnDateMark[]
 }

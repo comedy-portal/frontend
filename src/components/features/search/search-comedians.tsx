@@ -1,6 +1,6 @@
 'use client'
 
-import { ComedianBase } from '@/utils/types/common'
+import { SearchComedian } from '@/utils/types/search'
 
 import { SearchAuthorsGrid } from './components/search-authors-grid'
 import { SearchSkeleton } from './components/search-skeleton'
@@ -14,8 +14,8 @@ type SearchComediansProps = {
 export const SearchComedians = ({ isAuth }: SearchComediansProps) => {
     const { query, isQueryValid, comedians } = useSearchPageQuery()
 
-    const renderComedianItems = (items: ComedianBase[]) => {
-        return <SearchAuthorsGrid items={items} type="comedians" />
+    const renderComedianItems = (items: SearchComedian[]) => {
+        return <SearchAuthorsGrid items={items} type="comedians" isAuth={isAuth} />
     }
 
     return (

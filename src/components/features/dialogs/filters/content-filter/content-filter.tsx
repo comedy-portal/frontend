@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 import {
     ContentFiltersState,
@@ -16,9 +17,10 @@ import { FilterDialog } from '../components/filter-dialog'
 
 type ContentFilterProps = {
     currentYear: number
+    isAuth: boolean
 }
 
-export const ContentFilter = ({ currentYear }: ContentFilterProps) => {
+export const ContentFilter = ({ currentYear, isAuth }: ContentFilterProps) => {
     const dialog = useDialog()
     const [initialFilters, setFiltersToUrl] = useQueryFilters(
         parseContentFiltersFromSearchParams,
@@ -36,6 +38,11 @@ export const ContentFilter = ({ currentYear }: ContentFilterProps) => {
     }
 
     const handleToggleNotWatched = () => {
+        if (!isAuth) {
+            dialog.open(<SignUp />)
+            return
+        }
+
         setFilters(prev => ({ ...prev, not_watched: !prev.not_watched }))
     }
 
@@ -66,7 +73,8 @@ export const ContentFilter = ({ currentYear }: ContentFilterProps) => {
 
             <FilterBySwitch
                 label="Скрыть просмотренные"
-                isChecked={filters.not_watched}
+                // The filter does nothing for a guest, even when a link turns it on
+                isChecked={isAuth ? filters.not_watched : false}
                 onChange={handleToggleNotWatched}
             />
             <hr className="border-gray-300" />

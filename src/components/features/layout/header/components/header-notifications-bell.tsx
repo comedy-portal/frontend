@@ -28,7 +28,7 @@ export const HeaderNotificationsBell = ({ onNavigate }: HeaderNotificationsBellP
         <Link
             href={NOTIFICATIONS_URL}
             aria-label={hasNew ? 'Уведомления, есть новые' : 'Уведомления'}
-            className="flex items-center justify-center rounded-lg text-gray-300 transition-colors hover:text-white lg:size-9"
+            className="touch-area relative flex items-center justify-center rounded-lg text-gray-300 transition-colors hover:text-white lg:size-9"
             onClick={onNavigate}
         >
             <div className="relative">

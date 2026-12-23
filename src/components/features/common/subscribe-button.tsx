@@ -1,16 +1,8 @@
-import { useState } from 'react'
-
 import { BellOffIcon, BellPlusIcon } from 'lucide-react'
 
-import { useRouter } from 'next/navigation'
-
-import { SignUp } from '@/components/features/auth/sign-up'
-import { useDialog } from '@/components/providers/dialog-provider'
-import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
-import { messages } from '@/messages'
 import { SubscriptionType } from '@/utils/enums/common'
-import { subscriptionsAPI } from '@/utils/redux/services/subscriptions/subscriptions.api'
+import { useToggleSubscription } from '@/utils/hooks/use-toggle-subscription'
 
 type SubscribeButtonProps = {
     id: number
@@ -20,38 +12,7 @@ type SubscribeButtonProps = {
 }
 
 export const SubscribeButton = ({ id, type, isActive, isAuth }: SubscribeButtonProps) => {
-    const dialog = useDialog()
-    const router = useRouter()
-    const toast = useToast()
-
-    const [isToggling, setIsToggling] = useState(false)
-
-    const [subscribe] = subscriptionsAPI.useSubscribeMutation()
-    const [unsubscribe] = subscriptionsAPI.useUnsubscribeMutation()
-
-    const handleToggleSubscription = async () => {
-        if (!isAuth) {
-            dialog.open(<SignUp />)
-            return
-        }
-
-        setIsToggling(true)
-
-        try {
-            if (isActive) {
-                await unsubscribe({ id, type }).unwrap()
-            } else {
-                await subscribe({ id, type }).unwrap()
-            }
-
-            router.refresh()
-        } catch (error) {
-            console.error('Failed to toggle the subscription', error)
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-        } finally {
-            setIsToggling(false)
-        }
-    }
+    const { toggleSubscription, isToggling } = useToggleSubscription({ id, type, isAuth, isSubscribed: isActive })
 
     return (
         <Button
@@ -59,7 +20,7 @@ export const SubscribeButton = ({ id, type, isActive, isAuth }: SubscribeButtonP
             variant="primary"
             disabled={isToggling}
             className="flex w-full items-center justify-center gap-x-2"
-            onClick={handleToggleSubscription}
+            onClick={toggleSubscription}
         >
             {isActive ? (
                 <>
