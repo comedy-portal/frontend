@@ -54,7 +54,7 @@ export default async function TopSpecialAllTimePage() {
                                         на&nbsp;основе оценок сообщества.
                                     </p>
                                     <p>
-                                        <Link href="/content/special?sort=rating_asc" className="link">
+                                        <Link href="/content/special?sort=rating_asc" className="link" target="_blank">
                                             Оценивайте выступления
                                         </Link>{' '}
                                         и&nbsp;влияйте на&nbsp;результаты.

@@ -1,3 +1,7 @@
+import { parseFact } from '@/utils/helpers/facts'
+
+import { FactsSectionPart } from './facts-section-part'
+
 type FactsSectionProps = {
     facts: string[]
 }
@@ -12,7 +16,11 @@ export const FactsSection = ({ facts }: FactsSectionProps) => {
             <h2 className="text-2xl font-semibold">Факты</h2>
             <ul className="list-disc space-y-2 pl-6">
                 {facts.map((fact, index) => (
-                    <li key={`fact-${index}`} dangerouslySetInnerHTML={{ __html: fact }} />
+                    <li key={`fact-${index}`}>
+                        {parseFact(fact).map((part, partIndex) => (
+                            <FactsSectionPart key={`fact-part-${partIndex}`} text={part.text} href={part.href} />
+                        ))}
+                    </li>
                 ))}
             </ul>
         </section>

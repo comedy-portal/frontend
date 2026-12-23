@@ -77,6 +77,7 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                                         <Link
                                             href={`/content/special?sort=rating_asc&min_year=${year}&max_year=${year}`}
                                             className="link"
+                                            target="_blank"
                                         >
                                             Оценивайте выступления
                                         </Link>{' '}

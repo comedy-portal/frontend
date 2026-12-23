@@ -6,11 +6,16 @@ import { buildContentTypeUrl } from '@/utils/helpers/urls'
 
 type ContentBlockTypeProps = {
     type: ContentType
+    shouldOpenInNewTab?: boolean
 }
 
-export const ContentBlockType = ({ type }: ContentBlockTypeProps) => {
+export const ContentBlockType = ({ type, shouldOpenInNewTab }: ContentBlockTypeProps) => {
     return (
-        <Link href={buildContentTypeUrl(type)} className="truncate py-0.5 hover:text-gray-950">
+        <Link
+            href={buildContentTypeUrl(type)}
+            className="truncate py-0.5 hover:text-gray-950"
+            target={shouldOpenInNewTab ? '_blank' : undefined}
+        >
             {getContentTypeLabel(type)}
         </Link>
     )

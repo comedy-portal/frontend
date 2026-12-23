@@ -1,9 +1,10 @@
 import { useFormik } from 'formik'
 import * as yup from 'yup'
 
+import Link from 'next/link'
+
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useSettings } from '@/components/providers/settings-provider'
-import { ExternalLink } from '@/components/ui/external-link'
 import { Button } from '@/components/ui/forms/button'
 import { Textarea } from '@/components/ui/forms/textarea'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
@@ -97,9 +98,9 @@ export const ReviewForm = ({ initialValues, isLoading, onSubmit }: ReviewFormPro
 
                 <p className="text-sm text-gray-500">
                     Рецензия должна соответствовать{' '}
-                    <ExternalLink href="/legal/terms-of-use" className="link">
+                    <Link href="/legal/terms-of-use" className="link" target="_blank">
                         правилам
-                    </ExternalLink>
+                    </Link>
                     .
                 </p>
             </div>

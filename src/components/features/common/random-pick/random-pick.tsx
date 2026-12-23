@@ -98,7 +98,7 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
                     </ContentCover>
                 </div>
             ) : (
-                <Link href={contentUrl} className="relative" target="_blank">
+                <Link href={contentUrl} className="relative">
                     <ImageWithFallback
                         src={image}
                         alt={content.name}
@@ -125,7 +125,6 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
                                     'line-clamp-1 text-lg font-semibold text-gray-700 hover:text-gray-950',
                                     isCard ? 'lg:text-2xl xl:line-clamp-2' : null,
                                 )}
-                                target="_blank"
                             >
                                 {content.name}
                             </Link>
@@ -152,7 +151,6 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
                         <Link
                             href={contentUrl}
                             className="flex h-10 items-center justify-center rounded-lg bg-gray-700 px-6 text-sm font-semibold text-white hover:bg-gray-950"
-                            target="_blank"
                         >
                             Подробнее
                         </Link>

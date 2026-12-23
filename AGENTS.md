@@ -83,6 +83,7 @@ src/
 - The cover of a content page and of the random pick on the home page (`features/common/content-cover`) does the first thing the links allow (`getContentPlayback` in `services/content`): plays the YouTube video or playlist in its place, plays the VK video, opens the only other link in a new tab, or opens the `ContentSources` dialog when there are several. With nothing to open it has no button. VK playlists, channels and YouTube videos with embedding turned off are links; private and deleted YouTube videos are not offered. The player loads only after a click. The random pick comes to the browser from the API, so it asks this site for the playback (`GET /api/content/<id>/playback`).
 - Whether a YouTube video is available is checked on the server through oEmbed (`services/youtube`) and cached for all visitors with `unstable_cache`: a week for an available video, a day for an unavailable one. When YouTube does not answer, the video counts as available and nothing is cached. VK videos are not checked.
 - The metadata of every content page uses «смотреть онлайн» and «бесплатно» (the owner's decision: each page links to the source of the video); only pages with the player say that the video plays on Камеди Портал, the others say where to watch it.
+- Security headers are in `next.config.ts`. Only Yandex Metrika may show the site in a frame (its click maps and Webvisor need it).
 - URLs are built with `utils/helpers/urls.ts`; the content type in `/content/<type>/<id>` is canonicalized with a 308 redirect, `/content/SPECIAL` redirects to `/content/special`.
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
 - Content that must be indexed is rendered on the server and stays in the DOM (FAQ uses `<details>`, not conditional rendering).
@@ -178,6 +179,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - A component variable that holds another component is named `…Component` (`IconComponent`).
 - Reuse `components/ui/` and `components/features/common/` before adding a second component with the same purpose. Component names are unique across the project.
 - Navigation: `next/link` for links, `useRouter()` from `next/navigation` for navigation after an action. Internal links are built with `utils/helpers/urls.ts`; external links use `ExternalLink` (`target="_blank"` with `rel="noopener noreferrer"`).
+- New tabs (the owner's decision): a card opens in a new tab only where the visitor may come back to a list and would lose its loaded pages and scroll position; everywhere else links open in the same tab, which is the default of the shared cards (`ContentBlock`, `ContentBlockRow`, `ComedianBlock`). `shouldOpenInNewTab` is passed only in the content catalog (every link except the category and the year of a card), the tops (every link of a block) and the lists of comedians and groups. The search, the random pick, the profile and the notifications open everything in the same tab. A link to another site always opens in a new tab (the links blocks, facts, blog articles, the footer, the content cover, the Tripadvancer banner), and a text link there is `ExternalLink` with its icon; brand icons, the cover and the banner have no extra icon. Also in a new tab: the links inside forms, so the typed text is not lost (the review rules, the content formats, the legal pages in the sign in form). A link to a page of this site has no icon even when it opens in a new tab; in facts, where addresses are absolute, `getSitePath` (`helpers/urls.ts`) tells such links apart. A dialog closes when its link opens in the same tab (`Dialog`).
 
 ### Styles (Tailwind)
 
@@ -201,6 +203,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - A primitive that wraps a DOM element accepts its attributes and spreads them first; the rest object is named after the element (`inputProps`, `buttonProps`), and the primitive's own handlers call the caller's handler too.
 - Buttons that start a request pass `isLoading` to `Button` (a spinner, the button is disabled and `aria-busy`), not only `disabled`; `Confirmation` does this for its confirm button.
 - Values known only in the browser (the visitor's geo, persisted state, `window`) are read after hydration: `useIsClient()` or `useIsRehydrated()`, so the first client render matches the server HTML.
+- Texts from the API are never rendered as HTML: facts go through `parseFact` (`helpers/facts.ts`), which keeps only links.
 - Accessibility: clickable elements are `<button type="button">` or links, never `div onClick`; `Button` defaults to `type="button"`. Icon-only buttons and links have an `aria-label`. Interactive primitives set `aria-*` state when relevant (`aria-pressed`, `aria-expanded`, `aria-invalid`, `aria-checked`). Decorative images have an empty `alt`.
 - Unused props and variants are removed rather than kept "just in case".
 
@@ -253,6 +256,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 ## Packages
 
 - `supertokens-node` and `supertokens-web-js` are pinned to the versions that match the SuperTokens core: do not update them. `supertokens-node` is not imported by the frontend; it is kept on purpose until the owner decides.
+- `overrides` in `package.json` replace vulnerable versions of `nodemailer` (in `supertokens-node`) and `serialize-javascript` (in `next-pwa`). Remove an override once its parent package asks for a fixed version itself.
 - ESLint stays on 9 and TypeScript on 6 until `eslint-config-next` and its plugins support ESLint 10 / TypeScript 7.
 - `next-pwa` 5 is unmaintained (it forces webpack and brings old Workbox with audit warnings); replacing it with Serwist is a separate task.
 - Types for `next-pwa` are declared in `src/types/next-pwa.d.ts` (`@types/next-pwa` pulled in a whole copy of next@13).

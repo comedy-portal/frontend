@@ -15,9 +15,10 @@ type ContentBlockRowProps = {
     position?: number
     author?: AuthorLink
     isAuth: boolean
+    shouldOpenInNewTab?: boolean
 }
 
-export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBlockRowProps) => {
+export const ContentBlockRow = ({ content, position, author, isAuth, shouldOpenInNewTab }: ContentBlockRowProps) => {
     const contentUrl = buildContentUrl(content.type, content.id)
     const myRating = content.reviews?.[0]?.mark
     const description = content.metaInfo?.description
@@ -28,7 +29,7 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                 <ContentBlockRatings avgRating={content.rating?.avgRating ?? 0} myRating={myRating} isOverlay />
             </div>
 
-            <Link href={contentUrl} className="shrink-0" target="_blank">
+            <Link href={contentUrl} className="shrink-0" target={shouldOpenInNewTab ? '_blank' : undefined}>
                 <ImageWithFallback
                     src={content.contentImages[0]?.url ?? ''}
                     alt={content.name}
@@ -42,13 +43,15 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                 <div className="flex flex-col gap-y-2">
                     <div className="flex justify-between">
                         <div className="flex flex-col">
-                            {author ? <ContentBlockAuthor author={author} /> : null}
+                            {author ? (
+                                <ContentBlockAuthor author={author} shouldOpenInNewTab={shouldOpenInNewTab} />
+                            ) : null}
 
                             <Link
                                 href={contentUrl}
                                 title={content.name}
                                 className="line-clamp-1 text-base font-semibold text-gray-700 hover:text-gray-950 lg:text-lg"
-                                target="_blank"
+                                target={shouldOpenInNewTab ? '_blank' : undefined}
                             >
                                 {position ? `${position}. ${content.name}` : content.name}
                             </Link>
@@ -63,7 +66,12 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                 </div>
 
                 <div className="flex items-center justify-between gap-x-4">
-                    <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
+                    <ContentBlockMeta
+                        type={content.type}
+                        year={content.year}
+                        duration={content.duration}
+                        shouldOpenInNewTab={shouldOpenInNewTab}
+                    />
 
                     <ContentBlockBookmark
                         contentId={content.id}

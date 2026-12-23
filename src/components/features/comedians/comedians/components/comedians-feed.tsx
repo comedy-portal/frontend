@@ -55,6 +55,7 @@ export const ComediansFeed = ({ isAuth }: ComediansFeedProps) => {
                         isAgent={item.isAgent}
                         isAuth={isAuth}
                         isSubscribed={(item.comedianSubscriptions?.length ?? 0) > 0}
+                        shouldOpenInNewTab
                     />
                 ))}
             </div>

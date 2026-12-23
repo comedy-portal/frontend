@@ -47,7 +47,6 @@ export const UserReviewsFeedItem = ({ review, isAuth, isMyReview, canComplain }:
                     <Link
                         href={contentUrl}
                         className="line-clamp-1 max-h-6 font-semibold break-all text-gray-700 hover:text-gray-950"
-                        target="_blank"
                     >
                         {review.content.name}
                         {review.content.year ? ` (${review.content.year})` : null}
