@@ -7,7 +7,7 @@ import { BlogArticle } from '@/utils/types/blog'
 // prettier-ignore
 export const randomPickArticle: BlogArticle = {
     slug: 'random-pick',
-    date: '2026-12-21',
+    date: '2026-12-23',
 
     preview: {
         title: 'Что посмотреть сегодня? Камеди Портал выберет за Вас',
@@ -48,6 +48,10 @@ export const randomPickArticle: BlogArticle = {
                     <strong>«Что посмотреть сегодня?»</strong>. В&nbsp;нём одно случайное выступление или шоу
                     из&nbsp;всего каталога. Сюда попадает только то, чему зрители поставили высокую оценку, поэтому
                     смело берите первое, что выпало.
+                </p>
+                <p>
+                    Если видео есть на&nbsp;YouTube или VK, его можно посмотреть прямо в&nbsp;этом блоке. Нажмите
+                    на&nbsp;обложку, и&nbsp;оно начнётся.
                 </p>
                 <p>
                     Не&nbsp;подошло? Нажмите <strong>«Ещё вариант»</strong>, и&nbsp;сайт предложит что-то другое.

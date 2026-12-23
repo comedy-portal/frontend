@@ -52,7 +52,7 @@ export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedIt
             <button
                 type="button"
                 aria-label="Изменить рецензию"
-                className="cursor-pointer text-xs text-gray-300 hover:text-gray-950"
+                className="touch-area relative cursor-pointer text-xs text-gray-300 hover:text-gray-950"
                 onClick={handleOpenReviewUpdateDialog}
             >
                 <SquarePenIcon />
@@ -60,7 +60,7 @@ export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedIt
             <button
                 type="button"
                 aria-label="Удалить рецензию"
-                className="cursor-pointer text-xs text-gray-300 hover:text-gray-950"
+                className="touch-area relative cursor-pointer text-xs text-gray-300 hover:text-gray-950"
                 onClick={handleOpenDeleteConfirmationDialog}
             >
                 <TrashIcon />

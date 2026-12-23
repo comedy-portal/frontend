@@ -23,7 +23,7 @@ export const RandomPickButton = ({ params, emptyText }: RandomPickButtonProps) =
         <button
             type="button"
             aria-label="Случайный выбор"
-            className="flex cursor-pointer items-center gap-x-1.5 text-gray-700 hover:text-gray-950"
+            className="touch-area relative flex cursor-pointer items-center gap-x-1.5 text-gray-700 hover:text-gray-950"
             onClick={handleOpenRandomPickDialog}
         >
             <DicesIcon aria-hidden />

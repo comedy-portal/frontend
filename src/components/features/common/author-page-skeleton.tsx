@@ -26,10 +26,10 @@ export const AuthorPageSkeleton = () => {
                     </div>
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-y-12 md:flex-row md:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
-                    <div className="aspect-square w-full rounded-lg bg-gray-200 md:size-75 lg:size-auto" />
+                <div className="flex shrink-0 flex-col gap-y-12 sm:flex-row sm:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
+                    <div className="aspect-square w-full rounded-lg bg-gray-200 sm:size-60 md:size-75 lg:size-auto" />
 
-                    <div className="flex flex-col gap-y-6 md:flex-1">
+                    <div className="flex min-w-0 flex-col gap-y-6 sm:flex-1">
                         <div className="space-y-6">
                             <TextSkeleton size="4xl" className="w-3/4" />
                             <div>

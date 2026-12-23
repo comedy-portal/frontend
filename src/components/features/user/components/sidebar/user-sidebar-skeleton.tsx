@@ -5,8 +5,8 @@ const STATS_QTY = 3
 
 export const UserSidebarSkeleton = () => {
     return (
-        <Skeleton className="flex flex-col gap-y-6">
-            <div className="relative space-y-6 rounded-2xl bg-white p-12 lg:px-6 xl:px-12">
+        <Skeleton className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:items-start lg:grid-cols-1">
+            <div className="relative space-y-6 rounded-2xl bg-white px-6 py-12 xl:px-12">
                 <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
 
                 <div className="flex flex-col items-center space-y-4">
@@ -27,6 +27,8 @@ export const UserSidebarSkeleton = () => {
 
                 <div className="absolute -bottom-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
             </div>
+
+            <div className="hidden h-40 rounded-lg bg-gray-200 sm:block lg:hidden" />
         </Skeleton>
     )
 }

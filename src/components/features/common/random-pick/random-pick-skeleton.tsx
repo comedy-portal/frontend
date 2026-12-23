@@ -10,10 +10,10 @@ type RandomPickSkeletonProps = {
 export const RandomPickSkeleton = ({ variant = 'card' }: RandomPickSkeletonProps) => {
     if (variant === 'card') {
         return (
-            <Skeleton className="flex flex-col gap-4 rounded-lg bg-gray-200 p-4 md:flex-row md:gap-6 lg:gap-8 lg:p-6">
+            <Skeleton className="flex flex-col rounded-lg bg-gray-200 md:flex-row md:gap-6 md:p-4 lg:gap-8 lg:p-6">
                 <div className="aspect-video w-full shrink-0 md:w-1/2" />
                 {/* The texts and the buttons, which are in one row from `sm` */}
-                <div className="h-73 sm:h-60 lg:h-71" />
+                <div className="h-80 sm:h-67 md:h-60 lg:h-71" />
             </Skeleton>
         )
     }

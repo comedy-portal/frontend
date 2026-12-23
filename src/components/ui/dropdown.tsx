@@ -37,7 +37,7 @@ export const Dropdown = ({ activeOption, items }: DropdownProps) => {
             <button
                 type="button"
                 aria-expanded={isOpen}
-                className="flex cursor-pointer items-center gap-x-1"
+                className="touch-area relative flex cursor-pointer items-center gap-x-1"
                 onClick={handleToggleMenu}
             >
                 {activeOption}
