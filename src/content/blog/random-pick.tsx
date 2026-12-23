@@ -64,7 +64,7 @@ export const randomPickArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">В&nbsp;каталоге</h2>
                 <p>
                     Если Вы&nbsp;уже знаете, чего примерно хочется, загляните
-                    в&nbsp;<Link href="/content" className="link">каталог</Link>. Рядом с&nbsp;фильтрами там есть кнопка{' '}
+                    в&nbsp;<Link href="/content" className="link">каталог</Link>. Рядом с&nbsp;фильтрами есть кнопка{' '}
                     <strong>«Случайный выбор»</strong> с&nbsp;игральным кубиком. На&nbsp;телефоне от&nbsp;неё остаётся
                     только кубик.
                 </p>
