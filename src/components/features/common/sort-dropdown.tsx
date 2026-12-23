@@ -16,7 +16,7 @@ export const SortDropdown = <T extends string>({ options, value, onChange }: Sor
 
     return (
         <Dropdown
-            activeOption={activeOption.label}
+            label={activeOption.label}
             items={options.map(option => ({ label: option.label, onClick: () => onChange(option.value) }))}
         />
     )

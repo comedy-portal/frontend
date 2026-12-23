@@ -16,6 +16,17 @@
     }
 }
 
+/* Grows the area a finger can hit around a small icon or text button without moving anything; the button must be positioned */
+@utility touch-area {
+    @media (pointer: coarse) {
+        &::after {
+            content: '';
+            position: absolute;
+            inset: calc(var(--spacing) * -2);
+        }
+    }
+}
+
 html {
     color: var(--color-gray-950);
 }

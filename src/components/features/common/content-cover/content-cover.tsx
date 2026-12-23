@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { ReactNode, useEffect, useRef, useState } from 'react'
+
+import classNames from 'classnames'
 
 import Link from 'next/link'
 
@@ -11,19 +13,24 @@ import { ContentPlayback } from '@/utils/types/content'
 
 import { ContentCoverPlayIcon } from './content-cover-play-icon'
 
-const OVERLAY_CLASSES = 'group absolute inset-0 flex cursor-pointer items-center justify-center rounded-lg'
+const OVERLAY_CLASSES = 'group absolute inset-0 flex cursor-pointer items-center justify-center'
 
 type ContentCoverProps = {
+    // Shown on the image and gone once the video plays
+    children?: ReactNode
     name: string
     image: string
-    playback: ContentPlayback
+    // Unknown while it is being checked, then there is no button yet
+    playback?: ContentPlayback
+    shouldPreload?: boolean
+    className?: string
 }
 
 // The player loads only after a click: it is heavy and starts collecting data about the visitor
-export const ContentCover = ({ name, image, playback }: ContentCoverProps) => {
+export const ContentCover = ({ children, name, image, playback, shouldPreload, className }: ContentCoverProps) => {
     const dialog = useDialog()
     const playerRef = useRef<HTMLIFrameElement>(null)
-    const links = useVisibleLinks(playback.type === 'links' ? playback.links : [])
+    const links = useVisibleLinks(playback?.type === 'links' ? playback.links : [])
 
     const [isPlaying, setIsPlaying] = useState(false)
 
@@ -45,7 +52,7 @@ export const ContentCover = ({ name, image, playback }: ContentCoverProps) => {
         dialog.open(<ContentSources name={name} links={links} />)
     }
 
-    if (playback.type === 'player' && isPlaying) {
+    if (playback?.type === 'player' && isPlaying) {
         return (
             <iframe
                 ref={playerRef}
@@ -55,7 +62,7 @@ export const ContentCover = ({ name, image, playback }: ContentCoverProps) => {
                 // YouTube refuses to play a video when it does not get the address of the site
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
-                className="aspect-video w-full rounded-lg bg-gray-950"
+                className={classNames('aspect-video w-full bg-gray-950', className)}
             />
         )
     }
@@ -67,16 +74,18 @@ export const ContentCover = ({ name, image, playback }: ContentCoverProps) => {
                 alt={name}
                 width={800}
                 height={450}
-                preload
-                className="aspect-video w-full rounded-lg object-cover"
+                preload={shouldPreload}
+                className={classNames('aspect-video w-full object-cover align-top', className)}
             />
 
-            {playback.type === 'player' || links.length > 1 ? (
+            {children}
+
+            {playback?.type === 'player' || links.length > 1 ? (
                 <button
                     type="button"
                     aria-label={label}
                     className={OVERLAY_CLASSES}
-                    onClick={playback.type === 'player' ? handlePlay : handleOpenSourcesDialog}
+                    onClick={playback?.type === 'player' ? handlePlay : handleOpenSourcesDialog}
                 >
                     <ContentCoverPlayIcon />
                 </button>

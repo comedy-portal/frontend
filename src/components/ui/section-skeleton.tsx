@@ -5,7 +5,7 @@ export const SectionSkeleton = () => {
     return (
         <div className="space-y-2">
             <TextSkeleton className="w-28" />
-            <TextSkeleton className="w-44" />
+            <TextSkeleton className="w-44 max-w-full" />
         </div>
     )
 }

@@ -6,7 +6,7 @@ const CONTENT_QTY = 5
 export const TopContentFeedSkeleton = () => {
     return (
         <Skeleton>
-            <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:block lg:space-y-3">
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:block lg:space-y-3">
                 {Array.from({ length: CONTENT_QTY }).map((_, index) => (
                     <li key={`top-content-feed-skeleton-${index}`}>
                         <ContentBlockRowSkeleton />

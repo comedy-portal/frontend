@@ -1,3 +1,4 @@
+import { RandomPick } from '@/components/features/common/random-pick/random-pick'
 import { Order } from '@/utils/enums/common'
 import { ContentSortBy } from '@/utils/redux/services/content/content.types'
 
@@ -28,6 +29,14 @@ export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
                         <LandingTrendsFeed isAuth={isAuth} />
                     </section>
 
+                    <section className="flex flex-col gap-y-6">
+                        <h2 className="text-2xl font-semibold">Что посмотреть сегодня?</h2>
+                        <RandomPick
+                            params={{ high_rated: true, not_watched: isAuth }}
+                            emptyText="Подходящих выступлений пока нет. Попробуйте зайти позже."
+                        />
+                    </section>
+
                     <LandingBlock title="Последние релизы" moreTitle="Посмотреть все" url="/content?sort=date_desc">
                         <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
@@ -55,7 +64,7 @@ export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
                     </LandingBlock>
 
                     <LandingBlock title="Комики" moreTitle="Все комики" url="/comedians">
-                        <LandingComediansFeed />
+                        <LandingComediansFeed isAuth={isAuth} />
                     </LandingBlock>
 
                     <LandingBlock title="Блог" moreTitle="Все статьи" url="/blog">

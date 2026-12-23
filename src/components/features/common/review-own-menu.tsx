@@ -6,15 +6,16 @@ import { ReviewUpdate } from '@/components/features/dialogs/reviews-form/review-
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Confirmation } from '@/components/ui/confirmation'
+import { Dropdown } from '@/components/ui/dropdown'
 import { messages } from '@/messages'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 
-type UserReviewsFeedItemControlsProps = {
+type ReviewOwnMenuProps = {
     id: number
     contentId: number
 }
 
-export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedItemControlsProps) => {
+export const ReviewOwnMenu = ({ id, contentId }: ReviewOwnMenuProps) => {
     const dialog = useDialog()
     const router = useRouter()
     const toast = useToast()
@@ -48,23 +49,13 @@ export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedIt
     }
 
     return (
-        <div className="flex items-center justify-start gap-x-4">
-            <button
-                type="button"
-                aria-label="Изменить рецензию"
-                className="cursor-pointer text-xs text-gray-300 hover:text-gray-950"
-                onClick={handleOpenReviewUpdateDialog}
-            >
-                <SquarePenIcon />
-            </button>
-            <button
-                type="button"
-                aria-label="Удалить рецензию"
-                className="cursor-pointer text-xs text-gray-300 hover:text-gray-950"
-                onClick={handleOpenDeleteConfirmationDialog}
-            >
-                <TrashIcon />
-            </button>
-        </div>
+        <Dropdown
+            label="Действия с рецензией"
+            items={[
+                { label: 'Редактировать', IconComponent: SquarePenIcon, onClick: handleOpenReviewUpdateDialog },
+                { label: 'Удалить', IconComponent: TrashIcon, onClick: handleOpenDeleteConfirmationDialog },
+            ]}
+            variant="icon"
+        />
     )
 }

@@ -8,7 +8,7 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
     return (
         <div className="flex flex-col gap-y-8">
             <div className="space-y-4">
-                <p className="text-gray-500">Дата последнего обновления: 22 декабря 2026 года.</p>
+                <p className="text-gray-500">Дата последнего обновления: 23 декабря 2026 года.</p>
                 <p>
                     Настоящая Политика конфиденциальности объясняет, какие данные мы&nbsp;собираем,
                     как&nbsp;мы&nbsp;их&nbsp;используем и&nbsp;какие права вы&nbsp;имеете как&nbsp;пользователь сервиса
@@ -108,10 +108,10 @@ export const LegalPrivacyPolicy = ({ supportEmail }: LegalPrivacyPolicyProps) =>
                     и&nbsp;недавние запросы.
                 </p>
                 <p>
-                    На&nbsp;страницах выступлений можно посмотреть видео в&nbsp;плеере YouTube или VK.
-                    Он&nbsp;загружается, только когда вы&nbsp;нажимаете на&nbsp;обложку. После этого YouTube (компания
-                    Google) или VK получает ваш IP-адрес, данные о&nbsp;браузере и&nbsp;просмотре и&nbsp;обрабатывает
-                    их&nbsp;по&nbsp;своей политике конфиденциальности.
+                    На&nbsp;главной и&nbsp;на&nbsp;страницах выступлений можно посмотреть видео в&nbsp;плеере YouTube
+                    или VK. Он&nbsp;загружается, только когда вы&nbsp;нажимаете на&nbsp;обложку. После этого YouTube
+                    (компания Google) или VK получает ваш IP-адрес, данные о&nbsp;браузере и&nbsp;просмотре
+                    и&nbsp;обрабатывает их&nbsp;по&nbsp;своей политике конфиденциальности.
                 </p>
                 <p>
                     Вы&nbsp;можете запретить cookies в&nbsp;настройках браузера, но&nbsp;тогда вход в&nbsp;Сервис

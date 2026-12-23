@@ -1,5 +1,6 @@
 'use client'
 
+import { ContentCover } from '@/components/features/common/content-cover/content-cover'
 import { FactsSection } from '@/components/features/common/facts-section'
 import { Share } from '@/components/features/common/share'
 import { AwardsTopSpecial } from '@/components/ui/awards-top-special'
@@ -15,7 +16,6 @@ import { ContentEntity, ContentPlayback } from '@/utils/types/content'
 
 import { ContentAddToWatchList } from './components/content-add-to-watch-list'
 import { ContentAuthors } from './components/content-authors'
-import { ContentCover } from './components/content-cover'
 import { ContentDate } from './components/content-date'
 import { ContentDuration } from './components/content-duration'
 import { ContentMyRating } from './components/content-my-rating'
@@ -45,53 +45,68 @@ export const Content = ({ contentId, initialData, playback, activeUserId, isAuth
         <div className="wrapper space-y-12 pt-12 pb-24">
             <BackLink href={buildContentTypeUrl(content.type)}>{getContentTypeBackLabel(content.type)}</BackLink>
 
-            {/* Phones show the image, the side column and the texts one under another; from `sm` the side column stands on the right */}
-            <div className="grid gap-x-12 gap-y-6 sm:grid-cols-[minmax(0,1fr)_--spacing(92)] sm:grid-rows-[auto_1fr] sm:gap-y-12">
-                <ContentCover name={content.name} image={content.contentImages[0]?.url ?? ''} playback={playback} />
+            {/* Phones and tablets show the image, the side column and the texts one under another, and tablets split the side
+                column in two; from `lg` it stands on the right */}
+            <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_--spacing(75)] lg:grid-rows-[auto_1fr] lg:gap-y-12 xl:grid-cols-[minmax(0,1fr)_--spacing(92)]">
+                <ContentCover
+                    name={content.name}
+                    image={content.contentImages[0]?.url ?? ''}
+                    playback={playback}
+                    shouldPreload
+                    className="rounded-lg"
+                />
 
-                <div className="flex min-w-0 flex-col gap-y-6 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+                <div className="flex min-w-0 flex-col gap-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                     <h1 className="text-4xl font-semibold">{content.name}</h1>
 
-                    <RatingBar value={content.rating?.avgRating ?? 0} caption="Общий рейтинг" />
+                    <div className="grid gap-6 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-1">
+                        <div className="flex min-w-0 flex-col gap-y-6">
+                            <RatingBar value={content.rating?.avgRating ?? 0} caption="Общий рейтинг" />
 
-                    {isUserDataLoading ? (
-                        <Skeleton className="flex flex-col gap-y-6">
-                            <ContentUserDataSkeleton />
-                        </Skeleton>
-                    ) : (
-                        <>
-                            <ContentMyRating contentId={content.id} review={myReview} isAuth={isAuth} />
-                            <ContentReviewButton contentId={content.id} review={myReview} isAuth={isAuth} />
-                        </>
-                    )}
+                            {isUserDataLoading ? (
+                                <Skeleton className="flex flex-col gap-y-6">
+                                    <ContentUserDataSkeleton />
+                                </Skeleton>
+                            ) : (
+                                <>
+                                    <ContentMyRating contentId={content.id} review={myReview} isAuth={isAuth} />
+                                    <ContentReviewButton contentId={content.id} review={myReview} isAuth={isAuth} />
+                                </>
+                            )}
 
-                    <Share
-                        title={content.name}
-                        text={content.metaInfo?.description}
-                        url={buildAbsoluteUrl(buildContentUrl(content.type, content.id))}
-                    />
+                            <Share
+                                title={content.name}
+                                text={content.metaInfo?.description}
+                                url={buildAbsoluteUrl(buildContentUrl(content.type, content.id))}
+                            />
+                        </div>
 
-                    {content.awards.length > 0 ? <AwardsTopSpecial name={content.awards[0].name} /> : null}
+                        <div className="flex min-w-0 flex-col gap-y-6">
+                            {content.awards.length > 0 ? <AwardsTopSpecial name={content.awards[0].name} /> : null}
 
-                    <ContentAuthors comedians={content.comedians} group={content.group} />
-                    <ContentTypeLink type={content.type} />
-                    <ContentDate month={content.month} year={content.year} />
-                    {content.duration ? <ContentDuration duration={content.duration} /> : null}
+                            <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-1">
+                                <ContentAuthors comedians={content.comedians} group={content.group} />
+                                <ContentTypeLink type={content.type} />
+                                <ContentDate month={content.month} year={content.year} />
+                                {content.duration ? <ContentDuration duration={content.duration} /> : null}
+                            </div>
 
-                    <LinksBlock caption="Где посмотреть" links={content.metaInfo?.links ?? []} />
+                            <LinksBlock caption="Где посмотреть" links={content.metaInfo?.links ?? []} />
 
-                    {isUserDataLoading ? (
-                        <Skeleton className="h-12 rounded-lg bg-gray-200" />
-                    ) : (
-                        <ContentAddToWatchList
-                            contentId={content.id}
-                            isAuth={isAuth}
-                            isInWatchlist={(content.watchlists?.length ?? 0) > 0}
-                        />
-                    )}
+                            {isUserDataLoading ? (
+                                <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                            ) : (
+                                <ContentAddToWatchList
+                                    contentId={content.id}
+                                    isAuth={isAuth}
+                                    isInWatchlist={(content.watchlists?.length ?? 0) > 0}
+                                />
+                            )}
+                        </div>
+                    </div>
                 </div>
 
-                <div className="mt-6 flex min-w-0 flex-col gap-y-12 sm:col-start-1 sm:row-start-2 sm:mt-0">
+                <div className="mt-6 flex min-w-0 flex-col gap-y-12 lg:col-start-1 lg:row-start-2 lg:mt-0">
                     {content.metaInfo?.description ? (
                         <section className="space-y-6">
                             <h2 className="text-2xl font-semibold">Описание</h2>

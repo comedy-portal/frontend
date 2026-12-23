@@ -66,7 +66,11 @@ export const SearchAll = ({ isAuth }: SearchAllProps) => {
                         comediansPage.total > AUTHORS_PREVIEW_QTY ? buildSearchUrl(query, 'comedians') : undefined
                     }
                 >
-                    <SearchAuthorsGrid items={comediansPage.items.slice(0, AUTHORS_PREVIEW_QTY)} type="comedians" />
+                    <SearchAuthorsGrid
+                        items={comediansPage.items.slice(0, AUTHORS_PREVIEW_QTY)}
+                        type="comedians"
+                        isAuth={isAuth}
+                    />
                 </SearchSection>
             ) : null}
 
@@ -76,7 +80,11 @@ export const SearchAll = ({ isAuth }: SearchAllProps) => {
                     total={groupsPage.total}
                     moreHref={groupsPage.total > AUTHORS_PREVIEW_QTY ? buildSearchUrl(query, 'groups') : undefined}
                 >
-                    <SearchAuthorsGrid items={groupsPage.items.slice(0, AUTHORS_PREVIEW_QTY)} type="groups" />
+                    <SearchAuthorsGrid
+                        items={groupsPage.items.slice(0, AUTHORS_PREVIEW_QTY)}
+                        type="groups"
+                        isAuth={isAuth}
+                    />
                 </SearchSection>
             ) : null}
         </div>

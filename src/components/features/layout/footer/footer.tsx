@@ -38,8 +38,8 @@ export const Footer = ({ settings, isAuth }: FooterProps) => {
             <FooterSubmitContent isAuth={isAuth} />
 
             <div className="wrapper py-10 lg:py-14">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12">
-                    <div className="col-span-2 space-y-5 lg:col-span-1">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] lg:gap-x-12">
+                    <div className="col-span-2 space-y-5 sm:col-span-3 lg:col-span-1">
                         {/* The logo fills its parent's height, as in the header */}
                         <div className="h-7">
                             <SiteLogo iconSize={28} />

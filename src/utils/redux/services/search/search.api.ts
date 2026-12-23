@@ -31,6 +31,7 @@ export const searchAPI = api.injectEndpoints({
                 url: 'search/comedians',
                 params: { ...queryArg, offset: pageParam },
             }),
+            providesTags: () => [{ type: 'Comedians', id: 'SEARCH' }],
         }),
         searchGroups: build.infiniteQuery<SearchGroupsResponse, SearchParams, number>({
             infiniteQueryOptions: OFFSET_PAGINATION,
@@ -38,6 +39,7 @@ export const searchAPI = api.injectEndpoints({
                 url: 'search/groups',
                 params: { ...queryArg, offset: pageParam },
             }),
+            providesTags: () => [{ type: 'Groups', id: 'SEARCH' }],
         }),
     }),
     overrideExisting: false,

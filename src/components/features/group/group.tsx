@@ -58,17 +58,17 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                     </section>
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-y-12 md:flex-row md:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
+                <div className="flex shrink-0 flex-col gap-y-12 sm:flex-row sm:gap-x-6 lg:w-75 lg:flex-col xl:w-92">
                     <ImageWithFallback
                         src={assetsUrlBuilder('groups', `${group.slug}.jpg`)}
                         alt={group.name}
                         width={368}
                         height={368}
                         preload
-                        className="aspect-square w-full rounded-lg md:size-75 lg:size-auto"
+                        className="aspect-square w-full rounded-lg sm:size-60 md:size-75 lg:size-auto"
                     />
 
-                    <div className="flex flex-col gap-y-6">
+                    <div className="flex min-w-0 flex-col gap-y-6 sm:flex-1">
                         <section className="space-y-6">
                             <h1 className="text-4xl font-semibold">{group.name}</h1>
                             {group.metaInfo?.description ? (
@@ -76,7 +76,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             ) : null}
                         </section>
 
-                        <div className="flex flex-col gap-y-6 md:flex-row md:gap-x-12 lg:flex-col lg:gap-x-0">
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
                             <section className="space-y-2">
                                 <h2 className="font-semibold">Участники</h2>
                                 {group.comedians.map(comedian => (
@@ -90,7 +90,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
 
                             <LinksBlock caption="Ссылки" links={group.metaInfo?.links ?? []} />
 
-                            <div className="flex flex-col gap-y-6">
+                            <div className="flex flex-col gap-y-6 sm:col-span-2 lg:col-span-1">
                                 {isUserDataLoading ? (
                                     <Skeleton className="h-12 rounded-lg bg-gray-200" />
                                 ) : (

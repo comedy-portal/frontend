@@ -49,7 +49,7 @@ export const TripadvancerBanner = () => {
             <button
                 type="button"
                 aria-label="Закрыть"
-                className="absolute top-2 right-2 h-4 w-4 cursor-pointer text-white lg:top-1/2 lg:right-4 lg:-translate-y-1/2"
+                className="touch-area absolute top-2 right-2 h-4 w-4 cursor-pointer text-white lg:top-1/2 lg:right-4 lg:-translate-y-1/2"
                 onClick={handleCloseBanner}
             >
                 <XIcon size={16} />

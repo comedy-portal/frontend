@@ -1,6 +1,6 @@
-import { ComedianBase, GroupBase, PaginatedResponse } from '@/utils/types/common'
+import { PaginatedResponse } from '@/utils/types/common'
 import { ContentEntity } from '@/utils/types/content'
-import { SearchResult } from '@/utils/types/search'
+import { SearchComedian, SearchGroup, SearchResult } from '@/utils/types/search'
 
 export type SearchParams = {
     query: string
@@ -8,5 +8,5 @@ export type SearchParams = {
 
 export type SearchResponse = SearchResult
 export type SearchContentResponse = PaginatedResponse<ContentEntity>
-export type SearchComediansResponse = PaginatedResponse<ComedianBase>
-export type SearchGroupsResponse = PaginatedResponse<GroupBase>
+export type SearchComediansResponse = PaginatedResponse<SearchComedian>
+export type SearchGroupsResponse = PaginatedResponse<SearchGroup>

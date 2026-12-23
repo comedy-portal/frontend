@@ -1,85 +1,63 @@
-import { useState } from 'react'
-
-import { BellOffIcon } from 'lucide-react'
-
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 
-import { useToast } from '@/components/providers/toast-provider'
-import { Button } from '@/components/ui/forms/button'
+import { SubscriptionBell } from '@/components/features/common/subscription-bell'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
-import { messages } from '@/messages'
 import { SubscriptionType } from '@/utils/enums/common'
-import { AssetCategory, assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
-import { buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
-import { subscriptionsAPI } from '@/utils/redux/services/subscriptions/subscriptions.api'
-
-const ASSET_CATEGORY_BY_SUBSCRIPTION_TYPE: Record<SubscriptionType, AssetCategory> = {
-    [SubscriptionType.COMEDIAN]: 'comedians',
-    [SubscriptionType.GROUP]: 'groups',
-}
-
-const URL_BUILDER_BY_SUBSCRIPTION_TYPE: Record<SubscriptionType, (slug: string) => string> = {
-    [SubscriptionType.COMEDIAN]: buildComedianUrl,
-    [SubscriptionType.GROUP]: buildGroupUrl,
-}
+import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { pluralizeRu } from '@/utils/helpers/plural'
+import { buildComedianUrl, buildContentUrl, buildGroupUrl } from '@/utils/helpers/urls'
+import { SubscriptionEntity } from '@/utils/types/subscription'
 
 type SubscriptionsFeedItemProps = {
-    id: number
-    slug: string
-    name: string
-    type: SubscriptionType
+    subscription: SubscriptionEntity
 }
 
-export const SubscriptionsFeedItem = ({ id, slug, name, type }: SubscriptionsFeedItemProps) => {
-    const router = useRouter()
-    const toast = useToast()
-
-    const [isUnsubscribing, setIsUnsubscribing] = useState(false)
-
-    const [unsubscribe] = subscriptionsAPI.useUnsubscribeMutation()
-
-    const href = URL_BUILDER_BY_SUBSCRIPTION_TYPE[type](slug)
-
-    const handleUnsubscribe = async () => {
-        setIsUnsubscribing(true)
-
-        try {
-            await unsubscribe({ id, type }).unwrap()
-            router.refresh()
-        } catch (error) {
-            console.error('Failed to unsubscribe', error)
-            toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
-        } finally {
-            setIsUnsubscribing(false)
-        }
-    }
+export const SubscriptionsFeedItem = ({ subscription }: SubscriptionsFeedItemProps) => {
+    const { type, entity } = subscription
+    const { latestContent, contentCount } = entity
+    const isGroup = type === SubscriptionType.GROUP
+    const href = isGroup ? buildGroupUrl(entity.slug) : buildComedianUrl(entity.slug)
+    const contentLabel = isGroup ? 'шоу' : pluralizeRu(contentCount, ['выступление', 'выступления', 'выступлений'])
 
     return (
-        <div className="flex gap-x-4 rounded-lg bg-white p-4">
-            <Link href={href}>
+        <article className="flex gap-x-4 rounded-lg bg-white p-4">
+            <Link href={href} className="shrink-0">
                 <ImageWithFallback
-                    src={assetsUrlBuilder(ASSET_CATEGORY_BY_SUBSCRIPTION_TYPE[type], `${slug}.jpg`)}
-                    alt={name}
+                    src={assetsUrlBuilder(isGroup ? 'groups' : 'comedians', `${entity.slug}.jpg`)}
+                    alt={entity.name}
                     width={80}
                     height={80}
-                    className="h-20 w-20 shrink-0 rounded-lg"
+                    className="size-20 rounded-lg"
                 />
             </Link>
-            <div className="sm:flex sm:flex-1 sm:items-center sm:justify-between">
-                <Link href={href} className="mt-1 mb-2 inline-block align-top text-lg font-semibold sm:mb-0">
-                    {name}
-                </Link>
-                <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={isUnsubscribing}
-                    className="flex items-center justify-center gap-x-2"
-                    onClick={handleUnsubscribe}
-                >
-                    <BellOffIcon size={16} /> Убрать из подписок
-                </Button>
+
+            <div className="flex min-w-0 flex-1 flex-col justify-between">
+                <div className="flex flex-col items-start">
+                    {/* A long name is cut before the foreign agent mark, which always stays visible */}
+                    <Link href={href} className="flex max-w-full font-semibold text-gray-700 hover:text-gray-950">
+                        <span className="truncate">{entity.name}</span>
+                        {entity.isAgent ? <span className="shrink-0">&nbsp;*</span> : null}
+                    </Link>
+
+                    {latestContent ? (
+                        <Link
+                            href={buildContentUrl(latestContent.type, latestContent.id)}
+                            className="line-clamp-1 text-sm break-all text-gray-700 hover:text-gray-950"
+                        >
+                            Последнее «{latestContent.name}» ({latestContent.year})
+                        </Link>
+                    ) : null}
+                </div>
+
+                <div className="flex items-center justify-between gap-x-4">
+                    <span className="text-sm text-gray-500">
+                        {isGroup ? 'Группа' : 'Комик'}
+                        {contentCount > 0 ? ` · ${contentCount} ${contentLabel}` : null}
+                    </span>
+
+                    <SubscriptionBell id={entity.id} type={type} isAuth isSubscribed />
+                </div>
             </div>
-        </div>
+        </article>
     )
 }

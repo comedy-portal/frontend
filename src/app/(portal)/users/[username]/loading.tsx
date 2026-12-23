@@ -1,5 +1,5 @@
-import { UserReviewsSkeleton } from '@/components/features/user/user-reviews/user-reviews-skeleton'
+import { UserTabSkeleton } from '@/components/features/user/user-tab-skeleton'
 
-export default function UserReviewsLoading() {
-    return <UserReviewsSkeleton />
+export default function UserTabLoading() {
+    return <UserTabSkeleton />
 }

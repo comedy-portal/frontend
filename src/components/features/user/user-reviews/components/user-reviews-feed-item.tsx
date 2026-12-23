@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { ReviewComplaintButton } from '@/components/features/common/review-complaint-button'
+import { ReviewOwnMenu } from '@/components/features/common/review-own-menu'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { Rating } from '@/components/ui/rating'
@@ -9,15 +10,14 @@ import { formatDate } from '@/utils/helpers/dates'
 import { buildContentUrl } from '@/utils/helpers/urls'
 import { ReviewEntity } from '@/utils/types/review'
 
-import { UserReviewsFeedItemControls } from './user-reviews-feed-item-controls'
-
 type UserReviewsFeedItemProps = {
     review: ReviewEntity
+    isAuth: boolean
     isMyReview: boolean
     canComplain: boolean
 }
 
-export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserReviewsFeedItemProps) => {
+export const UserReviewsFeedItem = ({ review, isAuth, isMyReview, canComplain }: UserReviewsFeedItemProps) => {
     const author = getAuthorDisplayNameForContent(review.content)
     const contentUrl = buildContentUrl(review.content.type, review.content.id)
 
@@ -44,17 +44,16 @@ export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserRev
                             {author.name}
                         </Link>
                     ) : null}
-                    <Link href={contentUrl} className="line-clamp-1 max-h-6 font-semibold break-all" target="_blank">
+                    <Link
+                        href={contentUrl}
+                        className="line-clamp-1 max-h-6 font-semibold break-all text-gray-700 hover:text-gray-950"
+                        target="_blank"
+                    >
                         {review.content.name}
                         {review.content.year ? ` (${review.content.year})` : null}
                     </Link>
                 </div>
 
-                {isMyReview ? (
-                    <div className="hidden shrink-0 md:block">
-                        <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
-                    </div>
-                ) : null}
                 <Rating value={review.mark} isHighlight className="size-11 shrink-0" />
             </div>
 
@@ -69,12 +68,8 @@ export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserRev
                     {formatDate(review.createdAt)}
                 </time>
 
-                {isMyReview ? (
-                    <div className="md:hidden">
-                        <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
-                    </div>
-                ) : null}
-                {canComplain ? <ReviewComplaintButton reviewId={review.id} /> : null}
+                {isMyReview ? <ReviewOwnMenu id={review.id} contentId={review.content.id} /> : null}
+                {canComplain ? <ReviewComplaintButton reviewId={review.id} isAuth={isAuth} /> : null}
             </div>
         </article>
     )

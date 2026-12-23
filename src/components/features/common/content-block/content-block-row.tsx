@@ -47,7 +47,7 @@ export const ContentBlockRow = ({ content, position, author, isAuth }: ContentBl
                             <Link
                                 href={contentUrl}
                                 title={content.name}
-                                className="line-clamp-1 text-base font-semibold lg:text-lg"
+                                className="line-clamp-1 text-base font-semibold text-gray-700 hover:text-gray-950 lg:text-lg"
                                 target="_blank"
                             >
                                 {position ? `${position}. ${content.name}` : content.name}

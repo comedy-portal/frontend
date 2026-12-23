@@ -65,7 +65,7 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
 
     return (
         <div className="flex flex-col gap-y-12">
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-3 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {items.map(item => (
                     <ContentBlock
                         key={`content-many-feed-item-${item.id}`}
