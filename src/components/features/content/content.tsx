@@ -3,19 +3,20 @@
 import { ContentCover } from '@/components/features/common/content-cover/content-cover'
 import { FactsSection } from '@/components/features/common/facts-section'
 import { Share } from '@/components/features/common/share'
-import { AwardsTopSpecial } from '@/components/ui/awards-top-special'
 import { BackLink } from '@/components/ui/back-link'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { LinksBlock } from '@/components/ui/links-block'
 import { RatingBar } from '@/components/ui/rating-bar/rating-bar'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getContentTypeBackLabel } from '@/utils/helpers/content-types'
+import { TopSpecialAward } from '@/utils/helpers/top-specials'
 import { CONTENT_REVIEWS_ANCHOR, buildAbsoluteUrl, buildContentTypeUrl, buildContentUrl } from '@/utils/helpers/urls'
 import { contentAPI } from '@/utils/redux/services/content/content.api'
 import { ContentEntity, ContentPlayback } from '@/utils/types/content'
 
 import { ContentAddToWatchList } from './components/content-add-to-watch-list'
 import { ContentAuthors } from './components/content-authors'
+import { ContentAward } from './components/content-award'
 import { ContentDate } from './components/content-date'
 import { ContentDuration } from './components/content-duration'
 import { ContentMyRating } from './components/content-my-rating'
@@ -29,11 +30,21 @@ type ContentProps = {
     contentId: number
     initialData: ContentEntity
     playback: ContentPlayback
+    award: TopSpecialAward | null
+    awardArticleUrl: string | null
     activeUserId: number | null
     isAuth: boolean
 }
 
-export const Content = ({ contentId, initialData, playback, activeUserId, isAuth }: ContentProps) => {
+export const Content = ({
+    contentId,
+    initialData,
+    playback,
+    award,
+    awardArticleUrl,
+    activeUserId,
+    isAuth,
+}: ContentProps) => {
     const { data: queryData } = contentAPI.useGetContentByIdQuery(contentId)
 
     const content = queryData ?? initialData
@@ -82,7 +93,7 @@ export const Content = ({ contentId, initialData, playback, activeUserId, isAuth
                         </div>
 
                         <div className="flex min-w-0 flex-col gap-y-6">
-                            {content.awards.length > 0 ? <AwardsTopSpecial name={content.awards[0].name} /> : null}
+                            {award ? <ContentAward award={award} articleUrl={awardArticleUrl} /> : null}
 
                             <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-1">
                                 <ContentAuthors comedians={content.comedians} group={content.group} />

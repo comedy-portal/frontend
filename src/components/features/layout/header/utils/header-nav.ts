@@ -1,6 +1,5 @@
 import { BookmarkIcon, LucideIcon, SettingsIcon, StarIcon, UsersIcon } from 'lucide-react'
 
-import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
 import {
     buildTopSpecialUrl,
     buildUserSettingsUrl,
@@ -21,11 +20,11 @@ type HeaderUserNavItem = {
     IconComponent: LucideIcon
 }
 
-export const buildHeaderNav = (topSpecialYears: number[]): HeaderNavItem[] => {
+export const buildHeaderNav = (topSpecialYear: number): HeaderNavItem[] => {
     return [
         {
             label: 'Топ спешлов',
-            href: buildTopSpecialUrl(getCurrentTopSpecialYear(topSpecialYears)),
+            href: buildTopSpecialUrl(topSpecialYear),
             isHighlighted: true,
         },
         { label: 'Контент', href: '/content' },

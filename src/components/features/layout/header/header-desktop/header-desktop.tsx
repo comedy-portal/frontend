@@ -31,7 +31,7 @@ export const HeaderDesktop = ({ username, isAuth }: HeaderDesktopProps) => {
             <SiteLogo />
 
             <nav aria-label="Разделы сайта" className="flex items-center gap-x-0.5 xl:gap-x-1">
-                {buildHeaderNav(settings.topSpecials.years).map(({ label, href, isHighlighted = false }) => {
+                {buildHeaderNav(settings.topSpecials.featuredYear).map(({ label, href, isHighlighted = false }) => {
                     const isActive = isHeaderNavItemActive(href, pathname)
 
                     return (

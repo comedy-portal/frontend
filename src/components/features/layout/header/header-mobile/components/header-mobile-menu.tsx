@@ -28,7 +28,7 @@ export const HeaderMobileMenu = ({ username, isAuth, onClose }: HeaderMobileMenu
             </div>
 
             <nav aria-label="Разделы сайта" className="flex flex-col gap-y-4 text-sm text-gray-300">
-                {buildHeaderNav(settings.topSpecials.years).map(item => (
+                {buildHeaderNav(settings.topSpecials.featuredYear).map(item => (
                     <HeaderMobileMenuLink {...item} key={`header-mobile-nav-${item.href}`} onNavigate={onClose} />
                 ))}
             </nav>

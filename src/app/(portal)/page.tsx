@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 
 import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Landing } from '@/components/features/landing/landing'
+import { getTopWinners } from '@/services/content/content'
 import { getSettings } from '@/services/settings/settings'
 import { SITE_NAME } from '@/utils/constants'
+import { getTopSpecialArticleUrl } from '@/utils/helpers/blog'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/utils/helpers/schema-org'
 import { getCurrentTopSpecialYear } from '@/utils/helpers/top-specials'
@@ -26,13 +28,21 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
     const settings = await getSettings()
-    const topSpecialYear = getCurrentTopSpecialYear(settings.topSpecials.years)
+    const { years, featuredYear } = settings.topSpecials
+    const topWinners = featuredYear === getCurrentTopSpecialYear(years) ? [] : await getTopWinners(featuredYear)
 
     return (
         <>
             <JsonLd data={[buildWebSiteSchema(), buildOrganizationSchema(settings.supportEmail)]} />
             {await withAuth({
-                render: ({ isAuth }) => <Landing topSpecialYear={topSpecialYear} isAuth={isAuth} />,
+                render: ({ isAuth }) => (
+                    <Landing
+                        topSpecialYear={featuredYear}
+                        topWinners={topWinners}
+                        topWinnersArticleUrl={getTopSpecialArticleUrl(featuredYear)}
+                        isAuth={isAuth}
+                    />
+                ),
             })}
         </>
     )
