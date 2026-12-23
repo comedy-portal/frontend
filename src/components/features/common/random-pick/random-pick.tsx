@@ -112,65 +112,61 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
                 </Link>
             )}
 
-            <div className={classNames('flex min-w-0 grow flex-col gap-y-4', isCard ? 'p-4 pt-3 md:p-0' : null)}>
-                <div className="flex flex-col gap-y-3">
-                    <div className="flex flex-col gap-y-2">
-                        <div className="flex items-start justify-between gap-x-4">
-                            <div className="flex min-w-0 flex-col">
-                                {author ? <ContentBlockAuthor author={author} /> : null}
+            <div className={classNames('flex min-w-0 grow flex-col gap-y-3', isCard ? 'p-4 pt-3 md:p-0' : null)}>
+                <div className="flex flex-col gap-y-2">
+                    <div className="flex items-start justify-between gap-x-4">
+                        <div className="flex min-w-0 flex-col">
+                            {author ? <ContentBlockAuthor author={author} /> : null}
 
-                                <Link
-                                    href={contentUrl}
-                                    title={content.name}
-                                    className={classNames(
-                                        'line-clamp-1 text-lg font-semibold text-gray-700 hover:text-gray-950',
-                                        isCard ? 'lg:text-2xl xl:line-clamp-2' : null,
-                                    )}
-                                    target="_blank"
-                                >
-                                    {content.name}
-                                </Link>
-                            </div>
-
-                            {isCard ? (
-                                <div className="hidden md:block">
-                                    <ContentBlockRatings avgRating={avgRating} />
-                                </div>
-                            ) : null}
+                            <Link
+                                href={contentUrl}
+                                title={content.name}
+                                className={classNames(
+                                    'line-clamp-1 text-lg font-semibold text-gray-700 hover:text-gray-950',
+                                    isCard ? 'lg:text-2xl xl:line-clamp-2' : null,
+                                )}
+                                target="_blank"
+                            >
+                                {content.name}
+                            </Link>
                         </div>
 
-                        {/* The height is fixed, so the buttons stay in place when the next pick has a shorter text */}
-                        <p
-                            className={classNames(
-                                'line-clamp-4 h-20 text-sm',
-                                isCard ? 'lg:line-clamp-6 lg:h-30' : null,
-                            )}
-                        >
-                            {content.metaInfo?.description}
-                        </p>
+                        {isCard ? (
+                            <div className="hidden md:block">
+                                <ContentBlockRatings avgRating={avgRating} />
+                            </div>
+                        ) : null}
                     </div>
 
-                    <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
+                    {/* The height is fixed, so the buttons stay in place when the next pick has a shorter text */}
+                    <p className={classNames('line-clamp-4 h-20 text-sm', isCard ? 'lg:line-clamp-6 lg:h-30' : null)}>
+                        {content.metaInfo?.description}
+                    </p>
                 </div>
 
-                <div className="mt-auto flex flex-col gap-3 sm:flex-row">
-                    <Link
-                        href={contentUrl}
-                        className="flex h-10 items-center justify-center rounded-lg bg-gray-700 px-6 text-sm font-semibold text-white hover:bg-gray-950"
-                        target="_blank"
-                    >
-                        Подробнее
-                    </Link>
-                    <Button
-                        variant="outline"
-                        isLoading={isFetching}
-                        disabled={!hasMore}
-                        className="inline-flex items-center justify-center gap-x-2"
-                        onClick={handleShowNextPick}
-                    >
-                        {isFetching ? null : <DicesIcon size={16} className="shrink-0" aria-hidden />}
-                        {hasMore ? 'Ещё вариант' : 'Больше нет'}
-                    </Button>
+                {/* At the bottom with the buttons, so a short description does not leave it in the middle */}
+                <div className="mt-auto flex flex-col gap-y-4">
+                    <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
+
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                        <Link
+                            href={contentUrl}
+                            className="flex h-10 items-center justify-center rounded-lg bg-gray-700 px-6 text-sm font-semibold text-white hover:bg-gray-950"
+                            target="_blank"
+                        >
+                            Подробнее
+                        </Link>
+                        <Button
+                            variant="outline"
+                            isLoading={isFetching}
+                            disabled={!hasMore}
+                            className="inline-flex items-center justify-center gap-x-2"
+                            onClick={handleShowNextPick}
+                        >
+                            {isFetching ? null : <DicesIcon size={16} className="shrink-0" aria-hidden />}
+                            {hasMore ? 'Ещё вариант' : 'Больше нет'}
+                        </Button>
+                    </div>
                 </div>
             </div>
         </article>
