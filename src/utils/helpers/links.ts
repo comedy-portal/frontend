@@ -6,6 +6,7 @@ const YOUTUBE_EMBED_URL = 'https://www.youtube-nocookie.com/embed'
 const YOUTUBE_PLAYER_PARAMS = 'autoplay=1&playsinline=1&rel=0'
 const YOUTUBE_ID_REGEX = /^[\w-]+$/
 const VK_EMBED_URL = 'https://vk.com/video_ext.php'
+const WEB_URL_REGEX = /^https?:\/\//i
 const VK_VIDEO_REGEX = /^video(-?\d+)_(\d+)$/
 
 export const getPlatformUrl = ({ platform, identifier }: PlatformLink) => {
@@ -31,7 +32,8 @@ export const getPlatformUrl = ({ platform, identifier }: PlatformLink) => {
         case Platform.SPOTIFY:
             return { href: `https://open.spotify.com/show/${identifier}`, label: 'Spotify' }
         case Platform.OTHER:
-            return { href: identifier, label: getSiteName(identifier) }
+            // The whole address comes from the data, so `javascript:` and other schemes are not links
+            return WEB_URL_REGEX.test(identifier) ? { href: identifier, label: getSiteName(identifier) } : null
         default:
             return null
     }
