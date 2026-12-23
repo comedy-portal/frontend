@@ -79,7 +79,7 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
         <article
             className={classNames(
                 'flex flex-col',
-                isCard ? 'rounded-lg bg-white md:flex-row md:gap-6 md:p-4 lg:gap-8 lg:p-6' : 'gap-4',
+                isCard ? 'rounded-lg bg-white md:flex-row md:gap-6 md:p-4 lg:gap-8 lg:p-6' : 'gap-y-3',
             )}
         >
             {isCard ? (
@@ -113,41 +113,45 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
             )}
 
             <div className={classNames('flex min-w-0 grow flex-col gap-y-4', isCard ? 'p-4 pt-3 md:p-0' : null)}>
-                <div className="flex items-start justify-between gap-x-4">
-                    <div className="flex min-w-0 flex-col">
-                        {author ? <ContentBlockAuthor author={author} /> : null}
+                <div className="flex flex-col gap-y-3">
+                    <div className="flex flex-col gap-y-2">
+                        <div className="flex items-start justify-between gap-x-4">
+                            <div className="flex min-w-0 flex-col">
+                                {author ? <ContentBlockAuthor author={author} /> : null}
 
-                        <Link
-                            href={contentUrl}
-                            title={content.name}
+                                <Link
+                                    href={contentUrl}
+                                    title={content.name}
+                                    className={classNames(
+                                        'line-clamp-1 text-lg font-semibold text-gray-700 hover:text-gray-950',
+                                        isCard ? 'lg:text-2xl xl:line-clamp-2' : null,
+                                    )}
+                                    target="_blank"
+                                >
+                                    {content.name}
+                                </Link>
+                            </div>
+
+                            {isCard ? (
+                                <div className="hidden md:block">
+                                    <ContentBlockRatings avgRating={avgRating} />
+                                </div>
+                            ) : null}
+                        </div>
+
+                        {/* The height is fixed, so the buttons stay in place when the next pick has a shorter text */}
+                        <p
                             className={classNames(
-                                'line-clamp-1 text-lg font-semibold text-gray-700 hover:text-gray-950',
-                                isCard ? 'lg:text-2xl xl:line-clamp-2' : null,
+                                'line-clamp-4 h-20 text-sm',
+                                isCard ? 'lg:line-clamp-6 lg:h-30' : null,
                             )}
-                            target="_blank"
                         >
-                            {content.name}
-                        </Link>
+                            {content.metaInfo?.description}
+                        </p>
                     </div>
 
-                    {isCard ? (
-                        <div className="hidden md:block">
-                            <ContentBlockRatings avgRating={avgRating} />
-                        </div>
-                    ) : null}
+                    <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
                 </div>
-
-                <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
-
-                {/* The height is fixed, so the buttons stay in place when the next pick has a shorter text */}
-                <p
-                    className={classNames(
-                        'line-clamp-4 h-20 text-sm text-gray-700',
-                        isCard ? 'lg:line-clamp-6 lg:h-30' : null,
-                    )}
-                >
-                    {content.metaInfo?.description}
-                </p>
 
                 <div className="mt-auto flex flex-col gap-3 sm:flex-row">
                     <Link
