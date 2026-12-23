@@ -1,7 +1,5 @@
 import { SquarePenIcon, TrashIcon } from 'lucide-react'
 
-import { useRouter } from 'next/navigation'
-
 import { ReviewUpdate } from '@/components/features/dialogs/reviews-form/review-update'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
@@ -17,7 +15,6 @@ type ReviewOwnMenuProps = {
 
 export const ReviewOwnMenu = ({ id, contentId }: ReviewOwnMenuProps) => {
     const dialog = useDialog()
-    const router = useRouter()
     const toast = useToast()
 
     const [deleteReview] = reviewsAPI.useDeleteReviewMutation()
@@ -25,7 +22,6 @@ export const ReviewOwnMenu = ({ id, contentId }: ReviewOwnMenuProps) => {
     const handleDeleteReview = async () => {
         try {
             await deleteReview({ id, contentId }).unwrap()
-            router.refresh()
             dialog.close()
         } catch (error) {
             console.error('Failed to delete the review', error)

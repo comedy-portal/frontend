@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-import { useRouter } from 'next/navigation'
-
 import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
@@ -18,7 +16,6 @@ type UseToggleSubscriptionOptions = {
 
 export const useToggleSubscription = ({ id, type, isAuth, isSubscribed }: UseToggleSubscriptionOptions) => {
     const dialog = useDialog()
-    const router = useRouter()
     const toast = useToast()
 
     const [isToggling, setIsToggling] = useState(false)
@@ -44,8 +41,6 @@ export const useToggleSubscription = ({ id, type, isAuth, isSubscribed }: UseTog
             } else {
                 await subscribe({ id, type }).unwrap()
             }
-
-            router.refresh()
         } catch (error) {
             console.error('Failed to toggle the subscription', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)
