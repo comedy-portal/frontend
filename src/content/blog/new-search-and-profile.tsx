@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { ContentSubmitLink } from '@/components/features/common/content-submit-link'
 import { ExternalLink } from '@/components/ui/external-link'
 import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { BlogArticle } from '@/utils/types/blog'
@@ -10,7 +11,6 @@ export const newSearchAndProfileArticle: BlogArticle = {
     date: '2026-12-21',
 
     preview: {
-        image: '/images/articles/profile.jpg',
         title: 'Новый поиск и обновлённый профиль на Камеди Портал',
         description: 'На Камеди Портал новый поиск по выступлениям, комикам и группам, а в профиле теперь можно рассказать о себе и добавить ссылки на соцсети.',
     },
@@ -64,7 +64,7 @@ export const newSearchAndProfileArticle: BlogArticle = {
                 </p>
                 <p>
                     Если по&nbsp;запросу ничего не&nbsp;нашлось, скорее всего, этого выступления ещё нет
-                    в&nbsp;каталоге. Его можно <Link href="/blog/content-submit" className="link">предложить</Link>{' '}
+                    в&nbsp;каталоге. Его можно <ContentSubmitLink>предложить</ContentSubmitLink>{' '}
                     прямо со&nbsp;страницы поиска, и&nbsp;мы&nbsp;его добавим.
                 </p>
             </section>

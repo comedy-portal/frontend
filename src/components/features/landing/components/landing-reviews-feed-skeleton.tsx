@@ -14,7 +14,7 @@ export const LandingReviewsFeedSkeleton = () => {
                     >
                         <div className="h-11" />
                         <div className="h-25" />
-                        <div className="h-15" />
+                        <div className="h-14.5" />
                     </div>
                 ))}
             </div>

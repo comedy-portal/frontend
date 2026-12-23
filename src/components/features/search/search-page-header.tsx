@@ -21,10 +21,10 @@ const SEARCH_TABS: { label: string; tab?: SearchTab }[] = [
 
 // The field and the tabs with the count of results in each of them
 export const SearchPageHeader = () => {
-    const dispatch = useAppDispatch()
+    const { query, isQueryValid, content, comedians, groups } = useSearchPageQuery()
     const pathname = usePathname()
 
-    const { query, isQueryValid, content, comedians, groups } = useSearchPageQuery()
+    const dispatch = useAppDispatch()
 
     const currentTab = SEARCH_TABS.find(({ tab }) => tab && pathname.endsWith(`/${tab}`))?.tab
     const totals: Record<SearchTab, number | undefined> = {

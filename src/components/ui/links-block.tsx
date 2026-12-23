@@ -1,6 +1,6 @@
 import { Platform } from '@/utils/enums/common'
 import { getPlatformUrl } from '@/utils/helpers/links'
-import { useAreMetaLinksAllowed } from '@/utils/hooks/use-are-meta-links-allowed'
+import { useVisibleLinks } from '@/utils/hooks/use-visible-links'
 import { PlatformLink } from '@/utils/types/common'
 
 import { IconLink } from './icon-link'
@@ -25,9 +25,7 @@ type LinksBlockProps = {
 }
 
 export const LinksBlock = ({ caption, links }: LinksBlockProps) => {
-    const isInstagramAllowed = useAreMetaLinksAllowed()
-
-    const visibleLinks = links.filter(link => link.platform !== Platform.INSTAGRAM || isInstagramAllowed)
+    const visibleLinks = useVisibleLinks(links)
 
     if (visibleLinks.length === 0) {
         return null

@@ -5,30 +5,24 @@ import { ChevronRightIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
-export type HeaderMobileMenuLinkItem = {
-    href: string
+type HeaderMobileMenuLinkProps = {
     label: string
+    href: string
     IconComponent?: ComponentType<{ size?: number }>
     isHighlighted?: boolean
-    shouldScroll?: boolean
-}
-
-type HeaderMobileMenuLinkProps = HeaderMobileMenuLinkItem & {
     onNavigate: () => void
 }
 
 export const HeaderMobileMenuLink = ({
-    href,
     label,
+    href,
     IconComponent = ChevronRightIcon,
-    isHighlighted,
-    shouldScroll = true,
+    isHighlighted = false,
     onNavigate,
 }: HeaderMobileMenuLinkProps) => {
     return (
         <Link
             href={href}
-            scroll={shouldScroll}
             className={classNames(
                 'flex items-center justify-between font-semibold',
                 isHighlighted

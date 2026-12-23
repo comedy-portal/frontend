@@ -20,7 +20,7 @@ export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
         <div>
             <h1 className="sr-only">Лучшие стендапы и популярные шоу с оценками и рецензиями</h1>
 
-            <div className="wrapper py-8 sm:py-16" data-nosnippet>
+            <div className="wrapper py-8 sm:py-16 sm:pt-12" data-nosnippet>
                 <div className="flex flex-col gap-y-6 sm:gap-y-12">
                     <LandingTopEntryPoint year={topSpecialYear} />
 

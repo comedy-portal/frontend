@@ -7,7 +7,6 @@ type BlogArticleMetadata = {
 }
 
 type BlogArticlePreview = {
-    image: string
     title: string
     description: string
 }

@@ -1,20 +1,18 @@
-import { InputHTMLAttributes, Ref } from 'react'
+import { InputHTMLAttributes } from 'react'
 
 import classNames from 'classnames'
 import { TriangleAlertIcon } from 'lucide-react'
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
-    ref?: Ref<HTMLInputElement | null>
     error?: string
 }
 
-export const Input = ({ ref, error, className, ...inputProps }: InputProps) => {
+export const Input = ({ error, className, ...inputProps }: InputProps) => {
     return (
         <div>
             <div className="relative">
                 <input
                     {...inputProps}
-                    ref={ref}
                     aria-invalid={error ? true : undefined}
                     className={classNames(
                         'h-10 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm focus:outline-none disabled:cursor-no-drop disabled:opacity-30',

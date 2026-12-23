@@ -8,7 +8,7 @@ import { NotificationContent, NotificationSource } from '@/utils/types/notificat
 type NotificationsFeedItemProps = {
     entity: NotificationSource | null
     content: NotificationContent
-    createdAt: Date
+    createdAt: string
 }
 
 export const NotificationsFeedItem = ({ entity, content, createdAt }: NotificationsFeedItemProps) => {
@@ -20,16 +20,16 @@ export const NotificationsFeedItem = ({ entity, content, createdAt }: Notificati
             <ImageWithFallback
                 src={content.contentImages[0]?.url ?? ''}
                 alt=""
-                width={76}
-                height={48}
-                className="aspect-video h-12 w-auto rounded-lg align-top"
+                width={78}
+                height={44}
+                className="aspect-video h-11 w-auto shrink-0 rounded-md object-cover"
             />
 
-            <div>
+            <div className="min-w-0">
                 <div className="text-sm text-gray-500">
                     {entity?.name} ({getTimeAgo(createdAt)})
                 </div>
-                <div className="line-clamp-1 max-h-6 font-semibold">{content.name}</div>
+                <div className="line-clamp-1 max-h-6 font-semibold break-all">{content.name}</div>
             </div>
         </Link>
     )

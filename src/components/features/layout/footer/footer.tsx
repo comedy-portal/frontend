@@ -1,3 +1,4 @@
+import classNames from 'classnames'
 import { MailIcon } from 'lucide-react'
 
 import Link from 'next/link'
@@ -49,7 +50,7 @@ export const Footer = ({ settings, isAuth }: FooterProps) => {
                         </p>
                         <a
                             href={`mailto:${settings.supportEmail}`}
-                            className={`${LINK_CLASS_NAME} flex w-fit items-center gap-x-2`}
+                            className={classNames(LINK_CLASS_NAME, 'flex w-fit items-center gap-x-2')}
                         >
                             <MailIcon size={16} aria-hidden />
                             {settings.supportEmail}

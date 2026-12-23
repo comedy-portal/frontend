@@ -28,13 +28,15 @@ export const HeaderNotificationsBell = ({ onNavigate }: HeaderNotificationsBellP
         <Link
             href={NOTIFICATIONS_URL}
             aria-label={hasNew ? 'Уведомления, есть новые' : 'Уведомления'}
-            className="relative cursor-pointer text-gray-300 hover:text-white"
+            className="flex items-center justify-center rounded-lg text-gray-300 transition-colors hover:text-white lg:size-9"
             onClick={onNavigate}
         >
-            <BellIcon />
-            {hasNew ? (
-                <div className="absolute top-0 right-0 box-content size-2 rounded-full border-2 border-gray-950 bg-red-500" />
-            ) : null}
+            <div className="relative">
+                <BellIcon className="size-6 lg:size-5.5" />
+                {hasNew ? (
+                    <div className="absolute top-0 right-0 box-content size-2 rounded-full border-2 border-gray-950 bg-red-500 lg:-top-0.75 lg:-right-px" />
+                ) : null}
+            </div>
         </Link>
     )
 }

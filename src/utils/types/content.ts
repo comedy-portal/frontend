@@ -6,6 +6,7 @@ import {
     ImageEntity,
     OwnDateMark,
     OwnReview,
+    PlatformLink,
     RatingSummary,
 } from '@/utils/types/common'
 
@@ -36,3 +37,6 @@ export type ContentEntity = ContentPreview & {
     createdAt: string
     updatedAt: string
 }
+
+// What the cover of the content page does: plays the video in its place or leads to the other sites (no links, no button)
+export type ContentPlayback = { type: 'player'; embedUrl: string } | { type: 'links'; links: PlatformLink[] }

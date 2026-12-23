@@ -6,7 +6,6 @@ export const templateArticle: BlogArticle = {
     date: '2026-01-01',
 
     preview: {
-        image: '/images/articles/',
         title: '',
         description: '',
     },

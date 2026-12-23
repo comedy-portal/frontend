@@ -20,7 +20,7 @@ export const ContentBlockBookmark = ({ contentId, isAuth, isInWatchlist }: Conte
             disabled={isToggling}
             className={classNames(
                 'cursor-pointer hover:text-gray-950',
-                isInWatchlist ? 'text-gray-700' : 'text-gray-300',
+                isInWatchlist ? 'text-gray-700' : 'text-gray-400',
             )}
             onClick={toggleWatchlist}
         >

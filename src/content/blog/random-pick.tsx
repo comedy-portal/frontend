@@ -10,7 +10,6 @@ export const randomPickArticle: BlogArticle = {
     date: '2026-12-21',
 
     preview: {
-        image: '/images/articles/content-formats.jpg',
         title: 'Что посмотреть сегодня? Камеди Портал выберет за Вас',
         description: 'На Камеди Портал появился случайный выбор. Сайт предложит стендап или шоу на вечер из всего каталога, из нужной категории или из избранного.',
     },

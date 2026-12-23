@@ -23,7 +23,6 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
         title: article.metadata.title,
         description: article.metadata.description,
         path: buildArticleUrl(article.slug),
-        image: article.preview.image,
         type: 'article',
         keywords: article.metadata.keywords,
         publishedTime: article.date,

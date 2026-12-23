@@ -22,9 +22,9 @@ export const ContentBlock = ({ content, position, author, isAuth }: ContentBlock
     const title = position ? `${position}. ${content.name}` : content.name
 
     return (
-        <div className="relative flex h-full flex-col gap-y-4 rounded-lg bg-white p-4">
+        <div className="relative flex h-full flex-col rounded-lg bg-white">
             <Link href={contentUrl} target="_blank">
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-2 right-2">
                     <ContentBlockRatings
                         avgRating={content.rating?.avgRating ?? 0}
                         myRating={content.reviews?.[0]?.mark}
@@ -35,28 +35,35 @@ export const ContentBlock = ({ content, position, author, isAuth }: ContentBlock
                 <ImageWithFallback
                     src={content.contentImages[0]?.url ?? ''}
                     alt={content.name}
-                    width={254}
-                    height={160}
-                    className="aspect-video h-auto w-full rounded-lg align-top"
+                    width={300}
+                    height={169}
+                    className="aspect-video h-auto w-full rounded-t-lg align-top"
                 />
             </Link>
 
-            <div className="flex flex-col">
-                {author ? <ContentBlockAuthor author={author} /> : null}
+            <div className="flex grow flex-col gap-y-3 p-4 pt-3">
+                <div className="flex flex-col">
+                    {author ? <ContentBlockAuthor author={author} /> : null}
 
-                <Link href={contentUrl} title={title} className="line-clamp-1 max-h-6 font-semibold" target="_blank">
-                    {title}
-                </Link>
-            </div>
+                    <Link
+                        href={contentUrl}
+                        title={title}
+                        className="line-clamp-1 max-h-6 font-semibold"
+                        target="_blank"
+                    >
+                        {title}
+                    </Link>
+                </div>
 
-            <div className="mt-auto flex items-center justify-between gap-x-4">
-                <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
+                <div className="mt-auto flex items-center justify-between gap-x-4">
+                    <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
 
-                <ContentBlockBookmark
-                    contentId={content.id}
-                    isAuth={isAuth}
-                    isInWatchlist={(content.watchlists?.length ?? 0) > 0}
-                />
+                    <ContentBlockBookmark
+                        contentId={content.id}
+                        isAuth={isAuth}
+                        isInWatchlist={(content.watchlists?.length ?? 0) > 0}
+                    />
+                </div>
             </div>
         </div>
     )
