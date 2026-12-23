@@ -5,28 +5,50 @@ import { notFound } from 'next/navigation'
 import { getSSRSessionHelper } from '@/utils/supertokens/supertokens.utils'
 import { TryRefreshComponent } from '@/utils/supertokens/try-refresh-component'
 
-type WithAuthOptions<T> = {
-    getAuthData?: () => Promise<T>
-    onUnauth?: 'render' | 'notFound'
-    render: (props: { isAuth: boolean; data: T | null }) => ReactNode
+type RenderProps<T> = {
+    data: T | null
+    userId: number | null
+    isAuth: boolean
+    isRefreshing: boolean
 }
 
-export const withAuth = async <T = unknown,>({ getAuthData, onUnauth = 'render', render }: WithAuthOptions<T>) => {
-    const { accessTokenPayload, hasToken } = await getSSRSessionHelper()
+type WithAuthOptions<T> = {
+    getAuthData?: () => Promise<T>
+    render: (props: RenderProps<T>) => ReactNode
+} & (
+    | { onUnauth?: 'render'; skeleton?: undefined }
+    // A personal page shows its skeleton until the session is confirmed
+    | { onUnauth: 'notFound'; skeleton: ReactNode }
+)
 
-    if (!accessTokenPayload) {
-        if (hasToken) {
-            return <TryRefreshComponent key={`try-refresh-${Date.now()}`} />
-        }
+export const withAuth = async <T = unknown,>({
+    getAuthData,
+    onUnauth = 'render',
+    skeleton,
+    render,
+}: WithAuthOptions<T>) => {
+    const { hasToken, isVerified, userId } = await getSSRSessionHelper()
 
-        if (onUnauth === 'notFound') {
+    // The refresh token is sent only to the API, so an expired session is refreshed in the browser
+    const isRefreshing = hasToken && !isVerified
+
+    if (onUnauth === 'notFound') {
+        if (!hasToken) {
             notFound()
         }
 
-        return render({ isAuth: false, data: null })
+        if (isRefreshing) {
+            return <TryRefreshComponent>{skeleton}</TryRefreshComponent>
+        }
     }
 
-    const data = getAuthData ? await getAuthData() : null
+    const data = isVerified && getAuthData ? await getAuthData() : null
 
-    return render({ isAuth: true, data })
+    // The markup is the same before and after the refresh, so the page keeps its state and a playing video
+    return (
+        <>
+            {render({ data, userId, isAuth: hasToken, isRefreshing })}
+            {isRefreshing ? <TryRefreshComponent /> : null}
+        </>
+    )
 }

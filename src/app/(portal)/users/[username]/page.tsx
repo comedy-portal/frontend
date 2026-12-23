@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { UserReviews } from '@/components/features/user/user-reviews/user-reviews'
 import { getSettings } from '@/services/settings/settings'
-import { getUserData } from '@/services/user/user'
 import { getUserByName } from '@/services/users/users'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { pluralizeRu } from '@/utils/helpers/plural'
@@ -29,17 +28,8 @@ export default async function UserReviewsPage(props: { params: Params }) {
     const [user, settings] = await Promise.all([getUserByName(params.username), getSettings()])
 
     return withAuth({
-        getAuthData: async () => {
-            const userData = await getUserData()
-            return userData ? { activeUserId: userData.id } : null
-        },
-        render: ({ isAuth, data }) => (
-            <UserReviews
-                userId={user.id}
-                activeUserId={data?.activeUserId ?? null}
-                currentYear={settings.currentYear}
-                isAuth={isAuth}
-            />
+        render: ({ userId, isAuth }) => (
+            <UserReviews userId={user.id} activeUserId={userId} currentYear={settings.currentYear} isAuth={isAuth} />
         ),
     })
 }

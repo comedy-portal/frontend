@@ -1,6 +1,7 @@
 import { RandomPick } from '@/components/features/common/random-pick/random-pick'
 import { Order } from '@/utils/enums/common'
 import { ContentSortBy } from '@/utils/redux/services/content/content.types'
+import { ContentEntity } from '@/utils/types/content'
 
 import { LandingBlock } from './components/landing-block'
 import { LandingBlogFeed } from './components/landing-blog-feed'
@@ -8,21 +9,35 @@ import { LandingComediansFeed } from './components/landing-comedians-feed'
 import { LandingContentFeed } from './components/landing-content-feed'
 import { LandingReviewsFeed } from './components/landing-reviews-feed'
 import { LandingTopEntryPoint } from './components/landing-top-entry-point'
+import { LandingTopWinners } from './components/landing-top-winners'
 import { LandingTrendsFeed } from './components/landing-trends-feed'
+
+// The banner is laid out for three cards, with a hidden winner it gives way to the regular one
+const TOP_WINNERS_COUNT = 3
 
 type LandingProps = {
     topSpecialYear: number
+    topWinners: ContentEntity[]
+    topWinnersArticleUrl: string | null
     isAuth: boolean
 }
 
-export const Landing = ({ topSpecialYear, isAuth }: LandingProps) => {
+export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAuth }: LandingProps) => {
     return (
         <div>
             <h1 className="sr-only">Лучшие стендапы и популярные шоу с оценками и рецензиями</h1>
 
             <div className="wrapper py-8 sm:py-16 sm:pt-12" data-nosnippet>
                 <div className="flex flex-col gap-y-6 sm:gap-y-12">
-                    <LandingTopEntryPoint year={topSpecialYear} />
+                    {topWinners.length === TOP_WINNERS_COUNT ? (
+                        <LandingTopWinners
+                            year={topSpecialYear}
+                            winners={topWinners}
+                            articleUrl={topWinnersArticleUrl}
+                        />
+                    ) : (
+                        <LandingTopEntryPoint year={topSpecialYear} />
+                    )}
 
                     <section className="flex flex-col gap-y-6">
                         <h2 className="text-2xl font-semibold">В тренде</h2>

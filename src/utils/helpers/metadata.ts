@@ -12,7 +12,6 @@ type CreateMetadataProps = {
     type?: MetadataType
     keywords?: string[]
     publishedTime?: string
-    authors?: { name: string; url?: string }[]
     noindex?: boolean
 }
 
@@ -27,7 +26,6 @@ export const createMetadata = ({
     type = 'website',
     keywords,
     publishedTime,
-    authors,
     noindex = false,
 }: CreateMetadataProps): Metadata => {
     const imageAlt = title ?? SITE_NAME
@@ -40,7 +38,6 @@ export const createMetadata = ({
         title,
         description,
         keywords,
-        authors,
         alternates: {
             canonical: path,
         },

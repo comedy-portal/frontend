@@ -5,8 +5,9 @@ import jwksClient from 'jwks-rsa'
 import { cookies } from 'next/headers'
 
 type SSRSession = {
-    accessTokenPayload: JwtPayload | undefined
+    userId: number | null
     hasToken: boolean
+    isVerified: boolean
 }
 
 const client = jwksClient({
@@ -17,20 +18,29 @@ export const getSSRSessionHelper = async (): Promise<SSRSession> => {
     const accessToken = await getAccessToken()
 
     if (!accessToken) {
-        return { accessTokenPayload: undefined, hasToken: false }
+        return { userId: null, hasToken: false, isVerified: false }
     }
 
     try {
         const accessTokenPayload = await verifyToken(accessToken)
-        return { accessTokenPayload, hasToken: true }
+        return { userId: getUserId(accessTokenPayload), hasToken: true, isVerified: true }
     } catch {
-        return { accessTokenPayload: undefined, hasToken: true }
+        // The id is not trusted here: it only picks the controls of a public page, and the API checks the token itself.
+        // The signature cannot be required, as SuperTokens removes the keys of old tokens.
+        return { userId: getUserId(JsonWebToken.decode(accessToken)), hasToken: true, isVerified: false }
     }
 }
 
 const getAccessToken = async (): Promise<string | undefined> => {
     const cookieStore = await cookies()
     return cookieStore.get('sAccessToken')?.value
+}
+
+// The backend adds the internal user id to the payload
+const getUserId = (payload: JwtPayload | string | null): number | null => {
+    const userId: unknown = typeof payload === 'object' ? payload?.userId : null
+
+    return typeof userId === 'number' ? userId : null
 }
 
 const getPublicKey = (header: JwtHeader, callback: SigningKeyCallback) => {

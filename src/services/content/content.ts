@@ -25,3 +25,10 @@ export const getTopContent = ({ type, year, take }: GetTopContentParams): Promis
         revalidate: TOP_CONTENT_REVALIDATE_SECONDS,
     })
 }
+
+// The awarded specials of a finished top by place, empty until the awards are given
+export const getTopWinners = (year: number): Promise<ContentEntity[]> => {
+    return apiFetch<ContentEntity[]>(`/content/top/winners?year=${year}`, {
+        revalidate: TOP_CONTENT_REVALIDATE_SECONDS,
+    })
+}

@@ -7,6 +7,7 @@ import {
     patchContentUserData,
     patchReviewLists,
 } from '@/utils/redux/services/cache'
+import { buildSearchParams } from '@/utils/redux/services/search-params'
 
 import {
     CreateReviewInputs,
@@ -23,22 +24,10 @@ export const reviewsAPI = api.injectEndpoints({
     endpoints: build => ({
         getReviews: build.infiniteQuery<GetReviewsResponse, GetReviewsParams, number>({
             infiniteQueryOptions: CURSOR_PAGINATION,
-            query: ({ queryArg: { types, ...params }, pageParam }) => {
-                const searchParams = new URLSearchParams()
-
-                Object.entries({ ...params, cursor: buildCursorParam(pageParam) }).forEach(([key, value]) => {
-                    if (value !== undefined) {
-                        searchParams.append(key, String(value))
-                    }
-                })
-
-                types?.forEach(type => searchParams.append('types', type))
-
-                return {
-                    url: `reviews?${searchParams.toString()}`,
-                    method: 'GET',
-                }
-            },
+            query: ({ queryArg, pageParam }) => ({
+                url: `reviews?${buildSearchParams({ ...queryArg, cursor: buildCursorParam(pageParam) })}`,
+                method: 'GET',
+            }),
             providesTags: [{ type: 'Reviews', id: 'LIST' }],
         }),
         getReviewsByContent: build.infiniteQuery<GetReviewsResponse, GetReviewsParams, number>({
@@ -113,7 +102,6 @@ export const reviewsAPI = api.injectEndpoints({
                 USER_PROFILE_TAG,
             ],
         }),
-
         deleteReview: build.mutation<void, DeleteReviewParams>({
             query: params => ({
                 url: `reviews/${params.id}`,
