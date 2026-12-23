@@ -1,7 +1,8 @@
+import Link from 'next/link'
+
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Confirmation } from '@/components/ui/confirmation'
-import { ExternalLink } from '@/components/ui/external-link'
 import { messages } from '@/messages'
 import { userAPI } from '@/utils/redux/services/user/user.api'
 
@@ -44,9 +45,9 @@ export const SettingsRequestPersonalData = () => {
             Вы можете запросить копию персональных данных, которые мы храним. На почту придут файлы CSV с профилем,
             оценками и рецензиями, списком «Смотреть позже», подписками, жалобами и другими данными Вашего аккаунта.
             Подробнее в нашей{' '}
-            <ExternalLink href="/legal/privacy-policy" className="link">
+            <Link href="/legal/privacy-policy" className="link">
                 Политике конфиденциальности
-            </ExternalLink>
+            </Link>
             .
         </SettingsBlock>
     )

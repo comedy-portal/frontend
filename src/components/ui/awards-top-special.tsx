@@ -33,7 +33,6 @@ export const AwardsTopSpecial = ({ name }: AwardsTopSpecialProps) => {
     return (
         <Link
             href="/blog/top-3-specials-2025"
-            target="_blank"
             className="group flex items-center gap-x-4 overflow-hidden rounded-2xl bg-[linear-gradient(90deg,var(--color-top)_15%,color-mix(in_srgb,var(--color-top)_35%,transparent)),url('/images/top-entry-point-bg.png')] bg-top-left py-4 pr-4 pl-5 text-white ring-1 ring-white/20 ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-top)"
         >
             <div className="shrink-0">

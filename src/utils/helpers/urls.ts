@@ -1,10 +1,26 @@
 import { WEBSITE_DOMAIN } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 
+// The current domain and the one before it, which older texts in the database still link to
+const SITE_HOSTS = ['comedyportal.me', 'comedyportal.ru']
+const ABSOLUTE_URL_REGEX = /^https?:\/\/(?:www\.)?([^/?#]+)(.*)$/i
+
 // Absolute
 
 export const buildAbsoluteUrl = (path: string): string => {
     return new URL(path, WEBSITE_DOMAIN).toString()
+}
+
+// `/blog/rating` for `https://comedyportal.me/blog/rating`, `null` for another site
+export const getSitePath = (url: string): string | null => {
+    const [, host, path] = url.match(ABSOLUTE_URL_REGEX) ?? []
+
+    if (!host || !SITE_HOSTS.includes(host.toLowerCase())) {
+        return null
+    }
+
+    // One leading slash: a path that starts with two is an address of another site
+    return `/${path.replace(/^[/\\]+/, '')}`
 }
 
 // Content

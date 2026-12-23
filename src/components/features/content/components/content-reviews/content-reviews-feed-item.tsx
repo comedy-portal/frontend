@@ -36,7 +36,6 @@ export const ContentReviewsFeedItem = ({
                     <Link
                         href={buildUserUrl(username)}
                         className="line-clamp-1 max-h-6 font-semibold text-gray-700 hover:text-gray-950"
-                        target="_blank"
                     >
                         {username}
                     </Link>

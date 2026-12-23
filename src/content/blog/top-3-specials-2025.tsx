@@ -40,12 +40,12 @@ export const topSpecials2025Article: BlogArticle = {
                 Тем не&nbsp;менее, в&nbsp;напряжённой борьбе за&nbsp;первое место уверенную победу одержал спешл
                 &laquo;
                 <strong>
-                    <Link href="/content/special/196" className="link" target="_blank">
+                    <Link href="/content/special/196" className="link">
                         30&nbsp;серебрянников
                     </Link>
                 </strong>
                 &raquo; от&nbsp;
-                <Link href="/comedians/vasiliy-medvedev" className="link" target="_blank">
+                <Link href="/comedians/vasiliy-medvedev" className="link">
                     Василия Медведева
                 </Link>
                 . Даже несмотря на&nbsp;то, что концерт доступен только на&nbsp;платной платформе, он&nbsp;собрал
@@ -57,22 +57,22 @@ export const topSpecials2025Article: BlogArticle = {
             <p>
                 Второе место занял сольник &laquo;
                 <strong>
-                    <Link href="/content/special/148" className="link" target="_blank">
+                    <Link href="/content/special/148" className="link">
                         Это не&nbsp;я&nbsp;придумал
                     </Link>
                 </strong>
                 &raquo; от&nbsp;
-                <Link href="/comedians/idrak-mirzalizade" className="link" target="_blank">
+                <Link href="/comedians/idrak-mirzalizade" className="link">
                     Идрака Мирзализаде
                 </Link>
                 , а&nbsp;третье место занял &laquo;
                 <strong>
-                    <Link href="/content/special/226" className="link" target="_blank">
+                    <Link href="/content/special/226" className="link">
                         Крот-Банкрот
                     </Link>
                 </strong>
                 &raquo;{' '}
-                <Link href="/comedians/igor-tarletskiy" className="link" target="_blank">
+                <Link href="/comedians/igor-tarletskiy" className="link">
                     Игоря Тарлецкого
                 </Link>
                 . Эти концерты совершенно заслуженно получают свои награды и&nbsp;также настоятельно рекомендуются

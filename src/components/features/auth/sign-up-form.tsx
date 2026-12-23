@@ -73,11 +73,11 @@ export const SignUpForm = ({ status, isLoading, onSubmit }: SignUpFormProps) => 
 
             <p className="m-auto text-center text-xs text-gray-400 sm:w-3/4">
                 Нажимая кнопку «Продолжить», подтверждаю ознакомление с{' '}
-                <Link href="/legal/privacy-policy" className="text-blue-500">
+                <Link href="/legal/privacy-policy" className="text-blue-500" target="_blank">
                     Политикой конфиденциальности
                 </Link>{' '}
                 и{' '}
-                <Link href="/legal/terms-of-use" className="text-blue-500">
+                <Link href="/legal/terms-of-use" className="text-blue-500" target="_blank">
                     Пользовательским соглашением
                 </Link>
             </p>

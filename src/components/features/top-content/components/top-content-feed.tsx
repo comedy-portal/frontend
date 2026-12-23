@@ -47,6 +47,7 @@ export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopCon
                             position={index + 1}
                             author={getAuthorDisplayNameForContent(item)}
                             isAuth={isAuth}
+                            shouldOpenInNewTab
                         />
                     </li>
                 ))}

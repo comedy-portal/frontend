@@ -2,6 +2,7 @@ import classNames from 'classnames'
 
 import Link from 'next/link'
 
+import { ExternalLink } from '@/components/ui/external-link'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { BlogArticle } from '@/utils/types/blog'
@@ -108,21 +109,18 @@ export const comediansRatingArticle: BlogArticle = {
                 Стендап-комик{' '}
                 <Link
                     href="/comedians/dato-kadze"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="link"
                 >
                     Давид Квахаджелидзе
                 </Link>{' '}
                 провёл у себя в{' '}
-                <Link
+                <ExternalLink
                     href="https://t.me/dato_kadze"
-                    target="_blank"
                     rel="noopener noreferrer"
                     className="link"
                 >
                     Telegram-канале
-                </Link>{' '}
+                </ExternalLink>{' '}
                 серию опросов, которые вызвали большой интерес у&nbsp;его аудитории. Он&nbsp;предложил подписчикам
                 поучаствовать в&nbsp;необычном эксперименте и&nbsp;распределить разных стендап-комиков
                 по&nbsp;тирлисту**, от сильнейших до&nbsp;тех, кого зрители воспринимают более
@@ -169,8 +167,6 @@ export const comediansRatingArticle: BlogArticle = {
                                     <Link
                                         href={`/comedians/${comedian.slug}`}
                                         className="text-gray-700 hover:text-gray-950"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
                                     >
                                         <ImageWithFallback
                                             src={assetsUrlBuilder('comedians', `${comedian.slug}.jpg`)}

@@ -15,16 +15,27 @@ type ComedianBlockProps = {
     isAgent?: boolean
     isAuth: boolean
     isSubscribed: boolean
+    shouldOpenInNewTab?: boolean
 }
 
-export const ComedianBlock = ({ id, slug, name, surname, type, isAgent, isAuth, isSubscribed }: ComedianBlockProps) => {
+export const ComedianBlock = ({
+    id,
+    slug,
+    name,
+    surname,
+    type,
+    isAgent,
+    isAuth,
+    isSubscribed,
+    shouldOpenInNewTab,
+}: ComedianBlockProps) => {
     const isGroup = type === 'groups'
     const href = isGroup ? buildGroupUrl(slug) : buildComedianUrl(slug)
     const fullName = surname ? `${name} ${surname}` : name
 
     return (
         <div className="flex h-full flex-col rounded-lg bg-white">
-            <Link href={href} target="_blank">
+            <Link href={href} target={shouldOpenInNewTab ? '_blank' : undefined}>
                 <ImageWithFallback
                     src={assetsUrlBuilder(type, `${slug}.jpg`)}
                     alt={fullName}
@@ -40,7 +51,7 @@ export const ComedianBlock = ({ id, slug, name, surname, type, isAgent, isAuth, 
                     href={href}
                     title={fullName}
                     className="flex text-sm font-semibold text-gray-700 hover:text-gray-950 sm:text-base"
-                    target="_blank"
+                    target={shouldOpenInNewTab ? '_blank' : undefined}
                 >
                     <span className="truncate">{fullName}</span>
                     {isAgent ? <span className="shrink-0">&nbsp;*</span> : null}

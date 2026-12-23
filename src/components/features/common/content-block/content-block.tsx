@@ -15,15 +15,16 @@ type ContentBlockProps = {
     position?: number
     author?: AuthorLink
     isAuth: boolean
+    shouldOpenInNewTab?: boolean
 }
 
-export const ContentBlock = ({ content, position, author, isAuth }: ContentBlockProps) => {
+export const ContentBlock = ({ content, position, author, isAuth, shouldOpenInNewTab }: ContentBlockProps) => {
     const contentUrl = buildContentUrl(content.type, content.id)
     const title = position ? `${position}. ${content.name}` : content.name
 
     return (
         <div className="relative flex h-full flex-col rounded-lg bg-white">
-            <Link href={contentUrl} target="_blank">
+            <Link href={contentUrl} target={shouldOpenInNewTab ? '_blank' : undefined}>
                 <div className="absolute top-2 right-2">
                     <ContentBlockRatings
                         avgRating={content.rating?.avgRating ?? 0}
@@ -43,19 +44,20 @@ export const ContentBlock = ({ content, position, author, isAuth }: ContentBlock
 
             <div className="flex grow flex-col gap-y-3 p-4 pt-3">
                 <div className="flex flex-col">
-                    {author ? <ContentBlockAuthor author={author} /> : null}
+                    {author ? <ContentBlockAuthor author={author} shouldOpenInNewTab={shouldOpenInNewTab} /> : null}
 
                     <Link
                         href={contentUrl}
                         title={title}
                         className="line-clamp-1 max-h-6 font-semibold text-gray-700 hover:text-gray-950"
-                        target="_blank"
+                        target={shouldOpenInNewTab ? '_blank' : undefined}
                     >
                         {title}
                     </Link>
                 </div>
 
                 <div className="mt-auto flex items-center justify-between gap-x-4">
+                    {/* The category and the year narrow the list they are clicked in, so they open in the same tab */}
                     <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
 
                     <ContentBlockBookmark

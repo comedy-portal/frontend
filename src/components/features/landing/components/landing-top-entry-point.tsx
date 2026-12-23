@@ -17,7 +17,6 @@ export const LandingTopEntryPoint = ({ year }: LandingTopEntryPointProps) => {
             <Link
                 href={buildTopSpecialUrl(year)}
                 className="inline-flex h-10 items-center justify-center gap-x-2 rounded-lg bg-gray-950 px-6 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950"
-                target="_blank"
             >
                 <TrophyIcon size={18} aria-hidden />
                 Смотреть топ

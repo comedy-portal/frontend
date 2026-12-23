@@ -53,6 +53,7 @@ export const ComediansGroupsFeed = ({ isAuth }: ComediansGroupsFeedProps) => {
                         type="groups"
                         isAuth={isAuth}
                         isSubscribed={(item.groupSubscriptions?.length ?? 0) > 0}
+                        shouldOpenInNewTab
                     />
                 ))}
             </div>

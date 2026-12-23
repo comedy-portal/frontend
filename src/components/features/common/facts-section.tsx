@@ -1,5 +1,7 @@
 import { parseFact } from '@/utils/helpers/facts'
 
+import { FactsSectionPart } from './facts-section-part'
+
 type FactsSectionProps = {
     facts: string[]
 }
@@ -15,21 +17,9 @@ export const FactsSection = ({ facts }: FactsSectionProps) => {
             <ul className="list-disc space-y-2 pl-6">
                 {facts.map((fact, index) => (
                     <li key={`fact-${index}`}>
-                        {parseFact(fact).map((part, partIndex) =>
-                            part.href ? (
-                                <a
-                                    key={`fact-part-${partIndex}`}
-                                    href={part.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="link"
-                                >
-                                    {part.text}
-                                </a>
-                            ) : (
-                                part.text
-                            ),
-                        )}
+                        {parseFact(fact).map((part, partIndex) => (
+                            <FactsSectionPart key={`fact-part-${partIndex}`} text={part.text} href={part.href} />
+                        ))}
                     </li>
                 ))}
             </ul>

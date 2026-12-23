@@ -1,9 +1,10 @@
 import { useFormik } from 'formik'
 import * as yup from 'yup'
 
+import Link from 'next/link'
+
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
-import { ExternalLink } from '@/components/ui/external-link'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { Textarea } from '@/components/ui/forms/textarea'
@@ -94,9 +95,9 @@ export const ContentSubmit = () => {
 
                     <p className="text-sm text-gray-500">
                         Посмотрите, какие{' '}
-                        <ExternalLink href="/blog/content-formats" className="link">
+                        <Link href="/blog/content-formats" className="link" target="_blank">
                             форматы
-                        </ExternalLink>{' '}
+                        </Link>{' '}
                         нам подходят.
                     </p>
                 </div>

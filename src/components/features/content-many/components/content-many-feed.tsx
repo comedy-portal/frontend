@@ -72,6 +72,7 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
                         content={item}
                         author={getAuthorDisplayNameForContent(item)}
                         isAuth={isAuth}
+                        shouldOpenInNewTab
                     />
                 ))}
             </div>
