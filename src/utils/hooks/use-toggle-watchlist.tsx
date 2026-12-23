@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-import { useRouter } from 'next/navigation'
-
 import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
@@ -16,7 +14,6 @@ type UseToggleWatchlistOptions = {
 
 export const useToggleWatchlist = ({ contentId, isAuth, isInWatchlist }: UseToggleWatchlistOptions) => {
     const dialog = useDialog()
-    const router = useRouter()
     const toast = useToast()
 
     const [isToggling, setIsToggling] = useState(false)
@@ -42,8 +39,6 @@ export const useToggleWatchlist = ({ contentId, isAuth, isInWatchlist }: UseTogg
             } else {
                 await addToWatchlist(contentId).unwrap()
             }
-
-            router.refresh()
         } catch (error) {
             console.error('Failed to toggle the watchlist', error)
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)

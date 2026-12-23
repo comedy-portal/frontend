@@ -1,5 +1,3 @@
-import { useRouter } from 'next/navigation'
-
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { CommonError } from '@/components/ui/common-error'
@@ -15,7 +13,6 @@ type ReviewUpdateProps = {
 
 export const ReviewUpdate = ({ id }: ReviewUpdateProps) => {
     const dialog = useDialog()
-    const router = useRouter()
     const toast = useToast()
 
     const { data, isSuccess, isError } = reviewsAPI.useGetReviewByIdQuery({ id })
@@ -33,7 +30,6 @@ export const ReviewUpdate = ({ id }: ReviewUpdateProps) => {
                 mark: values.mark,
                 text: values.text.trim() || null,
             }).unwrap()
-            router.refresh()
             dialog.close()
         } catch (error) {
             console.error('Failed to update the review', error)

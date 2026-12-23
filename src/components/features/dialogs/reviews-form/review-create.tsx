@@ -1,5 +1,3 @@
-import { useRouter } from 'next/navigation'
-
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { messages } from '@/messages'
@@ -14,7 +12,6 @@ type ReviewCreateProps = {
 
 export const ReviewCreate = ({ contentId, initialMark = 0 }: ReviewCreateProps) => {
     const dialog = useDialog()
-    const router = useRouter()
     const toast = useToast()
 
     const [createReview, { isLoading }] = reviewsAPI.useCreateReviewMutation()
@@ -22,7 +19,6 @@ export const ReviewCreate = ({ contentId, initialMark = 0 }: ReviewCreateProps) 
     const handleSaveReview = async (values: ReviewFormValues) => {
         try {
             await createReview({ contentId, mark: values.mark, text: values.text.trim() || null }).unwrap()
-            router.refresh()
             dialog.close()
         } catch (error) {
             console.error('Failed to create the review', error)
