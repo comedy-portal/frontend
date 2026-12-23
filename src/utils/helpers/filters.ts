@@ -2,6 +2,8 @@ import { MAX_RATING, MIN_RATING } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { isContentType } from '@/utils/validation'
 
+const MIN_YEAR = 1900
+
 export const parseEnumValue = <T extends string>(
     value: string | null,
     values: Record<string, T>,
@@ -38,12 +40,7 @@ export const parseRating = (value: string | null, defaultValue: number): number 
     return Math.min(Math.max(num, MIN_RATING), MAX_RATING)
 }
 
-export const parseYear = (
-    value: string | null,
-    defaultValue: number | undefined,
-    min: number = 1900,
-    max: number = new Date().getFullYear(),
-): number | undefined => {
+export const parseYear = (value: string | null, defaultValue: number | undefined): number | undefined => {
     if (value === null) {
         return defaultValue
     }
@@ -54,7 +51,7 @@ export const parseYear = (
         return defaultValue
     }
 
-    return Math.floor(Math.min(Math.max(num, min), max))
+    return Math.floor(Math.min(Math.max(num, MIN_YEAR), new Date().getFullYear()))
 }
 
 export const parseTypes = (value: string | null): ContentType[] => {

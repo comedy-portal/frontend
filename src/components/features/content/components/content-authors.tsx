@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { formatComedianName } from '@/utils/helpers/authors'
 import { buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { ComedianBase, GroupBase } from '@/utils/types/common'
 
@@ -21,8 +22,7 @@ export const ContentAuthors = ({ comedians, group }: ContentAuthorsProps) => {
             {comedians.map(comedian => (
                 <div key={`content-author-${comedian.id}`}>
                     <Link href={buildComedianUrl(comedian.slug.toLowerCase())} className="link">
-                        {comedian.name} {comedian.surname}
-                        {comedian.isAgent ? '\u00A0*' : null}
+                        {formatComedianName(comedian)}
                     </Link>
                 </div>
             ))}

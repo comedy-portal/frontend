@@ -30,7 +30,7 @@ const MEDAL_STYLES: Record<MedalVariant, CSSProperties> = {
 }
 
 type MedalProps = {
-    place?: number
+    place: number
 }
 
 export const Medal = ({ place }: MedalProps) => {
@@ -66,7 +66,7 @@ export const Medal = ({ place }: MedalProps) => {
     )
 }
 
-const getMedalVariant = (place?: number): MedalVariant => {
+const getMedalVariant = (place: number): MedalVariant => {
     switch (place) {
         case 1:
             return 'gold'

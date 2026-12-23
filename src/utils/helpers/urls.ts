@@ -55,9 +55,7 @@ export const buildArticleUrl = (slug: string): string => {
     return `/blog/${slug}`
 }
 
-// Users
-
-export const NOTIFICATIONS_URL = '/me/notifications'
+// Search
 
 export type SearchTab = 'content' | 'comedians' | 'groups'
 
@@ -68,6 +66,10 @@ export const buildSearchTabPath = (tab?: SearchTab): string => {
 export const buildSearchUrl = (query: string, tab?: SearchTab): string => {
     return `${buildSearchTabPath(tab)}?${new URLSearchParams({ query }).toString()}`
 }
+
+// Users
+
+export const NOTIFICATIONS_URL = '/me/notifications'
 
 export const buildUserUrl = (username: string): string => {
     return `/users/${username}`
