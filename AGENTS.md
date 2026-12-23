@@ -49,6 +49,7 @@ src/
     providers/            Redux, toasts, dialogs
   content/blog/           blog articles as data (`BlogArticle`), listed in `index.ts`; `_template.tsx` is the template
   services/               server-side fetches for server components (`apiFetch`, `authFetch`)
+  proxy.ts                the 404 and 308 statuses of pages with a skeleton (see Data flow)
   utils/
     constants.ts          app-wide values (site name, filter limits, the rating scale)
     validation.ts         type guards and shared Yup schemas
@@ -64,6 +65,7 @@ src/
 ## Data flow and rendering
 
 - Server components fetch public data through `src/services` (`apiFetch` turns a 404 into `notFound()`). Never `redirect('/404')`: it answers 307/200 instead of 404.
+- A page with a `loading.tsx` starts its response with the skeleton and the 200 status, so its `notFound()` and `permanentRedirect()` cannot change the status any more. `src/proxy.ts` checks the address before that: a missing content, comedian, group, user or top year and an owner's tab of someone else's profile get the 404 page with the 404 status, a content with a wrong type in the address gets the 308 redirect. A new dynamic route under a `loading.tsx` is added there (the matcher and `resolveCanonicalPath`). Navigation inside the site is not checked, so its skeleton appears at once.
 - `withAuth({ getAuthData, onUnauth, skeleton, render })` reads the SuperTokens access token from cookies. `onUnauth: 'notFound'` hides personal pages. An expired token never replaces a page with a spinner: the refresh token is sent only to the API, so `TryRefreshComponent` refreshes the session in the browser in the background and then calls `router.refresh()`. Meanwhile a public page is rendered with `isAuth` and the `userId` from the token (not verified, it only picks the controls; the API checks every request itself) and without `data`, the header shows a skeleton instead of the user's menu (`isRefreshing`), and a personal page shows its `skeleton`, the same as in its `loading.tsx`. When there is no session any more (revoked, expired, the user is banned), a public page stays open for a guest and a personal one (`isPersonalPage` in `helpers/urls.ts`, a new personal page is added there) is left for the home page.
 - Entity pages (content, comedian, group) and top lists pass the server data as `initialData` to the client feature component: it renders right away (and is in the HTML for search engines), and the RTK Query result replaces it to add the user's own data. Controls that depend on the user's data (subscribe, my rating, watchlist) are hidden while `isAuth && !queryData`.
 - Lists with filters keep the filter state in the URL (`utils/filters/*`, `useQueryFilters`). Components that read search params are rendered inside `<Suspense>`.
