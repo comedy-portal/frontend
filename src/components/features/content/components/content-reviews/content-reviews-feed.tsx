@@ -78,10 +78,12 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }
                     <ContentReviewsFeedItem
                         key={`content-reviews-feed-item-${item.id}`}
                         id={item.id}
+                        contentId={contentId}
                         text={item.text}
                         mark={item.mark}
                         username={item.user.username}
                         createdAt={item.createdAt}
+                        isMyReview={isAuth ? activeUserId === item.user.id : false}
                         canComplain={isAuth ? activeUserId !== item.user.id : false}
                     />
                 ))}

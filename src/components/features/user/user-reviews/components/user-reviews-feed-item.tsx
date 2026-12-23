@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { ReviewComplaintButton } from '@/components/features/common/review-complaint-button'
+import { ReviewOwnControls } from '@/components/features/common/review-own-controls'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { Rating } from '@/components/ui/rating'
@@ -8,8 +9,6 @@ import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildContentUrl } from '@/utils/helpers/urls'
 import { ReviewEntity } from '@/utils/types/review'
-
-import { UserReviewsFeedItemControls } from './user-reviews-feed-item-controls'
 
 type UserReviewsFeedItemProps = {
     review: ReviewEntity
@@ -50,11 +49,6 @@ export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserRev
                     </Link>
                 </div>
 
-                {isMyReview ? (
-                    <div className="hidden shrink-0 md:block">
-                        <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
-                    </div>
-                ) : null}
                 <Rating value={review.mark} isHighlight className="size-11 shrink-0" />
             </div>
 
@@ -69,11 +63,7 @@ export const UserReviewsFeedItem = ({ review, isMyReview, canComplain }: UserRev
                     {formatDate(review.createdAt)}
                 </time>
 
-                {isMyReview ? (
-                    <div className="md:hidden">
-                        <UserReviewsFeedItemControls id={review.id} contentId={review.content.id} />
-                    </div>
-                ) : null}
+                {isMyReview ? <ReviewOwnControls id={review.id} contentId={review.content.id} /> : null}
                 {canComplain ? <ReviewComplaintButton reviewId={review.id} /> : null}
             </div>
         </article>

@@ -1,3 +1,4 @@
+import classNames from 'classnames'
 import { SquarePenIcon, TrashIcon } from 'lucide-react'
 
 import { useRouter } from 'next/navigation'
@@ -9,12 +10,15 @@ import { Confirmation } from '@/components/ui/confirmation'
 import { messages } from '@/messages'
 import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 
-type UserReviewsFeedItemControlsProps = {
+const BUTTON_CLASSES = 'touch-area relative inline-flex cursor-pointer items-center gap-x-1 text-xs text-gray-500'
+
+type ReviewOwnControlsProps = {
     id: number
     contentId: number
 }
 
-export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedItemControlsProps) => {
+// The viewer's own review: phones show only the icons
+export const ReviewOwnControls = ({ id, contentId }: ReviewOwnControlsProps) => {
     const dialog = useDialog()
     const router = useRouter()
     const toast = useToast()
@@ -48,22 +52,24 @@ export const UserReviewsFeedItemControls = ({ id, contentId }: UserReviewsFeedIt
     }
 
     return (
-        <div className="flex items-center justify-start gap-x-4">
+        <div className="flex items-center gap-x-4">
             <button
                 type="button"
-                aria-label="Изменить рецензию"
-                className="touch-area relative cursor-pointer text-xs text-gray-300 hover:text-gray-950"
+                aria-label="Редактировать рецензию"
+                className={classNames(BUTTON_CLASSES, 'hover:text-gray-950')}
                 onClick={handleOpenReviewUpdateDialog}
             >
-                <SquarePenIcon />
+                <SquarePenIcon className="size-5 sm:size-4" aria-hidden />
+                <span className="hidden sm:inline">Редактировать</span>
             </button>
             <button
                 type="button"
                 aria-label="Удалить рецензию"
-                className="touch-area relative cursor-pointer text-xs text-gray-300 hover:text-gray-950"
+                className={classNames(BUTTON_CLASSES, 'hover:text-red-500')}
                 onClick={handleOpenDeleteConfirmationDialog}
             >
-                <TrashIcon />
+                <TrashIcon className="size-5 sm:size-4" aria-hidden />
+                <span className="hidden sm:inline">Удалить</span>
             </button>
         </div>
     )

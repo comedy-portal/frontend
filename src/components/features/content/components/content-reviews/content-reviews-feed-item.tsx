@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { ReviewComplaintButton } from '@/components/features/common/review-complaint-button'
+import { ReviewOwnControls } from '@/components/features/common/review-own-controls'
 import { DescriptionBlock } from '@/components/ui/description-block'
 import { Rating } from '@/components/ui/rating'
 import { formatDate } from '@/utils/helpers/dates'
@@ -8,19 +9,23 @@ import { buildUserUrl } from '@/utils/helpers/urls'
 
 type ContentReviewsFeedItemProps = {
     id: number
+    contentId: number
     text: string | null
     mark: number
     username: string
     createdAt: string
+    isMyReview: boolean
     canComplain: boolean
 }
 
 export const ContentReviewsFeedItem = ({
     id,
+    contentId,
     text,
     mark,
     username,
     createdAt,
+    isMyReview,
     canComplain,
 }: ContentReviewsFeedItemProps) => {
     return (
@@ -43,6 +48,7 @@ export const ContentReviewsFeedItem = ({
                 </div>
             ) : null}
 
+            {isMyReview ? <ReviewOwnControls id={id} contentId={contentId} /> : null}
             {canComplain ? <ReviewComplaintButton reviewId={id} /> : null}
         </article>
     )
