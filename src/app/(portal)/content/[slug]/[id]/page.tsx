@@ -94,7 +94,7 @@ const buildContentDescription = (
     }
 
     const credits = [...authors, String(content.year)].join(', ')
-    const rating = content.rating?.reviewsCount
+    const rating = content.rating?.avgRating
         ? ` Рейтинг ${content.rating.avgRating.toFixed(1)} из 10 по оценкам зрителей.`
         : ''
 

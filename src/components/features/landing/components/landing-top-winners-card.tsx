@@ -4,7 +4,6 @@ import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { Medal } from '@/components/ui/medal'
 import { Rating } from '@/components/ui/rating'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
-import { pluralizeRu } from '@/utils/helpers/plural'
 import { buildContentUrl } from '@/utils/helpers/urls'
 import { ContentEntity } from '@/utils/types/content'
 
@@ -13,51 +12,44 @@ type LandingTopWinnersCardProps = {
     place: number
 }
 
-// A compact row on phones, so all three winners fit the screen, and a card with the image on top from `sm`
+// On phones it is a row like a review in the profile, from `sm` a card with the medal and the rating over the image
 export const LandingTopWinnersCard = ({ content, place }: LandingTopWinnersCardProps) => {
-    const avgRating = content.rating?.avgRating ?? 0
-    const reviewsCount = content.rating?.reviewsCount ?? 0
+    const author = getAuthorDisplayNameForContent(content)
 
     return (
         <Link
             href={buildContentUrl(content.type, content.id)}
-            className="group relative flex h-full overflow-hidden rounded-lg bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950 sm:flex-col"
+            className="group relative flex h-full items-center gap-x-2 overflow-hidden rounded-lg bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-950 sm:flex-col sm:items-stretch sm:p-0"
         >
-            <div className="absolute top-2 left-2 z-10 origin-top-left scale-75 sm:top-3 sm:left-3 sm:scale-100">
-                <Medal place={place} />
+            <div className="h-11 w-8 shrink-0 sm:absolute sm:top-3 sm:left-3 sm:z-10 sm:size-auto">
+                <div className="origin-top-left scale-75 sm:scale-100">
+                    <Medal place={place} />
+                </div>
             </div>
 
-            <div className="absolute top-2 right-2 z-10 hidden sm:block">
-                <Rating value={avgRating} />
-            </div>
+            <ImageWithFallback
+                src={content.contentImages[0]?.url ?? ''}
+                alt={content.name}
+                width={640}
+                height={360}
+                className="aspect-video h-11 w-auto shrink-0 rounded-md object-cover sm:h-auto sm:w-full sm:rounded-none"
+            />
 
-            <div className="w-36 shrink-0 sm:w-auto">
-                <ImageWithFallback
-                    src={content.contentImages[0]?.url ?? ''}
-                    alt={content.name}
-                    width={640}
-                    height={360}
-                    className="aspect-video h-full w-full object-cover align-top sm:h-auto"
-                />
-            </div>
-
-            <div className="flex min-w-0 grow flex-col p-3 sm:p-4 sm:pt-3">
-                <span className="line-clamp-1 text-sm text-gray-500">
-                    {getAuthorDisplayNameForContent(content)?.name}
-                </span>
-                <span className="line-clamp-1 font-semibold text-gray-700 group-hover:text-gray-950">
+            <div className="min-w-0 flex-1 sm:p-4 sm:pt-3">
+                {author ? <div className="line-clamp-1 text-sm break-all text-gray-500">{author.name}</div> : null}
+                <div className="line-clamp-1 font-semibold break-all text-gray-700 group-hover:text-gray-950">
                     {content.name}
-                </span>
+                </div>
 
                 {content.metaInfo?.description ? (
                     <p className="mt-2 hidden text-sm lg:line-clamp-3">{content.metaInfo.description}</p>
                 ) : null}
-
-                <span className="mt-1 text-sm text-gray-500 sm:mt-auto sm:pt-3">
-                    <span className="font-semibold text-gray-950 sm:hidden">{avgRating} · </span>
-                    {reviewsCount}&nbsp;{pluralizeRu(reviewsCount, ['оценка', 'оценки', 'оценок'])}
-                </span>
             </div>
+
+            <Rating
+                value={content.rating?.avgRating ?? 0}
+                className="size-11 shrink-0 sm:absolute sm:top-2 sm:right-2 sm:size-10"
+            />
         </Link>
     )
 }
