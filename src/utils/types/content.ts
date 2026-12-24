@@ -7,7 +7,6 @@ import {
     OwnDateMark,
     OwnReview,
     PlatformLink,
-    RatingDetails,
     RatingSummary,
 } from '@/utils/types/common'
 
@@ -36,11 +35,6 @@ export type ContentEntity = ContentPreview & {
     awards: { name: string }[]
     createdAt: string
     updatedAt: string
-}
-
-// The page of one content
-export type ContentDetailsEntity = Omit<ContentEntity, 'rating'> & {
-    rating: RatingDetails | null
 }
 
 // What the cover of the content does: plays the video in its place or leads to the other sites (no links, no button)

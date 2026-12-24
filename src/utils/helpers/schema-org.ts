@@ -1,11 +1,4 @@
-import {
-    DEFAULT_OG_IMAGE,
-    MAX_RATING,
-    SITE_DESCRIPTION,
-    SITE_NAME,
-    TELEGRAM_CHANNEL_URL,
-    THREADS_URL,
-} from '@/utils/constants'
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL, THREADS_URL } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -20,8 +13,8 @@ import {
 import { buildArticleUrl } from '@/utils/helpers/urls'
 import { BlogArticle } from '@/utils/types/blog'
 import { ComedianEntity } from '@/utils/types/comedian'
-import { ComedianBase, GroupBase, PlatformLink, RatingDetails } from '@/utils/types/common'
-import { ContentDetailsEntity, ContentEntity } from '@/utils/types/content'
+import { ComedianBase, GroupBase, PlatformLink } from '@/utils/types/common'
+import { ContentEntity } from '@/utils/types/content'
 import { GroupEntity } from '@/utils/types/group'
 
 export type JsonLdData = Record<string, unknown>
@@ -34,8 +27,6 @@ type BreadcrumbItem = {
 const SCHEMA_CONTEXT = 'https://schema.org'
 const ORGANIZATION_ID = buildAbsoluteUrl('/#organization')
 const WEBSITE_ID = buildAbsoluteUrl('/#website')
-// `MIN_RATING` is 0 for content without marks, users give from 1
-const LOWEST_MARK = 1
 
 // Section: Serialization
 
@@ -89,7 +80,8 @@ export const buildBreadcrumbSchema = (items: BreadcrumbItem[]): JsonLdData => {
 
 // Section: Content
 
-export const buildContentSchema = (content: ContentDetailsEntity): JsonLdData => {
+// No `aggregateRating`: it is valid only with the number of ratings, which is not public
+export const buildContentSchema = (content: ContentEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildContentUrl(content.type, content.id))
     const creators = buildCreators(content.comedians, content.group)
 
@@ -108,7 +100,6 @@ export const buildContentSchema = (content: ContentDetailsEntity): JsonLdData =>
         creator: creators,
         actor: content.group ? undefined : creators,
         sameAs: buildSameAs(content.metaInfo?.links),
-        aggregateRating: buildAggregateRating(content.rating),
     })
 }
 
@@ -220,21 +211,6 @@ const getContentSchemaType = (type: ContentType | string): string => {
             return 'PodcastSeries'
         default:
             return 'Movie'
-    }
-}
-
-// Search engines ignore a rating without the number of ratings
-const buildAggregateRating = (rating: RatingDetails | null): JsonLdData | undefined => {
-    if (!rating?.avgRating || !rating.reviewsCount) {
-        return undefined
-    }
-
-    return {
-        '@type': 'AggregateRating',
-        ratingValue: Math.round(rating.avgRating * 10) / 10,
-        ratingCount: rating.reviewsCount,
-        bestRating: MAX_RATING,
-        worstRating: LOWEST_MARK,
     }
 }
 
