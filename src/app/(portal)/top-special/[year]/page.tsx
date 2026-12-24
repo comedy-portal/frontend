@@ -68,7 +68,7 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
             {await withAuth({
                 render: ({ isAuth }) => (
                     <Layout
-                        title="Топ спешлов"
+                        title={`Топ спешлов ${year}`}
                         size="sm"
                         nav={buildTopSpecialNav(settings.topSpecials.years)}
                         sidebar={{

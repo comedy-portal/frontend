@@ -1,4 +1,11 @@
-import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL, THREADS_URL } from '@/utils/constants'
+import {
+    DEFAULT_OG_IMAGE,
+    MAX_RATING,
+    SITE_DESCRIPTION,
+    SITE_NAME,
+    TELEGRAM_CHANNEL_URL,
+    THREADS_URL,
+} from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -27,6 +34,8 @@ type BreadcrumbItem = {
 const SCHEMA_CONTEXT = 'https://schema.org'
 const ORGANIZATION_ID = buildAbsoluteUrl('/#organization')
 const WEBSITE_ID = buildAbsoluteUrl('/#website')
+// `MIN_RATING` is 0 for content without marks, users give from 1
+const LOWEST_MARK = 1
 
 // Section: Serialization
 
@@ -80,8 +89,7 @@ export const buildBreadcrumbSchema = (items: BreadcrumbItem[]): JsonLdData => {
 
 // Section: Content
 
-// No `aggregateRating`: it is valid only with the number of ratings, which is not public
-export const buildContentSchema = (content: ContentEntity): JsonLdData => {
+export const buildContentSchema = (content: ContentEntity, reviewsCount: number): JsonLdData => {
     const url = buildAbsoluteUrl(buildContentUrl(content.type, content.id))
     const creators = buildCreators(content.comedians, content.group)
 
@@ -100,6 +108,7 @@ export const buildContentSchema = (content: ContentEntity): JsonLdData => {
         creator: creators,
         actor: content.group ? undefined : creators,
         sameAs: buildSameAs(content.metaInfo?.links),
+        aggregateRating: buildAggregateRating(content.rating?.avgRating ?? 0, reviewsCount),
     })
 }
 
@@ -211,6 +220,22 @@ const getContentSchemaType = (type: ContentType | string): string => {
             return 'PodcastSeries'
         default:
             return 'Movie'
+    }
+}
+
+// `reviewCount` is the number of reviews with a text, which the page shows. The number of ratings is not public,
+// so there is no `ratingCount`
+const buildAggregateRating = (avgRating: number, reviewsCount: number): JsonLdData | undefined => {
+    if (avgRating <= 0 || reviewsCount <= 0) {
+        return undefined
+    }
+
+    return {
+        '@type': 'AggregateRating',
+        ratingValue: Math.round(avgRating * 10) / 10,
+        reviewCount: reviewsCount,
+        bestRating: MAX_RATING,
+        worstRating: LOWEST_MARK,
     }
 }
 

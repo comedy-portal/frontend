@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { Content } from '@/components/features/content/content'
 import { getContentById } from '@/services/content/content'
 import { getContentPlayback } from '@/services/content/content-playback'
+import { getContentReviewsCount } from '@/services/reviews/reviews'
 import { getAuthorsDisplayNamesForContent } from '@/utils/helpers/authors'
 import { getTopSpecialArticleUrl } from '@/utils/helpers/blog'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
@@ -55,12 +56,20 @@ export default async function ContentPage(props: { params: Params }) {
         permanentRedirect(canonicalPath)
     }
 
-    const playback = await getContentPlayback(content.metaInfo?.links)
+    const [playback, reviewsCount] = await Promise.all([
+        getContentPlayback(content.metaInfo?.links),
+        getContentReviewsCount(content.id),
+    ])
     const award = parseTopSpecialAward(content.awards[0]?.name ?? '')
 
     return (
         <>
-            <JsonLd data={[buildContentSchema(content), buildBreadcrumbSchema(buildContentBreadcrumbs(content))]} />
+            <JsonLd
+                data={[
+                    buildContentSchema(content, reviewsCount),
+                    buildBreadcrumbSchema(buildContentBreadcrumbs(content)),
+                ]}
+            />
             {await withAuth({
                 render: ({ userId, isAuth }) => (
                     <Content
