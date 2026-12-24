@@ -89,7 +89,7 @@ src/
 - Security headers are in `next.config.ts`. Only Yandex Metrika may show the site in a frame (its click maps and Webvisor need it).
 - URLs are built with `utils/helpers/urls.ts`; the content type in `/content/<type>/<id>` is canonicalized with a 308 redirect, `/content/SPECIAL` redirects to `/content/special`.
 - `sitemap.ts` lists static and listing pages; entity pages are in the backend sitemap (`<API_DOMAIN>/public/sitemap.xml`, generated daily by `backend/src/tasks`), both referenced from `robots.ts`.
-- Content that must be indexed is rendered on the server and stays in the DOM (FAQ uses `<details>`, not conditional rendering).
+- Content that must be indexed is rendered on the server and stays in the DOM (FAQ uses `<details>`, `DescriptionBlock` hides the end of a long text with `hidden`, not conditional rendering).
 
 ## Code style and principles
 
