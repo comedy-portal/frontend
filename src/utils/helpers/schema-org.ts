@@ -20,8 +20,8 @@ import {
 import { buildArticleUrl } from '@/utils/helpers/urls'
 import { BlogArticle } from '@/utils/types/blog'
 import { ComedianEntity } from '@/utils/types/comedian'
-import { ComedianBase, GroupBase, PlatformLink } from '@/utils/types/common'
-import { ContentEntity } from '@/utils/types/content'
+import { ComedianBase, GroupBase, PlatformLink, RatingDetails } from '@/utils/types/common'
+import { ContentDetailsEntity, ContentEntity } from '@/utils/types/content'
 import { GroupEntity } from '@/utils/types/group'
 
 export type JsonLdData = Record<string, unknown>
@@ -89,7 +89,7 @@ export const buildBreadcrumbSchema = (items: BreadcrumbItem[]): JsonLdData => {
 
 // Section: Content
 
-export const buildContentSchema = (content: ContentEntity, reviewsCount: number): JsonLdData => {
+export const buildContentSchema = (content: ContentDetailsEntity): JsonLdData => {
     const url = buildAbsoluteUrl(buildContentUrl(content.type, content.id))
     const creators = buildCreators(content.comedians, content.group)
 
@@ -108,7 +108,7 @@ export const buildContentSchema = (content: ContentEntity, reviewsCount: number)
         creator: creators,
         actor: content.group ? undefined : creators,
         sameAs: buildSameAs(content.metaInfo?.links),
-        aggregateRating: buildAggregateRating(content.rating?.avgRating ?? 0, reviewsCount),
+        aggregateRating: buildAggregateRating(content.rating),
     })
 }
 
@@ -223,17 +223,16 @@ const getContentSchemaType = (type: ContentType | string): string => {
     }
 }
 
-// `reviewCount` is the number of reviews with a text, which the page shows. The number of ratings is not public,
-// so there is no `ratingCount`
-const buildAggregateRating = (avgRating: number, reviewsCount: number): JsonLdData | undefined => {
-    if (avgRating <= 0 || reviewsCount <= 0) {
+// Search engines ignore a rating without the number of ratings
+const buildAggregateRating = (rating: RatingDetails | null): JsonLdData | undefined => {
+    if (!rating?.avgRating || !rating.reviewsCount) {
         return undefined
     }
 
     return {
         '@type': 'AggregateRating',
-        ratingValue: Math.round(avgRating * 10) / 10,
-        reviewCount: reviewsCount,
+        ratingValue: Math.round(rating.avgRating * 10) / 10,
+        ratingCount: rating.reviewsCount,
         bestRating: MAX_RATING,
         worstRating: LOWEST_MARK,
     }

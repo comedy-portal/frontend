@@ -35,6 +35,11 @@ export type RatingSummary = {
     avgRating: number
 }
 
+// The number of ratings is only for the structured data of a content page, the site does not show it
+export type RatingDetails = RatingSummary & {
+    reviewsCount: number
+}
+
 export type ComedianBase = {
     id: number
     name: string
