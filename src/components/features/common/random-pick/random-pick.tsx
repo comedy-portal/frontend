@@ -24,6 +24,7 @@ import { contentAPI } from '@/utils/redux/services/content/content.api'
 import { GetRandomContentParams } from '@/utils/redux/services/content/content.types'
 import { ContentEntity } from '@/utils/types/content'
 
+import { RandomPickDescription } from './components/random-pick-description'
 import { RandomPickSkeleton } from './random-pick-skeleton'
 
 type RandomPickProps = {
@@ -113,7 +114,7 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
             )}
 
             <div className={classNames('flex min-w-0 grow flex-col gap-y-3', isCard ? 'p-4 pt-3 md:p-0' : null)}>
-                <div className="flex flex-col gap-y-2">
+                <div className="flex grow flex-col gap-y-2">
                     <div className="flex items-start justify-between gap-x-4">
                         <div className="flex min-w-0 flex-col">
                             {author ? <ContentBlockAuthor author={author} /> : null}
@@ -137,14 +138,13 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
                         ) : null}
                     </div>
 
-                    {/* The height is fixed, so the buttons stay in place when the next pick has a shorter text */}
-                    <p className={classNames('line-clamp-4 h-20 text-sm', isCard ? 'lg:line-clamp-6 lg:h-30' : null)}>
-                        {content.metaInfo?.description}
-                    </p>
+                    <RandomPickDescription
+                        description={content.metaInfo?.description}
+                        className={isCard ? 'lg:min-h-30' : undefined}
+                    />
                 </div>
 
-                {/* At the bottom with the buttons, so a short description does not leave it in the middle */}
-                <div className="mt-auto flex flex-col gap-y-4">
+                <div className="flex flex-col gap-y-4">
                     <ContentBlockMeta type={content.type} year={content.year} duration={content.duration} />
 
                     <div className="flex flex-col gap-3 sm:flex-row">
