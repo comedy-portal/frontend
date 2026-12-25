@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/features/common/seo/json-ld'
 import { getComedianBySlug } from '@/services/comedians/comedians'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { getComedianFullName } from '@/utils/helpers/authors'
 import { createMetadata } from '@/utils/helpers/metadata'
 import { buildBreadcrumbSchema, buildComedianSchema } from '@/utils/helpers/schema-org'
 import { buildComedianUrl } from '@/utils/helpers/urls'
@@ -16,7 +17,7 @@ type Params = Promise<{ slug: string }>
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
     const params = await props.params
     const comedian = await getComedianBySlug(params.slug)
-    const fullName = `${comedian.name} ${comedian.surname}`
+    const fullName = getComedianFullName(comedian)
 
     return createMetadata({
         title: `${fullName}, стендап и спешлы`,
@@ -39,7 +40,7 @@ export default async function ComedianPage(props: { params: Params }) {
                     buildComedianSchema(comedian),
                     buildBreadcrumbSchema([
                         { name: 'Комики', path: '/comedians' },
-                        { name: `${comedian.name} ${comedian.surname}`, path: buildComedianUrl(comedian.slug) },
+                        { name: getComedianFullName(comedian), path: buildComedianUrl(comedian.slug) },
                     ]),
                 ]}
             />

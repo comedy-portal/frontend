@@ -1,23 +1,10 @@
 import { geolocation } from '@vercel/functions'
 
+import { TEST_USER_COUNTRY } from '@/utils/constants'
+
+// Vercel knows the visitor's country only in production, elsewhere it comes from `.env`
 export function GET(request: Request) {
-    if (process.env.NODE_ENV === 'production') {
-        const { country } = geolocation(request)
+    const countryCode = process.env.NODE_ENV === 'production' ? geolocation(request).country : TEST_USER_COUNTRY
 
-        return new Response(JSON.stringify({ countryCode: country }), {
-            headers: { 'content-type': 'application/json' },
-        })
-    }
-
-    // If environment is not production, return fake country code from .env NEXT_PUBLIC_TEST_USER_COUNTRY
-    return new Response(
-        JSON.stringify({
-            countryCode: process.env.NEXT_PUBLIC_TEST_USER_COUNTRY,
-            lng: process.env.NEXT_PUBLIC_TEST_USER_LNG,
-            lat: process.env.NEXT_PUBLIC_TEST_USER_LAT,
-        }),
-        {
-            headers: { 'content-type': 'application/json' },
-        },
-    )
+    return Response.json({ countryCode })
 }

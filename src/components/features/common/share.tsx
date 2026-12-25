@@ -1,12 +1,11 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
-
 import { ShareIcon } from 'lucide-react'
 
 import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
 import { messages } from '@/messages'
+import { useIsClient } from '@/utils/hooks/use-is-client'
 
 type ShareProps = {
     title: string
@@ -15,8 +14,10 @@ type ShareProps = {
 }
 
 export const Share = ({ title, text, url }: ShareProps) => {
-    const canShare = useSyncExternalStore(subscribeToNothing, getCanShare, getCannotShare)
+    const isClient = useIsClient()
     const toast = useToast()
+
+    const canShare = isClient && typeof navigator.share === 'function'
 
     const handleShare = async () => {
         try {
@@ -46,16 +47,4 @@ export const Share = ({ title, text, url }: ShareProps) => {
             Поделиться
         </Button>
     )
-}
-
-const subscribeToNothing = () => {
-    return () => {}
-}
-
-const getCanShare = () => {
-    return typeof navigator.share === 'function'
-}
-
-const getCannotShare = () => {
-    return false
 }

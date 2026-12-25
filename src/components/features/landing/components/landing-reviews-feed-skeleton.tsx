@@ -6,7 +6,7 @@ const BLOCK_QTY = 5
 export const LandingReviewsFeedSkeleton = () => {
     return (
         <Skeleton>
-            <div className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-hidden sm:auto-cols-[340px]">
+            <div className="grid auto-cols-75 grid-flow-col gap-3 overflow-hidden sm:auto-cols-85">
                 {Array.from({ length: BLOCK_QTY }).map((_, index) => (
                     <div
                         key={`landing-reviews-feed-item-skeleton-${index}`}

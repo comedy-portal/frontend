@@ -60,7 +60,3 @@ export const createMetadata = ({
         },
     }
 }
-
-export const stripAgentMark = (name: string): string => {
-    return name.replace(/\u00A0\*$/, '')
-}

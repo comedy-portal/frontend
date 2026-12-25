@@ -14,14 +14,14 @@ export const ContentAuthors = ({ comedians, group }: ContentAuthorsProps) => {
         <section className="space-y-2">
             <h2 className="font-semibold">Авторы</h2>
             {group ? (
-                <Link href={buildGroupUrl(group.slug.toLowerCase())} className="link">
+                <Link href={buildGroupUrl(group.slug)} className="link">
                     {group.name}
                 </Link>
             ) : null}
 
             {comedians.map(comedian => (
                 <div key={`content-author-${comedian.id}`}>
-                    <Link href={buildComedianUrl(comedian.slug.toLowerCase())} className="link">
+                    <Link href={buildComedianUrl(comedian.slug)} className="link">
                         {formatComedianName(comedian)}
                     </Link>
                 </div>

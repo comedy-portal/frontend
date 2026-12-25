@@ -31,7 +31,7 @@ npm run lint         # ESLint (src)
 npm run format:check # Prettier (src)
 ```
 
-`.env` comes from `.env.example` and holds only what differs between environments: `NEXT_PUBLIC_WEBSITE_DOMAIN`, `NEXT_PUBLIC_API_DOMAIN` (origins without a trailing slash), `SUPERTOKENS_CONNECTION_URI`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (empty turns Google Analytics off) and the optional `NEXT_PUBLIC_TEST_USER_*` for `/api/edge-geo` in development. Everything else (API base path, assets URL, internal API) is in `utils/constants.ts`, which is also the only place that reads `NEXT_PUBLIC_*` variables. `src/validate-env.ts` checks them on start; a new variable goes into `.env.example`, the schema and `constants.ts` together.
+`.env` comes from `.env.example` and holds only what differs between environments: `NEXT_PUBLIC_WEBSITE_DOMAIN`, `NEXT_PUBLIC_API_DOMAIN` (origins without a trailing slash), `SUPERTOKENS_CONNECTION_URI`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (empty turns Google Analytics off) and the optional `NEXT_PUBLIC_TEST_USER_COUNTRY` for `/api/edge-geo` in development. Everything else (API base path, assets URL, internal API) is in `utils/constants.ts`, which is also the only place that reads `NEXT_PUBLIC_*` variables. `src/validate-env.ts` checks them on start; a new variable goes into `.env.example`, the schema and `constants.ts` together.
 
 ## Code map
 
