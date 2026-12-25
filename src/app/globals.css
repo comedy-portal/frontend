@@ -31,8 +31,10 @@ html {
     color: var(--color-gray-950);
 }
 
+/* The browser paints this color behind the page when it is pulled past its edges, so it matches the header and the footer.
+   The light background of the pages is in the portal layout */
 body {
-    @apply bg-gray-100;
+    @apply bg-gray-950;
 }
 
 .wrapper {

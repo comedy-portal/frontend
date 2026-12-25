@@ -5,8 +5,13 @@ import { HeaderDesktop } from './header-desktop/header-desktop'
 import { HeaderMobile } from './header-mobile/header-mobile'
 
 export const Header = async () => {
+    // Some browsers on iOS (the one inside Telegram) show the page under their translucent top bar, above the sticky header.
+    // The `before` block continues the header up there, so the scrolled content is not visible over it
     return (
-        <header className="sticky top-0 z-40 bg-gray-950" data-nosnippet>
+        <header
+            className="sticky top-0 z-40 bg-gray-950 before:absolute before:inset-x-0 before:bottom-full before:h-40 before:bg-gray-950"
+            data-nosnippet
+        >
             {await withAuth({
                 getAuthData: getUserData,
                 render: ({ data, isAuth, isRefreshing }) => (

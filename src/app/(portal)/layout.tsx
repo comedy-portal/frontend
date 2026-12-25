@@ -8,7 +8,7 @@ export default function PortalLayout({ children }: Readonly<{ children: React.Re
     // `notFound()` in a portal page renders inside this layout: the 404 page hides the header, banners and footer,
     // so it looks the same as the 404 of an unknown address, which renders without this layout
     return (
-        <div className="flex min-h-full flex-col [&:has([data-not-found])>:not(main)]:hidden">
+        <div className="flex min-h-full flex-col bg-gray-100 [&:has([data-not-found])>:not(main)]:hidden">
             <TripadvancerBanner />
             <Header />
             <main className="flex-1">{children}</main>

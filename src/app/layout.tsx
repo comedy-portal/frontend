@@ -22,6 +22,8 @@ export const viewport: Viewport = {
     maximumScale: 1,
     userScalable: false,
     viewportFit: 'cover',
+    // gray-950, the color of the header: browsers take it for their own bars
+    themeColor: '#030712',
 }
 
 // Defaults only: canonical and og:url are set per page, a value here would be inherited by every page
