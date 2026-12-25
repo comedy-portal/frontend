@@ -37,7 +37,14 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
-            <BackLink href="/comedians">Все комики</BackLink>
+            <div className="flex items-center justify-between gap-x-4">
+                <BackLink href="/comedians">Все комики</BackLink>
+                <Share
+                    title={fullName}
+                    text={comedian.metaInfo?.description}
+                    url={buildAbsoluteUrl(buildComedianUrl(comedian.slug))}
+                />
+            </div>
 
             <div className="flex flex-col-reverse gap-12 lg:flex-row">
                 <div className="flex flex-1 flex-col gap-y-12">
@@ -79,6 +86,17 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
                             ) : null}
                         </section>
 
+                        {isUserDataLoading ? (
+                            <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                        ) : (
+                            <SubscribeButton
+                                id={comedian.id}
+                                type={SubscriptionType.COMEDIAN}
+                                isActive={(comedian.comedianSubscriptions?.length ?? 0) > 0}
+                                isAuth={isAuth}
+                            />
+                        )}
+
                         {comedian.birthDay ? (
                             <section className="space-y-2">
                                 <h2 className="font-semibold">Дата рождения</h2>
@@ -100,23 +118,6 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
                         ) : null}
 
                         <LinksBlock caption="Ссылки" links={comedian.metaInfo?.links ?? []} />
-
-                        {isUserDataLoading ? (
-                            <Skeleton className="h-12 rounded-lg bg-gray-200" />
-                        ) : (
-                            <SubscribeButton
-                                id={comedian.id}
-                                type={SubscriptionType.COMEDIAN}
-                                isActive={(comedian.comedianSubscriptions?.length ?? 0) > 0}
-                                isAuth={isAuth}
-                            />
-                        )}
-
-                        <Share
-                            title={fullName}
-                            text={comedian.metaInfo?.description}
-                            url={buildAbsoluteUrl(buildComedianUrl(comedian.slug))}
-                        />
                     </div>
                 </div>
             </div>

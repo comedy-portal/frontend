@@ -54,11 +54,18 @@ export const Content = ({
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
-            <BackLink href={buildContentTypeUrl(content.type)}>{getContentTypeBackLabel(content.type)}</BackLink>
+            <div className="flex items-center justify-between gap-x-4">
+                <BackLink href={buildContentTypeUrl(content.type)}>{getContentTypeBackLabel(content.type)}</BackLink>
+                <Share
+                    title={content.name}
+                    text={content.metaInfo?.description}
+                    url={buildAbsoluteUrl(buildContentUrl(content.type, content.id))}
+                />
+            </div>
 
             {/* Phones and tablets show the image, the side column and the texts one under another, and tablets split the side
                 column in two; from `lg` it stands on the right */}
-            <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_--spacing(75)] lg:grid-rows-[auto_1fr] lg:gap-y-12 xl:grid-cols-[minmax(0,1fr)_--spacing(92)]">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_--spacing(75)] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_--spacing(92)]">
                 <ContentCover
                     name={content.name}
                     image={content.contentImages[0]?.url ?? ''}
@@ -81,15 +88,17 @@ export const Content = ({
                             ) : (
                                 <>
                                     <ContentMyRating contentId={content.id} review={myReview} isAuth={isAuth} />
-                                    <ContentReviewButton contentId={content.id} review={myReview} isAuth={isAuth} />
+
+                                    <div className="flex flex-col gap-y-3">
+                                        <ContentReviewButton contentId={content.id} review={myReview} isAuth={isAuth} />
+                                        <ContentAddToWatchList
+                                            contentId={content.id}
+                                            isAuth={isAuth}
+                                            isInWatchlist={(content.watchlists?.length ?? 0) > 0}
+                                        />
+                                    </div>
                                 </>
                             )}
-
-                            <Share
-                                title={content.name}
-                                text={content.metaInfo?.description}
-                                url={buildAbsoluteUrl(buildContentUrl(content.type, content.id))}
-                            />
                         </div>
 
                         <div className="flex min-w-0 flex-col gap-y-6">
@@ -103,21 +112,11 @@ export const Content = ({
                             </div>
 
                             <LinksBlock caption="Где посмотреть" links={content.metaInfo?.links ?? []} />
-
-                            {isUserDataLoading ? (
-                                <Skeleton className="h-12 rounded-lg bg-gray-200" />
-                            ) : (
-                                <ContentAddToWatchList
-                                    contentId={content.id}
-                                    isAuth={isAuth}
-                                    isInWatchlist={(content.watchlists?.length ?? 0) > 0}
-                                />
-                            )}
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-6 flex min-w-0 flex-col gap-y-12 lg:col-start-1 lg:row-start-2 lg:mt-0">
+                <div className="flex min-w-0 flex-col gap-y-12 lg:col-start-1 lg:row-start-2">
                     {content.metaInfo?.description ? (
                         <section className="space-y-6">
                             <h2 className="text-2xl font-semibold">Описание</h2>

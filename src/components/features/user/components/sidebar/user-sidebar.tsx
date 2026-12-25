@@ -42,6 +42,10 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
             <div className="relative space-y-6 rounded-2xl bg-white px-6 py-12 xl:px-12">
                 <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
 
+                <div className="absolute top-6 right-6 flex">
+                    <Share title={username} url={buildAbsoluteUrl(buildUserUrl(username))} />
+                </div>
+
                 <div className="flex flex-col items-center space-y-4">
                     <CircleUserIcon size={100} />
                     <div className="text-center">
@@ -62,12 +66,13 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
             </div>
 
             {/* The same spacing and headings as the sidebar of a comedian or a group; tablets show it next to the card */}
-            <div className="flex min-w-0 flex-col gap-y-6">
-                {about ? <UserSidebarAbout about={about} /> : null}
-                {counts.reviews > 0 ? <RatingHistogram ratings={ratings} /> : null}
-                <UserSidebarSocial social={social} />
-                <Share title={username} url={buildAbsoluteUrl(buildUserUrl(username))} />
-            </div>
+            {hasDetails ? (
+                <div className="flex min-w-0 flex-col gap-y-6">
+                    {about ? <UserSidebarAbout about={about} /> : null}
+                    {counts.reviews > 0 ? <RatingHistogram ratings={ratings} /> : null}
+                    <UserSidebarSocial social={social} />
+                </div>
+            ) : null}
         </div>
     )
 }
