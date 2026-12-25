@@ -13,8 +13,19 @@ type ContentAuthors = {
 
 // Section: Names
 
+const AGENT_MARK = '\u00A0*'
+
+// Without the mark of a foreign agent: metadata, structured data, alt texts
+export const getComedianFullName = (comedian: Pick<ComedianBase, 'name' | 'surname'>): string => {
+    return `${comedian.name} ${comedian.surname}`
+}
+
 export const formatComedianName = (comedian: Pick<ComedianBase, 'name' | 'surname' | 'isAgent'>): string => {
-    return `${comedian.name} ${comedian.surname}${comedian.isAgent ? '\u00A0*' : ''}`
+    return `${getComedianFullName(comedian)}${comedian.isAgent ? AGENT_MARK : ''}`
+}
+
+export const stripAgentMark = (name: string): string => {
+    return name.endsWith(AGENT_MARK) ? name.slice(0, -AGENT_MARK.length) : name
 }
 
 // Section: Content authors

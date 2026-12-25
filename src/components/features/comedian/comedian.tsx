@@ -15,6 +15,7 @@ import { LinksBlock } from '@/components/ui/links-block'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { formatComedianName, getComedianFullName } from '@/utils/helpers/authors'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
 import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
@@ -30,7 +31,7 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
     const { data: queryData } = comediansAPI.useGetComedianBySlugQuery(slug)
 
     const comedian = queryData ?? initialData
-    const fullName = `${comedian.name} ${comedian.surname}`
+    const fullName = getComedianFullName(comedian)
     const facts = comedian.metaInfo?.facts ?? []
     const isUserDataLoading = isAuth && !queryData
 
@@ -72,10 +73,7 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
 
                     <div className="flex min-w-0 flex-col gap-y-6 sm:flex-1">
                         <section className="space-y-6">
-                            <h1 className="text-4xl font-semibold">
-                                {fullName}
-                                {comedian.isAgent ? '\u00A0*' : null}
-                            </h1>
+                            <h1 className="text-4xl font-semibold">{formatComedianName(comedian)}</h1>
                             {comedian.metaInfo?.description ? (
                                 <DescriptionBlock text={comedian.metaInfo.description} limit={200} />
                             ) : null}

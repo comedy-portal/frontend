@@ -34,7 +34,7 @@ export const LandingReviewsFeed = () => {
     }
 
     return (
-        <HorizontalScroller className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto sm:auto-cols-[340px]">
+        <HorizontalScroller className="grid auto-cols-75 grid-flow-col gap-3 overflow-x-auto sm:auto-cols-85">
             {items.map(review => (
                 <LandingReviewsFeedItem key={`landing-reviews-feed-item-${review.id}`} review={review} />
             ))}

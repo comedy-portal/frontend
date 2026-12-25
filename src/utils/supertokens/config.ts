@@ -2,7 +2,6 @@ import SuperTokensAuth from 'supertokens-web-js'
 import EmailVerificationWebJs from 'supertokens-web-js/recipe/emailverification'
 import PasswordlessWebJs from 'supertokens-web-js/recipe/passwordless'
 import SessionWebJs from 'supertokens-web-js/recipe/session'
-import ThirdPartyWebJs from 'supertokens-web-js/recipe/thirdparty'
 import { SuperTokensConfig } from 'supertokens-web-js/types'
 
 import { API_BASE_PATH, API_DOMAIN } from '@/utils/constants'
@@ -30,7 +29,6 @@ const buildConfig = (appName: string): SuperTokensConfig => {
             apiBasePath: `${API_BASE_PATH}/auth`,
         },
         recipeList: [
-            ThirdPartyWebJs.init(),
             PasswordlessWebJs.init(),
             EmailVerificationWebJs.init(),
             SessionWebJs.init({

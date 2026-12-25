@@ -4,7 +4,7 @@ export const TailwindIndicator = () => {
     }
 
     return (
-        <div className="text-small fixed right-1 bottom-1 z-50 flex h-8 w-8 items-center justify-center rounded-full bg-gray-800 p-3 text-sm text-white">
+        <div className="fixed right-1 bottom-1 z-50 flex size-8 items-center justify-center rounded-full bg-gray-800 p-3 text-sm text-white">
             <div className="block sm:hidden">xs</div>
             <div className="hidden sm:block md:hidden">sm</div>
             <div className="hidden md:block lg:hidden">md</div>

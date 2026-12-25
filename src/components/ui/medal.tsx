@@ -41,7 +41,7 @@ export const Medal = ({ place }: MedalProps) => {
     return (
         <div className="relative mb-2">
             <div
-                className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-[0.2em] text-xl font-semibold text-white"
+                className="relative z-10 flex size-11 items-center justify-center rounded-full border-[0.2em] text-xl font-semibold text-white"
                 style={styles}
             >
                 {place}
@@ -49,7 +49,7 @@ export const Medal = ({ place }: MedalProps) => {
 
             {/* Left ribbon */}
             <div
-                className="absolute top-[38px] left-0 h-4 w-0 rotate-20 border-x-10 border-y-6 border-solid"
+                className="absolute top-9.5 left-0 h-4 w-0 rotate-20 border-x-10 border-y-6 border-solid"
                 style={{
                     borderColor: '#FC402D #FC402D transparent #FC402D',
                 }}
@@ -57,7 +57,7 @@ export const Medal = ({ place }: MedalProps) => {
 
             {/* Right ribbon */}
             <div
-                className="absolute top-[38px] left-6 h-4 w-0 -rotate-20 border-x-10 border-y-6 border-solid"
+                className="absolute top-9.5 left-6 h-4 w-0 -rotate-20 border-x-10 border-y-6 border-solid"
                 style={{
                     borderColor: '#d73728 #d73728 transparent #d73728',
                 }}

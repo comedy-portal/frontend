@@ -82,7 +82,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                                 <h2 className="font-semibold">Участники</h2>
                                 {group.comedians.map(comedian => (
                                     <div key={`group-member-${comedian.id}`}>
-                                        <Link href={buildComedianUrl(comedian.slug.toLowerCase())} className="link">
+                                        <Link href={buildComedianUrl(comedian.slug)} className="link">
                                             {formatComedianName(comedian)}
                                         </Link>
                                     </div>

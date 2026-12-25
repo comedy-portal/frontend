@@ -1,16 +1,17 @@
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, TELEGRAM_CHANNEL_URL, THREADS_URL } from '@/utils/constants'
 import { ContentType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
+import { getComedianFullName } from '@/utils/helpers/authors'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
 import { getPlatformUrl } from '@/utils/helpers/links'
 import {
     buildAbsoluteUrl,
+    buildArticleUrl,
     buildComedianUrl,
     buildContentTypeUrl,
     buildContentUrl,
     buildGroupUrl,
 } from '@/utils/helpers/urls'
-import { buildArticleUrl } from '@/utils/helpers/urls'
 import { BlogArticle } from '@/utils/types/blog'
 import { ComedianEntity } from '@/utils/types/comedian'
 import { ComedianBase, GroupBase, PlatformLink } from '@/utils/types/common'
@@ -137,7 +138,7 @@ export const buildComedianSchema = (comedian: ComedianEntity): JsonLdData => {
         '@type': 'Person',
         '@id': url,
         url,
-        name: `${comedian.name} ${comedian.surname}`,
+        name: getComedianFullName(comedian),
         givenName: comedian.name,
         familyName: comedian.surname,
         jobTitle: 'Комик',
@@ -225,7 +226,7 @@ const buildCreators = (comedians: ComedianBase[], group: GroupBase | null): Json
 const buildComedianReference = (comedian: Pick<ComedianBase, 'name' | 'surname' | 'slug'>): JsonLdData => {
     const url = buildAbsoluteUrl(buildComedianUrl(comedian.slug))
 
-    return { '@type': 'Person', '@id': url, name: `${comedian.name} ${comedian.surname}`, url }
+    return { '@type': 'Person', '@id': url, name: getComedianFullName(comedian), url }
 }
 
 const buildGroupReference = (group: GroupBase): JsonLdData => {

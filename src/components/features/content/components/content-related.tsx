@@ -21,7 +21,7 @@ export const ContentRelated = ({ content, isAuth }: ContentRelatedProps) => {
         <section className="flex flex-col gap-y-6">
             <h2 className="text-2xl font-semibold">Другие выступления</h2>
 
-            <HorizontalScroller className="grid auto-cols-[300px] grid-flow-col gap-3 overflow-x-auto">
+            <HorizontalScroller className="grid auto-cols-75 grid-flow-col gap-3 overflow-x-auto">
                 {data.map(item => (
                     <ContentBlock
                         key={`content-related-item-${item.id}`}

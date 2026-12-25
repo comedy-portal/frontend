@@ -11,7 +11,7 @@ type BackLinkProps = {
 
 export const BackLink = ({ children, href }: BackLinkProps) => {
     return (
-        <Link href={href} className="inline-flex items-center gap-x-2 hover:text-black" data-nosnippet>
+        <Link href={href} className="inline-flex items-center gap-x-2 hover:text-gray-950" data-nosnippet>
             <CircleArrowLeftIcon size={24} />
             {children}
         </Link>

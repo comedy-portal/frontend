@@ -8,6 +8,8 @@ export const API_URL = `${API_DOMAIN}${API_BASE_PATH}`
 export const INTERNAL_API_URL = '/api'
 export const ASSETS_BASE_URL = 'https://assets.comedyportal.me'
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+// Development only, the answer of /api/edge-geo
+export const TEST_USER_COUNTRY = process.env.NEXT_PUBLIC_TEST_USER_COUNTRY
 
 // Site
 export const SITE_NAME = 'Камеди Портал'

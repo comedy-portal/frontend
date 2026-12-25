@@ -3,8 +3,6 @@ import * as yup from 'yup'
 // An origin without a trailing slash: paths are appended to it. `yup.url()` rejects `localhost`
 const ORIGIN_REGEX = /^https?:\/\/[^\s/]+$/
 const ORIGIN_MESSAGE = '${path} must be an origin without a trailing slash, for example "http://localhost:3000"'
-const COORDINATE_REGEX = /^-?\d+(\.\d+)?$/
-const COORDINATE_MESSAGE = '${path} must be a number, for example "55.75"'
 
 // An empty value means "not set". Declared before the schema, which calls it while the module loads
 const optional = (regex: RegExp, message: string) => {
@@ -18,8 +16,6 @@ const envSchema = yup.object({
     SUPERTOKENS_CONNECTION_URI: yup.string().required().matches(ORIGIN_REGEX, ORIGIN_MESSAGE),
     NEXT_PUBLIC_GA_MEASUREMENT_ID: optional(/^G-[A-Z0-9]+$/, '${path} must look like "G-XXXXXXXXXX"'),
     NEXT_PUBLIC_TEST_USER_COUNTRY: optional(/^[A-Z]{2}$/, '${path} must be a country code, for example "RU"'),
-    NEXT_PUBLIC_TEST_USER_LAT: optional(COORDINATE_REGEX, COORDINATE_MESSAGE),
-    NEXT_PUBLIC_TEST_USER_LNG: optional(COORDINATE_REGEX, COORDINATE_MESSAGE),
 })
 
 export const validateEnv = () => {
