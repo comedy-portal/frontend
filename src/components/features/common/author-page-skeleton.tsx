@@ -42,9 +42,9 @@ export const AuthorPageSkeleton = () => {
                             </div>
                         </div>
 
+                        <div className="h-12 rounded-lg bg-gray-200" />
                         <SectionSkeleton />
                         <LinksBlockSkeleton />
-                        <div className="h-12 rounded-lg bg-gray-200" />
                     </div>
                 </div>
             </div>

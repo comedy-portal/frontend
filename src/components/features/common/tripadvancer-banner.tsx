@@ -25,8 +25,12 @@ export const TripadvancerBanner = () => {
         return null
     }
 
+    // Above the header (z-40), whose background continues upwards and would cover the banner
     return (
-        <div className="bg-tripadvancer relative flex h-8 items-center px-6 sm:justify-center sm:px-0" data-nosnippet>
+        <div
+            className="bg-tripadvancer relative z-41 flex h-8 items-center px-6 sm:justify-center sm:px-0"
+            data-nosnippet
+        >
             <Link
                 href="https://tripadvancer.com?utm_source=comedy_portal"
                 className="flex items-center gap-x-4"

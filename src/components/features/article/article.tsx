@@ -19,7 +19,10 @@ export const Article = ({ slug, date, title, content }: ArticleProps) => {
 
     return (
         <article className="wrapper space-y-12 pt-12 pb-24">
-            <BackLink href="/blog">Все статьи</BackLink>
+            <div className="flex items-center justify-between gap-x-4">
+                <BackLink href="/blog">Все статьи</BackLink>
+                <Share title={plainTitle} url={buildAbsoluteUrl(buildArticleUrl(slug))} />
+            </div>
 
             <div className="space-y-8 lg:w-2/3">
                 <header className="space-y-8">
@@ -28,7 +31,6 @@ export const Article = ({ slug, date, title, content }: ArticleProps) => {
                         <CalendarIcon size={16} />
                         <time dateTime={date}>{formatDate(date)}</time>
                     </div>
-                    <Share title={plainTitle} url={buildAbsoluteUrl(buildArticleUrl(slug))} />
                 </header>
 
                 <section className="space-y-8">{content}</section>

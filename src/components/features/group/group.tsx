@@ -35,7 +35,14 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
 
     return (
         <div className="wrapper space-y-12 pt-12 pb-24">
-            <BackLink href="/comedians/groups">Все группы</BackLink>
+            <div className="flex items-center justify-between gap-x-4">
+                <BackLink href="/comedians/groups">Все группы</BackLink>
+                <Share
+                    title={group.name}
+                    text={group.metaInfo?.description}
+                    url={buildAbsoluteUrl(buildGroupUrl(group.slug))}
+                />
+            </div>
 
             <div className="flex flex-col-reverse gap-12 lg:flex-row">
                 <div className="flex flex-1 flex-col gap-y-12">
@@ -77,6 +84,17 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             ) : null}
                         </section>
 
+                        {isUserDataLoading ? (
+                            <Skeleton className="h-12 rounded-lg bg-gray-200" />
+                        ) : (
+                            <SubscribeButton
+                                id={group.id}
+                                type={SubscriptionType.GROUP}
+                                isActive={(group.groupSubscriptions?.length ?? 0) > 0}
+                                isAuth={isAuth}
+                            />
+                        )}
+
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
                             <section className="space-y-2">
                                 <h2 className="font-semibold">Участники</h2>
@@ -90,25 +108,6 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             </section>
 
                             <LinksBlock caption="Ссылки" links={group.metaInfo?.links ?? []} />
-
-                            <div className="flex flex-col gap-y-6 sm:col-span-2 lg:col-span-1">
-                                {isUserDataLoading ? (
-                                    <Skeleton className="h-12 rounded-lg bg-gray-200" />
-                                ) : (
-                                    <SubscribeButton
-                                        id={group.id}
-                                        type={SubscriptionType.GROUP}
-                                        isActive={(group.groupSubscriptions?.length ?? 0) > 0}
-                                        isAuth={isAuth}
-                                    />
-                                )}
-
-                                <Share
-                                    title={group.name}
-                                    text={group.metaInfo?.description}
-                                    url={buildAbsoluteUrl(buildGroupUrl(group.slug))}
-                                />
-                            </div>
                         </div>
                     </div>
                 </div>

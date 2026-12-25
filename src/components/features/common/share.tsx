@@ -3,7 +3,6 @@
 import { ShareIcon } from 'lucide-react'
 
 import { useToast } from '@/components/providers/toast-provider'
-import { Button } from '@/components/ui/forms/button'
 import { messages } from '@/messages'
 import { useIsClient } from '@/utils/hooks/use-is-client'
 
@@ -37,14 +36,13 @@ export const Share = ({ title, text, url }: ShareProps) => {
     }
 
     return (
-        <Button
-            size="lg"
-            variant="outline"
-            className="flex w-full items-center justify-center gap-x-2 sm:hidden"
+        <button
+            type="button"
+            aria-label="Поделиться"
+            className="touch-area relative shrink-0 cursor-pointer hover:text-gray-950 sm:hidden"
             onClick={handleShare}
         >
-            <ShareIcon size={24} strokeWidth={2.5} />
-            Поделиться
-        </Button>
+            <ShareIcon size={24} />
+        </button>
     )
 }
