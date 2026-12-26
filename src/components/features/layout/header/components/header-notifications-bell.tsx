@@ -3,9 +3,6 @@ import { BellIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { NOTIFICATIONS_URL } from '@/utils/helpers/urls'
-import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
-import { getLastEventId } from '@/utils/redux/features/user-slice'
-import { useAppSelector } from '@/utils/redux/hooks'
 import { notificationAPI } from '@/utils/redux/services/notification/notification.api'
 
 type HeaderNotificationsBellProps = {
@@ -13,16 +10,9 @@ type HeaderNotificationsBellProps = {
 }
 
 export const HeaderNotificationsBell = ({ onNavigate }: HeaderNotificationsBellProps) => {
-    const isRehydrated = useIsRehydrated()
-    const { data, isSuccess } = notificationAPI.useGetNotificationsQuery()
+    const { data } = notificationAPI.useGetUnreadNotificationsCountQuery(undefined, { refetchOnFocus: true })
 
-    const lastEventId = useAppSelector(getLastEventId)
-
-    const hasNew =
-        isRehydrated &&
-        isSuccess &&
-        data.length > 0 &&
-        (lastEventId === null || Math.max(...data.map(item => item.id)) > lastEventId)
+    const hasNew = (data?.count ?? 0) > 0
 
     return (
         <Link

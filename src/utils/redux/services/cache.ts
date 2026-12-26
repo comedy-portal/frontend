@@ -82,7 +82,6 @@ export const getSubscriptionTags = (type: SubscriptionType, id: number) => {
     return [
         { type: SUBSCRIPTION_TAG_TYPES[type], id },
         { type: 'Subscriptions', id: 'LIST' },
-        { type: 'Notifications', id: 'LIST' },
     ] as const
 }
 
