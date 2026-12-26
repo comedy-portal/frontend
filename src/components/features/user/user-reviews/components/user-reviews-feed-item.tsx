@@ -36,6 +36,13 @@ export const UserReviewsFeedItem = ({ review, isAuth, isMyReview, canComplain }:
                 </Link>
 
                 <div className="flex min-w-0 flex-1 flex-col items-start">
+                    <Link
+                        href={contentUrl}
+                        className="line-clamp-1 max-h-6 font-semibold break-all text-gray-700 hover:text-gray-950"
+                    >
+                        {review.content.name}
+                        {review.content.year ? ` (${review.content.year})` : null}
+                    </Link>
                     {author ? (
                         <Link
                             href={author.url}
@@ -44,13 +51,6 @@ export const UserReviewsFeedItem = ({ review, isAuth, isMyReview, canComplain }:
                             {author.name}
                         </Link>
                     ) : null}
-                    <Link
-                        href={contentUrl}
-                        className="line-clamp-1 max-h-6 font-semibold break-all text-gray-700 hover:text-gray-950"
-                    >
-                        {review.content.name}
-                        {review.content.year ? ` (${review.content.year})` : null}
-                    </Link>
                 </div>
 
                 <Rating value={review.mark} isHighlight className="size-11 shrink-0" />
