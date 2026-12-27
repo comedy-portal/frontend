@@ -27,5 +27,4 @@ export type CurrentUser = {
     social: SocialLinks
     isNewsletterSubscribed: boolean
     createdAt: string
-    lastEventId: number | null
 }

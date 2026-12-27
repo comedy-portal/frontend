@@ -1,5 +1,5 @@
 import { RandomPick } from '@/components/features/common/random-pick/random-pick'
-import { GetRandomContentParams } from '@/utils/redux/services/content/content.types'
+import { GetRandomContentParams } from '@/redux/services/content/content.types'
 
 type RandomPickDialogProps = {
     params: GetRandomContentParams

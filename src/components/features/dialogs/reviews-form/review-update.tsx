@@ -2,7 +2,7 @@ import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { CommonError } from '@/components/ui/common-error'
 import { messages } from '@/messages'
-import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
+import { reviewsAPI } from '@/redux/services/reviews/reviews.api'
 
 import { ReviewForm, ReviewFormValues } from './review-form'
 import { ReviewUpdateSkeleton } from './review-update-skeleton'

@@ -4,8 +4,8 @@ import { ComedianBlock } from '@/components/features/common/comedian-block/comed
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
-import { getLoadedItems } from '@/utils/redux/services/cache'
-import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
+import { getLoadedItems } from '@/redux/services/cache'
+import { comediansAPI } from '@/redux/services/comedians/comedians.api'
 
 import { ComediansFeedSkeleton } from './comedians-feed-skeleton'
 
@@ -34,7 +34,7 @@ export const ComediansFeed = ({ isAuth }: ComediansFeedProps) => {
     if (items.length === 0) {
         return (
             <EmptyMessage>
-                Контент в этой категории пока отсутствует.
+                Контент в&nbsp;этой категории пока отсутствует.
                 <br />
                 Попробуйте выбрать другую категорию или зайдите позже.
             </EmptyMessage>

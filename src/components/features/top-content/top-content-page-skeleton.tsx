@@ -22,7 +22,7 @@ export const TopContentPageSkeleton = () => {
                         <ParagraphsSkeleton linesQty={[4, 2]} />
                     </Skeleton>
                 ),
-                showOnMobile: true,
+                shouldShowOnMobile: true,
             }}
         >
             <TopContentFeedSkeleton />

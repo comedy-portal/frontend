@@ -1,54 +1,57 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 import Link from 'next/link'
 
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
-import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
-import { getLastEventId, setLastEventId } from '@/utils/redux/features/user-slice'
-import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
-import { notificationAPI } from '@/utils/redux/services/notification/notification.api'
+import { LoadMore } from '@/components/ui/load-more'
+import { getLoadedItems } from '@/redux/services/cache'
+import { notificationAPI } from '@/redux/services/notification/notification.api'
 
 import { NotificationsFeedItem } from './notifications-feed-item'
 import { NotificationsFeedSkeleton } from './notifications-feed-skeleton'
 
 export const NotificationsFeed = () => {
-    const isRehydrated = useIsRehydrated()
+    const { data, hasNextPage, isFetching, isFetchingNextPage, isError, fetchNextPage } =
+        notificationAPI.useGetNotificationsInfiniteQuery(undefined, {
+            refetchOnMountOrArgChange: true,
+            refetchOnFocus: true,
+        })
+    const [markAsSeen] = notificationAPI.useMarkNotificationsAsSeenMutation()
 
-    // The last notification seen before this visit: opening the page marks everything as seen, the new ones stay marked
-    const [previousLastEventId, setPreviousLastEventId] = useState<number | null>()
+    const notifications = getLoadedItems(data)
+    const hasFreshList = Boolean(notifications) && (!isFetching || isFetchingNextPage)
 
-    const lastEventId = useAppSelector(getLastEventId)
-    const { data, isSuccess, isError } = notificationAPI.useGetNotificationsQuery()
-    const dispatch = useAppDispatch()
+    // Opening the page marks everything as seen and updates the bell, also when another device has already seen it all.
+    // The list from the cache may be old, so it waits for a fresh one
+    useEffect(() => {
+        if (hasFreshList) {
+            void markAsSeen()
+                .unwrap()
+                .catch(error => {
+                    console.error('Failed to mark the notifications as seen', error)
+                })
+        }
+    }, [hasFreshList, markAsSeen])
 
-    // Nothing is marked until the saved state is loaded
-    const newAfterId = previousLastEventId === undefined ? Infinity : (previousLastEventId ?? 0)
-
-    if (isRehydrated && previousLastEventId === undefined) {
-        setPreviousLastEventId(lastEventId)
+    const handleLoadMore = () => {
+        void fetchNextPage()
     }
 
-    useEffect(() => {
-        if (isRehydrated && isSuccess && data.length > 0) {
-            dispatch(setLastEventId(Math.max(...data.map(notification => notification.id))))
-        }
-    }, [isRehydrated, isSuccess, data, dispatch])
-
-    if (isError) {
+    if (isError && !notifications) {
         return <CommonError />
     }
 
-    if (!isSuccess) {
+    if (!notifications) {
         return <NotificationsFeedSkeleton />
     }
 
-    if (data.length === 0) {
+    if (notifications.length === 0) {
         return (
             <EmptyMessage>
-                У Вас пока нет уведомлений.
+                У&nbsp;Вас пока нет уведомлений.
                 <br />
                 Здесь появятся новые выступления{' '}
                 <Link href="/comedians" className="link">
@@ -64,18 +67,19 @@ export const NotificationsFeed = () => {
     }
 
     return (
-        <div className="space-y-3">
-            {data.map(notification =>
-                notification.content ? (
+        <div className="flex flex-col gap-y-12">
+            <div className="space-y-3">
+                {notifications.map(notification => (
                     <NotificationsFeedItem
                         key={`notifications-feed-item-${notification.id}`}
-                        entity={notification.entity}
                         content={notification.content}
                         createdAt={notification.createdAt}
-                        isNew={notification.id > newAfterId}
+                        isNew={notification.isNew}
                     />
-                ) : null,
-            )}
+                ))}
+            </div>
+
+            {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
 }

@@ -3,14 +3,14 @@
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
+import { getLoadedItems } from '@/redux/services/cache'
+import { reviewsAPI } from '@/redux/services/reviews/reviews.api'
 import {
     buildReviewsFiltersQueryString,
     getReviewsSortParams,
     parseReviewsFiltersFromSearchParams,
 } from '@/utils/filters/reviews-filters'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
-import { getLoadedItems } from '@/utils/redux/services/cache'
-import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
 
 import { UserReviewsFeedItem } from './user-reviews-feed-item'
 import { UserReviewsFeedSkeleton } from './user-reviews-feed-skeleton'
@@ -55,9 +55,9 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
     if (items.length === 0) {
         return (
             <EmptyMessage>
-                Список оценок и рецензий пуст. Попробуйте зайти позже или изменить фильтр.
+                Список оценок и&nbsp;рецензий пуст. Попробуйте зайти позже или изменить фильтр.
                 <br />
-                Каждый зарегистрированный пользователь может оставить рецензию на контент или просто оценить его.
+                Каждый зарегистрированный пользователь может оставить рецензию на&nbsp;контент или просто оценить его.
             </EmptyMessage>
         )
     }

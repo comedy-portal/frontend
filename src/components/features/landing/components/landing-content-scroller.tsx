@@ -33,7 +33,7 @@ export const LandingContentScroller = ({
     if (items.length === 0) {
         return (
             <EmptyMessage>
-                Контент в этой категории пока отсутствует.
+                Контент в&nbsp;этой категории пока отсутствует.
                 <br />
                 Попробуйте зайти позже.
             </EmptyMessage>

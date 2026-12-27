@@ -1,7 +1,7 @@
 import { useDebounceValue } from 'usehooks-ts'
 
 import { useSettings } from '@/components/providers/settings-provider'
-import { searchAPI } from '@/utils/redux/services/search/search.api'
+import { searchAPI } from '@/redux/services/search/search.api'
 
 const SEARCH_DEBOUNCE_MS = 300
 

@@ -4,7 +4,7 @@ import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Confirmation } from '@/components/ui/confirmation'
 import { messages } from '@/messages'
-import { userAPI } from '@/utils/redux/services/user/user.api'
+import { userAPI } from '@/redux/services/user/user.api'
 
 import { SettingsBlock } from './settings-block'
 
@@ -42,9 +42,9 @@ export const SettingsRequestPersonalData = () => {
             actionLabel="Запросить"
             onAction={handleOpenPersonalDataConfirmationDialog}
         >
-            Вы можете запросить копию персональных данных, которые мы храним. На почту придут файлы CSV с профилем,
-            оценками и рецензиями, списком «Смотреть позже», подписками, жалобами и другими данными Вашего аккаунта.
-            Подробнее в нашей{' '}
+            Вы можете запросить копию персональных данных, которые мы храним. На&nbsp;почту придут файлы CSV
+            с&nbsp;профилем, оценками и&nbsp;рецензиями, списком «Смотреть позже», подписками, жалобами и&nbsp;другими
+            данными Вашего аккаунта. Подробнее в&nbsp;нашей{' '}
             <Link href="/legal/privacy-policy" className="link">
                 Политике конфиденциальности
             </Link>

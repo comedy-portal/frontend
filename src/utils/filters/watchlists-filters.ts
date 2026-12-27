@@ -1,7 +1,7 @@
+import { WatchlistSortBy } from '@/redux/services/watchlists/watchlists.types'
 import { MAX_RATING, MIN_RATING } from '@/utils/constants'
 import { ContentType, Order } from '@/utils/enums/common'
 import { parseEnumValue, parseRating, parseTypes, parseYear } from '@/utils/helpers/filters'
-import { WatchlistSortBy } from '@/utils/redux/services/watchlists/watchlists.types'
 
 export enum WatchlistsUrlSortBy {
     DATE_DESC = 'date_desc',

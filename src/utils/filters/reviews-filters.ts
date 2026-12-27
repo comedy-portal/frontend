@@ -1,6 +1,6 @@
+import { ReviewSortBy } from '@/redux/services/reviews/reviews.types'
 import { ContentType, Order } from '@/utils/enums/common'
 import { parseBoolean, parseEnumValue, parseTypes, parseYear } from '@/utils/helpers/filters'
-import { ReviewSortBy } from '@/utils/redux/services/reviews/reviews.types'
 
 export enum ReviewsUrlSortBy {
     DATE_DESC = 'date_desc',

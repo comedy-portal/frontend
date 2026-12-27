@@ -5,9 +5,9 @@ import { CookieIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import { Button } from '@/components/ui/forms/button'
+import { getIsCookieAccepted, setCookieAccepted } from '@/redux/features/user-slice'
+import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
-import { getIsCookieAccepted, setCookieAccepted } from '@/utils/redux/features/user-slice'
-import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
 
 export const CookieBanner = () => {
     const isRehydrated = useIsRehydrated()

@@ -1,9 +1,9 @@
 'use client'
 
+import { contentAPI } from '@/redux/services/content/content.api'
+import { ContentSortBy } from '@/redux/services/content/content.types'
 import { LANDING_FEED_SIZE } from '@/utils/constants'
 import { Order } from '@/utils/enums/common'
-import { contentAPI } from '@/utils/redux/services/content/content.api'
-import { ContentSortBy } from '@/utils/redux/services/content/content.types'
 
 import { LandingContentScroller } from './landing-content-scroller'
 

@@ -12,7 +12,7 @@ export const SettingsBlockChangeEmail = () => {
 
     return (
         <SettingsBlock title="Электронная почта" actionLabel="Изменить" onAction={handleOpenChangeEmailDialog}>
-            Ваш адрес электронной почты используется для входа в систему и получения уведомлений.
+            Ваш адрес электронной почты используется для входа в&nbsp;систему и&nbsp;получения уведомлений.
         </SettingsBlock>
     )
 }

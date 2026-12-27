@@ -6,8 +6,8 @@ import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { messages } from '@/messages'
-import { userAPI } from '@/utils/redux/services/user/user.api'
-import { ChangeUserEmailInputs } from '@/utils/redux/services/user/user.types'
+import { userAPI } from '@/redux/services/user/user.api'
+import { ChangeUserEmailInputs } from '@/redux/services/user/user.types'
 import { emailSchema } from '@/utils/validation'
 
 const validationSchema = yup.object().shape({
@@ -63,8 +63,8 @@ export const ChangeEmail = () => {
         <form className="sm:w-104" onSubmit={formik.handleSubmit}>
             <h1 className="mb-2 text-center text-lg font-semibold">Изменить электронную почту</h1>
             <p className="m-auto mb-8 text-center text-sm text-gray-500 sm:w-3/4">
-                Укажите новый адрес электронной почты, который Вы хотите использовать для входа в систему и получения
-                уведомлений.
+                Укажите новый адрес электронной почты, который Вы хотите использовать для входа в&nbsp;систему
+                и&nbsp;получения уведомлений.
             </p>
 
             <div className="mb-4">

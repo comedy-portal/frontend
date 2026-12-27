@@ -1,7 +1,7 @@
 import { ContentBlock } from '@/components/features/common/content-block/content-block'
 import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
+import { contentAPI } from '@/redux/services/content/content.api'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
-import { contentAPI } from '@/utils/redux/services/content/content.api'
 import { ContentEntity } from '@/utils/types/content'
 
 type ContentRelatedProps = {

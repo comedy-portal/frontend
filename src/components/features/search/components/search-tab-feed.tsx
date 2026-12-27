@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 
 import { CommonError } from '@/components/ui/common-error'
 import { LoadMore } from '@/components/ui/load-more'
-import { getLoadedItems } from '@/utils/redux/services/cache'
+import { getLoadedItems } from '@/redux/services/cache'
 import { PaginatedResponse } from '@/utils/types/common'
 
 import { SearchEmpty } from './search-empty'

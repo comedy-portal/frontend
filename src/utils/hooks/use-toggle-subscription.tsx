@@ -4,8 +4,8 @@ import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { messages } from '@/messages'
+import { subscriptionsAPI } from '@/redux/services/subscriptions/subscriptions.api'
 import { SubscriptionType } from '@/utils/enums/common'
-import { subscriptionsAPI } from '@/utils/redux/services/subscriptions/subscriptions.api'
 
 type UseToggleSubscriptionOptions = {
     id: number
