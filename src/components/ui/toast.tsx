@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 
+import classNames from 'classnames'
 import { CircleCheckIcon, CircleXIcon, LucideIcon, XIcon } from 'lucide-react'
 
 import { useTimeout } from '@/utils/hooks/use-timeout'
@@ -26,20 +27,16 @@ export const Toast = ({ variant, title, message, onClose }: ToastProps) => {
     useTimeout(onClose, TOAST_DURATION_MS)
 
     return (
-        <div className="relative rounded-lg bg-white p-4 pr-16 text-sm shadow-lg">
-            <div className="flex items-start gap-2">
-                <div className={className}>
-                    <IconComponent />
-                </div>
-                <div className="space-y-1 text-sm">
-                    <div className="font-semibold">{title}</div>
-                    {message ? <div className="text-gray-500">{message}</div> : null}
-                </div>
+        <div className="flex items-start gap-2 rounded-lg bg-white p-4 text-sm shadow-lg">
+            <IconComponent size={20} className={classNames('shrink-0', className)} />
+            <div className="min-w-0 flex-1 space-y-1 wrap-break-word">
+                <div className="font-semibold">{title}</div>
+                {message ? <div className="text-gray-500">{message}</div> : null}
             </div>
             <button
                 type="button"
                 aria-label="Закрыть"
-                className="absolute top-4 right-4 cursor-pointer text-gray-400 hover:text-gray-950"
+                className="touch-area relative flex h-5 shrink-0 cursor-pointer items-center text-gray-400 hover:text-gray-950"
                 onClick={onClose}
             >
                 <XIcon size={16} />
@@ -53,5 +50,10 @@ type ToastContainerProps = {
 }
 
 export const ToastContainer = ({ children }: ToastContainerProps) => {
-    return <div className="fixed top-4 right-4 left-4 z-50 flex flex-col gap-4 sm:left-auto sm:w-96">{children}</div>
+    // On a phone turned sideways the right edge may be under the camera cutout, together with the close buttons
+    return (
+        <div className="fixed top-4 right-[max(1rem,env(safe-area-inset-right))] left-4 z-50 flex flex-col gap-4 sm:left-auto sm:w-96">
+            {children}
+        </div>
+    )
 }
