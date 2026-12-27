@@ -1,13 +1,18 @@
 'use client'
 
+import Link from 'next/link'
+
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
+import { FilteredEmptyMessage } from '@/components/features/common/filtered-empty-message'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { watchlistsAPI } from '@/redux/services/watchlists/watchlists.api'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
+    DEFAULT_WATCHLISTS_FILTERS,
     buildWatchlistsFiltersQueryString,
     getWatchlistsSortParams,
+    isWatchlistsFiltered,
     parseWatchlistsFiltersFromSearchParams,
 } from '@/utils/filters/watchlists-filters'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
@@ -16,11 +21,16 @@ import { UserWatchlistsFeedSkeleton } from './user-watchlists-feed-skeleton'
 
 type UserWatchlistsFeedProps = {
     username: string
+    userId: number
+    activeUserId: number | null
     isAuth: boolean
 }
 
-export const UserWatchlistsFeed = ({ username, isAuth }: UserWatchlistsFeedProps) => {
-    const [filters] = useQueryFilters(parseWatchlistsFiltersFromSearchParams, buildWatchlistsFiltersQueryString)
+export const UserWatchlistsFeed = ({ username, userId, activeUserId, isAuth }: UserWatchlistsFeedProps) => {
+    const [filters, setFilters] = useQueryFilters(
+        parseWatchlistsFiltersFromSearchParams,
+        buildWatchlistsFiltersQueryString,
+    )
 
     const { sortBy, order } = getWatchlistsSortParams(filters.sort)
 
@@ -35,6 +45,12 @@ export const UserWatchlistsFeed = ({ username, isAuth }: UserWatchlistsFeedProps
         max_year: filters.max_year,
     })
 
+    const isOwnProfile = isAuth && activeUserId === userId
+
+    const handleResetFilters = () => {
+        setFilters({ ...DEFAULT_WATCHLISTS_FILTERS, sort: filters.sort })
+    }
+
     if (isError) {
         return <CommonError />
     }
@@ -44,11 +60,25 @@ export const UserWatchlistsFeed = ({ username, isAuth }: UserWatchlistsFeedProps
     }
 
     if (data.length === 0) {
-        return (
+        if (isWatchlistsFiltered(filters)) {
+            return <FilteredEmptyMessage onReset={handleResetFilters} />
+        }
+
+        return isOwnProfile ? (
             <EmptyMessage>
-                Список избранного пуст. Попробуйте зайти позже или изменить фильтры.
+                В&nbsp;Вашем избранном пока пусто.
                 <br />
-                Каждый зарегистрированный пользователь может добавить контент в&nbsp;своё избранное.
+                На&nbsp;
+                <Link href="/content" className="link">
+                    странице контента
+                </Link>{' '}
+                Вы&nbsp;можете выбрать то, что хотите посмотреть позже.
+            </EmptyMessage>
+        ) : (
+            <EmptyMessage>
+                В&nbsp;избранном этого пользователя пока пусто.
+                <br />
+                Загляните позже, здесь появятся сохранённые выступления.
             </EmptyMessage>
         )
     }

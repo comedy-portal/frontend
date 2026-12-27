@@ -21,6 +21,8 @@ export const SearchEmpty = ({ query, isQueryValid, isAuth }: SearchEmptyProps) =
     if (!isQueryValid) {
         return (
             <EmptyMessage>
+                Что будем искать?
+                <br />
                 Введите запрос от&nbsp;{minLength} до&nbsp;{maxLength} символов.
             </EmptyMessage>
         )
@@ -29,8 +31,9 @@ export const SearchEmpty = ({ query, isQueryValid, isAuth }: SearchEmptyProps) =
     return (
         <div className="flex flex-col items-start gap-y-4">
             <EmptyMessage>
-                По&nbsp;запросу &laquo;{query}&raquo; ничего не&nbsp;найдено. Если выступления нет в&nbsp;каталоге,
-                предложите его.
+                По&nbsp;запросу &laquo;{query}&raquo; ничего не&nbsp;найдено.
+                <br />
+                Измените запрос или предложите выступление, которого не&nbsp;хватает.
             </EmptyMessage>
             <Button variant="outline" onClick={() => openContentSubmitDialog(isAuth)}>
                 Предложить контент

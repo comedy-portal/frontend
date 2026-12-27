@@ -2,8 +2,6 @@
 
 import { useEffect } from 'react'
 
-import Link from 'next/link'
-
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
@@ -53,15 +51,7 @@ export const NotificationsFeed = () => {
             <EmptyMessage>
                 У&nbsp;Вас пока нет уведомлений.
                 <br />
-                Здесь появятся новые выступления{' '}
-                <Link href="/comedians" className="link">
-                    комиков
-                </Link>{' '}
-                и{' '}
-                <Link href="/comedians/groups" className="link">
-                    групп
-                </Link>
-                , на&nbsp;которых Вы подпишетесь на&nbsp;странице их&nbsp;профиля.
+                Здесь будут новые выступления комиков и&nbsp;групп, на&nbsp;которых Вы&nbsp;подписаны.
             </EmptyMessage>
         )
     }

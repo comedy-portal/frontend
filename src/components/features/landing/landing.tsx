@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { RandomPick } from '@/components/features/common/random-pick/random-pick'
 import { ContentSortBy } from '@/redux/services/content/content.types'
 import { Order } from '@/utils/enums/common'
@@ -48,11 +50,23 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                         <h2 className="text-2xl font-semibold">Что посмотреть сегодня?</h2>
                         <RandomPick
                             params={{ high_rated: true, not_watched: isAuth }}
-                            emptyText="Подходящих выступлений пока нет. Попробуйте зайти позже."
+                            emptyMessage={
+                                <>
+                                    {isAuth
+                                        ? 'Вы уже оценили всё, что понравилось другим зрителям.'
+                                        : 'Подходящих выступлений пока нет.'}
+                                    <br />
+                                    Поищите что-нибудь ещё на&nbsp;
+                                    <Link href="/content" className="link">
+                                        странице контента
+                                    </Link>
+                                    .
+                                </>
+                            }
                         />
                     </section>
 
-                    <LandingBlock title="Последние релизы" moreTitle="Посмотреть все" url="/content?sort=date_desc">
+                    <LandingBlock title="Последние релизы" moreTitle="Все выступления" url="/content?sort=date_desc">
                         <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
@@ -63,7 +77,7 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
 
                     <LandingBlock
                         title="Смотрите также"
-                        moreTitle="Посмотреть все"
+                        moreTitle="Все выступления"
                         url="/content?sort=rating_desc&not_watched=true"
                     >
                         <LandingContentFeed
@@ -74,7 +88,11 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                         />
                     </LandingBlock>
 
-                    <LandingBlock title="Недавно добавленное" moreTitle="Посмотреть все" url="/content">
+                    <LandingBlock
+                        title="Недавно добавленное"
+                        moreTitle="Все выступления"
+                        url="/content?sort=created_at_desc"
+                    >
                         <LandingContentFeed sortBy={ContentSortBy.CREATED_AT} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 

@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { InstallPWAButton } from '@/components/features/common/install-pwa-button'
 import { BlogArticle } from '@/utils/types/blog'
@@ -11,106 +10,112 @@ export const pwaArticle: BlogArticle = {
 
     preview: {
         title: 'Установите Камеди Портал на смартфон или компьютер',
-        description: 'Мы рады сообщить, что теперь Камеди Портал доступен не только через браузер, но и как полноценное приложение на вашем устройстве! Узнайте, как установить его на смартфон или компьютер.',
+        description: 'Камеди Портал можно установить на iPhone, Android или компьютер и открывать как обычное приложение. Пошаговая инструкция для Safari и Chrome.',
     },
 
     metadata: {
         title: 'Установите Камеди Портал на смартфон или компьютер',
-        description: 'Мы рады сообщить, что теперь Камеди Портал доступен не только через браузер, но и как полноценное приложение на вашем устройстве! Узнайте, как установить его на смартфон или компьютер.',
+        description: 'Камеди Портал можно установить на iPhone, Android или компьютер и открывать как обычное приложение. Пошаговая инструкция для Safari и Chrome.',
         keywords: [
             'pwa',
             'progressive web app',
             'установка приложения',
             'камеди портал',
-            'комедия онлайн',
             'стендап приложение',
-            'юмористический контент',
             'скачать камеди портал',
             'камеди портал на смартфоне',
             'камеди портал на компьютере',
             'установка камеди портал',
             'как установить камеди портал',
-            'смотреть комедию онлайн',
             'комедийные шоу приложение',
             'смотреть стендап приложение',
-            'смотреть стендап',
         ],
     },
 
     title: 'Установите Камеди Портал на смартфон или компьютер',
     content: (
         <>
-            <p>Мы&nbsp;рады сообщить, что теперь <strong>Камеди Портал</strong> доступен не&nbsp;только через браузер, но&nbsp;и&nbsp;как полноценное приложение на&nbsp;Вашем устройстве! С&nbsp;помощью технологии <strong>PWA (Progressive Web App)</strong> Вы&nbsp;сможете запускать наш портал прямо с&nbsp;экрана телефона или с&nbsp;рабочего стола, без лишних вкладок браузера.</p>
-            
+            <p>
+                <strong>Камеди Портал</strong> можно установить на&nbsp;телефон, планшет или компьютер
+                и&nbsp;открывать как обычное приложение. Искать его в&nbsp;App Store или Google Play не&nbsp;нужно,
+                всё делается прямо из&nbsp;браузера за&nbsp;пару нажатий.
+            </p>
+
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Что такое PWA?</h2>
-                <p><strong>PWA (Progressive Web App)</strong> это сайт, который ведёт себя как приложение.</p>
-                <p>Вот что даёт PWA.</p>
-                <ul className="list-disc sm:pl-12 pl-8 space-y-1">
-                    <li>отдельное окно без адресной строки;</li>
-                    <li>быстрый доступ и&nbsp;экономию трафика.</li>
-                </ul>
-                <p>И&nbsp;всё это <strong>без необходимости скачивать приложение из&nbsp;Google Play или App Store</strong>. Достаточно один раз открыть сайт в&nbsp;браузере.</p>
+                <h2 className="text-lg font-semibold">Что это даёт</h2>
+                <p>
+                    Сайт поддерживает технологию <strong>PWA (Progressive Web App)</strong>. Благодаря
+                    ей&nbsp;он&nbsp;получает собственную иконку и&nbsp;открывается в&nbsp;отдельном окне, без
+                    адресной строки и&nbsp;лишних вкладок. Внутри всё то&nbsp;же самое, что и&nbsp;в&nbsp;браузере,
+                    с&nbsp;Вашими оценками, избранным и&nbsp;подписками.
+                </p>
+                <p>
+                    Обновлять такое приложение не&nbsp;нужно, в&nbsp;нём всегда последняя версия сайта.
+                </p>
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Быстрая установка через кнопку в&nbsp;подвале сайта</h2>
-                <p>Если Ваш браузер поддерживает установку, внизу каждой страницы <strong>Камеди Портал</strong> появляется кнопка &laquo;Установить приложение&raquo;, которая позволяет мгновенно добавить <strong>PWA</strong> на&nbsp;Ваше устройство.</p>
+                <h2 className="text-lg font-semibold">Самый быстрый способ</h2>
+                <p>
+                    Если Ваш браузер умеет устанавливать сайты сам, внизу каждой страницы появляется
+                    кнопка <strong>«Установить приложение»</strong>. Нажмите её&nbsp;и&nbsp;подтвердите установку.
+                    На&nbsp;iPhone и&nbsp;iPad кнопка подскажет, что выбрать в&nbsp;меню браузера.
+                </p>
                 <InstallPWAButton width={200} height={60} />
+                <p>
+                    Кнопки нет? Тогда установите приложение вручную, это тоже недолго.
+                </p>
             </section>
 
-            
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Как установить на&nbsp;смартфон или компьютер вручную</h2>
-                <div className="flex items-center space-x-4">
+                <h2 className="text-lg font-semibold">Как установить вручную</h2>
+                <div className="flex items-start space-x-4">
                     <div className="hidden w-1/3 shrink-0 sm:block">
                         <Image
                             src="/images/screenshots/mobile/content-many.png"
-                            alt="Full Screen Mode"
+                            alt="Выступления на Камеди Портал на экране телефона"
                             width={800}
                             height={1576}
                             className="w-full"
                         />
                     </div>
 
-                    <div>
-                        <h4 className="mb-2 font-semibold">Для устройств Apple (iPhone/iPad) с браузером Safari:</h4>
-                        <ol className="mb-4 list-decimal space-y-2 sm:pl-12 pl-8">
-                            <li>Откройте наш сайт в браузере Safari.</li>
-                            <li>Нажмите на кнопку «Поделиться» (квадрат со стрелкой вверх) в нижней части экрана.</li>
-                            <li>В появившемся меню прокрутите вниз и выберите «Добавить на домашний экран».</li>
-                            <li>
-                                Нажмите «Добавить» в&nbsp;правом верхнем углу, и&nbsp;иконка нашего сайта появится среди Ваших
-                                приложений.
-                            </li>
+                    <div className="space-y-4">
+                        <h3 className="font-semibold">iPhone и&nbsp;iPad, браузер Safari</h3>
+                        <ol className="list-decimal space-y-2 sm:pl-12 pl-8">
+                            <li>Откройте Камеди Портал в&nbsp;Safari.</li>
+                            <li>Нажмите «Поделиться», это квадрат со&nbsp;стрелкой вверх. Если его не&nbsp;видно,
+                            сначала откройте меню с&nbsp;тремя точками.</li>
+                            <li>Прокрутите список и&nbsp;выберите «На&nbsp;экран „Домой“».</li>
+                            <li>Нажмите «Добавить», и&nbsp;иконка появится среди Ваших приложений.</li>
                         </ol>
 
-                        <h4 className="mb-2 font-semibold">Для устройств Android с браузером Chrome:</h4>
+                        <h3 className="font-semibold">Android, браузер Chrome</h3>
                         <ol className="list-decimal space-y-2 sm:pl-12 pl-8">
-                            <li>Откройте наш сайт в браузере Chrome.</li>
-                            <li>Нажмите на кнопку меню (три точки) в правом верхнем углу экрана.</li>
-                            <li>
-                                В&nbsp;выпадающем меню выберите «Установить приложение» (или «Добавить на&nbsp;главный экран»).
-                            </li>
-                            <li>
-                                Подтвердите действие, нажав «Установить» (или «Добавить»), и&nbsp;иконка нашего сайта
-                                появится на&nbsp;Вашем главном экране.
-                            </li>
+                            <li>Откройте Камеди Портал в&nbsp;Chrome.</li>
+                            <li>Нажмите на&nbsp;три точки в&nbsp;правом верхнем углу.</li>
+                            <li>Выберите «Установить приложение» или «Добавить на&nbsp;главный экран».</li>
+                            <li>Подтвердите установку, и&nbsp;иконка появится на&nbsp;главном экране.</li>
+                        </ol>
+
+                        <h3 className="font-semibold">Компьютер, браузер Chrome</h3>
+                        <ol className="list-decimal space-y-2 sm:pl-12 pl-8">
+                            <li>Откройте Камеди Портал в&nbsp;Chrome.</li>
+                            <li>Нажмите на&nbsp;значок установки в&nbsp;правой части адресной строки. Если его нет,
+                            откройте меню с&nbsp;тремя точками и&nbsp;найдите там установку страницы как
+                            приложения.</li>
+                            <li>Подтвердите установку.</li>
+                        </ol>
+
+                        <h3 className="font-semibold">Mac, браузер Safari</h3>
+                        <ol className="list-decimal space-y-2 sm:pl-12 pl-8">
+                            <li>Откройте Камеди Портал в&nbsp;Safari. Понадобится macOS Sonoma или новее.</li>
+                            <li>В&nbsp;меню «Файл» выберите «Добавить в&nbsp;Dock».</li>
+                            <li>Нажмите «Добавить».</li>
                         </ol>
                     </div>
                 </div>
             </section>
-
-            <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Преимущества установки</h2>
-                <ul className="list-disc sm:pl-12 pl-8 space-y-1">
-                    <li>быстрый доступ с&nbsp;домашнего экрана или рабочего стола;</li>
-                    <li>удобный интерфейс без лишних вкладок браузера;</li>
-                    <li>поддержка всех устройств, включая Android, iOS, Windows и&nbsp;Mac.</li>
-                </ul>
-            </section>
-
-            <p>Устанавливайте <strong>Камеди Портал</strong> как приложение и&nbsp;наслаждайтесь контентом быстрее и&nbsp;удобнее, где&nbsp;бы вы&nbsp;ни&nbsp;были! А&nbsp;если есть идеи или пожелания по&nbsp;функционалу PWA, <Link href="mailto:comedyportal.team@gmail.com" className="link">пишите нам</Link>.</p>
         </>
     ),
 }

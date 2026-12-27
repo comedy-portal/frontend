@@ -1,15 +1,18 @@
 'use client'
 
 import { ContentBlock } from '@/components/features/common/content-block/content-block'
+import { ContentEmptyMessage } from '@/components/features/common/content-empty-message'
+import { FilteredEmptyMessage } from '@/components/features/common/filtered-empty-message'
 import { CommonError } from '@/components/ui/common-error'
-import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
 import { getLoadedItems } from '@/redux/services/cache'
 import { contentAPI } from '@/redux/services/content/content.api'
 import { ContentType } from '@/utils/enums/common'
 import {
+    DEFAULT_CONTENT_FILTERS,
     buildContentFiltersQueryString,
     getContentSortParams,
+    isContentFiltered,
     parseContentFiltersFromSearchParams,
 } from '@/utils/filters/content-filters'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
@@ -23,7 +26,7 @@ type ContentManyFeedProps = {
 }
 
 export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
-    const [filters] = useQueryFilters(parseContentFiltersFromSearchParams, buildContentFiltersQueryString)
+    const [filters, setFilters] = useQueryFilters(parseContentFiltersFromSearchParams, buildContentFiltersQueryString)
 
     const { sortBy, order } = getContentSortParams(filters.sort)
 
@@ -41,6 +44,10 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
 
     const items = getLoadedItems(currentData)
 
+    const handleResetFilters = () => {
+        setFilters({ ...DEFAULT_CONTENT_FILTERS, sort: filters.sort })
+    }
+
     const handleLoadMore = () => {
         void fetchNextPage()
     }
@@ -54,12 +61,10 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
     }
 
     if (items.length === 0) {
-        return (
-            <EmptyMessage>
-                Контент в&nbsp;этой категории пока отсутствует.
-                <br />
-                Попробуйте выбрать другую категорию или изменить фильтры.
-            </EmptyMessage>
+        return isContentFiltered(filters) ? (
+            <FilteredEmptyMessage onReset={handleResetFilters} />
+        ) : (
+            <ContentEmptyMessage isAuth={isAuth}>Здесь пока ничего нет.</ContentEmptyMessage>
         )
     }
 

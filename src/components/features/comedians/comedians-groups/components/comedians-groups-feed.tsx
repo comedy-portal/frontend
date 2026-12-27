@@ -34,9 +34,9 @@ export const ComediansGroupsFeed = ({ isAuth }: ComediansGroupsFeedProps) => {
     if (items.length === 0) {
         return (
             <EmptyMessage>
-                Контент в&nbsp;этой категории пока отсутствует.
+                Тут пока нет групп.
                 <br />
-                Попробуйте выбрать другую категорию или зайдите позже.
+                Загляните попозже, они обязательно появятся.
             </EmptyMessage>
         )
     }

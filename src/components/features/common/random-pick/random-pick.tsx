@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { ReactNode, useState } from 'react'
 
 import { skipToken } from '@reduxjs/toolkit/query'
 import classNames from 'classnames'
@@ -30,12 +30,12 @@ import { RandomPickSkeleton } from './random-pick-skeleton'
 type RandomPickProps = {
     params: GetRandomContentParams
     // Shown when no content fits the params
-    emptyText: string
+    emptyMessage: ReactNode
     // `card` is a wide card of a page that plays the video, `plain` is a column without its own background for a dialog
     variant?: 'card' | 'plain'
 }
 
-export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickProps) => {
+export const RandomPick = ({ params, emptyMessage, variant = 'card' }: RandomPickProps) => {
     const toast = useToast()
 
     const [nextContent, setNextContent] = useState<ContentEntity | null>(null)
@@ -64,7 +64,7 @@ export const RandomPick = ({ params, emptyText, variant = 'card' }: RandomPickPr
     }
 
     if (!content && error) {
-        return isNotFoundError(error) ? <EmptyMessage>{emptyText}</EmptyMessage> : <CommonError />
+        return isNotFoundError(error) ? <EmptyMessage>{emptyMessage}</EmptyMessage> : <CommonError />
     }
 
     if (!content) {
