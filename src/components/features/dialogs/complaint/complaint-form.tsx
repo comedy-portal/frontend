@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { Radio } from '@/components/ui/forms/radio'
 import { complaintReasons } from '@/messages'
+import { ReviewComplaintInputs } from '@/redux/services/reviews/reviews.types'
 import { ComplaintReasons } from '@/utils/enums/common'
 import { formatCharactersCount } from '@/utils/helpers/plural'
-import { ReviewComplaintInputs } from '@/utils/redux/services/reviews/reviews.types'
 import { SettingsEntity } from '@/utils/types/settings'
 
 const REASONS = Object.values(ComplaintReasons)

@@ -5,9 +5,9 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { LayoutNav } from '@/components/features/layout/layout/components/layout-nav'
+import { addRecentSearch } from '@/redux/features/user-slice'
+import { useAppDispatch } from '@/redux/hooks'
 import { SearchTab, buildSearchTabPath } from '@/utils/helpers/urls'
-import { addRecentSearch } from '@/utils/redux/features/user-slice'
-import { useAppDispatch } from '@/utils/redux/hooks'
 
 import { SearchPageForm } from './components/search-page-form'
 import { useSearchPageQuery } from './hooks/use-search-page-query'

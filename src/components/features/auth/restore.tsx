@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 import { messages } from '@/messages'
+import { userAPI } from '@/redux/services/user/user.api'
+import { RestoreUserResponse } from '@/redux/services/user/user.types'
 import { useOnMountUnsafe } from '@/utils/hooks/use-on-mount-unsafe'
-import { userAPI } from '@/utils/redux/services/user/user.api'
-import { RestoreUserResponse } from '@/utils/redux/services/user/user.types'
 
 import { TokenActionResult } from './token-action-result'
 

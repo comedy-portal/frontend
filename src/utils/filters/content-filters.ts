@@ -1,7 +1,7 @@
+import { ContentSortBy } from '@/redux/services/content/content.types'
 import { MAX_RATING, MIN_RATING } from '@/utils/constants'
 import { Order } from '@/utils/enums/common'
 import { parseBoolean, parseEnumValue, parseRating, parseYear } from '@/utils/helpers/filters'
-import { ContentSortBy } from '@/utils/redux/services/content/content.types'
 
 export enum ContentUrlSortBy {
     DATE_DESC = 'date_desc',

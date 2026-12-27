@@ -1,5 +1,5 @@
-import { api } from '@/utils/redux/services/api'
-import { OFFSET_PAGINATION } from '@/utils/redux/services/cache'
+import { api } from '@/redux/services/api'
+import { OFFSET_PAGINATION } from '@/redux/services/cache'
 
 import {
     SearchComediansResponse,

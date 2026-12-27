@@ -6,8 +6,8 @@ import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { messages } from '@/messages'
-import { userAPI } from '@/utils/redux/services/user/user.api'
-import { ChangeUserEmailInputs } from '@/utils/redux/services/user/user.types'
+import { userAPI } from '@/redux/services/user/user.api'
+import { ChangeUserEmailInputs } from '@/redux/services/user/user.types'
 import { emailSchema } from '@/utils/validation'
 
 const validationSchema = yup.object().shape({

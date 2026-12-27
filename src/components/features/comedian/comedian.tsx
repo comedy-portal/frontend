@@ -13,12 +13,12 @@ import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
 import { Skeleton } from '@/components/ui/skeleton'
+import { comediansAPI } from '@/redux/services/comedians/comedians.api'
 import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { formatComedianName, getComedianFullName } from '@/utils/helpers/authors'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
-import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
 import { ComedianDetailsEntity } from '@/utils/types/comedian'
 
 type ComedianProps = {

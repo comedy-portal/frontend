@@ -1,4 +1,4 @@
-import { api } from '@/utils/redux/services/api'
+import { api } from '@/redux/services/api'
 import {
     CURSOR_PAGINATION,
     USER_PROFILE_TAG,
@@ -6,8 +6,8 @@ import {
     getContentUserDataTags,
     patchContentUserData,
     patchReviewLists,
-} from '@/utils/redux/services/cache'
-import { buildSearchParams } from '@/utils/redux/services/search-params'
+} from '@/redux/services/cache'
+import { buildSearchParams } from '@/redux/services/search-params'
 
 import {
     CreateReviewInputs,

@@ -1,7 +1,7 @@
+import { api } from '@/redux/services/api'
+import { CURSOR_PAGINATION, buildCursorParam } from '@/redux/services/cache'
+import { buildSearchParams } from '@/redux/services/search-params'
 import { INTERNAL_API_URL } from '@/utils/constants'
-import { api } from '@/utils/redux/services/api'
-import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
-import { buildSearchParams } from '@/utils/redux/services/search-params'
 import { ContentPlayback } from '@/utils/types/content'
 
 import {

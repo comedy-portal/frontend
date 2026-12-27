@@ -1,5 +1,5 @@
-import { api } from '@/utils/redux/services/api'
-import { CURSOR_PAGINATION, buildCursorParam } from '@/utils/redux/services/cache'
+import { api } from '@/redux/services/api'
+import { CURSOR_PAGINATION, buildCursorParam } from '@/redux/services/cache'
 
 import { GetNotificationsResponse, GetUnreadNotificationsCountResponse } from './notification.types'
 

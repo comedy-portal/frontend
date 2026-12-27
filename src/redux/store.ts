@@ -4,8 +4,8 @@ import { PersistConfig, persistReducer, persistStore } from 'redux-persist'
 import autoMergeLevel2 from 'redux-persist/lib/stateReconciler/autoMergeLevel2'
 import createWebStorage from 'redux-persist/lib/storage/createWebStorage'
 
-import { userReducer } from '@/utils/redux/features/user-slice'
-import { api } from '@/utils/redux/services/api'
+import { userReducer } from '@/redux/features/user-slice'
+import { api } from '@/redux/services/api'
 
 import { internalAPI } from './services/internal/internal.api'
 

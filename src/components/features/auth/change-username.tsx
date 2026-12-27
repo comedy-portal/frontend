@@ -9,9 +9,9 @@ import { CommonError } from '@/components/ui/common-error'
 import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { userAPI } from '@/redux/services/user/user.api'
+import { ChangeUserNameInputs } from '@/redux/services/user/user.types'
 import { useSaveUsername } from '@/utils/hooks/use-save-username'
-import { userAPI } from '@/utils/redux/services/user/user.api'
-import { ChangeUserNameInputs } from '@/utils/redux/services/user/user.types'
 import { buildUsernameFormSchema } from '@/utils/validation'
 
 export const ChangeUsername = () => {

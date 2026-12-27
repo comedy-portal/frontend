@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 
+import { GetTopContentParams, GetTopContentResponse } from '@/redux/services/content/content.types'
 import { apiFetch } from '@/services/api-fetch'
-import { GetTopContentParams, GetTopContentResponse } from '@/utils/redux/services/content/content.types'
 import { ContentEntity } from '@/utils/types/content'
 
 const TOP_CONTENT_REVALIDATE_SECONDS = 300

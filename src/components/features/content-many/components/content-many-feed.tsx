@@ -4,6 +4,8 @@ import { ContentBlock } from '@/components/features/common/content-block/content
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
+import { getLoadedItems } from '@/redux/services/cache'
+import { contentAPI } from '@/redux/services/content/content.api'
 import { ContentType } from '@/utils/enums/common'
 import {
     buildContentFiltersQueryString,
@@ -12,8 +14,6 @@ import {
 } from '@/utils/filters/content-filters'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
-import { getLoadedItems } from '@/utils/redux/services/cache'
-import { contentAPI } from '@/utils/redux/services/content/content.api'
 
 import { ContentManyFeedSkeleton } from './content-many-feed-skeleton'
 

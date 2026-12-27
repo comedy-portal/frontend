@@ -3,10 +3,10 @@
 import { ComedianBlock } from '@/components/features/common/comedian-block/comedian-block'
 import { CommonError } from '@/components/ui/common-error'
 import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
+import { comediansAPI } from '@/redux/services/comedians/comedians.api'
+import { ComedianSortBy } from '@/redux/services/comedians/comedians.types'
 import { LANDING_FEED_SIZE } from '@/utils/constants'
 import { Order } from '@/utils/enums/common'
-import { comediansAPI } from '@/utils/redux/services/comedians/comedians.api'
-import { ComedianSortBy } from '@/utils/redux/services/comedians/comedians.types'
 
 import { LandingComediansFeedSkeleton } from './landing-comedians-feed-skeleton'
 

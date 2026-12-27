@@ -1,7 +1,7 @@
 import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit'
 
+import { api } from '@/redux/services/api'
 import { SubscriptionType } from '@/utils/enums/common'
-import { api } from '@/utils/redux/services/api'
 import { OwnDateMark, OwnReview, PaginatedResponse } from '@/utils/types/common'
 import { ReviewEntity } from '@/utils/types/review'
 

@@ -5,17 +5,17 @@ import { useOnClickOutside } from 'usehooks-ts'
 import { useRouter } from 'next/navigation'
 
 import { useSettings } from '@/components/providers/settings-provider'
-import { Keys } from '@/utils/enums/common'
-import { buildSearchUrl } from '@/utils/helpers/urls'
-import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
-import { useKeypress } from '@/utils/hooks/use-keypress'
 import {
     addRecentSearch,
     clearRecentSearches,
     getRecentSearches,
     removeRecentSearch,
-} from '@/utils/redux/features/user-slice'
-import { useAppDispatch, useAppSelector } from '@/utils/redux/hooks'
+} from '@/redux/features/user-slice'
+import { useAppDispatch, useAppSelector } from '@/redux/hooks'
+import { Keys } from '@/utils/enums/common'
+import { buildSearchUrl } from '@/utils/helpers/urls'
+import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
+import { useKeypress } from '@/utils/hooks/use-keypress'
 
 import { SearchDropdown } from './components/search-dropdown'
 import { SearchDropdownRecent } from './components/search-dropdown-recent'

@@ -1,5 +1,5 @@
-import { api } from '@/utils/redux/services/api'
-import { USER_PROFILE_TAG } from '@/utils/redux/services/cache'
+import { api } from '@/redux/services/api'
+import { USER_PROFILE_TAG } from '@/redux/services/cache'
 
 import {
     ChangeUserEmailInputs,

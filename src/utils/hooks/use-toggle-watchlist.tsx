@@ -4,7 +4,7 @@ import { SignUp } from '@/components/features/auth/sign-up'
 import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { messages } from '@/messages'
-import { watchlistsAPI } from '@/utils/redux/services/watchlists/watchlists.api'
+import { watchlistsAPI } from '@/redux/services/watchlists/watchlists.api'
 
 type UseToggleWatchlistOptions = {
     contentId: number

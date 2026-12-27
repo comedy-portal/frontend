@@ -1,6 +1,6 @@
-import { api } from '@/utils/redux/services/api'
-import { USER_PROFILE_TAG, patchContentUserData } from '@/utils/redux/services/cache'
-import { buildSearchParams } from '@/utils/redux/services/search-params'
+import { api } from '@/redux/services/api'
+import { USER_PROFILE_TAG, patchContentUserData } from '@/redux/services/cache'
+import { buildSearchParams } from '@/redux/services/search-params'
 
 import { GetWatchlistParams, GetWatchlistResponse } from './watchlists.types'
 

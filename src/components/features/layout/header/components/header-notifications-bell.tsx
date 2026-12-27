@@ -2,8 +2,8 @@ import { BellIcon } from 'lucide-react'
 
 import Link from 'next/link'
 
+import { notificationAPI } from '@/redux/services/notification/notification.api'
 import { NOTIFICATIONS_URL } from '@/utils/helpers/urls'
-import { notificationAPI } from '@/utils/redux/services/notification/notification.api'
 
 type HeaderNotificationsBellProps = {
     onNavigate?: () => void

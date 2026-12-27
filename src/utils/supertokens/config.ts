@@ -4,10 +4,10 @@ import PasswordlessWebJs from 'supertokens-web-js/recipe/passwordless'
 import SessionWebJs from 'supertokens-web-js/recipe/session'
 import { SuperTokensConfig } from 'supertokens-web-js/types'
 
+import { resetSessionState } from '@/redux/features/session-actions'
+import { api } from '@/redux/services/api'
+import { store } from '@/redux/store'
 import { API_BASE_PATH, API_DOMAIN } from '@/utils/constants'
-import { resetSessionState } from '@/utils/redux/features/session-actions'
-import { api } from '@/utils/redux/services/api'
-import { store } from '@/utils/redux/store'
 
 let isInitialized = false
 

@@ -1,4 +1,4 @@
-import { api } from '@/utils/redux/services/api'
+import { api } from '@/redux/services/api'
 import { UserEntity } from '@/utils/types/user'
 
 export const usersAPI = api.injectEndpoints({

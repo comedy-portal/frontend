@@ -9,8 +9,8 @@ import { Button } from '@/components/ui/forms/button'
 import { Input } from '@/components/ui/forms/input'
 import { Textarea } from '@/components/ui/forms/textarea'
 import { messages } from '@/messages'
-import { ContentProposalsAPI } from '@/utils/redux/services/content-proposals/content-proposals.api'
-import { CreateProposalsInputs } from '@/utils/redux/services/content-proposals/content-proposals.types'
+import { ContentProposalsAPI } from '@/redux/services/content-proposals/content-proposals.api'
+import { CreateProposalsInputs } from '@/redux/services/content-proposals/content-proposals.types'
 
 const TEXT_MAX_LENGTH = 500
 

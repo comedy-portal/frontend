@@ -1,6 +1,6 @@
 'use client'
 
-import { contentAPI } from '@/utils/redux/services/content/content.api'
+import { contentAPI } from '@/redux/services/content/content.api'
 
 import { LandingContentScroller } from './landing-content-scroller'
 

@@ -2,10 +2,10 @@
 
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
 import { EmptyMessage } from '@/components/ui/empty-message'
+import { contentAPI } from '@/redux/services/content/content.api'
+import { GetTopContentResponse, GetTopContentTake } from '@/redux/services/content/content.types'
 import { ContentType } from '@/utils/enums/common'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
-import { contentAPI } from '@/utils/redux/services/content/content.api'
-import { GetTopContentResponse, GetTopContentTake } from '@/utils/redux/services/content/content.types'
 
 import { TopContentWatchedProgress } from './top-content-watched-progress'
 import { TopContentWatchedProgressSkeleton } from './top-content-watched-progress-skeleton'

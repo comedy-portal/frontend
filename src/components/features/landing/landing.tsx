@@ -1,6 +1,6 @@
 import { RandomPick } from '@/components/features/common/random-pick/random-pick'
+import { ContentSortBy } from '@/redux/services/content/content.types'
 import { Order } from '@/utils/enums/common'
-import { ContentSortBy } from '@/utils/redux/services/content/content.types'
 import { ContentEntity } from '@/utils/types/content'
 
 import { LandingBlock } from './components/landing-block'

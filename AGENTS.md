@@ -48,6 +48,7 @@ src/
     features/dialogs/     dialogs: filters, review form, complaint, content proposal, video sources
     providers/            Redux, toasts, dialogs
   content/blog/           blog articles as data (`BlogArticle`), listed in `index.ts`; `_template.tsx` is the template
+  redux/                  store, slices, RTK Query endpoints (`services/<domain>/<domain>.api.ts` + `.types.ts`)
   services/               server-side fetches for server components (`apiFetch`, `authFetch`)
   proxy.ts                the 404 and 308 statuses of pages with a skeleton (see Data flow)
   utils/
@@ -58,7 +59,6 @@ src/
     filters/              URL filter state per list: parse/build query, sort params, `isXFiltered`
     helpers/              pure logic by domain: urls, authors, dates, plural, rating, metadata, schema-org, ...
     hooks/                shared hooks
-    redux/                store, slices, RTK Query endpoints (`services/<domain>/<domain>.api.ts` + `.types.ts`)
     supertokens/          SuperTokens config and `withAuth`
 ```
 
@@ -128,7 +128,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 
 ### State and data
 
-- `redux/store.ts` holds the store; `redux/features/` the `user` slice, persisted with `redux-persist`; `redux/services/` the RTK Query APIs, one folder per backend domain (`<domain>.api.ts` + `<domain>.types.ts`).
+- `src/redux/store.ts` holds the store; `redux/features/` the `user` slice, persisted with `redux-persist`; `redux/services/` the RTK Query APIs, one folder per backend domain (`<domain>.api.ts` + `<domain>.types.ts`).
 - Read slices with typed hooks and one selector per value: `const isCookieAccepted = useAppSelector(getIsCookieAccepted)`. A selector returns a primitive or a stored reference, never a new array or object. Selectors are named `get…`/`getIs…` and live in the slice.
 - Persisted values are unknown until rehydration: components that read them wait for `useIsRehydrated()`.
 - Mutations are awaited with `.unwrap()` inside `try/catch`; a component shows a toast when the user must know. Do not call mutations from effects unless the action is the effect's purpose (marking notifications as read).

@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit'
 
+import { RootState } from '@/redux/store'
 import { parseRecentSearches, prependRecentSearch } from '@/utils/helpers/recent-searches'
-import { RootState } from '@/utils/redux/store'
 
 import { resetSessionState } from './session-actions'
 

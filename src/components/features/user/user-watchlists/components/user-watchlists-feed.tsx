@@ -3,6 +3,7 @@
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
+import { watchlistsAPI } from '@/redux/services/watchlists/watchlists.api'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
     buildWatchlistsFiltersQueryString,
@@ -10,7 +11,6 @@ import {
     parseWatchlistsFiltersFromSearchParams,
 } from '@/utils/filters/watchlists-filters'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
-import { watchlistsAPI } from '@/utils/redux/services/watchlists/watchlists.api'
 
 import { UserWatchlistsFeedSkeleton } from './user-watchlists-feed-skeleton'
 
