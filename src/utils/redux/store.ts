@@ -4,7 +4,6 @@ import { PersistConfig, persistReducer, persistStore } from 'redux-persist'
 import autoMergeLevel2 from 'redux-persist/lib/stateReconciler/autoMergeLevel2'
 import createWebStorage from 'redux-persist/lib/storage/createWebStorage'
 
-import { appReducer } from '@/utils/redux/features/app-slice'
 import { userReducer } from '@/utils/redux/features/user-slice'
 import { api } from '@/utils/redux/services/api'
 
@@ -21,7 +20,6 @@ const createNoopStorage = () => {
 const storage = typeof window === 'undefined' ? createNoopStorage() : createWebStorage('local')
 
 const reducers = combineReducers({
-    app: appReducer,
     user: userReducer,
     [api.reducerPath]: api.reducer,
     [internalAPI.reducerPath]: internalAPI.reducer,
@@ -31,7 +29,7 @@ const reducers = combineReducers({
 const persistConfig: PersistConfig<ReturnType<typeof reducers>> = {
     key: 'comedyportal:store:v1.0.0',
     storage,
-    whitelist: ['app', 'user'],
+    whitelist: ['user'],
     stateReconciler: autoMergeLevel2,
 }
 
