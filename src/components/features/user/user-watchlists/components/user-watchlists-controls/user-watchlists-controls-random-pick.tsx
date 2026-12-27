@@ -52,9 +52,9 @@ const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
         <>
             {isAuth ? 'В этом избранном нет ничего, что Вы ещё не оценили.' : 'В этом избранном пока пусто.'}
             <br />
-            Поищите что-нибудь новое в&nbsp;
+            Поищите что-нибудь новое на&nbsp;
             <Link href="/content" className="link">
-                каталоге
+                странице контента
             </Link>
             .
         </>

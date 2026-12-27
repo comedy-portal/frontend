@@ -36,9 +36,9 @@ export const LandingReviewsFeed = () => {
             <EmptyMessage>
                 Рецензий пока нет.
                 <br />
-                Выберите выступление в&nbsp;
+                Выберите выступление на&nbsp;
                 <Link href="/content" className="link">
-                    каталоге
+                    странице контента
                 </Link>{' '}
                 и&nbsp;напишите первую.
             </EmptyMessage>

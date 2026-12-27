@@ -69,11 +69,11 @@ export const UserWatchlistsFeed = ({ username, userId, activeUserId, isAuth }: U
             <EmptyMessage>
                 В&nbsp;Вашем избранном пока пусто.
                 <br />
-                Выберите в&nbsp;
+                На&nbsp;
                 <Link href="/content" className="link">
-                    каталоге
+                    странице контента
                 </Link>{' '}
-                то, что хотите посмотреть позже, и&nbsp;нажмите на&nbsp;закладку на&nbsp;карточке.
+                Вы&nbsp;можете выбрать то, что хотите посмотреть позже, и&nbsp;нажать на&nbsp;закладку на&nbsp;карточке.
             </EmptyMessage>
         ) : (
             <EmptyMessage>

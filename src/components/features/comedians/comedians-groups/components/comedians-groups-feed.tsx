@@ -32,7 +32,7 @@ export const ComediansGroupsFeed = ({ isAuth }: ComediansGroupsFeedProps) => {
     }
 
     if (items.length === 0) {
-        return <ContentEmptyMessage isAuth={isAuth}>Групп в&nbsp;каталоге пока нет.</ContentEmptyMessage>
+        return <ContentEmptyMessage isAuth={isAuth}>Групп на&nbsp;сайте пока нет.</ContentEmptyMessage>
     }
 
     return (

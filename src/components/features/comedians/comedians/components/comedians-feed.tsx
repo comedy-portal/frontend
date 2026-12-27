@@ -32,7 +32,7 @@ export const ComediansFeed = ({ isAuth }: ComediansFeedProps) => {
     }
 
     if (items.length === 0) {
-        return <ContentEmptyMessage isAuth={isAuth}>Комиков в&nbsp;каталоге пока нет.</ContentEmptyMessage>
+        return <ContentEmptyMessage isAuth={isAuth}>Комиков на&nbsp;сайте пока нет.</ContentEmptyMessage>
     }
 
     return (

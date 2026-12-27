@@ -41,7 +41,7 @@ export const watchOnlineArticle: BlogArticle = {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Как включить видео</h2>
                 <p>
-                    Выберите выступление в&nbsp;<Link href="/content" className="link">каталоге</Link> и&nbsp;нажмите
+                    Выберите выступление на&nbsp;<Link href="/content" className="link">странице контента</Link> и&nbsp;нажмите
                     на&nbsp;кнопку воспроизведения на&nbsp;обложке. Видео откроется прямо на&nbsp;странице,
                     и&nbsp;его можно развернуть на&nbsp;весь экран.
                 </p>

@@ -27,9 +27,7 @@ export const LandingContentFeed = ({ sortBy, order, isNotWatchedOnly = false, is
             items={data?.pages[0]?.items}
             emptyMessage={
                 <>
-                    {isAuth && isNotWatchedOnly
-                        ? 'Вы уже оценили всё, что есть в каталоге.'
-                        : 'В каталоге пока ничего нет.'}
+                    {isAuth && isNotWatchedOnly ? 'Вы уже оценили всё, что есть на сайте.' : 'Выступлений пока нет.'}
                     <br />
                     Новые выступления появятся здесь.
                 </>

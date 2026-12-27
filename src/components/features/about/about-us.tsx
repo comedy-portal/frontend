@@ -26,9 +26,9 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Как найти, что посмотреть</h2>
                 <p>
-                    В&nbsp;
+                    На&nbsp;
                     <Link href="/content" className="link">
-                        каталоге
+                        странице контента
                     </Link>{' '}
                     можно выбрать формат, годы и&nbsp;оценку, а&nbsp;в&nbsp;
                     <Link href="/top-special" className="link">

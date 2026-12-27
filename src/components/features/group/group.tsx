@@ -54,7 +54,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                         </h2>
                         <AuthorContent
                             content={group.content}
-                            emptyMessage={<>В&nbsp;каталоге пока нет видео этой группы.</>}
+                            emptyMessage={<>На&nbsp;сайте пока нет видео этой группы.</>}
                             isAuth={isAuth}
                         />
                     </section>

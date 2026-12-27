@@ -143,7 +143,7 @@ export const contentFormatsArticle: BlogArticle = {
             </section>
 
             <p>
-                Знаете выступление, которое подходит под один из&nbsp;этих форматов, но&nbsp;его ещё нет в&nbsp;каталоге?{' '}
+                Знаете выступление, которое подходит под один из&nbsp;этих форматов, но&nbsp;его ещё нет на&nbsp;сайте?{' '}
                 <ContentSubmitLink>Предложите его</ContentSubmitLink>, и&nbsp;после проверки мы&nbsp;его добавим.
             </p>
         </>

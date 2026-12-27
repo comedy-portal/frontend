@@ -56,9 +56,9 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                                         ? 'Вы уже оценили всё, что понравилось другим зрителям.'
                                         : 'Подходящих выступлений пока нет.'}
                                     <br />
-                                    Поищите что-нибудь ещё в&nbsp;
+                                    Поищите что-нибудь ещё на&nbsp;
                                     <Link href="/content" className="link">
-                                        каталоге
+                                        странице контента
                                     </Link>
                                     .
                                 </>
