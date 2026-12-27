@@ -1,5 +1,7 @@
 'use client'
 
+import { ReactNode } from 'react'
+
 import { RandomPickButton } from '@/components/features/common/random-pick/random-pick-button'
 import { ContentType } from '@/utils/enums/common'
 import {
@@ -28,17 +30,27 @@ export const ContentManyControlsRandomPick = ({ type, isAuth }: ContentManyContr
                 // Even when the list shows the rated content: the pick is something new to watch
                 not_watched: true,
             }}
-            emptyText={getEmptyText(isContentFiltered(filters), isAuth)}
+            emptyMessage={getEmptyMessage(isContentFiltered(filters), isAuth)}
         />
     )
 }
 
-const getEmptyText = (isFiltered: boolean, isAuth: boolean): string => {
+const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
     if (isFiltered) {
-        return 'По этим фильтрам ничего не нашлось. Попробуйте их изменить.'
+        return (
+            <>
+                По&nbsp;этим фильтрам ничего не&nbsp;нашлось.
+                <br />
+                Попробуйте их&nbsp;изменить.
+            </>
+        )
     }
 
-    return isAuth
-        ? 'Вы уже оценили всё, что здесь есть. Попробуйте другую категорию.'
-        : 'Здесь пока ничего нет. Попробуйте другую категорию.'
+    return (
+        <>
+            {isAuth ? 'Вы уже оценили всё в этом разделе.' : 'Выбирать пока не из чего.'}
+            <br />
+            Новые выступления появятся здесь.
+        </>
+    )
 }

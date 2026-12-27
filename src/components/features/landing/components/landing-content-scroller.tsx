@@ -1,3 +1,5 @@
+import { ReactNode } from 'react'
+
 import { ContentBlock } from '@/components/features/common/content-block/content-block'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
@@ -9,7 +11,7 @@ import { LandingContentFeedSkeleton } from './landing-content-feed-skeleton'
 
 type LandingContentScrollerProps = {
     items: ContentEntity[] | undefined
-    emptyText: string
+    emptyMessage: ReactNode
     isSuccess: boolean
     isError: boolean
     isNumbered?: boolean
@@ -18,7 +20,7 @@ type LandingContentScrollerProps = {
 
 export const LandingContentScroller = ({
     items,
-    emptyText,
+    emptyMessage,
     isSuccess,
     isError,
     isNumbered,
@@ -33,7 +35,7 @@ export const LandingContentScroller = ({
     }
 
     if (items.length === 0) {
-        return <EmptyMessage>{emptyText}</EmptyMessage>
+        return <EmptyMessage>{emptyMessage}</EmptyMessage>
     }
 
     return (

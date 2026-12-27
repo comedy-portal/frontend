@@ -75,14 +75,16 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
                 <Link href="/content" className="link">
                     каталоге
                 </Link>{' '}
-                то, что уже смотрели, и&nbsp;поставьте оценку. Она появится здесь.
+                то, что уже смотрели, и&nbsp;поставьте оценку.
             </EmptyMessage>
         ) : (
             <EmptyMessage>
                 У&nbsp;этого пользователя пока нет оценок и&nbsp;рецензий.
-                {isAuth ? null : (
+                <br />
+                {isAuth ? (
+                    'Когда они появятся, Вы увидите их здесь.'
+                ) : (
                     <>
-                        <br />
                         <SignUpLink>Войдите</SignUpLink>, чтобы оценивать выступления и&nbsp;писать свои рецензии.
                     </>
                 )}

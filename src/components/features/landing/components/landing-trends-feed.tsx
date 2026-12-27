@@ -14,7 +14,13 @@ export const LandingTrendsFeed = ({ isAuth }: LandingTrendsFeedProps) => {
     return (
         <LandingContentScroller
             items={data}
-            emptyText="В тренде пока пусто. Здесь появятся спешлы, которые сейчас больше всего смотрят на YouTube."
+            emptyMessage={
+                <>
+                    В&nbsp;тренде пока пусто.
+                    <br />
+                    Здесь появятся спешлы, которые сейчас больше всего смотрят на&nbsp;YouTube.
+                </>
+            }
             isSuccess={isSuccess}
             isError={isError}
             isNumbered

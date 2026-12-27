@@ -1,5 +1,9 @@
 'use client'
 
+import { ReactNode } from 'react'
+
+import Link from 'next/link'
+
 import { RandomPickButton } from '@/components/features/common/random-pick/random-pick-button'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
@@ -28,15 +32,31 @@ export const UserWatchlistsControlsRandomPick = ({ username, isAuth }: UserWatch
                 // Rated by the viewer, not by the owner of the list
                 not_watched: true,
             }}
-            emptyText={getEmptyText(isWatchlistsFiltered(filters), isAuth)}
+            emptyMessage={getEmptyMessage(isWatchlistsFiltered(filters), isAuth)}
         />
     )
 }
 
-const getEmptyText = (isFiltered: boolean, isAuth: boolean): string => {
+const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
     if (isFiltered) {
-        return 'По этим фильтрам в избранном ничего не нашлось. Попробуйте их изменить.'
+        return (
+            <>
+                По&nbsp;этим фильтрам в&nbsp;избранном ничего не&nbsp;нашлось.
+                <br />
+                Попробуйте их&nbsp;изменить.
+            </>
+        )
     }
 
-    return isAuth ? 'В этом избранном нет ничего, что Вы ещё не оценили.' : 'В этом избранном пока пусто.'
+    return (
+        <>
+            {isAuth ? 'В этом избранном нет ничего, что Вы ещё не оценили.' : 'В этом избранном пока пусто.'}
+            <br />
+            Поищите что-нибудь новое в&nbsp;
+            <Link href="/content" className="link">
+                каталоге
+            </Link>
+            .
+        </>
+    )
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
@@ -30,7 +32,17 @@ export const LandingReviewsFeed = () => {
     }
 
     if (items.length === 0) {
-        return <EmptyMessage>Рецензий пока нет. Станьте первым, кто поделится впечатлениями.</EmptyMessage>
+        return (
+            <EmptyMessage>
+                Рецензий пока нет.
+                <br />
+                Выберите выступление в&nbsp;
+                <Link href="/content" className="link">
+                    каталоге
+                </Link>{' '}
+                и&nbsp;напишите первую.
+            </EmptyMessage>
+        )
     }
 
     return (

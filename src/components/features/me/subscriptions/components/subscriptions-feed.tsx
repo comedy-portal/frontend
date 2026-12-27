@@ -21,7 +21,7 @@ export const SubscriptionsFeed = () => {
             <EmptyMessage>
                 У&nbsp;Вас пока нет подписок.
                 <br />
-                Нажмите на&nbsp;колокольчик на&nbsp;карточке{' '}
+                Нажмите на&nbsp;колокольчик у&nbsp;
                 <Link href="/comedians" className="link">
                     комика
                 </Link>{' '}
@@ -29,7 +29,7 @@ export const SubscriptionsFeed = () => {
                 <Link href="/comedians/groups" className="link">
                     группы
                 </Link>
-                , и&nbsp;мы&nbsp;сообщим о&nbsp;новых выступлениях.
+                , чтобы узнавать о&nbsp;новых выступлениях.
             </EmptyMessage>
         )
     }

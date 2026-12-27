@@ -78,9 +78,11 @@ export const UserWatchlistsFeed = ({ username, userId, activeUserId, isAuth }: U
         ) : (
             <EmptyMessage>
                 В&nbsp;избранном этого пользователя пока пусто.
-                {isAuth ? null : (
+                <br />
+                {isAuth ? (
+                    'Сохранённые выступления появятся здесь.'
+                ) : (
                     <>
-                        <br />
                         <SignUpLink>Войдите</SignUpLink>, чтобы сохранять выступления в&nbsp;своё избранное.
                     </>
                 )}

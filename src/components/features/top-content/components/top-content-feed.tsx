@@ -38,14 +38,13 @@ export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopCon
             <EmptyMessage>
                 В&nbsp;этом топе пока пусто.
                 <br />
-                Выступление попадает сюда, когда его оценят несколько зрителей.{' '}
                 <Link
                     href={catalogQuery ? `${buildContentTypeUrl(type)}?${catalogQuery}` : buildContentTypeUrl(type)}
                     className="link"
                 >
-                    Поставьте свои оценки
+                    Оцените выступления
                 </Link>
-                , и&nbsp;топ начнёт собираться.
+                , и&nbsp;лучшие из&nbsp;них появятся здесь.
             </EmptyMessage>
         )
     }
