@@ -75,7 +75,11 @@ export const UserWatchlistsFeed = ({ username, userId, activeUserId, isAuth }: U
                 Вы&nbsp;можете выбрать то, что хотите посмотреть позже, и&nbsp;нажать на&nbsp;закладку на&nbsp;карточке.
             </EmptyMessage>
         ) : (
-            <EmptyMessage>В&nbsp;избранном этого пользователя пока пусто.</EmptyMessage>
+            <EmptyMessage>
+                В&nbsp;избранном этого пользователя пока пусто.
+                <br />
+                Загляните позже, здесь появятся сохранённые выступления.
+            </EmptyMessage>
         )
     }
 

@@ -77,7 +77,11 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
                 Вы&nbsp;можете найти то, что уже смотрели, и&nbsp;поставить оценку.
             </EmptyMessage>
         ) : (
-            <EmptyMessage>Этот пользователь пока ничего не&nbsp;оценил.</EmptyMessage>
+            <EmptyMessage>
+                Этот пользователь пока ничего не&nbsp;оценил.
+                <br />
+                Загляните позже, здесь появятся оценки и&nbsp;рецензии.
+            </EmptyMessage>
         )
     }
 

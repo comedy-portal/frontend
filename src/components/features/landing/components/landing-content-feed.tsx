@@ -33,7 +33,11 @@ export const LandingContentFeed = ({ sortBy, order, isNotWatchedOnly = false, is
                         Новые выступления появятся здесь.
                     </>
                 ) : (
-                    'Выступлений пока нет.'
+                    <>
+                        Выступлений пока нет.
+                        <br />
+                        Загляните позже, они появятся здесь.
+                    </>
                 )
             }
             isSuccess={isSuccess}
