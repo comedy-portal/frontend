@@ -28,7 +28,7 @@ export default function NotificationsPage() {
                 size="sm"
                 sidebar={{
                     component: data ? <UserSidebar initialData={data} /> : null,
-                    showOnMobile: false,
+                    shouldShowOnMobile: false,
                 }}
             >
                 <Notifications />

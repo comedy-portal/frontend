@@ -56,7 +56,7 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
     if (items.length === 0) {
         return (
             <EmptyMessage>
-                Контент в этой категории пока отсутствует.
+                Контент в&nbsp;этой категории пока отсутствует.
                 <br />
                 Попробуйте выбрать другую категорию или изменить фильтры.
             </EmptyMessage>

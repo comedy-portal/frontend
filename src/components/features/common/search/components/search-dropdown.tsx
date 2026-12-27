@@ -52,7 +52,7 @@ export const SearchDropdown = ({
     if (content.total === 0 && comedians.total === 0 && groups.total === 0) {
         return (
             <div className={classNames(panelClassName, 'px-3 pb-3 text-center text-sm text-gray-500')}>
-                Ничего не найдено
+                Ничего не&nbsp;найдено
             </div>
         )
     }

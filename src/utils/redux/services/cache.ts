@@ -159,9 +159,7 @@ export const patchSubscription = (type: SubscriptionType, id: number, isActive: 
 
 const patchCachedQueries = (tags: readonly Tag[], recipe: (draft: unknown) => void): CacheThunk<PatchResult[]> => {
     return (dispatch, getState) => {
-        const entries = api.util.selectInvalidatedBy(getState() as Parameters<typeof api.util.selectInvalidatedBy>[0], [
-            ...tags,
-        ])
+        const entries = api.util.selectInvalidatedBy(getState(), [...tags])
 
         // The endpoints are injected into `api` elsewhere, so their names and shapes are not known to it here
         return entries.map(({ endpointName, originalArgs }) =>

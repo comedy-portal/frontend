@@ -46,7 +46,7 @@ export const subscriptionsArticle: BlogArticle = {
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
                     <li>зайдите на страницу комика или группы;</li>
                     <li>
-                        нажмите на кнопку <strong>«Подписаться»;</strong>
+                        нажмите на&nbsp;кнопку <strong>«Подписаться»;</strong>
                     </li>
                     <li>готово.</li>
                 </ul>
@@ -91,7 +91,7 @@ export const subscriptionsArticle: BlogArticle = {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Попробуйте прямо сейчас</h2>
                 <p>Функция уже доступна. Подпишитесь на&nbsp;любимых авторов и&nbsp;убедитесь сами, насколько это удобно! Новые
-                спешлы и шоу выходят постоянно, и&nbsp;теперь Вы&nbsp;точно их&nbsp;не&nbsp;пропустите.</p>
+                спешлы и&nbsp;шоу выходят постоянно, и&nbsp;теперь Вы&nbsp;точно их&nbsp;не&nbsp;пропустите.</p>
             </section>
         </>
     ),

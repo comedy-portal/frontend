@@ -40,7 +40,7 @@ export const SignUpForm = ({ status, isLoading, onSubmit }: SignUpFormProps) => 
         <form className="sm:w-104" onSubmit={handleSendEmail}>
             <h1 className="mb-2 text-center text-lg font-semibold">Войти</h1>
             <p className="m-auto mb-8 text-center text-sm text-gray-500 sm:w-3/4">
-                Для этого укажите только электронную почту, мы отправим на неё данные для входа
+                Для этого укажите только электронную почту, мы отправим на&nbsp;неё данные для входа
             </p>
 
             {status && status !== 'OK' ? (

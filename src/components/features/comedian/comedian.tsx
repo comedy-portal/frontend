@@ -58,7 +58,7 @@ export const Comedian = ({ slug, initialData, isAuth }: ComedianProps) => {
                             content={comedian.content}
                             emptyMessage={
                                 <>
-                                    У этого комика пока нет контента.
+                                    У&nbsp;этого комика пока нет контента.
                                     <br />
                                     Зайдите позже, возможно, он скоро появится.
                                 </>

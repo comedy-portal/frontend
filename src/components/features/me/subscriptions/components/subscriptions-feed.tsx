@@ -19,7 +19,7 @@ export const SubscriptionsFeed = () => {
     if (isSuccess && data.length === 0) {
         return (
             <EmptyMessage>
-                У Вас пока нет подписок.
+                У&nbsp;Вас пока нет подписок.
                 <br />
                 Подпишитесь на&nbsp;
                 <Link href="/comedians" className="link">

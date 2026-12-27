@@ -5,7 +5,11 @@ import { UserSidebarSkeleton } from '@/components/features/user/components/sideb
 // The page waits for the profile of the sidebar, so the whole layout is a skeleton
 export default function NotificationsLoading() {
     return (
-        <Layout title="Уведомления" size="sm" sidebar={{ component: <UserSidebarSkeleton />, showOnMobile: false }}>
+        <Layout
+            title="Уведомления"
+            size="sm"
+            sidebar={{ component: <UserSidebarSkeleton />, shouldShowOnMobile: false }}
+        >
             <NotificationsFeedSkeleton />
         </Layout>
     )

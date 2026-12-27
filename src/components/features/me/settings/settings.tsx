@@ -118,7 +118,7 @@ export const Settings = ({ user }: SettingsProps) => {
 
                 <div className="flex flex-col gap-y-2">
                     <label htmlFor="settings-about" className="text-sm font-semibold text-gray-700">
-                        О себе
+                        О&nbsp;себе
                     </label>
                     <Textarea
                         id="settings-about"

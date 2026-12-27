@@ -56,7 +56,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             content={group.content}
                             emptyMessage={
                                 <>
-                                    У этой группы пока нет контента.
+                                    У&nbsp;этой группы пока нет контента.
                                     <br />
                                     Зайдите позже, возможно, он скоро появится.
                                 </>

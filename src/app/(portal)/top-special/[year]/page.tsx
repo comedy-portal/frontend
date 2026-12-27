@@ -110,7 +110,7 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                                     </p>
                                 </div>
                             ),
-                            showOnMobile: true,
+                            shouldShowOnMobile: true,
                         }}
                     >
                         <TopContent

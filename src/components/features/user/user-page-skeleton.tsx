@@ -18,7 +18,7 @@ export const UserPageSkeleton = () => {
             title="Профиль"
             size="sm"
             nav={buildUserNav(username, isPersonalPage(pathname))}
-            sidebar={{ component: <UserSidebarSkeleton />, showOnMobile: true }}
+            sidebar={{ component: <UserSidebarSkeleton />, shouldShowOnMobile: true }}
         >
             <UserTabSkeleton />
         </Layout>

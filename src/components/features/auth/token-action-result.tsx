@@ -27,7 +27,7 @@ export const TokenActionResult = ({ pendingMessage, message, isPending, isDisabl
             {message ? <p className="text-center text-sm">{message}</p> : null}
 
             <Button variant="outline" disabled={isDisabled} className="w-full" onClick={handleGoHome}>
-                На главную
+                На&nbsp;главную
             </Button>
         </div>
     )

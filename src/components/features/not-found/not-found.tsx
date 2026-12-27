@@ -55,7 +55,7 @@ export const NotFound = ({ topSpecialYear }: NotFoundProps) => {
                         href="/"
                         className="flex h-12 items-center justify-center rounded-lg bg-white px-8 font-semibold text-gray-950 hover:bg-gray-200"
                     >
-                        На главную
+                        На&nbsp;главную
                     </Link>
                     <Link
                         href={buildTopSpecialUrl(topSpecialYear)}

@@ -61,7 +61,7 @@ export default async function TopSpecialAllTimePage() {
                                     </p>
                                 </div>
                             ),
-                            showOnMobile: true,
+                            shouldShowOnMobile: true,
                         }}
                     >
                         <TopContent

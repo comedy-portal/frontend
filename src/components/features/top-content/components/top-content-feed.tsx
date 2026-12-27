@@ -26,7 +26,7 @@ export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopCon
     if (topContent.items.length === 0) {
         return (
             <EmptyMessage>
-                Контент в этом топе пока отсутствует.
+                Контент в&nbsp;этом топе пока отсутствует.
                 <br />
                 Попробуйте зайти позже или выберите другой топ.
             </EmptyMessage>
