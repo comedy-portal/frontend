@@ -51,7 +51,7 @@ export const NotificationsFeed = () => {
     if (notifications.length === 0) {
         return (
             <EmptyMessage>
-                У Вас пока нет уведомлений.
+                У&nbsp;Вас пока нет уведомлений.
                 <br />
                 Здесь появятся новые выступления{' '}
                 <Link href="/comedians" className="link">
@@ -69,9 +69,8 @@ export const NotificationsFeed = () => {
     return (
         <div className="flex flex-col gap-y-12">
             <div className="space-y-3">
-                {/* A kind of notification that this version of the site does not know yet is skipped */}
                 {notifications.map(notification =>
-                    notification.type === 'CONTENT_PUBLISHED' && notification.content ? (
+                    notification.content ? (
                         <NotificationsFeedItem
                             key={`notifications-feed-item-${notification.id}`}
                             content={notification.content}
