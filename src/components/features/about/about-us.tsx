@@ -73,7 +73,7 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Помогите нам собрать больше стендапа</h2>
+                <h2 className="text-lg font-semibold">Помогите нам собрать больше выступлений</h2>
                 <p>
                     Не&nbsp;нашли любимое шоу или сами выступаете?{' '}
                     <ContentSubmitLink>Пришлите ссылку</ContentSubmitLink>, и&nbsp;после проверки мы&nbsp;добавим
