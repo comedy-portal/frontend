@@ -76,7 +76,7 @@ export const Faq = () => {
                     <div className="hidden w-1/3 shrink-0 sm:block">
                         <Image
                             src="/images/screenshots/mobile/content-many.png"
-                            alt="Каталог Камеди Портал на экране телефона"
+                            alt="Выступления на Камеди Портал на экране телефона"
                             width={800}
                             height={1576}
                             className="w-full"

@@ -30,8 +30,8 @@ export const contentSubmitArticle: BlogArticle = {
     content: (
         <>
             <p>
-                Каталог <strong>Камеди Портал</strong> пополняется в&nbsp;том числе благодаря зрителям и&nbsp;самим
-                комикам. Если Вы&nbsp;знаете спешл, шоу или подкаст, которого у&nbsp;нас ещё нет, пришлите ссылку,
+                Новые выступления появляются на&nbsp;<strong>Камеди Портал</strong> в&nbsp;том числе благодаря зрителям
+                и&nbsp;самим комикам. Если Вы&nbsp;знаете спешл, шоу или подкаст, которого у&nbsp;нас ещё нет, пришлите ссылку,
                 и&nbsp;после проверки мы&nbsp;его добавим.
             </p>
 
@@ -92,7 +92,7 @@ export const contentSubmitArticle: BlogArticle = {
                     <li>пара интересных фактов.</li>
                 </ul>
                 <p>
-                    Всё это появится на&nbsp;Вашей странице в&nbsp;каталоге. Если в&nbsp;500&nbsp;символов
+                    Всё это появится на&nbsp;Вашей странице. Если в&nbsp;500&nbsp;символов
                     не&nbsp;уместиться, <Link href="mailto:comedyportal.team@gmail.com" className="link">напишите
                     нам на&nbsp;почту</Link>.
                 </p>

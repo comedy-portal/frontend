@@ -19,7 +19,7 @@ export const FooterSubmitContent = ({ isAuth }: FooterSubmitContentProps) => {
                 </h2>
 
                 <p className="m-auto mb-5 max-w-2xl text-sm leading-5 text-gray-200 sm:text-base sm:leading-6">
-                    Предложите его, и&nbsp;после проверки мы&nbsp;добавим его в&nbsp;каталог, чтобы другие зрители тоже
+                    Предложите его, и&nbsp;после проверки мы&nbsp;добавим его на&nbsp;сайт, чтобы другие зрители тоже
                     могли его оценить.
                 </p>
 
