@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
-import { EmptyMessage } from '@/components/ui/empty-message'
+import { ContentEmptyMessage } from '@/components/features/common/content-empty-message'
 import { ContentPreview } from '@/utils/types/content'
 
 type AuthorContentProps = {
@@ -12,7 +12,7 @@ type AuthorContentProps = {
 
 export const AuthorContent = ({ content, emptyMessage, isAuth }: AuthorContentProps) => {
     if (!content || content.length === 0) {
-        return <EmptyMessage>{emptyMessage}</EmptyMessage>
+        return <ContentEmptyMessage isAuth={isAuth}>{emptyMessage}</ContentEmptyMessage>
     }
 
     return (

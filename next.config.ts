@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
             ],
         },
     ],
+    redirects: async () => [
+        // The article was renamed, the old address is in the December newsletter. When to remove it is in ROADMAP.md
+        { source: '/blog/new-search-and-profile', destination: '/blog/search', permanent: true },
+    ],
     images: {
         unoptimized: true,
         remotePatterns: [
