@@ -11,5 +11,14 @@ type LandingTrendsFeedProps = {
 export const LandingTrendsFeed = ({ isAuth }: LandingTrendsFeedProps) => {
     const { data, isSuccess, isError } = contentAPI.useGetTrendsQuery()
 
-    return <LandingContentScroller items={data} isSuccess={isSuccess} isError={isError} isNumbered isAuth={isAuth} />
+    return (
+        <LandingContentScroller
+            items={data}
+            emptyText="В тренде пока пусто. Здесь появятся спешлы, которые сейчас больше всего смотрят на YouTube."
+            isSuccess={isSuccess}
+            isError={isError}
+            isNumbered
+            isAuth={isAuth}
+        />
+    )
 }

@@ -53,15 +53,15 @@ export const NotificationsFeed = () => {
             <EmptyMessage>
                 У&nbsp;Вас пока нет уведомлений.
                 <br />
-                Здесь появятся новые выступления{' '}
+                Они появятся, когда в&nbsp;каталог добавят новое выступление{' '}
                 <Link href="/comedians" className="link">
-                    комиков
+                    комика
                 </Link>{' '}
-                и{' '}
+                или{' '}
                 <Link href="/comedians/groups" className="link">
-                    групп
+                    группы
                 </Link>
-                , на&nbsp;которых Вы подпишетесь на&nbsp;странице их&nbsp;профиля.
+                , на&nbsp;которых Вы&nbsp;подписаны.
             </EmptyMessage>
         )
     }

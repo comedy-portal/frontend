@@ -15,7 +15,7 @@ export const ContentManyControls = ({ currentYear, type, isAuth }: ContentManyCo
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-x-4 sm:gap-x-6">
                 <ContentManyControlsFilter currentYear={currentYear} isAuth={isAuth} />
-                <ContentManyControlsRandomPick type={type} />
+                <ContentManyControlsRandomPick type={type} isAuth={isAuth} />
             </div>
             <ContentManyControlsSort />
         </div>

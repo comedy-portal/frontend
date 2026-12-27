@@ -9,6 +9,7 @@ import { LandingContentFeedSkeleton } from './landing-content-feed-skeleton'
 
 type LandingContentScrollerProps = {
     items: ContentEntity[] | undefined
+    emptyText: string
     isSuccess: boolean
     isError: boolean
     isNumbered?: boolean
@@ -17,6 +18,7 @@ type LandingContentScrollerProps = {
 
 export const LandingContentScroller = ({
     items,
+    emptyText,
     isSuccess,
     isError,
     isNumbered,
@@ -31,13 +33,7 @@ export const LandingContentScroller = ({
     }
 
     if (items.length === 0) {
-        return (
-            <EmptyMessage>
-                Контент в&nbsp;этой категории пока отсутствует.
-                <br />
-                Попробуйте зайти позже.
-            </EmptyMessage>
-        )
+        return <EmptyMessage>{emptyText}</EmptyMessage>
     }
 
     return (

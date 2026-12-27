@@ -32,13 +32,7 @@ export const ComediansFeed = ({ isAuth }: ComediansFeedProps) => {
     }
 
     if (items.length === 0) {
-        return (
-            <EmptyMessage>
-                Контент в&nbsp;этой категории пока отсутствует.
-                <br />
-                Попробуйте выбрать другую категорию или зайдите позже.
-            </EmptyMessage>
-        )
+        return <EmptyMessage>Комиков в&nbsp;каталоге пока нет.</EmptyMessage>
     }
 
     return (

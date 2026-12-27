@@ -63,7 +63,7 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }
                 Здесь пока нет рецензий.
                 <br />
                 <button type="button" className="link cursor-pointer" onClick={handleOpenReviewDialog}>
-                    Оставьте первую
+                    {getReviewActionText(isAuth, Boolean(myReview))}
                 </button>
                 , поделитесь своим мнением.
             </EmptyMessage>
@@ -92,4 +92,12 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }
             {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
+}
+
+const getReviewActionText = (isAuth: boolean, hasMyRating: boolean): string => {
+    if (!isAuth) {
+        return 'Войдите и напишите первую'
+    }
+
+    return hasMyRating ? 'Дополните свою оценку рецензией' : 'Напишите первую'
 }

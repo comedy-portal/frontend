@@ -48,7 +48,11 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                         <h2 className="text-2xl font-semibold">Что посмотреть сегодня?</h2>
                         <RandomPick
                             params={{ high_rated: true, not_watched: isAuth }}
-                            emptyText="Подходящих выступлений пока нет. Попробуйте зайти позже."
+                            emptyText={
+                                isAuth
+                                    ? 'Вы уже оценили всё, что понравилось другим зрителям. Остальное ищите в каталоге.'
+                                    : 'Подходящих выступлений пока нет.'
+                            }
                         />
                     </section>
 

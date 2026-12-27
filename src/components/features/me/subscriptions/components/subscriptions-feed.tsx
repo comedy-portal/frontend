@@ -21,15 +21,15 @@ export const SubscriptionsFeed = () => {
             <EmptyMessage>
                 У&nbsp;Вас пока нет подписок.
                 <br />
-                Подпишитесь на&nbsp;
+                Нажмите на&nbsp;колокольчик на&nbsp;карточке{' '}
                 <Link href="/comedians" className="link">
                     комика
                 </Link>{' '}
                 или{' '}
                 <Link href="/comedians/groups" className="link">
-                    группу
-                </Link>{' '}
-                на&nbsp;странице их&nbsp;профиля, чтобы не&nbsp;пропускать новые выступления и&nbsp;обновления.
+                    группы
+                </Link>
+                , и&nbsp;мы&nbsp;сообщим о&nbsp;новых выступлениях.
             </EmptyMessage>
         )
     }
