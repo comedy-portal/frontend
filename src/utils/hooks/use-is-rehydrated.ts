@@ -1,5 +1,5 @@
+import { useAppSelector } from '@/redux/hooks'
 import { useIsClient } from '@/utils/hooks/use-is-client'
-import { useAppSelector } from '@/utils/redux/hooks'
 
 export const useIsRehydrated = (): boolean => {
     const isClient = useIsClient()

@@ -1,7 +1,7 @@
 import { useSearchParams } from 'next/navigation'
 
 import { useSettings } from '@/components/providers/settings-provider'
-import { searchAPI } from '@/utils/redux/services/search/search.api'
+import { searchAPI } from '@/redux/services/search/search.api'
 
 // The query of the search page and its three lists; the tabs and the pages share the cached results
 export const useSearchPageQuery = () => {

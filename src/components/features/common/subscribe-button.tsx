@@ -25,7 +25,7 @@ export const SubscribeButton = ({ id, type, isActive, isAuth }: SubscribeButtonP
             {isActive ? (
                 <>
                     <BellOffIcon />
-                    Убрать из подписок
+                    Убрать из&nbsp;подписок
                 </>
             ) : (
                 <>

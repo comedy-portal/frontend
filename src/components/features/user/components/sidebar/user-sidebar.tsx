@@ -5,10 +5,10 @@ import { CircleUserIcon } from 'lucide-react'
 
 import { Share } from '@/components/features/common/share'
 import { RatingHistogram } from '@/components/ui/rating-histogram'
+import { usersAPI } from '@/redux/services/users/users.api'
 import { MAX_RATING } from '@/utils/constants'
 import { formatRegistrationDuration } from '@/utils/helpers/registration-date-format'
 import { buildAbsoluteUrl, buildUserUrl } from '@/utils/helpers/urls'
-import { usersAPI } from '@/utils/redux/services/users/users.api'
 import { UserEntity } from '@/utils/types/user'
 
 import { UserSidebarAbout } from './components/user-sidebar-about'

@@ -45,8 +45,8 @@ export const Footer = ({ settings, isAuth }: FooterProps) => {
                             <SiteLogo iconSize={28} />
                         </div>
                         <p className="max-w-80 text-sm leading-relaxed">
-                            Лучшие стендапы и популярные шоу с оценками, рецензиями и Вашей персональной историей
-                            просмотров.
+                            Лучшие стендапы и&nbsp;популярные шоу с&nbsp;оценками, рецензиями и&nbsp;Вашей персональной
+                            историей просмотров.
                         </p>
                         <a
                             href={`mailto:${settings.supportEmail}`}

@@ -2,10 +2,10 @@
 
 import { GoogleAnalytics } from '@next/third-parties/google'
 
+import { getIsCookieAccepted } from '@/redux/features/user-slice'
+import { useAppSelector } from '@/redux/hooks'
 import { GA_MEASUREMENT_ID } from '@/utils/constants'
 import { useIsRehydrated } from '@/utils/hooks/use-is-rehydrated'
-import { getIsCookieAccepted } from '@/utils/redux/features/user-slice'
-import { useAppSelector } from '@/utils/redux/hooks'
 
 import { YandexMetrika } from './yandex-metrika'
 

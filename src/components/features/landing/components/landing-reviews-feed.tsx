@@ -3,10 +3,10 @@
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { HorizontalScroller } from '@/components/ui/horizontal-scroller'
+import { reviewsAPI } from '@/redux/services/reviews/reviews.api'
+import { ReviewSortBy } from '@/redux/services/reviews/reviews.types'
 import { LANDING_FEED_SIZE } from '@/utils/constants'
 import { Order } from '@/utils/enums/common'
-import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
-import { ReviewSortBy } from '@/utils/redux/services/reviews/reviews.types'
 
 import { LandingReviewsFeedItem } from './landing-reviews-feed-item'
 import { LandingReviewsFeedSkeleton } from './landing-reviews-feed-skeleton'

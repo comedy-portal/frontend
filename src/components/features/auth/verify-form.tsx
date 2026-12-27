@@ -92,7 +92,7 @@ export const VerifyForm = ({ email, status, isLoading, onSubmit, onResendCode, o
         <form className="sm:w-96" onSubmit={handleConfirmCode}>
             <h1 className="mb-2 text-center text-lg font-semibold">Код подтверждения</h1>
             <p className="m-auto mb-8 text-center text-sm text-gray-500 sm:w-5/6">
-                Мы отправили письмо с кодом подтверждения на <strong>{email}</strong>
+                Мы отправили письмо с&nbsp;кодом подтверждения на <strong>{email}</strong>
             </p>
 
             {status && status !== 'OK' ? (

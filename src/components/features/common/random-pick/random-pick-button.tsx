@@ -4,7 +4,7 @@ import { DicesIcon } from 'lucide-react'
 
 import { RandomPickDialog } from '@/components/features/dialogs/random-pick/random-pick-dialog'
 import { useDialog } from '@/components/providers/dialog-provider'
-import { GetRandomContentParams } from '@/utils/redux/services/content/content.types'
+import { GetRandomContentParams } from '@/redux/services/content/content.types'
 
 type RandomPickButtonProps = {
     params: GetRandomContentParams

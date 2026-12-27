@@ -11,9 +11,9 @@ import { Checkbox } from '@/components/ui/forms/checkbox'
 import { Input } from '@/components/ui/forms/input'
 import { Textarea } from '@/components/ui/forms/textarea'
 import { messages } from '@/messages'
+import { userAPI } from '@/redux/services/user/user.api'
 import { buildUserSettingsUrl } from '@/utils/helpers/urls'
 import { useSaveUsername } from '@/utils/hooks/use-save-username'
-import { userAPI } from '@/utils/redux/services/user/user.api'
 import { CurrentUser, SocialLinks } from '@/utils/types/user'
 import { buildSettingsFormSchema } from '@/utils/validation'
 
@@ -118,7 +118,7 @@ export const Settings = ({ user }: SettingsProps) => {
 
                 <div className="flex flex-col gap-y-2">
                     <label htmlFor="settings-about" className="text-sm font-semibold text-gray-700">
-                        О себе
+                        О&nbsp;себе
                     </label>
                     <Textarea
                         id="settings-about"

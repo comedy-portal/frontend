@@ -13,11 +13,11 @@ import { DescriptionBlock } from '@/components/ui/description-block'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
 import { LinksBlock } from '@/components/ui/links-block'
 import { Skeleton } from '@/components/ui/skeleton'
+import { groupsAPI } from '@/redux/services/groups/groups.api'
 import { SubscriptionType } from '@/utils/enums/common'
 import { assetsUrlBuilder } from '@/utils/helpers/assets-url-builder'
 import { formatComedianName } from '@/utils/helpers/authors'
 import { buildAbsoluteUrl, buildComedianUrl, buildGroupUrl } from '@/utils/helpers/urls'
-import { groupsAPI } from '@/utils/redux/services/groups/groups.api'
 import { GroupEntity } from '@/utils/types/group'
 
 type GroupProps = {
@@ -56,7 +56,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             content={group.content}
                             emptyMessage={
                                 <>
-                                    У этой группы пока нет контента.
+                                    У&nbsp;этой группы пока нет контента.
                                     <br />
                                     Зайдите позже, возможно, он скоро появится.
                                 </>

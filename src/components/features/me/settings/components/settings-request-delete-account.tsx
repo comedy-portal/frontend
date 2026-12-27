@@ -2,7 +2,7 @@ import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Confirmation } from '@/components/ui/confirmation'
 import { messages } from '@/messages'
-import { userAPI } from '@/utils/redux/services/user/user.api'
+import { userAPI } from '@/redux/services/user/user.api'
 
 import { SettingsBlock } from './settings-block'
 
@@ -45,8 +45,9 @@ export const SettingsRequestDeleteAccount = () => {
             isDanger
             onAction={handleOpenDeleteConfirmationDialog}
         >
-            Вы можете запросить удаление своей учётной записи и всех связанных с ней данных. Вы сможете восстановить её,
-            перейдя по ссылке, отправленной на Ваш адрес электронной почты до завершения процесса удаления.
+            Вы можете запросить удаление своей учётной записи и&nbsp;всех связанных с&nbsp;ней данных. Вы сможете
+            восстановить её, перейдя по&nbsp;ссылке, отправленной на&nbsp;Ваш адрес электронной почты до&nbsp;завершения
+            процесса удаления.
         </SettingsBlock>
     )
 }

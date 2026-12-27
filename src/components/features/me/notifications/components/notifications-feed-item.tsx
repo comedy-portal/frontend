@@ -2,21 +2,22 @@ import Link from 'next/link'
 
 import { ContentBlockBookmark } from '@/components/features/common/content-block/components/content-block-bookmark'
 import { ImageWithFallback } from '@/components/ui/image-with-fallback'
+import { getAuthorsDisplayNamesForContent } from '@/utils/helpers/authors'
 import { getContentTypeLabel } from '@/utils/helpers/content-types'
 import { getTimeAgo } from '@/utils/helpers/dates'
 import { buildContentUrl } from '@/utils/helpers/urls'
-import { NotificationContent, NotificationSource } from '@/utils/types/notifications'
+import { NotificationContent } from '@/utils/types/notifications'
 
-import { NotificationsFeedItemAuthor } from './notifications-feed-item-author'
+import { NotificationsFeedItemAuthors } from './notifications-feed-item-authors'
 
 type NotificationsFeedItemProps = {
-    entity: NotificationSource | null
     content: NotificationContent
     createdAt: string
     isNew: boolean
 }
 
-export const NotificationsFeedItem = ({ entity, content, createdAt, isNew }: NotificationsFeedItemProps) => {
+export const NotificationsFeedItem = ({ content, createdAt, isNew }: NotificationsFeedItemProps) => {
+    const authors = getAuthorsDisplayNamesForContent(content)
     const contentUrl = buildContentUrl(content.type, content.id)
 
     return (
@@ -31,14 +32,17 @@ export const NotificationsFeedItem = ({ entity, content, createdAt, isNew }: Not
                 />
             </Link>
 
-            <div className="flex min-w-0 flex-1 flex-col justify-between">
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-y-2">
                 <div className="flex flex-col items-start">
                     <Link
                         href={contentUrl}
                         title={content.name}
                         className="flex max-w-full items-center gap-x-2 text-gray-700 hover:text-gray-950"
                     >
-                        <span className="line-clamp-1 font-semibold break-all">{content.name}</span>
+                        <span className="flex min-w-0 font-semibold">
+                            <span className="line-clamp-1 break-all">{content.name}</span>
+                            <span className="shrink-0">&nbsp;({content.year})</span>
+                        </span>
                         {isNew ? (
                             <span className="size-2 shrink-0 rounded-full bg-red-500">
                                 <span className="sr-only">Новое</span>
@@ -46,7 +50,7 @@ export const NotificationsFeedItem = ({ entity, content, createdAt, isNew }: Not
                         ) : null}
                     </Link>
 
-                    {entity ? <NotificationsFeedItemAuthor entity={entity} /> : null}
+                    {authors.length > 0 ? <NotificationsFeedItemAuthors authors={authors} /> : null}
                 </div>
 
                 <div className="flex items-center justify-between gap-x-4">

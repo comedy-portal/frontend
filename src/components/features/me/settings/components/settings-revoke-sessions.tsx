@@ -6,7 +6,7 @@ import { useDialog } from '@/components/providers/dialog-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Confirmation } from '@/components/ui/confirmation'
 import { messages } from '@/messages'
-import { userAPI } from '@/utils/redux/services/user/user.api'
+import { userAPI } from '@/redux/services/user/user.api'
 
 import { SettingsBlock } from './settings-block'
 
@@ -49,8 +49,8 @@ export const SettingsRevokeSessions = () => {
             isDanger
             onAction={handleOpenRevokeConfirmationDialog}
         >
-            Вы можете выйти из всех активных сессий, чтобы защитить свою учётную запись. Это полезно, если Вы
-            подозреваете, что кто-то получил доступ к Вашей учётной записи без Вашего разрешения.
+            Вы можете выйти из&nbsp;всех активных сессий, чтобы защитить свою учётную запись. Это полезно, если Вы
+            подозреваете, что кто-то получил доступ к&nbsp;Вашей учётной записи без Вашего разрешения.
         </SettingsBlock>
     )
 }

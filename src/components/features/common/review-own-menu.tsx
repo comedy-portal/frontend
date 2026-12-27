@@ -6,7 +6,7 @@ import { useToast } from '@/components/providers/toast-provider'
 import { Confirmation } from '@/components/ui/confirmation'
 import { Dropdown } from '@/components/ui/dropdown'
 import { messages } from '@/messages'
-import { reviewsAPI } from '@/utils/redux/services/reviews/reviews.api'
+import { reviewsAPI } from '@/redux/services/reviews/reviews.api'
 
 type ReviewOwnMenuProps = {
     id: number

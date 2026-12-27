@@ -2,10 +2,10 @@
 
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
 import { EmptyMessage } from '@/components/ui/empty-message'
+import { contentAPI } from '@/redux/services/content/content.api'
+import { GetTopContentResponse, GetTopContentTake } from '@/redux/services/content/content.types'
 import { ContentType } from '@/utils/enums/common'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
-import { contentAPI } from '@/utils/redux/services/content/content.api'
-import { GetTopContentResponse, GetTopContentTake } from '@/utils/redux/services/content/content.types'
 
 import { TopContentWatchedProgress } from './top-content-watched-progress'
 import { TopContentWatchedProgressSkeleton } from './top-content-watched-progress-skeleton'
@@ -26,7 +26,7 @@ export const TopContentFeed = ({ type, year, take, initialData, isAuth }: TopCon
     if (topContent.items.length === 0) {
         return (
             <EmptyMessage>
-                Контент в этом топе пока отсутствует.
+                Контент в&nbsp;этом топе пока отсутствует.
                 <br />
                 Попробуйте зайти позже или выберите другой топ.
             </EmptyMessage>

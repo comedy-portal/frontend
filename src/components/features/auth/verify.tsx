@@ -5,9 +5,9 @@ import { clearLoginAttemptInfo, consumeCode, resendCode } from 'supertokens-web-
 import { useRouter } from 'next/navigation'
 
 import { useDialog } from '@/components/providers/dialog-provider'
-import { resetSessionState } from '@/utils/redux/features/session-actions'
-import { useAppDispatch } from '@/utils/redux/hooks'
-import { api } from '@/utils/redux/services/api'
+import { resetSessionState } from '@/redux/features/session-actions'
+import { useAppDispatch } from '@/redux/hooks'
+import { api } from '@/redux/services/api'
 import { ApiErrorResponse } from '@/utils/types/common'
 
 import { ChangeUsername } from './change-username'
