@@ -93,7 +93,7 @@ src/
 
 ## Code style and principles
 
-This is the owner's accepted code style, aligned with the owner's other projects (the `ts-react-code-style` skill and `mysavedplaces/app`) and adapted to Next.js and Tailwind. Rules in this file win over the skill. Follow them in every change, and follow the nearest existing code when it gives a more specific example.
+This is the owner's accepted code style, aligned with the owner's other projects (the `ts-react-code-style` skill) and adapted to Next.js and Tailwind. Rules in this file win over the skill. Follow them in every change, and follow the nearest existing code when it gives a more specific example.
 
 ### Principles
 
@@ -255,7 +255,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - A link or bold text inside a sentence never sticks to the words around it. JSX drops a line break next to an element together with the space, so when the text and the element are on different lines, the line ends with `{' '}` (or `&nbsp;` after a short word). ESLint (`no-restricted-syntax`) checks `strong`, `em`, `a` and every `…Link`; for other elements inside a sentence check it yourself, also after replacing a link or moving lines.
 - The project name «Камеди Портал» is not declined: «на Камеди Портал», «зрителей Камеди Портал», never «на Камеди Портале», «Камеди Портала».
 - Texts for people read as written by a person.
-- The totals of the catalog (performances, comedians, groups) and of the site (users, reviews, ratings) are never written in the texts of the site, not even rounded: on pages, in metadata, articles, emails and screenshots. They change all the time and are not for the public (the owner's decision). The results of a year that are already published stay as they are; what the new ones show is decided with the owner when the article is written.
+- The totals of the catalog (performances, comedians, groups) and of the site (users, reviews, ratings) are never written in the texts of the site, not even rounded: on pages, in metadata, articles, emails and screenshots. The results of a year that are already published stay as they are.
 - No colons or dashes (`—`, `&mdash;`) in texts for people, blog articles and emails included, except where Russian spelling and punctuation require them. No "**term**: explanation" lists; write plain sentences instead.
 - Toasts only where the result of an action is not visible on the screen: a request that goes on by email (data copy, account deletion, email change), saved settings, a sent complaint. An action whose result shows by itself (a toggled bookmark or subscription, a removed row, a closed dialog with the updated rating, a success screen) gets no success toast.
 - Every action reports a failure with the same text, `messages.COMMON_ERROR` / `messages.COMMON_ERROR_MESSAGE` (in a toast, or inline where the form shows errors). A specific text only when it changes what the user does next: a field error, a wrong or expired code, an invalid link, an account being deleted.
@@ -263,7 +263,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 ## Blog
 
 - New functionality or a noticeable improvement updates the article that describes it in the same task, or gets a new article when it really matters to the readers. Articles describe only what is released together with them.
-- An existing article may be rewritten completely, but its `slug` never changes, and `date` becomes the day of the update. When the owner asks to change an address, the old one gets a permanent redirect in `next.config.ts` and a note in `ROADMAP.md` about when to remove it.
+- An existing article may be rewritten completely, but its `slug` never changes, and `date` becomes the day of the update. When the owner asks to change an address, the old one gets a permanent redirect in `next.config.ts` and a note in the roadmap (`../backend/ROADMAP.md`) about when to remove it.
 - Screenshots (`public/images/screenshots`, also used by the FAQ and the install dialog of the manifest) must match the site. When a change makes them outdated, list them for the owner at the end of the work and make new ones only after a confirmation.
 - All articles have one style, the one of the latest articles (`random-pick`, `search`, `watch-online`): a person tells a viewer what they can do and why, in short plain sentences, without officialese, advertising and clichés. The obvious («настройки видите только Вы») and small technical details («буквы „е“ и „ё“ для поиска одинаковые») are left out: a sentence stays only when the reader needs it. The rules of Texts and localization apply.
 - Articles are written for search engines too: the words people search for in the title, the description and the first paragraph, `h2` headings that name the topic, links to related articles and pages, a meaningful `alt`. Never at the cost of a natural text.
@@ -276,7 +276,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - `supertokens-node` and `supertokens-web-js` are pinned to the versions that match the SuperTokens core: do not update them. `supertokens-node` is not imported by the frontend; it is kept on purpose until the owner decides.
 - `overrides` in `package.json` replace vulnerable versions of `nodemailer` (in `supertokens-node`) and `serialize-javascript` (in `next-pwa`). Remove an override once its parent package asks for a fixed version itself.
 - ESLint stays on 9 and TypeScript on 6 until `eslint-config-next` and its plugins support ESLint 10 / TypeScript 7.
-- `next-pwa` 5 is unmaintained (it forces webpack and brings old Workbox with audit warnings); replacing it with Serwist is a separate task.
+- `next-pwa` 5 forces webpack; replacing it is a separate task.
 - Types for `next-pwa` are declared in `src/types/next-pwa.d.ts` (`@types/next-pwa` pulled in a whole copy of next@13).
 
 ## Collaboration
@@ -284,8 +284,7 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Reply in Russian. Report briefly: what changed, what was kept on purpose and why, what the owner must do, exact check results.
 - The owner values careful, context-aware work across the whole affected feature, especially for naming. Make reasonable decisions and finish reversible work without asking for routine confirmation; ask only when information or approval is really missing.
 - Do not expand a request into unrelated refactoring.
-- For features and layout the owner often looks at Metacritic (https://www.metacritic.com), a similar catalog with scores and reviews, and Tripadvancer (`../tripadvancer`). Use them as references when a decision is open, adapted to this site's design.
-- Plans of both projects are in `ROADMAP.md` of the frontend. Read a feature's entry before working on it, add the decisions made on the way and remove the entry once the feature ships.
+- This repository is public. Plans of both projects are in the private backend repository, in `../backend/ROADMAP.md`, and notes that are not for the public are in the section "Notes about the frontend" of `../backend/AGENTS.md`. Read both before working on a feature. Plans, business decisions and their reasons are never written here, in the code or in the texts of commits and pull requests of this repository.
 - Do not commit or push unless asked. Preserve local edits; focused changes over rewrites.
 - After a change run `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build`. The build fetches `/settings` from the API while prerendering, so it needs a reachable API (or a local mock).
 
@@ -300,7 +299,7 @@ A cleanup always checks the code against every rule in this file, not only the i
 - Every dependency is imported in code, referenced by configuration (`next.config.ts`, `eslint.config.mjs`, `.prettierrc`, `postcss.config.mjs`, scripts), a required peer of a package we use, or a build/type tool. Remove the rest with `npm uninstall`. Anything the code imports directly is declared; packages that only come in transitively are not.
 - `dependencies` hold what the app needs at runtime, including what `next.config.ts` imports (`next-pwa`); build, lint, format and type tools go to `devDependencies`.
 - Kept on purpose: `supertokens-node` and `supertokens-web-js` (pinned to the SuperTokens core, not updated), `@types/*`, `typescript`, Prettier plugins, `@tailwindcss/postcss`.
-- `npx knip` helps to find unused files, exports and dependencies (it is not a project dependency); `content/blog/_template.tsx` is kept as a template. `features/landing/landing-hero.tsx` and `public/images/promo/comedy-portal.jpg` are kept on purpose: the hero is hidden from the landing for now and will come back, so cleanups must not delete them although nothing imports the component.
+- `npx knip` helps to find unused files, exports and dependencies (it is not a project dependency); `content/blog/_template.tsx` is kept as a template. `features/landing/landing-hero.tsx` and `public/images/promo/comedy-portal.jpg` are kept on purpose: cleanups must not delete them although nothing imports the component.
 
 **Code**
 
