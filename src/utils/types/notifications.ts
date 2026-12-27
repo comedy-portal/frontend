@@ -14,8 +14,7 @@ export type NotificationContent = {
 
 export type NotificationEntity = {
     id: number
-    type: 'CONTENT_PUBLISHED'
     isNew: boolean
     createdAt: string
-    content: NotificationContent | null
+    content: NotificationContent
 }

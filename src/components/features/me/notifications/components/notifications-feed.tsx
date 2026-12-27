@@ -69,16 +69,14 @@ export const NotificationsFeed = () => {
     return (
         <div className="flex flex-col gap-y-12">
             <div className="space-y-3">
-                {notifications.map(notification =>
-                    notification.content ? (
-                        <NotificationsFeedItem
-                            key={`notifications-feed-item-${notification.id}`}
-                            content={notification.content}
-                            createdAt={notification.createdAt}
-                            isNew={notification.isNew}
-                        />
-                    ) : null,
-                )}
+                {notifications.map(notification => (
+                    <NotificationsFeedItem
+                        key={`notifications-feed-item-${notification.id}`}
+                        content={notification.content}
+                        createdAt={notification.createdAt}
+                        isNew={notification.isNew}
+                    />
+                ))}
             </div>
 
             {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
