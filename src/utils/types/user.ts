@@ -6,6 +6,7 @@ export type SocialLinks = Partial<Record<SocialApp, string>>
 export type UserEntity = {
     id: number
     username: string
+    name: string | null
     metaInfo: Record<string, unknown> | null
     about: string | null
     social: SocialLinks
@@ -22,9 +23,12 @@ export type UserEntity = {
 export type CurrentUser = {
     id: number
     username: string
+    name: string | null
     metaInfo: Record<string, unknown> | null
     about: string | null
     social: SocialLinks
+    // Whether the dialog that offers to enter the name has been shown
+    isNameOffered: boolean
     isNewsletterSubscribed: boolean
     createdAt: string
 }

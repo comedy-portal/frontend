@@ -27,7 +27,7 @@ export default function NotificationsPage() {
                 title="Уведомления"
                 size="sm"
                 sidebar={{
-                    component: data ? <UserSidebar initialData={data} /> : null,
+                    component: data ? <UserSidebar initialData={data} isOwner /> : null,
                     shouldShowOnMobile: false,
                 }}
             >

@@ -7,7 +7,7 @@ type SaveUsernameResult = {
     error?: string
 }
 
-// Shared by the username dialog after sign-up and the settings page; the caller shows `error` under its field
+// Shared by the dialog with the name and the settings page; the caller shows `error` under its field
 // and the success, as the settings page saves the username together with the rest of the profile
 export const useSaveUsername = () => {
     const toast = useToast()
@@ -23,7 +23,7 @@ export const useSaveUsername = () => {
             }
 
             if (response.status === 'USERNAME_ALREADY_EXISTS_ERROR') {
-                return { isSaved: false, error: 'Это имя пользователя уже занято' }
+                return { isSaved: false, error: 'Этот ник уже занят' }
             }
 
             toast.error(messages.COMMON_ERROR, messages.COMMON_ERROR_MESSAGE)

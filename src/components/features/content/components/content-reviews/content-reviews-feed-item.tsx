@@ -13,6 +13,7 @@ type ContentReviewsFeedItemProps = {
     text: string | null
     mark: number
     username: string
+    displayName: string
     createdAt: string
     isAuth: boolean
     isMyReview: boolean
@@ -24,6 +25,7 @@ export const ContentReviewsFeedItem = ({
     text,
     mark,
     username,
+    displayName,
     createdAt,
     isAuth,
     isMyReview,
@@ -37,7 +39,7 @@ export const ContentReviewsFeedItem = ({
                         href={buildUserUrl(username)}
                         className="line-clamp-1 max-h-6 font-semibold text-gray-700 hover:text-gray-950"
                     >
-                        {username}
+                        {displayName}
                     </Link>
                     <time dateTime={createdAt} className="text-sm text-gray-500">
                         {formatDate(createdAt)}

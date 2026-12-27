@@ -38,7 +38,7 @@ export const profileArticle: BlogArticle = {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Следите за своей статистикой</h2>
                 <p>Сразу после регистрации у&nbsp;Вас появляется <strong>личный профиль</strong>, где в&nbsp;удобном и&nbsp;наглядном виде отображается вся Ваша активность на&nbsp;сайте.</p>
-                <p className="bg-blue-100 p-4 rounded-lg">💡 <strong>Совет. Сразу поменяйте свой никнейм.</strong> По&nbsp;умолчанию выдаётся базовый, а&nbsp;уникальное имя сделает Ваш профиль заметнее.</p>
+                <p className="bg-blue-100 p-4 rounded-lg">💡 <strong>Совет. Сразу напишите своё имя.</strong> Его увидят в&nbsp;профиле и&nbsp;рядом с&nbsp;рецензиями. Там&nbsp;же можно выбрать ник, он&nbsp;станет адресом Вашего профиля.</p>
                 <p>Вот что&nbsp;Вы увидите в&nbsp;профиле.</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
                     <li>все ваши <strong>оценки и&nbsp;рецензии</strong> на&nbsp;<strong>шоу</strong> и&nbsp;<strong>стендап-спешлы</strong>;</li>

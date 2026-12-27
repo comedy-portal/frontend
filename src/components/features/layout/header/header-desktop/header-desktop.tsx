@@ -19,11 +19,12 @@ import { HeaderDesktopUserMenu } from './components/header-desktop-user-menu'
 
 type HeaderDesktopProps = {
     username: string | null
+    name: string | null
     isAuth: boolean
     isUserLoading: boolean
 }
 
-export const HeaderDesktop = ({ username, isAuth, isUserLoading }: HeaderDesktopProps) => {
+export const HeaderDesktop = ({ username, name, isAuth, isUserLoading }: HeaderDesktopProps) => {
     const openContentSubmitDialog = useOpenContentSubmitDialog()
     const pathname = usePathname()
     const settings = useSettings()
@@ -73,7 +74,7 @@ export const HeaderDesktop = ({ username, isAuth, isUserLoading }: HeaderDesktop
                 {isAuth && username ? (
                     <>
                         <HeaderNotificationsBell />
-                        <HeaderDesktopUserMenu username={username} />
+                        <HeaderDesktopUserMenu username={username} name={name} />
                     </>
                 ) : null}
 

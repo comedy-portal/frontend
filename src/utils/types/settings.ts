@@ -15,6 +15,7 @@ export type SettingsEntity = {
     currentYear: number
     validation: {
         username: LengthLimits
+        name: { maxLength: number }
         about: { maxLength: number }
         socialUsername: { maxLength: number }
         // A mark up to `text.requiredMaxMark` (the red zone) needs a text

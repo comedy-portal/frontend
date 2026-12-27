@@ -7,6 +7,7 @@ import { getLoadedItems } from '@/redux/services/cache'
 import { reviewsAPI } from '@/redux/services/reviews/reviews.api'
 import { ReviewsUrlSortBy, getReviewsSortParams } from '@/utils/filters/reviews-filters'
 import { CONTENT_REVIEWS_ANCHOR } from '@/utils/helpers/urls'
+import { getUserDisplayName } from '@/utils/helpers/users'
 import { useKeepHashTargetInView } from '@/utils/hooks/use-keep-hash-target-in-view'
 import { OwnReview } from '@/utils/types/common'
 
@@ -82,6 +83,7 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }
                         text={item.text}
                         mark={item.mark}
                         username={item.user.username}
+                        displayName={getUserDisplayName(item.user)}
                         createdAt={item.createdAt}
                         isAuth={isAuth}
                         isMyReview={isAuth ? activeUserId === item.user.id : false}
