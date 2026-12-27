@@ -57,9 +57,9 @@ export const ratingArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Как устроены рейтинги?</h2>
                 <p>Рейтинг складывается только из&nbsp;оценок зрителей <strong>Камеди Портал</strong>, и&nbsp;у&nbsp;каждого выступления видна средняя.</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
-                    <li>Вы&nbsp;можете поставить любому <Link href="/content" className='link'>комедийному контенту</Link> оценку от&nbsp;<strong>1&nbsp;до&nbsp;10&nbsp;баллов</strong>. Мы&nbsp;принимаем только целые числа, так процесс остаётся максимально простым и&nbsp;понятным;</li>
+                    <li>Вы&nbsp;можете поставить любому <Link href="/content" className='link'>комедийному контенту</Link> оценку от&nbsp;<strong>1&nbsp;до&nbsp;10&nbsp;баллов</strong>;</li>
                     <li>рейтинг пересчитывается <strong>каждые три часа</strong>, поэтому Ваша оценка повлияет на&nbsp;него не&nbsp;сразу;</li>
-                    <li>итоговый рейтинг это <strong>средний балл</strong>. Сумма всех оценок делится на&nbsp;их&nbsp;количество, а&nbsp;результат округляется до&nbsp;одной десятой (например, <strong>8.4</strong>).</li>
+                    <li>итоговый рейтинг это <strong>средний балл</strong> всех оценок, например <strong>8.4</strong>.</li>
                 </ul>
             </section>
 

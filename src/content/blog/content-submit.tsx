@@ -53,7 +53,7 @@ export const contentSubmitArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Где найти форму</h2>
                 <p>
                     Нажмите <ContentSubmitLink>«Предложить контент»</ContentSubmitLink> прямо здесь, и&nbsp;поверх
-                    страницы откроется окно с&nbsp;формой. Уходить никуда не&nbsp;нужно. Такая&nbsp;же кнопка есть
+                    страницы откроется окно с&nbsp;формой. Такая&nbsp;же кнопка есть
                     и&nbsp;в&nbsp;других местах.
                 </p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
@@ -63,8 +63,7 @@ export const contentSubmitArticle: BlogArticle = {
                     <li>внизу каждой страницы есть блок «Знаете выступление, которого здесь нет?».</li>
                 </ul>
                 <p>
-                    Чтобы отправить предложение, нужно войти на&nbsp;сайт. Если Вы&nbsp;ещё не&nbsp;вошли, вместо
-                    формы откроется окно входа.
+                    Чтобы отправить предложение, нужно войти на&nbsp;сайт.
                 </p>
             </section>
 
@@ -77,7 +76,7 @@ export const contentSubmitArticle: BlogArticle = {
                 <p>
                     В&nbsp;поле <strong>«Описание»</strong> расскажите, о&nbsp;чём выступление, кто в&nbsp;нём
                     участвует и&nbsp;когда оно вышло. Описание можно не&nbsp;заполнять, но&nbsp;с&nbsp;ним
-                    мы&nbsp;добавим материал быстрее. В&nbsp;нём помещается до&nbsp;500&nbsp;символов.
+                    мы&nbsp;добавим материал быстрее.
                 </p>
             </section>
 

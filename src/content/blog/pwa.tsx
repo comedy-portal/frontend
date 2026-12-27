@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { InstallPWAButton } from '@/components/features/common/install-pwa-button'
 import { BlogArticle } from '@/utils/types/blog'
@@ -70,7 +69,7 @@ export const pwaArticle: BlogArticle = {
 
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Как установить вручную</h2>
-                <div className="flex items-center space-x-4">
+                <div className="flex items-start space-x-4">
                     <div className="hidden w-1/3 shrink-0 sm:block">
                         <Image
                             src="/images/screenshots/mobile/content-many.png"
@@ -117,11 +116,6 @@ export const pwaArticle: BlogArticle = {
                     </div>
                 </div>
             </section>
-
-            <p>
-                Если что-то&nbsp;не&nbsp;получилось или есть идея, как сделать приложение
-                удобнее, <Link href="mailto:comedyportal.team@gmail.com" className="link">напишите нам</Link>.
-            </p>
         </>
     ),
 }

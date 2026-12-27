@@ -1,7 +1,5 @@
 import Link from 'next/link'
 
-import { ExternalLink } from '@/components/ui/external-link'
-import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
@@ -51,7 +49,7 @@ export const randomPickArticle: BlogArticle = {
                 </p>
                 <p>
                     Если видео есть на&nbsp;YouTube или VK, его можно посмотреть прямо в&nbsp;этом блоке. Нажмите
-                    на&nbsp;обложку, и&nbsp;оно начнётся. Так&nbsp;же видео играют и&nbsp;на&nbsp;страницах выступлений, об&nbsp;этом есть{' '}
+                    на&nbsp;обложку, и&nbsp;оно начнётся. На&nbsp;страницах выступлений видео тоже воспроизводится прямо на&nbsp;сайте, об&nbsp;этом есть{' '}
                     <Link href="/blog/watch-online" className="link">отдельная статья</Link>.
                 </p>
                 <p>
@@ -93,9 +91,7 @@ export const randomPickArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Без повторов того, что Вы&nbsp;уже оценили</h2>
                 <p>
                     Случайный выбор доступен всем, регистрироваться для него не&nbsp;нужно. Но&nbsp;если Вы&nbsp;вошли
-                    в&nbsp;свой аккаунт, сайт не&nbsp;станет предлагать то, чему Вы&nbsp;уже поставили оценку. Это
-                    работает везде, и&nbsp;на&nbsp;главной, и&nbsp;в&nbsp;каталоге, и&nbsp;в&nbsp;избранном, даже
-                    если список чужой.
+                    в&nbsp;свой аккаунт, сайт не&nbsp;станет предлагать то, чему Вы&nbsp;уже поставили оценку.
                 </p>
                 <p className="bg-blue-100 p-4 rounded-lg">
                     💡 <strong>Совет.</strong> Ставьте{' '}
@@ -103,12 +99,6 @@ export const randomPickArticle: BlogArticle = {
                     тем реже случайный выбор предложит то, что Вы&nbsp;уже видели.
                 </p>
             </section>
-
-            <p>
-                Попробуйте сегодня вечером и&nbsp;расскажите, что Вам выпало. Если что-то неудобно или есть идея, как
-                сделать лучше, <Link href="mailto:comedyportal.team@gmail.com" className="link">напишите нам</Link>{' '}
-                на&nbsp;почту или в&nbsp;<ExternalLink href={TELEGRAM_CHANNEL_URL} className="link">Telegram</ExternalLink>.
-            </p>
         </>
     ),
 }

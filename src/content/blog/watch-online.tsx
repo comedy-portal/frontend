@@ -1,7 +1,5 @@
 import Link from 'next/link'
 
-import { ExternalLink } from '@/components/ui/external-link'
-import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
@@ -35,82 +33,67 @@ export const watchOnlineArticle: BlogArticle = {
     content: (
         <>
             <p>
-                Раньше <strong>Камеди Портал</strong> помогал выбрать, что посмотреть, а&nbsp;за&nbsp;самим видео
-                приходилось уходить на&nbsp;другой сайт. Теперь большинство выступлений из&nbsp;каталога
-                можно <strong>смотреть прямо у&nbsp;нас</strong>. Выбрали, нажали на&nbsp;обложку и&nbsp;смотрите.
+                Раньше на&nbsp;<strong>Камеди Портал</strong> можно было выбрать, что посмотреть, а&nbsp;за&nbsp;самим видео
+                приходилось уходить на&nbsp;другой сайт. Теперь большинство стендапов и&nbsp;шоу
+                можно <strong>смотреть онлайн прямо у&nbsp;нас</strong>.
             </p>
 
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Как включить видео</h2>
                 <p>
-                    Откройте страницу любого выступления
-                    из&nbsp;<Link href="/content" className="link">каталога</Link>. Если на&nbsp;обложке есть
-                    круглая кнопка, нажмите на&nbsp;неё, и&nbsp;видео начнётся на&nbsp;том&nbsp;же месте. Его можно
-                    развернуть на&nbsp;весь экран, а&nbsp;описание, факты и&nbsp;рецензии останутся ниже
-                    на&nbsp;странице.
+                    Выберите выступление в&nbsp;<Link href="/content" className="link">каталоге</Link> и&nbsp;нажмите
+                    на&nbsp;кнопку воспроизведения на&nbsp;обложке. Видео откроется прямо на&nbsp;странице,
+                    и&nbsp;его можно развернуть на&nbsp;весь экран.
                 </p>
                 <p>
-                    Регистрация для просмотра не&nbsp;нужна, и&nbsp;на&nbsp;телефоне всё работает так&nbsp;же.
+                    Смотреть можно без регистрации, с&nbsp;компьютера или телефона.
                 </p>
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Откуда берётся видео</h2>
+                <h2 className="text-lg font-semibold">Откуда берутся видео</h2>
                 <p>
-                    Мы&nbsp;не&nbsp;храним записи у&nbsp;себя, а&nbsp;показываем
-                    плеер <strong>YouTube</strong> или <strong>VK</strong>, где выступление уже опубликовано. Если
-                    у&nbsp;шоу на&nbsp;YouTube целый плейлист, он&nbsp;тоже откроется в&nbsp;плеере, и&nbsp;выпуски
-                    можно смотреть один за&nbsp;другим.
+                    Мы&nbsp;показываем видео, которые авторы и&nbsp;площадки выложили
+                    на&nbsp;<strong>YouTube</strong> и&nbsp;<strong>VK</strong>. Шоу из&nbsp;нескольких выпусков часто
+                    открывается сразу целым плейлистом, и&nbsp;серии можно смотреть подряд.
                 </p>
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Почему иногда открывается другой сайт</h2>
+                <h2 className="text-lg font-semibold">Если видео открывается на&nbsp;другом сайте</h2>
                 <p>
-                    Некоторые концерты выходят только в&nbsp;онлайн-кинотеатрах или на&nbsp;площадках, плеер
-                    которых нельзя показать у&nbsp;нас. Бывает и&nbsp;так, что автор разрешил смотреть видео только
-                    на&nbsp;самом YouTube. Тогда кнопка на&nbsp;обложке откроет нужную страницу в&nbsp;новой
-                    вкладке. Если таких площадок несколько, сайт спросит, какая Вам удобнее.
+                    Некоторые концерты вышли только в&nbsp;онлайн-кинотеатрах, а&nbsp;некоторые авторы разрешают
+                    смотреть видео только на&nbsp;YouTube. Тогда кнопка на&nbsp;обложке откроет нужный сайт
+                    в&nbsp;новой вкладке. Если вариантов несколько, Вы&nbsp;сами выберете, где смотреть.
                 </p>
                 <p>
-                    Все ссылки всегда собраны на&nbsp;странице выступления в&nbsp;блоке <strong>«Где
-                    посмотреть»</strong>. Пригодится, если Вы&nbsp;привыкли смотреть в&nbsp;приложении YouTube или
-                    хотите поддержать автора лайком и&nbsp;комментарием.
+                    Все ссылки есть на&nbsp;странице выступления в&nbsp;блоке <strong>«Где посмотреть»</strong>. Они
+                    пригодятся, если захочется поставить автору лайк или оставить комментарий.
                 </p>
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Не&nbsp;знаете, что включить</h2>
+                <h2 className="text-lg font-semibold">Что посмотреть</h2>
                 <p>
-                    На&nbsp;<Link href="/" className="link">главной</Link> есть блок «Что посмотреть сегодня?».
-                    Он&nbsp;предлагает случайное выступление с&nbsp;высокой оценкой, и&nbsp;видео в&nbsp;нём тоже
-                    играет на&nbsp;месте. Как он&nbsp;работает, мы&nbsp;рассказали в&nbsp;статье
-                    про <Link href="/blog/random-pick" className="link">случайный выбор</Link>. А&nbsp;если хочется
-                    проверенного, начните с&nbsp;<Link href="/top-special" className="link">топа спешлов</Link>.
+                    Не&nbsp;знаете, что выбрать? На&nbsp;<Link href="/" className="link">главной</Link> есть блок «Что
+                    посмотреть сегодня?». Он&nbsp;предложит <Link href="/blog/random-pick" className="link">случайное
+                    выступление</Link> с&nbsp;высокой оценкой, и&nbsp;посмотреть его можно, не&nbsp;уходя с&nbsp;главной. А&nbsp;если
+                    хочется проверенного, начните с&nbsp;<Link href="/top-special" className="link">топа спешлов</Link>.
                 </p>
             </section>
 
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">После просмотра</h2>
                 <p>
-                    Поставьте оценку, пока впечатления свежие. Шкала рядом с&nbsp;видео, искать страницу заново
-                    не&nbsp;придётся. По&nbsp;<Link href="/blog/rating" className="link">оценкам
-                    зрителей</Link> складываются топы, а&nbsp;у&nbsp;Вас в&nbsp;профиле остаётся история того, что
-                    Вы&nbsp;уже видели.
+                    Поставьте оценку, пока впечатления свежие. <Link href="/blog/rating" className="link">Из&nbsp;оценок
+                    зрителей</Link> складываются топы, а&nbsp;Вам будет легко вспомнить, что Вы&nbsp;уже видели
+                    и&nbsp;что понравилось.
                 </p>
                 <p className="bg-blue-100 p-4 rounded-lg">
-                    💡 <strong>Совет.</strong> Нет времени смотреть сейчас? Добавьте выступление в&nbsp;избранное
-                    и&nbsp;вернитесь к&nbsp;нему вечером с&nbsp;любого устройства.
+                    💡 <strong>Совет.</strong> Сейчас нет времени? Добавьте выступление в&nbsp;избранное
+                    и&nbsp;посмотрите вечером.
                 </p>
             </section>
-
-            <p>
-                Если видео не&nbsp;открывается или ссылка
-                устарела, <Link href="mailto:comedyportal.team@gmail.com" className="link">напишите
-                нам</Link> на&nbsp;почту или
-                в&nbsp;<ExternalLink href={TELEGRAM_CHANNEL_URL} className="link">Telegram</ExternalLink>,
-                и&nbsp;мы&nbsp;всё поправим.
-            </p>
         </>
     ),
 }

@@ -1,8 +1,6 @@
 import Link from 'next/link'
 
 import { ContentSubmitLink } from '@/components/features/common/content-submit-link'
-import { ExternalLink } from '@/components/ui/external-link'
-import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
@@ -50,8 +48,6 @@ export const searchArticle: BlogArticle = {
                 </p>
                 <p>
                     По&nbsp;имени комика находятся и&nbsp;его концерты, даже если в&nbsp;названии имени нет.
-                    А&nbsp;буквы «е» и&nbsp;«ё» для поиска одинаковые, так что можно не&nbsp;следить, как
-                    правильно.
                 </p>
                 <p>
                     На&nbsp;компьютере и&nbsp;планшете поле поиска всегда в&nbsp;шапке, а&nbsp;на&nbsp;телефоне оно
@@ -73,8 +69,7 @@ export const searchArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Недавние запросы</h2>
                 <p>
                     Сайт запоминает, что Вы&nbsp;искали. Нажмите на&nbsp;пустое поле, и&nbsp;увидите последние
-                    запросы. Ненужный можно удалить, а&nbsp;можно очистить весь список. Запросы хранятся только
-                    в&nbsp;Вашем браузере.
+                    запросы. Ненужный можно удалить, а&nbsp;можно очистить весь список.
                 </p>
                 <p className="bg-blue-100 p-4 rounded-lg">
                     💡 <strong>Совет.</strong> На&nbsp;компьютере поиск открывается с&nbsp;клавиатуры.
@@ -91,13 +86,6 @@ export const searchArticle: BlogArticle = {
                     со&nbsp;страницы поиска, и&nbsp;после проверки мы&nbsp;его добавим.
                 </p>
             </section>
-
-            <p>
-                Нам важно, что Вы&nbsp;думаете о&nbsp;сайте. Если что-то&nbsp;неудобно, не&nbsp;работает или просто
-                есть идея, <Link href="mailto:comedyportal.team@gmail.com" className="link">напишите
-                нам</Link> на&nbsp;почту или
-                в&nbsp;<ExternalLink href={TELEGRAM_CHANNEL_URL} className="link">Telegram</ExternalLink>.
-            </p>
         </>
     ),
 }

@@ -38,7 +38,7 @@ export const profileArticle: BlogArticle = {
             <p>Профиль на&nbsp;<strong>Камеди Портал</strong> хранит всё, что Вы&nbsp;посмотрели, оценили и&nbsp;отложили на&nbsp;потом. По&nbsp;нему легко вспомнить любимые концерты, и&nbsp;им&nbsp;можно поделиться с&nbsp;друзьями.</p>
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Следите за своей статистикой</h2>
-                <p>Сразу после регистрации у&nbsp;Вас появляется <strong>личный профиль</strong>, где в&nbsp;удобном и&nbsp;наглядном виде отображается вся Ваша активность на&nbsp;сайте.</p>
+                <p><strong>Личный профиль</strong> появляется сразу после регистрации.</p>
                 <p className="bg-blue-100 p-4 rounded-lg">💡 <strong>Совет. Сразу поменяйте свой никнейм.</strong> По&nbsp;умолчанию выдаётся базовый, а&nbsp;уникальное имя сделает Ваш профиль заметнее.</p>
                 <p>Вот что&nbsp;Вы увидите в&nbsp;профиле.</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
@@ -47,7 +47,7 @@ export const profileArticle: BlogArticle = {
                     <li>фильтры по&nbsp;категории и&nbsp;году и&nbsp;сортировку, с&nbsp;ними легко найти нужную оценку;</li>
                     <li>вкладку <strong>«Подписки»</strong> с&nbsp;комиками и&nbsp;группами, за&nbsp;которыми Вы&nbsp;<Link href="/blog/subscriptions" className="link">следите</Link>.</li>
                 </ul>
-                <p>Во&nbsp;вкладке «Настройки» можно рассказать <strong>о&nbsp;себе</strong> и&nbsp;добавить ссылки на&nbsp;свои <strong>соцсети</strong>. Напишите пару строк о&nbsp;том, какой юмор Вам нравится и&nbsp;кого из&nbsp;комиков Вы&nbsp;советуете, и&nbsp;другим зрителям будет проще понять, похож&nbsp;ли Ваш вкус на&nbsp;их&nbsp;собственный. Подписки и&nbsp;настройки видите только Вы.</p>
+                <p>Во&nbsp;вкладке «Настройки» можно рассказать <strong>о&nbsp;себе</strong> и&nbsp;добавить ссылки на&nbsp;свои <strong>соцсети</strong>. Напишите пару строк о&nbsp;том, какой юмор Вам нравится и&nbsp;кого из&nbsp;комиков Вы&nbsp;советуете, и&nbsp;другим зрителям будет проще понять, похож&nbsp;ли Ваш вкус на&nbsp;их&nbsp;собственный.</p>
                 <p>Так легко вспомнить, что Вы&nbsp;уже смотрели, и&nbsp;показать другим зрителям, какой юмор Вам близок.</p>
             </section>
 
@@ -77,12 +77,7 @@ export const profileArticle: BlogArticle = {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Сохраняйте в избранное</h2>
                 <p>Нашли <strong>шоу</strong> или <strong>комедийный спешл</strong>, который хотите посмотреть позже? Нажмите на&nbsp;закладку на&nbsp;карточке или на&nbsp;странице выступления, и&nbsp;оно попадёт в&nbsp;избранное.</p>
-                <p>Избранные выступления</p>
-                <ul className="list-disc sm:pl-12 pl-8 space-y-1">
-                    <li>сохраняются в&nbsp;Вашем профиле;</li>
-                    <li>всегда доступны с&nbsp;любого устройства;</li>
-                    <li>видны другим пользователям.</li>
-                </ul>
+                <p>Для избранного в&nbsp;профиле есть отдельная вкладка. Её&nbsp;видят и&nbsp;другие зрители, так что из&nbsp;Вашего списка кто-то может выбрать себе концерт на&nbsp;вечер.</p>
                 <p>Не&nbsp;можете выбрать, с&nbsp;чего начать? Нажмите <strong>«Случайный выбор»</strong> над списком, и&nbsp;сайт сам предложит что-нибудь из&nbsp;Вашего избранного. В&nbsp;чужом избранном эта кнопка тоже работает. Подробнее о&nbsp;ней в&nbsp;статье про <Link href="/blog/random-pick" className="link">случайный выбор</Link>.</p>
                 <div className="hidden w-full overflow-hidden rounded shadow-2xl sm:block">
                     <Image
