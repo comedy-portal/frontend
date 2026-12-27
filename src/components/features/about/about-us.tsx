@@ -57,7 +57,7 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
                     <Link href="/blog/rating" className="link">
                         рейтинги
                     </Link>{' '}
-                    и&nbsp;топы, а&nbsp;рецензии помогают решить, стоит&nbsp;ли включать концерт.
+                    и&nbsp;топы, а&nbsp;рецензии помогают решить, стоит&nbsp;ли смотреть концерт.
                 </p>
                 <p>
                     Всё, что Вы&nbsp;оценили и&nbsp;отложили на&nbsp;потом, хранится в&nbsp;
