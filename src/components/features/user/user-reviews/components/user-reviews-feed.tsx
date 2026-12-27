@@ -3,7 +3,6 @@
 import Link from 'next/link'
 
 import { FilteredEmptyMessage } from '@/components/features/common/filtered-empty-message'
-import { SignUpLink } from '@/components/features/common/sign-up-link'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
@@ -78,17 +77,7 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
                 Вы&nbsp;можете найти то, что уже смотрели, и&nbsp;поставить оценку.
             </EmptyMessage>
         ) : (
-            <EmptyMessage>
-                У&nbsp;этого пользователя пока нет оценок и&nbsp;рецензий.
-                <br />
-                {isAuth ? (
-                    'Когда они появятся, Вы увидите их здесь.'
-                ) : (
-                    <>
-                        <SignUpLink>Войдите</SignUpLink>, чтобы оценивать выступления и&nbsp;писать свои рецензии.
-                    </>
-                )}
-            </EmptyMessage>
+            <EmptyMessage>Этот пользователь пока ничего не&nbsp;оценил.</EmptyMessage>
         )
     }
 

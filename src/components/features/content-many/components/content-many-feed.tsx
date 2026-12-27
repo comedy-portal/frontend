@@ -64,7 +64,7 @@ export const ContentManyFeed = ({ type, isAuth }: ContentManyFeedProps) => {
         return isContentFiltered(filters) ? (
             <FilteredEmptyMessage onReset={handleResetFilters} />
         ) : (
-            <ContentEmptyMessage isAuth={isAuth}>В&nbsp;этой категории пока ничего нет.</ContentEmptyMessage>
+            <ContentEmptyMessage isAuth={isAuth}>Здесь пока ничего нет.</ContentEmptyMessage>
         )
     }
 

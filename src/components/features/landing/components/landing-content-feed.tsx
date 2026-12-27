@@ -26,11 +26,15 @@ export const LandingContentFeed = ({ sortBy, order, isNotWatchedOnly = false, is
         <LandingContentScroller
             items={data?.pages[0]?.items}
             emptyMessage={
-                <>
-                    {isAuth && isNotWatchedOnly ? 'Вы уже оценили всё, что есть на сайте.' : 'Выступлений пока нет.'}
-                    <br />
-                    Новые выступления появятся здесь.
-                </>
+                isAuth && isNotWatchedOnly ? (
+                    <>
+                        Вы&nbsp;уже оценили всё, что есть на&nbsp;сайте.
+                        <br />
+                        Новые выступления появятся здесь.
+                    </>
+                ) : (
+                    'Выступлений пока нет.'
+                )
             }
             isSuccess={isSuccess}
             isError={isError}

@@ -4,7 +4,6 @@ import Link from 'next/link'
 
 import { ContentBlockRow } from '@/components/features/common/content-block/content-block-row'
 import { FilteredEmptyMessage } from '@/components/features/common/filtered-empty-message'
-import { SignUpLink } from '@/components/features/common/sign-up-link'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { watchlistsAPI } from '@/redux/services/watchlists/watchlists.api'
@@ -76,17 +75,7 @@ export const UserWatchlistsFeed = ({ username, userId, activeUserId, isAuth }: U
                 Вы&nbsp;можете выбрать то, что хотите посмотреть позже, и&nbsp;нажать на&nbsp;закладку на&nbsp;карточке.
             </EmptyMessage>
         ) : (
-            <EmptyMessage>
-                В&nbsp;избранном этого пользователя пока пусто.
-                <br />
-                {isAuth ? (
-                    'Сохранённые выступления появятся здесь.'
-                ) : (
-                    <>
-                        <SignUpLink>Войдите</SignUpLink>, чтобы сохранять выступления в&nbsp;своё избранное.
-                    </>
-                )}
-            </EmptyMessage>
+            <EmptyMessage>В&nbsp;избранном этого пользователя пока пусто.</EmptyMessage>
         )
     }
 
