@@ -72,7 +72,7 @@ export const UserWatchlistsFeed = ({ username, userId, activeUserId, isAuth }: U
                 <Link href="/content" className="link">
                     странице контента
                 </Link>{' '}
-                Вы&nbsp;можете выбрать то, что хотите посмотреть позже, и&nbsp;нажать на&nbsp;закладку на&nbsp;карточке.
+                Вы&nbsp;можете выбрать то, что хотите посмотреть позже.
             </EmptyMessage>
         ) : (
             <EmptyMessage>
