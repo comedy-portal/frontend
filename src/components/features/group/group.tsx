@@ -54,7 +54,7 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                         </h2>
                         <AuthorContent
                             content={group.content}
-                            emptyMessage={<>В&nbsp;каталоге пока нет видео этой группы.</>}
+                            emptyMessage={<>На&nbsp;сайте пока нет видео этой группы.</>}
                             isAuth={isAuth}
                         />
                     </section>
@@ -89,17 +89,19 @@ export const Group = ({ slug, initialData, isAuth }: GroupProps) => {
                             />
                         )}
 
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-                            <section className="space-y-2">
-                                <h2 className="font-semibold">Участники</h2>
-                                {group.comedians.map(comedian => (
-                                    <div key={`group-member-${comedian.id}`}>
-                                        <Link href={buildComedianUrl(comedian.slug)} className="link">
-                                            {formatComedianName(comedian)}
-                                        </Link>
-                                    </div>
-                                ))}
-                            </section>
+                        <div className="grid gap-6 empty:hidden sm:grid-cols-2 lg:grid-cols-1">
+                            {group.comedians.length > 0 ? (
+                                <section className="space-y-2">
+                                    <h2 className="font-semibold">Участники</h2>
+                                    {group.comedians.map(comedian => (
+                                        <div key={`group-member-${comedian.id}`}>
+                                            <Link href={buildComedianUrl(comedian.slug)} className="link">
+                                                {formatComedianName(comedian)}
+                                            </Link>
+                                        </div>
+                                    ))}
+                                </section>
+                            ) : null}
 
                             <LinksBlock caption="Ссылки" links={group.metaInfo?.links ?? []} />
                         </div>

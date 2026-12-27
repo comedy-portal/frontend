@@ -31,7 +31,7 @@ export const contentFormatsArticle: BlogArticle = {
     content: (
         <>
             <p>Мир современной комедии гораздо шире, чем просто стендап на&nbsp;сцене. Сегодня комики выступают в&nbsp;самых разных форматах, от&nbsp;сольных концертов и&nbsp;коллективных шоу до&nbsp;подкастов, импровизаций и&nbsp;авторских блогов. Под разное настроение подойдёт разное.</p>
-            <p>Весь <Link href="/content" className="link">каталог</Link> на&nbsp;<strong>Камеди Портал</strong> разложен по&nbsp;категориям. Рассказываем, что лежит в&nbsp;каждой из&nbsp;них, чтобы Вы&nbsp;быстрее нашли&nbsp;то, что хочется посмотреть именно сейчас.</p>
+            <p>Все <Link href="/content" className="link">выступления</Link> на&nbsp;<strong>Камеди Портал</strong> разложены по&nbsp;категориям. Рассказываем, что лежит в&nbsp;каждой из&nbsp;них, чтобы Вы&nbsp;быстрее нашли&nbsp;то, что хочется посмотреть именно сейчас.</p>
             
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Спешлы</h2>
@@ -143,7 +143,7 @@ export const contentFormatsArticle: BlogArticle = {
             </section>
 
             <p>
-                Знаете выступление, которое подходит под один из&nbsp;этих форматов, но&nbsp;его ещё нет в&nbsp;каталоге?{' '}
+                Знаете выступление, которое подходит под один из&nbsp;этих форматов, но&nbsp;его ещё нет на&nbsp;сайте?{' '}
                 <ContentSubmitLink>Предложите его</ContentSubmitLink>, и&nbsp;после проверки мы&nbsp;его добавим.
             </p>
         </>

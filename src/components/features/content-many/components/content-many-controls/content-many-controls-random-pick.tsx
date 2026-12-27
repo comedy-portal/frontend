@@ -39,7 +39,7 @@ const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
     if (isFiltered) {
         return (
             <>
-                По&nbsp;этим фильтрам ничего не&nbsp;нашлось.
+                {isAuth ? 'По этим фильтрам нет ничего, что Вы ещё не оценили.' : 'По этим фильтрам ничего не нашлось.'}
                 <br />
                 Попробуйте их&nbsp;изменить.
             </>
@@ -48,9 +48,9 @@ const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
 
     return (
         <>
-            {isAuth ? 'Вы уже оценили всё в этом разделе.' : 'Выбирать пока не из чего.'}
+            {isAuth ? 'Вы уже оценили всё в этом разделе.' : 'В этом разделе пока ничего нет.'}
             <br />
-            Новые выступления появятся здесь.
+            Загляните позже, когда мы&nbsp;добавим новые выступления.
         </>
     )
 }

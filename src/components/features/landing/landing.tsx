@@ -56,9 +56,9 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                                         ? 'Вы уже оценили всё, что понравилось другим зрителям.'
                                         : 'Подходящих выступлений пока нет.'}
                                     <br />
-                                    Поищите что-нибудь ещё в&nbsp;
+                                    Поищите что-нибудь ещё на&nbsp;
                                     <Link href="/content" className="link">
-                                        каталоге
+                                        странице контента
                                     </Link>
                                     .
                                 </>
@@ -66,7 +66,7 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                         />
                     </section>
 
-                    <LandingBlock title="Последние релизы" moreTitle="Посмотреть все" url="/content?sort=date_desc">
+                    <LandingBlock title="Последние релизы" moreTitle="Все выступления" url="/content?sort=date_desc">
                         <LandingContentFeed sortBy={ContentSortBy.DATE} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
@@ -77,7 +77,7 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
 
                     <LandingBlock
                         title="Смотрите также"
-                        moreTitle="Посмотреть все"
+                        moreTitle="Все выступления"
                         url="/content?sort=rating_desc&not_watched=true"
                     >
                         <LandingContentFeed
@@ -88,7 +88,11 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                         />
                     </LandingBlock>
 
-                    <LandingBlock title="Недавно добавленное" moreTitle="Посмотреть все" url="/content">
+                    <LandingBlock
+                        title="Недавно добавленное"
+                        moreTitle="Все выступления"
+                        url="/content?sort=created_at_desc"
+                    >
                         <LandingContentFeed sortBy={ContentSortBy.CREATED_AT} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 

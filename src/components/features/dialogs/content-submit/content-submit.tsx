@@ -34,7 +34,7 @@ export const ContentSubmit = () => {
 
         try {
             await createProposal({ url: inputs.url.trim(), ...(text ? { text } : {}) }).unwrap()
-            toast.success('Предложение отправлено', 'Спасибо! Мы проверим его и, если всё подходит, добавим в каталог.')
+            toast.success('Предложение отправлено', 'Спасибо! Мы проверим его и, если всё подходит, добавим на сайт.')
             dialog.close()
         } catch (error) {
             console.error('Failed to send the content proposal', error)

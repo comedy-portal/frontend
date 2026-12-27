@@ -2,8 +2,6 @@
 
 import { ReactNode } from 'react'
 
-import Link from 'next/link'
-
 import { RandomPickButton } from '@/components/features/common/random-pick/random-pick-button'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
@@ -41,7 +39,7 @@ const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
     if (isFiltered) {
         return (
             <>
-                По&nbsp;этим фильтрам в&nbsp;избранном ничего не&nbsp;нашлось.
+                {isAuth ? 'По этим фильтрам нет ничего, что Вы ещё не оценили.' : 'По этим фильтрам ничего не нашлось.'}
                 <br />
                 Попробуйте их&nbsp;изменить.
             </>
@@ -50,13 +48,9 @@ const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
 
     return (
         <>
-            {isAuth ? 'В этом избранном нет ничего, что Вы ещё не оценили.' : 'В этом избранном пока пусто.'}
+            {isAuth ? 'Здесь нет выступлений, которые Вы ещё не оценили.' : 'В этом избранном пока пусто.'}
             <br />
-            Поищите что-нибудь новое в&nbsp;
-            <Link href="/content" className="link">
-                каталоге
-            </Link>
-            .
+            Загляните позже, когда здесь появится что-то новое.
         </>
     )
 }

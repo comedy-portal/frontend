@@ -18,7 +18,7 @@ export const LandingTrendsFeed = ({ isAuth }: LandingTrendsFeedProps) => {
                 <>
                     В&nbsp;тренде пока пусто.
                     <br />
-                    Здесь появятся спешлы, которые сейчас больше всего смотрят на&nbsp;YouTube.
+                    Здесь появятся спешлы, которые сейчас больше всего смотрят.
                 </>
             }
             isSuccess={isSuccess}

@@ -13,28 +13,28 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
         <div className="space-y-8">
             <div className="space-y-4">
                 <p>
-                    <strong>Камеди Портал</strong> это каталог стендапа и&nbsp;комедийных шоу на&nbsp;русском языке.
+                    На&nbsp;<strong>Камеди Портал</strong> собраны стендап и&nbsp;комедийные шоу на&nbsp;русском языке.
                     Рейтинг каждого выступления складывается из&nbsp;оценок зрителей.
                 </p>
                 <p>
                     Мы&nbsp;сами любим стендап и&nbsp;знаем, как трудно бывает выбрать, что посмотреть вечером. Поэтому
-                    собираем сольные концерты, шоу, подкасты и&nbsp;импровизации в&nbsp;одном месте и&nbsp;помогаем
-                    найти то, что придётся по&nbsp;душе именно Вам.
+                    держим сольные концерты, шоу, подкасты и&nbsp;импровизации в&nbsp;одном месте и&nbsp;помогаем найти
+                    то, что придётся по&nbsp;душе именно Вам.
                 </p>
             </div>
 
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Как найти, что посмотреть</h2>
                 <p>
-                    В&nbsp;
+                    На&nbsp;
                     <Link href="/content" className="link">
-                        каталоге
+                        странице контента
                     </Link>{' '}
                     можно выбрать формат, годы и&nbsp;оценку, а&nbsp;в&nbsp;
                     <Link href="/top-special" className="link">
                         топе спешлов
                     </Link>{' '}
-                    собраны лучшие сольные концерты этого года и&nbsp;за&nbsp;всё время. У&nbsp;
+                    Вы&nbsp;найдёте лучшие сольные концерты этого года и&nbsp;за&nbsp;всё время. У&nbsp;
                     <Link href="/comedians" className="link">
                         комиков
                     </Link>{' '}
@@ -73,11 +73,11 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">Помогите нам пополнить каталог</h2>
+                <h2 className="text-lg font-semibold">Помогите нам собрать больше выступлений</h2>
                 <p>
                     Не&nbsp;нашли любимое шоу или сами выступаете?{' '}
                     <ContentSubmitLink>Пришлите ссылку</ContentSubmitLink>, и&nbsp;после проверки мы&nbsp;добавим
-                    выступление в&nbsp;каталог.
+                    выступление на&nbsp;сайт.
                 </p>
             </section>
 

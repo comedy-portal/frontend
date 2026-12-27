@@ -16,9 +16,9 @@ export const ContentEmptyMessage = ({ children, isAuth }: ContentEmptyMessagePro
         <EmptyMessage>
             {children}
             <br />
-            Если знаете, чего не&nbsp;хватает,{' '}
+            Если знаете выступление, которое можно сюда добавить,{' '}
             <button type="button" className="link cursor-pointer" onClick={() => openContentSubmitDialog(isAuth)}>
-                предложите контент
+                пришлите ссылку
             </button>
             .
         </EmptyMessage>

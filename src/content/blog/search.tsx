@@ -82,7 +82,7 @@ export const searchArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Если ничего не&nbsp;нашлось</h2>
                 <p>
                     Проверьте, нет&nbsp;ли опечатки. Если всё верно, скорее всего, этого выступления ещё нет
-                    в&nbsp;каталоге. Его можно <ContentSubmitLink>предложить</ContentSubmitLink> прямо
+                    на&nbsp;сайте. Его можно <ContentSubmitLink>предложить</ContentSubmitLink> прямо
                     со&nbsp;страницы поиска, и&nbsp;после проверки мы&nbsp;его добавим.
                 </p>
             </section>

@@ -1,8 +1,8 @@
 'use client'
 
 import { ComedianBlock } from '@/components/features/common/comedian-block/comedian-block'
-import { ContentEmptyMessage } from '@/components/features/common/content-empty-message'
 import { CommonError } from '@/components/ui/common-error'
+import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
 import { getLoadedItems } from '@/redux/services/cache'
 import { comediansAPI } from '@/redux/services/comedians/comedians.api'
@@ -32,7 +32,13 @@ export const ComediansFeed = ({ isAuth }: ComediansFeedProps) => {
     }
 
     if (items.length === 0) {
-        return <ContentEmptyMessage isAuth={isAuth}>Комиков в&nbsp;каталоге пока нет.</ContentEmptyMessage>
+        return (
+            <EmptyMessage>
+                Тут пока нет комиков.
+                <br />
+                Загляните попозже, они обязательно появятся.
+            </EmptyMessage>
+        )
     }
 
     return (
