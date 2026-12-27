@@ -88,7 +88,11 @@ export const Landing = ({ topSpecialYear, topWinners, topWinnersArticleUrl, isAu
                         />
                     </LandingBlock>
 
-                    <LandingBlock title="Недавно добавленное" moreTitle="Все выступления" url="/content">
+                    <LandingBlock
+                        title="Недавно добавленное"
+                        moreTitle="Все выступления"
+                        url="/content?sort=created_at_desc"
+                    >
                         <LandingContentFeed sortBy={ContentSortBy.CREATED_AT} order={Order.DESC} isAuth={isAuth} />
                     </LandingBlock>
 
