@@ -51,7 +51,8 @@ export const randomPickArticle: BlogArticle = {
                 </p>
                 <p>
                     Если видео есть на&nbsp;YouTube или VK, его можно посмотреть прямо в&nbsp;этом блоке. Нажмите
-                    на&nbsp;обложку, и&nbsp;оно начнётся.
+                    на&nbsp;обложку, и&nbsp;оно начнётся. Так&nbsp;же видео играют и&nbsp;на&nbsp;страницах выступлений, об&nbsp;этом есть{' '}
+                    <Link href="/blog/watch-online" className="link">отдельная статья</Link>.
                 </p>
                 <p>
                     Не&nbsp;подошло? Нажмите <strong>«Ещё вариант»</strong>, и&nbsp;сайт предложит что-то другое.

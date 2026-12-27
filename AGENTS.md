@@ -259,6 +259,16 @@ This is the owner's accepted code style, aligned with the owner's other projects
 - Toasts only where the result of an action is not visible on the screen: a request that goes on by email (data copy, account deletion, email change), saved settings, a sent complaint. An action whose result shows by itself (a toggled bookmark or subscription, a removed row, a closed dialog with the updated rating, a success screen) gets no success toast.
 - Every action reports a failure with the same text, `messages.COMMON_ERROR` / `messages.COMMON_ERROR_MESSAGE` (in a toast, or inline where the form shows errors). A specific text only when it changes what the user does next: a field error, a wrong or expired code, an invalid link, an account being deleted.
 
+## Blog
+
+- New functionality or a noticeable improvement updates the article that describes it in the same task, or gets a new article when it really matters to the readers. Articles describe only what is released together with them.
+- An existing article may be rewritten completely, but its `slug` never changes, and `date` becomes the day of the update. When the owner asks to change an address, the old one gets a permanent redirect in `next.config.ts` and a note in `ROADMAP.md` about when to remove it.
+- Screenshots (`public/images/screenshots`, also used by the FAQ and the install dialog of the manifest) must match the site. When a change makes them outdated, list them for the owner at the end of the work and make new ones only after a confirmation.
+- All articles have one style, the one of the latest articles (`random-pick`, `search`, `watch-online`): a person tells a viewer what they can do and why, in short plain sentences, without officialese, advertising and clichés. The rules of Texts and localization apply.
+- Articles are written for search engines too: the words people search for in the title, the description and the first paragraph, `h2` headings that name the topic, links to related articles and pages, a meaningful `alt`. Never at the cost of a natural text.
+- Every article is in `content/blog/index.ts`, `sitemap.ts` is built from it. After adding, renaming or deleting an article check that the sitemap has exactly the existing articles and search both projects and the facts of the catalog for links to the old address.
+- The FAQ is written twice, in `components/features/faq/faq.tsx` and in the structured data of `app/(portal)/faq/page.tsx`. They change together, and a new feature that raises questions gets its answer there.
+
 ## Packages
 
 - `supertokens-node` and `supertokens-web-js` are pinned to the versions that match the SuperTokens core: do not update them. `supertokens-node` is not imported by the frontend; it is kept on purpose until the owner decides.
