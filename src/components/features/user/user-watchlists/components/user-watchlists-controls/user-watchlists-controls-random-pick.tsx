@@ -1,17 +1,21 @@
 'use client'
 
+import { ReactNode } from 'react'
+
 import { RandomPickButton } from '@/components/features/common/random-pick/random-pick-button'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
 import {
     buildWatchlistsFiltersQueryString,
+    isWatchlistsFiltered,
     parseWatchlistsFiltersFromSearchParams,
 } from '@/utils/filters/watchlists-filters'
 
 type UserWatchlistsControlsRandomPickProps = {
     username: string
+    isAuth: boolean
 }
 
-export const UserWatchlistsControlsRandomPick = ({ username }: UserWatchlistsControlsRandomPickProps) => {
+export const UserWatchlistsControlsRandomPick = ({ username, isAuth }: UserWatchlistsControlsRandomPickProps) => {
     const [filters] = useQueryFilters(parseWatchlistsFiltersFromSearchParams, buildWatchlistsFiltersQueryString)
 
     return (
@@ -26,7 +30,27 @@ export const UserWatchlistsControlsRandomPick = ({ username }: UserWatchlistsCon
                 // Rated by the viewer, not by the owner of the list
                 not_watched: true,
             }}
-            emptyText="В избранном не нашлось подходящих выступлений. Попробуйте изменить фильтры."
+            emptyMessage={getEmptyMessage(isWatchlistsFiltered(filters), isAuth)}
         />
+    )
+}
+
+const getEmptyMessage = (isFiltered: boolean, isAuth: boolean): ReactNode => {
+    if (isFiltered) {
+        return (
+            <>
+                {isAuth ? 'По этим фильтрам нет ничего, что Вы ещё не оценили.' : 'По этим фильтрам ничего не нашлось.'}
+                <br />
+                Попробуйте их&nbsp;изменить.
+            </>
+        )
+    }
+
+    return (
+        <>
+            {isAuth ? 'Здесь нет выступлений, которые Вы ещё не оценили.' : 'В этом избранном пока пусто.'}
+            <br />
+            Загляните позже, когда здесь появится что-то новое.
+        </>
     )
 }

@@ -1,13 +1,18 @@
 'use client'
 
+import Link from 'next/link'
+
+import { FilteredEmptyMessage } from '@/components/features/common/filtered-empty-message'
 import { CommonError } from '@/components/ui/common-error'
 import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
 import { getLoadedItems } from '@/redux/services/cache'
 import { reviewsAPI } from '@/redux/services/reviews/reviews.api'
 import {
+    DEFAULT_REVIEWS_FILTERS,
     buildReviewsFiltersQueryString,
     getReviewsSortParams,
+    isReviewsFiltered,
     parseReviewsFiltersFromSearchParams,
 } from '@/utils/filters/reviews-filters'
 import { useQueryFilters } from '@/utils/filters/use-query-filters'
@@ -22,7 +27,7 @@ type UserReviewsFeedProps = {
 }
 
 export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFeedProps) => {
-    const [filters] = useQueryFilters(parseReviewsFiltersFromSearchParams, buildReviewsFiltersQueryString)
+    const [filters, setFilters] = useQueryFilters(parseReviewsFiltersFromSearchParams, buildReviewsFiltersQueryString)
 
     const { sortBy, order } = getReviewsSortParams(filters.sort)
 
@@ -40,6 +45,10 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
     const items = getLoadedItems(currentData)
     const isOwnProfile = isAuth && activeUserId === userId
 
+    const handleResetFilters = () => {
+        setFilters({ ...DEFAULT_REVIEWS_FILTERS, sort: filters.sort })
+    }
+
     const handleLoadMore = () => {
         void fetchNextPage()
     }
@@ -53,11 +62,25 @@ export const UserReviewsFeed = ({ userId, activeUserId, isAuth }: UserReviewsFee
     }
 
     if (items.length === 0) {
-        return (
+        if (isReviewsFiltered(filters)) {
+            return <FilteredEmptyMessage onReset={handleResetFilters} />
+        }
+
+        return isOwnProfile ? (
             <EmptyMessage>
-                Список оценок и&nbsp;рецензий пуст. Попробуйте зайти позже или изменить фильтр.
+                Вы&nbsp;пока ничего не&nbsp;оценили.
                 <br />
-                Каждый зарегистрированный пользователь может оставить рецензию на&nbsp;контент или просто оценить его.
+                На&nbsp;
+                <Link href="/content" className="link">
+                    странице контента
+                </Link>{' '}
+                Вы&nbsp;можете найти то, что уже смотрели, и&nbsp;поставить оценку.
+            </EmptyMessage>
+        ) : (
+            <EmptyMessage>
+                Этот пользователь пока ничего не&nbsp;оценил.
+                <br />
+                Загляните позже, здесь появятся оценки и&nbsp;рецензии.
             </EmptyMessage>
         )
     }

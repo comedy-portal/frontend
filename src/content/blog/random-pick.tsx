@@ -1,7 +1,5 @@
 import Link from 'next/link'
 
-import { ExternalLink } from '@/components/ui/external-link'
-import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 import { BlogArticle } from '@/utils/types/blog'
 
 // prettier-ignore
@@ -11,12 +9,12 @@ export const randomPickArticle: BlogArticle = {
 
     preview: {
         title: 'Что посмотреть сегодня? Камеди Портал выберет за Вас',
-        description: 'На Камеди Портал появился случайный выбор. Сайт предложит стендап или шоу на вечер из всего каталога, из нужной категории или из избранного.',
+        description: 'На Камеди Портал появился случайный выбор. Сайт предложит стендап или шоу на вечер из всего, что у нас есть, из нужной категории или из избранного.',
     },
 
     metadata: {
         title: 'Что посмотреть сегодня? Случайный выбор стендапа и шоу',
-        description: 'На Камеди Портал появился случайный выбор. Сайт предложит стендап или шоу на вечер из всего каталога, из нужной категории или из избранного.',
+        description: 'На Камеди Портал появился случайный выбор. Сайт предложит стендап или шоу на вечер из всего, что у нас есть, из нужной категории или из избранного.',
         keywords: [
             'ComedyPortal',
             'Камеди Портал',
@@ -46,12 +44,13 @@ export const randomPickArticle: BlogArticle = {
                 <p>
                     На&nbsp;<Link href="/" className="link">главной странице</Link> теперь есть блок{' '}
                     <strong>«Что посмотреть сегодня?»</strong>. В&nbsp;нём одно случайное выступление или шоу
-                    из&nbsp;всего каталога. Сюда попадает только то, чему зрители поставили высокую оценку, поэтому
+                    из&nbsp;всех, что есть на&nbsp;сайте. Сюда попадает только то, чему зрители поставили высокую оценку, поэтому
                     смело берите первое, что выпало.
                 </p>
                 <p>
                     Если видео есть на&nbsp;YouTube или VK, его можно посмотреть прямо в&nbsp;этом блоке. Нажмите
-                    на&nbsp;обложку, и&nbsp;оно начнётся.
+                    на&nbsp;обложку, и&nbsp;оно начнётся. На&nbsp;страницах выступлений видео тоже воспроизводится прямо на&nbsp;сайте, об&nbsp;этом есть{' '}
+                    <Link href="/blog/watch-online" className="link">отдельная статья</Link>.
                 </p>
                 <p>
                     Не&nbsp;подошло? Нажмите <strong>«Ещё вариант»</strong>, и&nbsp;сайт предложит что-то другое.
@@ -61,10 +60,10 @@ export const randomPickArticle: BlogArticle = {
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-lg font-semibold">В&nbsp;каталоге</h2>
+                <h2 className="text-lg font-semibold">На&nbsp;странице контента</h2>
                 <p>
                     Если Вы&nbsp;уже знаете, чего примерно хочется, загляните
-                    в&nbsp;<Link href="/content" className="link">каталог</Link>. Рядом с&nbsp;фильтрами есть кнопка{' '}
+                    на&nbsp;<Link href="/content" className="link">страницу контента</Link>. Рядом с&nbsp;фильтрами есть кнопка{' '}
                     <strong>«Случайный выбор»</strong> с&nbsp;игральным кубиком. На&nbsp;телефоне от&nbsp;неё остаётся
                     только кубик.
                 </p>
@@ -92,9 +91,7 @@ export const randomPickArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Без повторов того, что Вы&nbsp;уже оценили</h2>
                 <p>
                     Случайный выбор доступен всем, регистрироваться для него не&nbsp;нужно. Но&nbsp;если Вы&nbsp;вошли
-                    в&nbsp;свой аккаунт, сайт не&nbsp;станет предлагать то, чему Вы&nbsp;уже поставили оценку. Это
-                    работает везде, и&nbsp;на&nbsp;главной, и&nbsp;в&nbsp;каталоге, и&nbsp;в&nbsp;избранном, даже
-                    если список чужой.
+                    в&nbsp;свой аккаунт, сайт не&nbsp;станет предлагать то, чему Вы&nbsp;уже поставили оценку.
                 </p>
                 <p className="bg-blue-100 p-4 rounded-lg">
                     💡 <strong>Совет.</strong> Ставьте{' '}
@@ -102,12 +99,6 @@ export const randomPickArticle: BlogArticle = {
                     тем реже случайный выбор предложит то, что Вы&nbsp;уже видели.
                 </p>
             </section>
-
-            <p>
-                Попробуйте сегодня вечером и&nbsp;расскажите, что Вам выпало. Если что-то неудобно или есть идея, как
-                сделать лучше, <Link href="mailto:comedyportal.team@gmail.com" className="link">напишите нам</Link>{' '}
-                на&nbsp;почту или в&nbsp;<ExternalLink href={TELEGRAM_CHANNEL_URL} className="link">Telegram</ExternalLink>.
-            </p>
         </>
     ),
 }

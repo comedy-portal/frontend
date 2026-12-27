@@ -1,6 +1,8 @@
-import { InfoIcon } from 'lucide-react'
-
 import Link from 'next/link'
+
+import { ContentSubmitLink } from '@/components/features/common/content-submit-link'
+import { ExternalLink } from '@/components/ui/external-link'
+import { TELEGRAM_CHANNEL_URL } from '@/utils/constants'
 
 type AboutUsProps = {
     supportEmail: string
@@ -11,59 +13,92 @@ export const AboutUs = ({ supportEmail }: AboutUsProps) => {
         <div className="space-y-8">
             <div className="space-y-4">
                 <p>
-                    <strong>&laquo;Камеди Портал&raquo;</strong> это Ваш путеводитель по&nbsp;миру русскоязычной
-                    комедии, созданный такими же&nbsp;увлечёнными людьми, как и&nbsp;Вы. Мы&nbsp;искренне любим стендап
-                    и&nbsp;юмор во&nbsp;всех его проявлениях, поэтому хотим помочь Вам легко находить именно тот
-                    комедийный контент, который придётся по&nbsp;душе.
+                    На&nbsp;<strong>Камеди Портал</strong> собраны стендап и&nbsp;комедийные шоу на&nbsp;русском языке.
+                    Рейтинг каждого выступления складывается из&nbsp;оценок зрителей.
                 </p>
-
                 <p>
-                    Наш сервис создан для того, чтобы&nbsp;Вы могли оставлять свои рецензии и&nbsp;формировать рейтинги
-                    комедийного контента. Здесь Вы&nbsp;сможете ставить оценки любимым выступлениям, делиться своими
-                    мыслями&nbsp;и, конечно, составлять персональные списки самого смешного.
-                </p>
-
-                <p>
-                    Мы&nbsp;верим, что вместе мы&nbsp;сможем собрать по-настоящему огромную библиотеку юмора
-                    на&nbsp;русском языке и&nbsp;создать свои собственные топы, отражающие вкусы реальных ценителей
-                    комедии. Более того, наш проект призван помочь в&nbsp;формировании ниши комедийной критики. Ведь
-                    юмор, как и&nbsp;многое другое, субъективен. Сохраняя свои оценки и&nbsp;рецензии в&nbsp;личном
-                    профиле, Вы&nbsp;сможете делиться ими с&nbsp;друзьями или просто изучать профили других
-                    пользователей, чтобы открыть для себя что-то новое и&nbsp;интересное.
-                </p>
-
-                <p>
-                    <strong>Давайте смеяться и&nbsp;делиться этим смехом вместе!</strong>
+                    Мы&nbsp;сами любим стендап и&nbsp;знаем, как трудно бывает выбрать, что посмотреть вечером. Поэтому
+                    держим сольные концерты, шоу, подкасты и&nbsp;импровизации в&nbsp;одном месте и&nbsp;помогаем найти
+                    то, что придётся по&nbsp;душе именно Вам.
                 </p>
             </div>
 
-            <p>
-                Ответы на&nbsp;самые частые вопросы о&nbsp;работе сервиса Вы можете найти в&nbsp;разделе{' '}
-                <Link href="/faq" className="link">
-                    FAQ
-                </Link>
-                .
-            </p>
+            <section className="space-y-4">
+                <h2 className="text-lg font-semibold">Как найти, что посмотреть</h2>
+                <p>
+                    На&nbsp;
+                    <Link href="/content" className="link">
+                        странице контента
+                    </Link>{' '}
+                    можно выбрать формат, годы и&nbsp;оценку, а&nbsp;в&nbsp;
+                    <Link href="/top-special" className="link">
+                        топе спешлов
+                    </Link>{' '}
+                    Вы&nbsp;найдёте лучшие сольные концерты этого года и&nbsp;за&nbsp;всё время. У&nbsp;
+                    <Link href="/comedians" className="link">
+                        комиков
+                    </Link>{' '}
+                    есть свои страницы со&nbsp;всеми выступлениями.
+                </p>
+                <p>
+                    Большинство видео можно{' '}
+                    <Link href="/blog/watch-online" className="link">
+                        смотреть онлайн прямо на&nbsp;сайте
+                    </Link>
+                    , бесплатно и&nbsp;без регистрации.
+                </p>
+            </section>
 
-            <div className="mb-4 flex gap-x-3 rounded-lg border border-blue-200 bg-blue-100 p-4 text-sm">
-                <InfoIcon className="hidden shrink-0 text-blue-500 sm:block" />
-                <div className="space-y-4">
-                    <p>
-                        Мы только начинаем, и&nbsp;поэтому внешний вид и&nbsp;функциональность сайта ещё активно
-                        развиваются и улучшаются. Наш проект посвящён оценкам и&nbsp;отзывам на&nbsp;комедийные шоу
-                        и&nbsp;стендап, и&nbsp;мы очень ценим Вашу помощь в&nbsp;его становлении.
-                    </p>
+            <section className="space-y-4">
+                <h2 className="text-lg font-semibold">Оценки и&nbsp;рецензии зрителей</h2>
+                <p>
+                    Юмор у&nbsp;каждого свой, поэтому нам интересно мнение зрителей. Поставьте выступлению оценку
+                    от&nbsp;1 до&nbsp;10 и&nbsp;напишите рецензию, если есть что сказать. Из&nbsp;оценок складываются{' '}
+                    <Link href="/blog/rating" className="link">
+                        рейтинги
+                    </Link>{' '}
+                    и&nbsp;топы, а&nbsp;рецензии помогают решить, стоит&nbsp;ли смотреть концерт.
+                </p>
+                <p>
+                    Всё, что Вы&nbsp;оценили и&nbsp;отложили на&nbsp;потом, хранится в&nbsp;
+                    <Link href="/blog/profile" className="link">
+                        профиле
+                    </Link>
+                    . Ещё можно{' '}
+                    <Link href="/blog/subscriptions" className="link">
+                        подписаться на&nbsp;любимых комиков
+                    </Link>{' '}
+                    и&nbsp;узнавать об&nbsp;их&nbsp;новых выступлениях.
+                </p>
+            </section>
 
-                    <p>
-                        Если Вы заметили какие-либо проблемы или у&nbsp;Вас есть вопросы и&nbsp;предложения, пожалуйста,
-                        пишите нам на{' '}
-                        <Link href={`mailto:${supportEmail}`} className="link">
-                            {supportEmail}
-                        </Link>
-                        . Ваше мнение важно для нас!
-                    </p>
-                </div>
-            </div>
+            <section className="space-y-4">
+                <h2 className="text-lg font-semibold">Помогите нам собрать больше выступлений</h2>
+                <p>
+                    Не&nbsp;нашли любимое шоу или сами выступаете?{' '}
+                    <ContentSubmitLink>Пришлите ссылку</ContentSubmitLink>, и&nbsp;после проверки мы&nbsp;добавим
+                    выступление на&nbsp;сайт.
+                </p>
+            </section>
+
+            <section className="space-y-4">
+                <h2 className="text-lg font-semibold">Как с&nbsp;нами связаться</h2>
+                <p>
+                    Ответы на&nbsp;частые вопросы есть в&nbsp;разделе{' '}
+                    <Link href="/faq" className="link">
+                        «Вопросы и&nbsp;ответы»
+                    </Link>
+                    . Если нужного там нет, что-то не&nbsp;работает или есть идея, напишите нам на{' '}
+                    <Link href={`mailto:${supportEmail}`} className="link">
+                        {supportEmail}
+                    </Link>{' '}
+                    или в&nbsp;
+                    <ExternalLink href={TELEGRAM_CHANNEL_URL} className="link">
+                        Telegram
+                    </ExternalLink>
+                    .
+                </p>
+            </section>
         </div>
     )
 }
