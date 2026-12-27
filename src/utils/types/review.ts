@@ -8,6 +8,7 @@ export type ReviewEntity = {
     user: {
         id: number
         username: string
+        name: string | null
     }
     createdAt: string
     updatedAt: string

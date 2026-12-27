@@ -5,6 +5,7 @@ import { Rating } from '@/components/ui/rating'
 import { getAuthorDisplayNameForContent } from '@/utils/helpers/authors'
 import { formatDate } from '@/utils/helpers/dates'
 import { buildContentReviewsUrl, buildContentUrl, buildUserUrl } from '@/utils/helpers/urls'
+import { getUserDisplayName } from '@/utils/helpers/users'
 import { ReviewEntity } from '@/utils/types/review'
 
 type LandingReviewsFeedItemProps = {
@@ -26,7 +27,7 @@ export const LandingReviewsFeedItem = ({ review }: LandingReviewsFeedItemProps) 
                         href={buildUserUrl(review.user.username)}
                         className="line-clamp-1 max-h-6 font-semibold text-gray-700 hover:text-gray-950"
                     >
-                        {review.user.username}
+                        {getUserDisplayName(review.user)}
                     </Link>
                     <time dateTime={review.createdAt} className="text-sm text-gray-500">
                         {formatDate(review.createdAt)}

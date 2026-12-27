@@ -7,6 +7,7 @@ import { useOnClickOutside } from 'usehooks-ts'
 import Link from 'next/link'
 
 import { Keys } from '@/utils/enums/common'
+import { getUserDisplayName } from '@/utils/helpers/users'
 import { useKeypress } from '@/utils/hooks/use-keypress'
 
 import { HeaderSignoutButton } from '../../components/header-signout-button'
@@ -17,9 +18,10 @@ const ITEM_CLASS_NAME =
 
 type HeaderDesktopUserMenuProps = {
     username: string
+    name: string | null
 }
 
-export const HeaderDesktopUserMenu = ({ username }: HeaderDesktopUserMenuProps) => {
+export const HeaderDesktopUserMenu = ({ username, name }: HeaderDesktopUserMenuProps) => {
     const rootRef = useRef<HTMLDivElement>(null)
 
     const [isOpen, setIsOpen] = useState(false)
@@ -59,7 +61,10 @@ export const HeaderDesktopUserMenu = ({ username }: HeaderDesktopUserMenuProps) 
 
             {isOpen ? (
                 <div className="absolute top-full right-1.5 z-20 mt-2 w-56 rounded-lg bg-white p-1 shadow-lg">
-                    <div className="truncate px-3 py-2 text-sm font-semibold">{username}</div>
+                    <div className="px-3 py-2 text-sm">
+                        <div className="truncate font-semibold">{getUserDisplayName({ name, username })}</div>
+                        {name ? <div className="truncate text-gray-500">@{username}</div> : null}
+                    </div>
 
                     <hr className="mx-3 my-1 border-gray-100" />
 

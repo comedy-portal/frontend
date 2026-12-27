@@ -4,6 +4,7 @@ import { useFormik } from 'formik'
 
 import { useRouter } from 'next/navigation'
 
+import { UsernameHint } from '@/components/features/common/username-hint'
 import { useSettings } from '@/components/providers/settings-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/forms/button'
@@ -24,6 +25,7 @@ import { SettingsRevokeSessions } from './components/settings-revoke-sessions'
 import { SettingsSocialLinks } from './components/settings-social-links'
 
 type SettingsFormValues = {
+    name: string
     username: string
     about: string
     social: SocialLinks
@@ -52,6 +54,7 @@ export const Settings = ({ user }: SettingsProps) => {
         // The settings go first: after a failed username they are saved, and the page keeps its address
         try {
             await updateSettings({
+                name: values.name,
                 about: values.about,
                 social: values.social,
                 isNewsletterSubscribed: values.isNewsletterSubscribed,
@@ -84,11 +87,14 @@ export const Settings = ({ user }: SettingsProps) => {
 
     const formik = useFormik<SettingsFormValues>({
         initialValues: {
+            name: user.name ?? '',
             username: user.username,
             about: user.about ?? '',
             social: user.social,
             isNewsletterSubscribed: user.isNewsletterSubscribed,
         },
+        // The name is also saved by the dialog of the profile card, which is open over this form
+        enableReinitialize: true,
         validateOnBlur: false,
         validateOnChange: false,
         validationSchema,
@@ -103,8 +109,27 @@ export const Settings = ({ user }: SettingsProps) => {
         <div className="flex flex-col gap-y-8">
             <form className="flex flex-col gap-y-8" onSubmit={formik.handleSubmit}>
                 <div className="flex flex-col gap-y-2 sm:w-1/2">
+                    <label htmlFor="settings-name" className="text-sm font-semibold text-gray-700">
+                        Имя
+                    </label>
+                    <Input
+                        id="settings-name"
+                        name="name"
+                        autoComplete="name"
+                        value={formik.values.name}
+                        disabled={isLoading}
+                        error={formik.errors.name}
+                        onChange={formik.handleChange}
+                    />
+                    <p className="text-xs text-gray-500">
+                        Видно в&nbsp;профиле и&nbsp;рядом с&nbsp;рецензиями. Если оставить поле пустым, вместо имени
+                        будет ник.
+                    </p>
+                </div>
+
+                <div className="flex flex-col gap-y-2 sm:w-1/2">
                     <label htmlFor="settings-username" className="text-sm font-semibold text-gray-700">
-                        Имя пользователя
+                        Ник
                     </label>
                     <Input
                         id="settings-username"
@@ -114,6 +139,7 @@ export const Settings = ({ user }: SettingsProps) => {
                         error={formik.errors.username}
                         onChange={formik.handleChange}
                     />
+                    <UsernameHint username={formik.values.username} />
                 </div>
 
                 <div className="flex flex-col gap-y-2">
@@ -173,6 +199,7 @@ export const Settings = ({ user }: SettingsProps) => {
 
 // The backend saves social usernames without "@" and drops empty ones, the form shows what is saved
 const normalizeSettingsFormValues = ({
+    name,
     username,
     about,
     social,
@@ -183,6 +210,7 @@ const normalizeSettingsFormValues = ({
         .filter(([, appUsername]) => appUsername !== '')
 
     return {
+        name: name.replace(/\s+/g, ' ').trim(),
         username: username.trim(),
         about: about.trim(),
         social: Object.fromEntries(socialLinks),

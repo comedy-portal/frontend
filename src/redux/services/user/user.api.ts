@@ -38,6 +38,13 @@ export const userAPI = api.injectEndpoints({
             }),
             invalidatesTags: ['User', USER_PROFILE_TAG],
         }),
+        // The dialog is already open, nothing on the page depends on the result
+        markNameOffered: build.mutation<void, void>({
+            query: () => ({
+                url: 'user/name-offered',
+                method: 'POST',
+            }),
+        }),
         changeUserEmail: build.mutation<ChangeUserEmailResponse, ChangeUserEmailInputs>({
             query: inputs => ({
                 url: 'user/email',

@@ -10,8 +10,18 @@ export const SettingsSkeleton = () => {
         <Skeleton className="flex flex-col gap-y-8">
             <div className="flex flex-col gap-y-8">
                 <div className="flex flex-col gap-y-2 sm:w-1/2">
-                    <TextSkeleton size="sm" className="w-32" />
+                    <TextSkeleton size="sm" className="w-10" />
                     <div className="h-10 rounded-lg bg-gray-200" />
+                    <div>
+                        <TextSkeleton size="xs" />
+                        <TextSkeleton size="xs" className="w-1/2" />
+                    </div>
+                </div>
+
+                <div className="flex flex-col gap-y-2 sm:w-1/2">
+                    <TextSkeleton size="sm" className="w-8" />
+                    <div className="h-10 rounded-lg bg-gray-200" />
+                    <TextSkeleton size="xs" className="w-60" />
                 </div>
 
                 <div className="flex flex-col gap-y-2">
