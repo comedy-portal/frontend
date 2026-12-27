@@ -25,11 +25,17 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 
 export default async function UserWatchListsPage(props: { params: Params }) {
     const params = await props.params
-    const settings = await getSettings()
+    const [user, settings] = await Promise.all([getUserByUsername(params.username), getSettings()])
 
     return withAuth({
-        render: ({ isAuth }) => (
-            <UserWatchlists username={params.username} currentYear={settings.currentYear} isAuth={isAuth} />
+        render: ({ userId, isAuth }) => (
+            <UserWatchlists
+                username={params.username}
+                userId={user.id}
+                activeUserId={userId}
+                currentYear={settings.currentYear}
+                isAuth={isAuth}
+            />
         ),
     })
 }

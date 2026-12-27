@@ -1,5 +1,7 @@
 'use client'
 
+import { ReactNode } from 'react'
+
 import { DicesIcon } from 'lucide-react'
 
 import { RandomPickDialog } from '@/components/features/dialogs/random-pick/random-pick-dialog'
@@ -8,15 +10,15 @@ import { GetRandomContentParams } from '@/redux/services/content/content.types'
 
 type RandomPickButtonProps = {
     params: GetRandomContentParams
-    emptyText: string
+    emptyMessage: ReactNode
 }
 
 // A control of a list: opens random content chosen with the given params
-export const RandomPickButton = ({ params, emptyText }: RandomPickButtonProps) => {
+export const RandomPickButton = ({ params, emptyMessage }: RandomPickButtonProps) => {
     const dialog = useDialog()
 
     const handleOpenRandomPickDialog = () => {
-        dialog.open(<RandomPickDialog params={params} emptyText={emptyText} />)
+        dialog.open(<RandomPickDialog params={params} emptyMessage={emptyMessage} />)
     }
 
     return (

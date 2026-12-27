@@ -64,9 +64,9 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }
                 Здесь пока нет рецензий.
                 <br />
                 <button type="button" className="link cursor-pointer" onClick={handleOpenReviewDialog}>
-                    Оставьте первую
+                    {isAuth ? 'Напишите рецензию' : 'Войдите'}
                 </button>
-                , поделитесь своим мнением.
+                {getReviewActionEnding(isAuth, Boolean(myReview))}
             </EmptyMessage>
         )
     }
@@ -94,4 +94,13 @@ export const ContentReviewsFeed = ({ contentId, activeUserId, myReview, isAuth }
             {hasNextPage ? <LoadMore isLoading={isFetchingNextPage} onClick={handleLoadMore} /> : null}
         </div>
     )
+}
+
+// The rest of the sentence that starts with the link
+const getReviewActionEnding = (isAuth: boolean, hasMyRating: boolean): string => {
+    if (!isAuth) {
+        return ', чтобы написать первую.'
+    }
+
+    return hasMyRating ? ' к своей оценке, она будет первой.' : ', она будет первой.'
 }

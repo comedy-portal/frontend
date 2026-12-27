@@ -1,8 +1,8 @@
 'use client'
 
 import { ComedianBlock } from '@/components/features/common/comedian-block/comedian-block'
+import { ContentEmptyMessage } from '@/components/features/common/content-empty-message'
 import { CommonError } from '@/components/ui/common-error'
-import { EmptyMessage } from '@/components/ui/empty-message'
 import { LoadMore } from '@/components/ui/load-more'
 import { getLoadedItems } from '@/redux/services/cache'
 import { groupsAPI } from '@/redux/services/groups/groups.api'
@@ -32,13 +32,7 @@ export const ComediansGroupsFeed = ({ isAuth }: ComediansGroupsFeedProps) => {
     }
 
     if (items.length === 0) {
-        return (
-            <EmptyMessage>
-                Контент в&nbsp;этой категории пока отсутствует.
-                <br />
-                Попробуйте выбрать другую категорию или зайдите позже.
-            </EmptyMessage>
-        )
+        return <ContentEmptyMessage isAuth={isAuth}>Групп в&nbsp;каталоге пока нет.</ContentEmptyMessage>
     }
 
     return (
