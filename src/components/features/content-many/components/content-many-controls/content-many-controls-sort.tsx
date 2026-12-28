@@ -11,7 +11,7 @@ import { useQueryFilters } from '@/utils/filters/use-query-filters'
 const SORT_OPTIONS = [
     { label: 'Сначала новые', value: ContentUrlSortBy.DATE_DESC },
     { label: 'Сначала старые', value: ContentUrlSortBy.DATE_ASC },
-    { label: 'Недавно добавленные', value: ContentUrlSortBy.CREATED_AT_DESC },
+    { label: 'По дате добавления', value: ContentUrlSortBy.CREATED_AT_DESC },
     { label: 'По убыванию рейтинга', value: ContentUrlSortBy.RATING_DESC },
     { label: 'По возрастанию рейтинга', value: ContentUrlSortBy.RATING_ASC },
 ]
