@@ -6,7 +6,7 @@ import { BlogArticle } from '@/utils/types/blog'
 // prettier-ignore
 export const searchArticle: BlogArticle = {
     slug: 'search',
-    date: '2026-12-21',
+    date: '2026-12-29',
 
     preview: {
         title: 'Новый поиск на Камеди Портал',
@@ -69,7 +69,8 @@ export const searchArticle: BlogArticle = {
                 <h2 className="text-lg font-semibold">Недавние запросы</h2>
                 <p>
                     Сайт запоминает, что Вы&nbsp;искали. Нажмите на&nbsp;пустое поле, и&nbsp;увидите последние
-                    запросы. Ненужный можно удалить, а&nbsp;можно очистить весь список.
+                    запросы. Ненужный можно удалить, а&nbsp;можно очистить весь список. На&nbsp;странице поиска запросы
+                    видны сразу под полем, пока оно пустое.
                 </p>
                 <p className="bg-blue-100 p-4 rounded-lg">
                     💡 <strong>Совет.</strong> На&nbsp;компьютере поиск открывается с&nbsp;клавиатуры.
