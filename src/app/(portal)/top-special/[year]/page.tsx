@@ -99,7 +99,7 @@ export default async function TopSpecialYearPage(props: { params: Params }) {
                                     <p>
                                         Победители уже{' '}
                                         {articleUrl ? (
-                                            <Link href={articleUrl} className="link" target="_blank">
+                                            <Link href={articleUrl} className="link">
                                                 определены
                                             </Link>
                                         ) : (
