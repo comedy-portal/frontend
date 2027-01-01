@@ -8,7 +8,6 @@ export enum ContentUrlSortBy {
     DATE_ASC = 'date_asc',
     CREATED_AT_DESC = 'created_at_desc',
     RATING_DESC = 'rating_desc',
-    RATING_ASC = 'rating_asc',
 }
 
 export type ContentFiltersState = {
@@ -34,7 +33,6 @@ const CONTENT_SORT_PARAMS: Record<ContentUrlSortBy, { sortBy: ContentSortBy; ord
     [ContentUrlSortBy.DATE_ASC]: { sortBy: ContentSortBy.DATE, order: Order.ASC },
     [ContentUrlSortBy.CREATED_AT_DESC]: { sortBy: ContentSortBy.CREATED_AT, order: Order.DESC },
     [ContentUrlSortBy.RATING_DESC]: { sortBy: ContentSortBy.RATING, order: Order.DESC },
-    [ContentUrlSortBy.RATING_ASC]: { sortBy: ContentSortBy.RATING, order: Order.ASC },
 }
 
 export const getContentSortParams = (sort: ContentUrlSortBy) => {
