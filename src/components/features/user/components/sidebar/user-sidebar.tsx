@@ -1,14 +1,17 @@
 'use client'
 
 import classNames from 'classnames'
-import { CircleUserIcon } from 'lucide-react'
+import { CircleUserIcon, PencilIcon } from 'lucide-react'
 
 import { Share } from '@/components/features/common/share'
+import { UserNameForm } from '@/components/features/common/user-name-form'
+import { useDialog } from '@/components/providers/dialog-provider'
 import { RatingHistogram } from '@/components/ui/rating-histogram'
 import { usersAPI } from '@/redux/services/users/users.api'
 import { MAX_RATING } from '@/utils/constants'
 import { formatRegistrationDuration } from '@/utils/helpers/registration-date-format'
 import { buildAbsoluteUrl, buildUserUrl } from '@/utils/helpers/urls'
+import { getUserDisplayName } from '@/utils/helpers/users'
 import { UserEntity } from '@/utils/types/user'
 
 import { UserSidebarAbout } from './components/user-sidebar-about'
@@ -18,19 +21,27 @@ import { UserSidebarStatRow } from './components/user-sidebar-stat-row'
 
 type UserSidebarProps = {
     initialData: UserEntity
+    isOwner: boolean
 }
 
 // The layout stays mounted while the profile tabs change, so the stats refresh on their own:
 // after the viewer's reviews and watchlist change and when the browser tab gets focus again
-export const UserSidebar = ({ initialData }: UserSidebarProps) => {
-    const { data: queryData } = usersAPI.useGetUserByNameQuery(initialData.username, {
+export const UserSidebar = ({ initialData, isOwner }: UserSidebarProps) => {
+    const dialog = useDialog()
+
+    const { data: queryData } = usersAPI.useGetUserByUsernameQuery(initialData.username, {
         refetchOnMountOrArgChange: true,
         refetchOnFocus: true,
     })
 
-    const { username, about, social, daysSinceRegistration, _count: counts } = queryData ?? initialData
+    const { username, name, about, social, daysSinceRegistration, _count: counts } = queryData ?? initialData
+    const displayName = getUserDisplayName({ name, username })
     const ratings = Array.from({ length: MAX_RATING }, (_, index) => counts.reviewsByMark[index + 1] ?? 0)
     const hasDetails = Boolean(about) || counts.reviews > 0 || Object.values(social).some(Boolean)
+
+    const handleOpenNameDialog = () => {
+        dialog.open(<UserNameForm username={username} />)
+    }
 
     return (
         <div
@@ -43,14 +54,25 @@ export const UserSidebar = ({ initialData }: UserSidebarProps) => {
                 <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2 rounded-full bg-gray-100" />
 
                 <div className="absolute top-6 right-6 flex">
-                    <Share title={username} url={buildAbsoluteUrl(buildUserUrl(username))} />
+                    <Share title={displayName} url={buildAbsoluteUrl(buildUserUrl(username))} />
                 </div>
 
                 <div className="flex flex-col items-center space-y-4">
                     <CircleUserIcon size={100} />
                     <div className="text-center">
-                        <div className="text-2xl font-semibold">{username}</div>
+                        <div className="text-2xl font-semibold wrap-anywhere">{displayName}</div>
+                        {name ? <div className="mb-2 text-gray-500">@{username}</div> : null}
                         <div>На сайте {formatRegistrationDuration(daysSinceRegistration)}</div>
+                        {isOwner && !name ? (
+                            <button
+                                type="button"
+                                className="touch-area relative mt-3 inline-flex cursor-pointer items-center gap-x-1.5 text-sm text-blue-500 hover:text-blue-700"
+                                onClick={handleOpenNameDialog}
+                            >
+                                <PencilIcon size={14} aria-hidden />
+                                Добавить имя
+                            </button>
+                        ) : null}
                     </div>
                 </div>
 

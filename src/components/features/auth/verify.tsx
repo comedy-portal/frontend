@@ -10,7 +10,6 @@ import { useAppDispatch } from '@/redux/hooks'
 import { api } from '@/redux/services/api'
 import { ApiErrorResponse } from '@/utils/types/common'
 
-import { ChangeUsername } from './change-username'
 import { VerifyForm } from './verify-form'
 
 type VerifyProps = {
@@ -39,12 +38,8 @@ export const Verify = ({ email, onBack }: VerifyProps) => {
                 dispatch(resetSessionState())
                 dispatch(api.util.resetApiState())
 
-                if (response.createdNewRecipeUser) {
-                    dialog.open(<ChangeUsername />)
-                } else {
-                    dialog.close()
-                }
-
+                dialog.close()
+                // The header of a new user then offers to enter the name
                 router.refresh()
             }
         } catch (error) {

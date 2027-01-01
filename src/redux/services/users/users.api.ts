@@ -3,7 +3,7 @@ import { UserEntity } from '@/utils/types/user'
 
 export const usersAPI = api.injectEndpoints({
     endpoints: build => ({
-        getUserByName: build.query<UserEntity, string>({
+        getUserByUsername: build.query<UserEntity, string>({
             query: username => ({
                 url: `users/${encodeURIComponent(username)}`,
                 method: 'GET',

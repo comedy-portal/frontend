@@ -10,10 +10,12 @@ export type ChangeUserNameInputsResponse = {
     status: 'OK' | 'USERNAME_ALREADY_EXISTS_ERROR'
 }
 
+// A field that is not sent stays as it is; an empty name or "about" clears it
 export type UpdateSettingsInputs = {
-    about: string
-    social: SocialLinks
-    isNewsletterSubscribed: boolean
+    name?: string
+    about?: string
+    social?: SocialLinks
+    isNewsletterSubscribed?: boolean
 }
 
 export type ChangeUserEmailInputs = {

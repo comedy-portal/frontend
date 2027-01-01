@@ -1,6 +1,7 @@
 import { getUserData } from '@/services/user/user'
 import { withAuth } from '@/utils/supertokens/with-auth'
 
+import { HeaderNameOffer } from './components/header-name-offer'
 import { HeaderDesktop } from './header-desktop/header-desktop'
 import { HeaderMobile } from './header-mobile/header-mobile'
 
@@ -27,10 +28,13 @@ export const Header = async () => {
                         <div className="wrapper hidden h-16 lg:block">
                             <HeaderDesktop
                                 username={data?.username ?? null}
+                                name={data?.name ?? null}
                                 isAuth={isAuth}
                                 isUserLoading={isRefreshing}
                             />
                         </div>
+
+                        {data && !data.isNameOffered ? <HeaderNameOffer username={data.username} /> : null}
                     </>
                 ),
             })}

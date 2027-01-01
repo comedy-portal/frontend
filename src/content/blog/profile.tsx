@@ -6,7 +6,7 @@ import { BlogArticle } from '@/utils/types/blog'
 // prettier-ignore
 export const profileArticle: BlogArticle = {
     slug: 'profile',
-    date: '2026-02-04',
+    date: '2026-12-27',
 
     preview: {
         title: 'Профиль пользователя на Камеди Портал',
@@ -39,7 +39,7 @@ export const profileArticle: BlogArticle = {
             <section className="space-y-4">
                 <h2 className="text-lg font-semibold">Следите за своей статистикой</h2>
                 <p><strong>Личный профиль</strong> появляется сразу после регистрации.</p>
-                <p className="bg-blue-100 p-4 rounded-lg">💡 <strong>Совет. Сразу поменяйте свой никнейм.</strong> По&nbsp;умолчанию выдаётся базовый, а&nbsp;уникальное имя сделает Ваш профиль заметнее.</p>
+                <p className="bg-blue-100 p-4 rounded-lg">💡 <strong>Совет. Сразу напишите своё имя.</strong> Его увидят в&nbsp;профиле и&nbsp;рядом с&nbsp;рецензиями. Там&nbsp;же можно выбрать ник, он&nbsp;станет адресом Вашего профиля.</p>
                 <p>Вот что&nbsp;Вы увидите в&nbsp;профиле.</p>
                 <ul className="list-disc sm:pl-12 pl-8 space-y-1">
                     <li>все Ваши <strong>оценки и&nbsp;рецензии</strong> на&nbsp;<strong>шоу</strong> и&nbsp;<strong>стендап-спешлы</strong>;</li>

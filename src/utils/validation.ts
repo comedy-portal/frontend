@@ -21,22 +21,39 @@ export const emailSchema = yup.string().trim().required('Введите почт
 
 const SOCIAL_USERNAME_REGEX = /^@?[a-zA-Z0-9._-]+$/
 
+// The same as `NAME_PATTERN` of the backend
+const NAME_REGEX = /^(?=.*[\p{L}\p{N}])[\p{L}\p{M}\p{N}\s.,'’()_-]+$/u
+
 // Limits come from the backend settings
 const buildUsernameSchema = ({ minLength, maxLength }: SettingsEntity['validation']['username']) => {
     return yup
         .string()
         .trim()
-        .min(minLength, `Минимальная длина имени пользователя ${formatCharactersCount(minLength)}`)
-        .max(maxLength, `Максимальная длина имени пользователя ${formatCharactersCount(maxLength)}`)
+        .min(minLength, `Минимальная длина ника ${formatCharactersCount(minLength)}`)
+        .max(maxLength, `Максимальная длина ника ${formatCharactersCount(maxLength)}`)
         .matches(
             /^[a-zA-Z0-9_-]+$/,
-            'Имя пользователя может содержать только латинские буквы, цифры и символы подчёркивания и дефиса',
+            'Ник может содержать только латинские буквы, цифры и символы подчёркивания и дефиса',
         )
-        .required('Имя пользователя обязательно')
+        .required('Введите ник')
 }
 
-export const buildUsernameFormSchema = (limits: SettingsEntity['validation']['username']) => {
-    return yup.object({ username: buildUsernameSchema(limits) })
+const buildNameSchema = ({ maxLength }: SettingsEntity['validation']['name']) => {
+    return yup
+        .string()
+        .trim()
+        .max(maxLength, `Максимальная длина имени ${formatCharactersCount(maxLength)}`)
+        .matches(NAME_REGEX, {
+            message: 'Имя может содержать только буквы, цифры, пробелы и простые знаки вроде точки и дефиса',
+            excludeEmptyString: true,
+        })
+}
+
+export const buildUserNameFormSchema = (validation: SettingsEntity['validation']) => {
+    return yup.object({
+        name: buildNameSchema(validation.name),
+        username: buildUsernameSchema(validation.username),
+    })
 }
 
 // An empty social username removes the link, so only a filled one is checked
@@ -54,6 +71,7 @@ export const buildSettingsFormSchema = (validation: SettingsEntity['validation']
         })
 
     return yup.object({
+        name: buildNameSchema(validation.name),
         username: buildUsernameSchema(validation.username),
         about: yup
             .string()
